@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v6.3 — Chuẩn hóa nhãn tab/mục Bài 1 & Hồ sơ bảo vệ (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.4 — Chuẩn hóa 49 thuật ngữ 5 tầng & Popover (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -792,29 +792,50 @@
     if (triggerEl) triggerEl.setAttribute("aria-expanded", "true");
 
     pop.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
-        <strong style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);">${esc(g.term)}${g.abbr ? ` (${esc(g.abbr)})` : ""}</strong>
+      <div class="gloss-head">
+        <div class="gloss-head-info">
+          ${g.cat ? `<span class="mono-anchor">${esc(g.cat)}</span>` : ""}
+          <strong class="gloss-title">${esc(g.term)}${g.abbr ? ` (${esc(g.abbr)})` : ""}</strong>
+        </div>
         <button type="button" class="btn btn-sm" id="closeGlossBtn" aria-label="Đóng giải thích">✕</button>
       </div>
-      <p style="margin:0 0 6px;"><strong>Đời thường:</strong> ${esc(g.plain)}</p>
-      <p style="margin:0 0 6px;color:var(--ink-muted);font-size:0.84rem;"><strong>Học thuật:</strong> ${esc(g.academic)}</p>
-      <p style="margin:0 0 8px;color:var(--forest);font-size:0.84rem;"><strong>Trong bài nhóm mình:</strong> ${esc(g.ours)}</p>
-      <div style="display:flex;justify-content:flex-end;">
+      <div class="gloss-plain">
+        <div class="gloss-label">Hiểu bản chất</div>
+        <p>${esc(g.plain)}</p>
+      </div>
+      ${g.example ? `
+      <div class="gloss-example-box">
+        <div class="gloss-label">Ví dụ thực tế</div>
+        <p>${esc(g.example)}</p>
+      </div>` : ""}
+      <div class="gloss-meta-box">
+        <p><strong>Chuẩn học thuật:</strong> ${esc(g.academic)}</p>
+        <p><strong>Trong bài nhóm mình:</strong> ${esc(g.ours)}</p>
+      </div>
+      ${g.watch ? `
+      <div class="gloss-watch-box">
+        <div class="gloss-label">Tránh nhầm trước Hội đồng</div>
+        <p>${esc(g.watch)}</p>
+      </div>` : ""}
+      <div class="gloss-foot">
         <button type="button" class="btn btn-sm" id="jumpGlossCh7">Mở trong Từ điển Bài T2 →</button>
       </div>
     `;
     pop.classList.add("open");
     pop.setAttribute("aria-hidden", "false");
 
-    // Smart anchored positioning near trigger on desktop; viewport-safe clamped
+    // Smart anchored positioning using real rendered size; viewport-safe clamped
     if (triggerEl && window.innerWidth > 680) {
       const rect = triggerEl.getBoundingClientRect();
-      const popW = Math.min(390, window.innerWidth - 24);
-      const estH = 250;
+      const popW = pop.offsetWidth || Math.min(460, window.innerWidth - 24);
+      const popH = pop.offsetHeight || 320;
       let left = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
       let top = rect.bottom + 8;
-      if (top + estH > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - estH - 8);
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - popH - 8);
+      }
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, window.innerHeight - popH - 12);
       }
       pop.style.left = `${Math.round(left)}px`;
       pop.style.top = `${Math.round(top)}px`;
@@ -3410,11 +3431,12 @@
       const q = ch7Search.trim().toLowerCase();
       let html = "";
       if (ch7Tab === "glossary") {
+        const qNorm = stripAccents(q);
         const cats = ["Tất cả", ...Array.from(new Set(C.glossary.map((g) => g.cat)))];
-        const list = C.glossary.filter((g) => (ch7Cat === "Tất cả" || g.cat === ch7Cat) && (!q || `${g.term} ${g.abbr} ${g.plain} ${g.academic} ${g.ours}`.toLowerCase().includes(q)));
+        const list = C.glossary.filter((g) => (ch7Cat === "Tất cả" || g.cat === ch7Cat) && (!qNorm || stripAccents(`${g.term} ${g.abbr} ${g.plain} ${g.example || ""} ${g.academic} ${g.ours} ${g.watch || ""}`).includes(qNorm)));
         html = `<div class="seg-bar no-print">${cats.map((ct) => `<button type="button" class="btn btn-sm ${ch7Cat === ct ? "active-tab" : ""}" data-gcat="${esc(ct)}">${esc(ct)}</button>`).join("")}</div>` +
-          `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Thuật ngữ</th><th>Giải thích đời thường</th><th>Góc học thuật &amp; Áp dụng trong đề tài</th></tr></thead><tbody>` +
-          list.map((g) => `<tr><td><strong>${esc(g.term)}</strong>${g.abbr ? `<br/><span class="mono-anchor">${esc(g.abbr)}</span>` : ""}</td><td>${esc(g.plain)}</td><td style="font-size:0.86rem;"><div>${esc(g.academic)}</div><div style="color:var(--forest);margin-top:3px;"><strong>Trong đề tài:</strong> ${esc(g.ours)}</div></td></tr>`).join("") +
+          `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Thuật ngữ</th><th>Hiểu bản chất &amp; Ví dụ thực tế</th><th>Chuẩn học thuật, Đề tài &amp; Tránh nhầm</th></tr></thead><tbody>` +
+          list.map((g) => `<tr><td><strong>${esc(g.term)}</strong>${g.abbr ? `<br/><span class="mono-anchor">${esc(g.abbr)}</span>` : ""}</td><td><div>${esc(g.plain)}</div>${g.example ? `<div style="font-size:0.84rem;color:var(--ink-muted);margin-top:5px;"><strong>Ví dụ:</strong> ${esc(g.example)}</div>` : ""}</td><td style="font-size:0.85rem;"><div><strong>Học thuật:</strong> ${esc(g.academic)}</div><div style="color:var(--forest);margin-top:4px;"><strong>Trong bài nhóm mình:</strong> ${esc(g.ours)}</div>${g.watch ? `<div style="color:var(--terra);margin-top:4px;"><strong>Tránh nhầm:</strong> ${esc(g.watch)}</div>` : ""}</td></tr>`).join("") +
           `</tbody></table></div>`;
       } else {
         const refs = B.references.filter((r) => !q || `${r.authors} ${r.year} ${r.title} ${r.tag} ${r.doi || ""}`.toLowerCase().includes(q));

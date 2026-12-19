@@ -803,25 +803,112 @@ td.efa-low { color: #8D948E; }
   color: var(--forest);
 }
 
-/* Anchored floating popover card */
+/* Anchored floating popover card (5-layer v6.4) */
 .gloss-popover {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  width: min(390px, calc(100vw - 24px));
-  max-height: min(72vh, 420px);
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(80vh, 560px);
   overflow-y: auto;
   background: var(--paper-card);
   border: 1px solid var(--rule-strong);
   border-top: 4px solid var(--forest);
   border-radius: var(--radius-lg);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
-  padding: 14px 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+  padding: 15px 17px;
   z-index: 160;
   display: none;
-  font-size: 0.88rem;
+  font-size: 0.91rem;
+  line-height: 1.55;
 }
 .gloss-popover.open { display: block; }
+.gloss-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gloss-head-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.gloss-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.28;
+  color: var(--forest);
+}
+.gloss-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  margin-bottom: 2px;
+}
+.gloss-plain {
+  margin-bottom: 8px;
+}
+.gloss-plain p,
+.gloss-example-box p,
+.gloss-meta-box p,
+.gloss-watch-box p {
+  margin: 0;
+}
+.gloss-example-box {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 0.87rem;
+  color: var(--ink);
+}
+.gloss-meta-box {
+  background: var(--forest-tint);
+  border-left: 3px solid var(--forest);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gloss-watch-box {
+  background: #FBF4F1;
+  border-left: 3px solid var(--terra);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.gloss-watch-box .gloss-label {
+  color: var(--terra);
+}
+.gloss-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 680px) {
+  .gloss-popover {
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: 12px !important;
+    width: auto;
+    max-height: calc(100dvh - 24px);
+    padding: 13px 14px;
+    font-size: 0.87rem;
+    line-height: 1.48;
+  }
+}
 
 /* Calm Unified Course Platform Components (v5.2 — Full-Mastery Course) */
 .rail-backup-btn {

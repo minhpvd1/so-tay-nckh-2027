@@ -53,11 +53,24 @@
     return Boolean(v) && typeof v === "object" && !Array.isArray(v);
   }
 
+  function toBool(v, fallback) {
+    if (v === undefined || v === null) return Boolean(fallback);
+    if (typeof v === "boolean") return v;
+    if (typeof v === "string") {
+      const s = v.trim().toLowerCase();
+      if (s === "false" || s === "0" || s === "no" || s === "") return false;
+      if (s === "true" || s === "1" || s === "yes") return true;
+      return Boolean(fallback);
+    }
+    if (typeof v === "number") return v !== 0;
+    return Boolean(v);
+  }
+
   function sanitizeBoolMap(obj) {
     if (!isPlainObject(obj)) return {};
     const out = {};
     for (const [k, v] of Object.entries(obj)) {
-      if (typeof k === "string" && k.length <= 40) out[k] = Boolean(v);
+      if (typeof k === "string" && k.length <= 40) out[k] = toBool(v, false);
     }
     return out;
   }
@@ -132,16 +145,16 @@
     base.examAnswers = sanitizeNumMap(raw.examAnswers, 0, 10);
     const best = Number(raw.examBestScore);
     base.examBestScore = Number.isFinite(best) && best >= 0 && best <= 15 ? Math.round(best) : 0;
-    base.examSubmitted = Boolean(raw.examSubmitted);
+    base.examSubmitted = toBool(raw.examSubmitted, false);
     base.lensMode = raw.lensMode === "council" ? "council" : "beginner";
     const fs = Number(raw.fontScale);
     base.fontScale = [100, 110, 118].includes(fs) ? fs : 100;
     base.microChecksDone = sanitizeBoolMap(raw.microChecksDone);
     base.defensePracticed = sanitizeBoolMap(raw.defensePracticed);
     base.cs10Notes = typeof raw.cs10Notes === "string" ? raw.cs10Notes.slice(0, 8000) : "";
-    base.inlineGlossEnabled = raw.inlineGlossEnabled === undefined ? false : Boolean(raw.inlineGlossEnabled);
-    base.stickyTabsEnabled = raw.stickyTabsEnabled === undefined ? false : Boolean(raw.stickyTabsEnabled);
-    base.floatingDockEnabled = raw.floatingDockEnabled === undefined ? true : Boolean(raw.floatingDockEnabled);
+    base.inlineGlossEnabled = toBool(raw.inlineGlossEnabled, false);
+    base.stickyTabsEnabled = toBool(raw.stickyTabsEnabled, false);
+    base.floatingDockEnabled = toBool(raw.floatingDockEnabled, true);
 
     return { ok: true, error: null, state: base };
   }

@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v5.5 — 2-Tab Visual-First & Textbook Ch.01 (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.0 — 2-Tab Visual-First & Bài 1 (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -14,7 +14,7 @@
   const ALL_QA = [
     ...B.qa.map((x) => ({
       ...x,
-      level: x.level || (x.id <= 4 || x.id === 19 || x.id === 20 ? "Cơ bản" : (x.id === 15 || x.id === 16 || x.id === 17 ? "Bẫy chết người" : "Chuyên sâu")),
+      level: (x.level === "Bẫy chết người" ? "Điểm dễ nhầm" : x.level) || (x.id <= 4 || x.id === 19 || x.id === 20 ? "Cơ bản" : (x.id === 15 || x.id === 16 || x.id === 17 ? "Điểm dễ nhầm" : "Chuyên sâu")),
     })),
     ...C.qa_extra,
   ];
@@ -113,7 +113,7 @@
 
   function annotateText(raw, highlightQuery) {
     const text = String(raw || "");
-    const enabled = S.get().inlineGlossEnabled !== false;
+    const enabled = S.get().inlineGlossEnabled === true;
     const q = (highlightQuery || "").trim();
 
     function applyHighlight(safeStr) {
@@ -346,17 +346,20 @@
     renderReturnDock();
   }
 
+  let lastDockSig = "";
   function renderReturnDock() {
     const dock = document.getElementById("uxReturnDock");
     if (!dock) return;
-    if (S.get().floatingDockEnabled === false) {
-      dock.innerHTML = "";
-      dock.classList.remove("visible");
-      return;
-    }
-    const top = navStack.length ? navStack[navStack.length - 1] : null;
-    const showTop = (window.scrollY || 0) > 380;
-    if (!top && !showTop) {
+    const enabled = S.get().floatingDockEnabled !== false;
+    const top = enabled && navStack.length ? navStack[navStack.length - 1] : null;
+    const showTop = enabled && (window.scrollY || 0) > 380;
+    const sig = !enabled ? "off" : (!top && !showTop ? "empty" : `${top ? top.label : ""}|${showTop ? 1 : 0}`);
+    if (sig === lastDockSig) return;
+    lastDockSig = sig;
+    if (!enabled || (!top && !showTop)) {
+      if (dock.contains(document.activeElement) && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
       dock.innerHTML = "";
       dock.classList.remove("visible");
       return;
@@ -456,12 +459,6 @@
     if (backupBtn) backupBtn.addEventListener("click", openBackupModal);
   }
 
-  function setMargin() {
-    // 2-column course layout removed the distracting side margin panel; keep no-op for caller safety
-    const mp = document.getElementById("marginPanel");
-    if (!mp) return;
-  }
-
   function pagerHtml(chId) {
     if (chId === "home") return "";
     const i = CORE_ORDER.indexOf(chId);
@@ -519,7 +516,7 @@
     return `
       <div class="paper-block accent-amber no-print" style="margin-top:24px;" aria-live="polite">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <span class="mono-anchor warn">Kiểm tra hiểu ngay cuối chương</span>
+          <span class="mono-anchor warn">Kiểm tra hiểu ngay cuối bài</span>
           ${S.get().microChecksDone?.[chId] ? `<span class="lvl-badge lvl-basic">Đã trả lời đúng ✓</span>` : ""}
         </div>
         <div style="font-weight:700;margin-bottom:10px;">${esc(mc.q)}</div>
@@ -543,23 +540,42 @@
     document.body.classList.toggle("dock-hidden", st.floatingDockEnabled === false);
   }
 
-  /* Preserves nearest visible heading/card anchor when fontScale or lensMode changes */
+  /* Preserves nearest visible heading/card anchor across fontScale or full re-render */
   function withAnchorPreserved(fn) {
-    const candidates = Array.from(document.querySelectorAll("#chapterContent h1, #chapterContent h2, #chapterContent .paper-block, #chapterContent .reader-section"));
+    const sel = "#chapterContent h1, #chapterContent h2, #chapterContent h3, #chapterContent .paper-block, #chapterContent .reader-section";
+    const isVisible = (node) => Boolean(node && node.offsetParent !== null && node.getBoundingClientRect().height > 0);
+    const prevScrollY = window.scrollY || 0;
+    const candidates = Array.from(document.querySelectorAll(sel)).filter(isVisible);
     let anchor = null;
+    let anchorId = "";
+    let anchorIdx = -1;
     let offset = 0;
-    for (const node of candidates) {
+    for (let i = 0; i < candidates.length; i++) {
+      const node = candidates[i];
       const top = node.getBoundingClientRect().top;
       if (top >= -20) {
         anchor = node;
+        anchorId = node.id || "";
+        anchorIdx = i;
         offset = top;
         break;
       }
     }
     fn();
-    if (anchor && document.body.contains(anchor)) {
-      const delta = anchor.getBoundingClientRect().top - offset;
+    let target = anchor && document.body.contains(anchor) && isVisible(anchor) ? anchor : null;
+    if (!target && anchorId) {
+      const byId = document.getElementById(anchorId);
+      if (isVisible(byId)) target = byId;
+    }
+    if (!target && anchorIdx >= 0) {
+      const nextCandidates = Array.from(document.querySelectorAll(sel)).filter(isVisible);
+      if (nextCandidates[anchorIdx]) target = nextCandidates[anchorIdx];
+    }
+    if (target) {
+      const delta = target.getBoundingClientRect().top - offset;
       if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: "instant" });
+    } else if (Math.abs((window.scrollY || 0) - prevScrollY) > 2) {
+      window.scrollTo({ top: prevScrollY, behavior: "instant" });
     }
   }
 
@@ -584,6 +600,26 @@
   }
 
   let settingsReturnFocus = null;
+  let settingsReturnId = null;
+  function syncSettingsDrawerDom() {
+    const body = document.getElementById("settingsBody");
+    if (!body) return;
+    const st = S.get();
+    const stickyOn = Boolean(st.stickyTabsEnabled);
+    const dockOn = st.floatingDockEnabled !== false;
+    const glossOn = st.inlineGlossEnabled === true;
+    const fsc = st.fontScale || 100;
+    const tSticky = document.getElementById("setToggleSticky");
+    const tDock = document.getElementById("setToggleDock");
+    const tGloss = document.getElementById("setToggleGloss");
+    if (tSticky) tSticky.setAttribute("aria-checked", String(stickyOn));
+    if (tDock) tDock.setAttribute("aria-checked", String(dockOn));
+    if (tGloss) tGloss.setAttribute("aria-checked", String(glossOn));
+    body.querySelectorAll("[data-set-font]").forEach((btn) => {
+      btn.classList.toggle("active-tab", Number(btn.getAttribute("data-set-font")) === fsc);
+    });
+  }
+
   function renderSettingsDrawer() {
     const body = document.getElementById("settingsBody");
     if (!body) return;
@@ -633,23 +669,23 @@
       </div>`;
 
     document.getElementById("setToggleSticky").addEventListener("click", () => {
-      S.setStickyTabsEnabled(!stickyOn);
+      S.setStickyTabsEnabled(!Boolean(S.get().stickyTabsEnabled));
       applyPrefs();
-      renderSettingsDrawer();
+      syncSettingsDrawerDom();
     });
     document.getElementById("setToggleDock").addEventListener("click", () => {
-      S.setFloatingDockEnabled(!dockOn);
+      S.setFloatingDockEnabled(S.get().floatingDockEnabled === false);
       applyPrefs();
       renderReturnDock();
-      renderSettingsDrawer();
+      syncSettingsDrawerDom();
     });
     document.getElementById("setToggleGloss").addEventListener("click", () => {
       withAnchorPreserved(() => {
-        S.setInlineGlossEnabled(!glossOn);
+        S.setInlineGlossEnabled(!(S.get().inlineGlossEnabled === true));
         applyPrefs();
         goChapter(S.get().lastChapter || "home", { preserveScroll: true, skipHistory: true });
-        renderSettingsDrawer();
       });
+      syncSettingsDrawerDom();
     });
     body.querySelectorAll("[data-set-font]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -657,8 +693,8 @@
         withAnchorPreserved(() => {
           S.setFontScale(sc);
           applyPrefs();
-          renderSettingsDrawer();
         });
+        syncSettingsDrawerDom();
       });
     });
     document.getElementById("setOpenCheat").addEventListener("click", () => { closeSettings(); openCheatSheet(); });
@@ -668,6 +704,7 @@
 
   function openSettings() {
     settingsReturnFocus = document.activeElement;
+    settingsReturnId = settingsReturnFocus && settingsReturnFocus.id ? settingsReturnFocus.id : null;
     closeMobileNav();
     renderSettingsDrawer();
     const bd = document.getElementById("settingsBackdrop");
@@ -685,7 +722,15 @@
     dr.classList.remove("open");
     dr.setAttribute("aria-hidden", "true");
     if (bd) { bd.classList.remove("open"); bd.setAttribute("aria-hidden", "true"); }
-    if (settingsReturnFocus && document.body.contains(settingsReturnFocus)) settingsReturnFocus.focus();
+    let target = settingsReturnFocus && document.body.contains(settingsReturnFocus)
+      ? settingsReturnFocus
+      : (settingsReturnId ? document.getElementById(settingsReturnId) : null);
+    if (!target || target.offsetParent === null) {
+      const mBtn = document.getElementById("mobileSettingsBtn");
+      const dBtn = document.getElementById("openSettingsBtn");
+      target = (mBtn && mBtn.offsetParent !== null) ? mBtn : (dBtn && dBtn.offsetParent !== null ? dBtn : (mBtn || dBtn));
+    }
+    if (target && typeof target.focus === "function") target.focus();
   }
 
   function bindMicroCheck(chId) {
@@ -754,7 +799,7 @@
       <p style="margin:0 0 6px;color:var(--ink-muted);font-size:0.84rem;"><strong>Học thuật:</strong> ${esc(g.academic)}</p>
       <p style="margin:0 0 8px;color:var(--forest);font-size:0.84rem;"><strong>Trong bài nhóm mình:</strong> ${esc(g.ours)}</p>
       <div style="display:flex;justify-content:flex-end;">
-        <button type="button" class="btn btn-sm" id="jumpGlossCh7">Mở trong Từ điển Ch.07 →</button>
+        <button type="button" class="btn btn-sm" id="jumpGlossCh7">Mở trong Từ điển Bài T2 →</button>
       </div>
     `;
     pop.classList.add("open");
@@ -938,8 +983,6 @@
         <p>Một lộ trình thống nhất để mọi thành viên trong nhóm đều <strong>nắm trọn 100% đề tài</strong> từ đầu đến cuối — hiểu rõ cách làm, đọc được SPSS, trình bày mượt 14 slide và trả lời gọn câu hỏi Hội đồng.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary" data-ch="${nextLesson.id}">${esc(ctaText)}</button>
-          <button type="button" class="btn" data-ch="ch5">Mở toàn văn 26 trang</button>
-          <button type="button" class="btn" id="homeCheatBtnTop">Tờ ôn tập 1 trang A4</button>
         </div>
         <div class="schedule-pill">
           <span><strong>Lịch họp CS10:</strong> 09:00 sáng Thứ 3, 22/12/2026 · VP Bộ môn TTKT – Luật</span>
@@ -989,8 +1032,6 @@
     bindPager(el);
     const hcb = document.getElementById("homeCheatBtn");
     if (hcb) hcb.addEventListener("click", openCheatSheet);
-    const hcbt = document.getElementById("homeCheatBtnTop");
-    if (hcbt) hcbt.addEventListener("click", openCheatSheet);
   }
 
   function updateReadBar() {
@@ -1486,7 +1527,7 @@
             <div class="ch1-switch-book-cta no-print">
               <div>
                 <strong>Cần tra cứu sâu hơn (34 tài liệu, 6 khái niệm nền &amp; 4 tình huống Q&amp;A)?</strong>
-                <div style="font-size:0.86rem;color:var(--ink-muted);">Toàn bộ 8 phần giáo trình đầy đủ (v5.4) được giữ nguyên vẹn ở Tab 2.</div>
+                <div style="font-size:0.86rem;color:var(--ink-muted);">Toàn bộ 8 phần giáo trình đầy đủ được giữ nguyên vẹn ở Tab 2.</div>
               </div>
               <button type="button" class="btn btn-primary" data-open-book-sec="sec-context">Đọc Bản đầy đủ chuẩn sách (Tab 2) →</button>
             </div>
@@ -1500,7 +1541,7 @@
         <article class="book-article">
           <nav class="book-toc no-print" aria-label="Mục lục Bài 1">
             <div class="book-toc-head">
-              <span class="book-toc-title">Mục lục chương sách · Bài 1 (8 phần đọc liền mạch)</span>
+              <span class="book-toc-title">Mục lục bài học · Bài 1 (8 phần đọc liền mạch)</span>
               <span class="mono-anchor">Đồng bộ 100% CS8b</span>
             </div>
             <div class="book-toc-grid">
@@ -1614,16 +1655,16 @@
 
             <h3 class="sub-h">Bảng đối chiếu nhanh các công trình tiêu biểu (CS8b §10.1)</h3>
             <div class="tbl-wrap">
-              <table class="ed-table book-table">
+              <table class="ed-table book-table book-lit-table">
                 <thead><tr><th>Nhóm</th><th>Tác giả</th><th>Mẫu / Bối cảnh</th><th>Đo lường &amp; Phát hiện chính</th><th>Giới hạn / Điểm khác đề tài mình</th></tr></thead>
                 <tbody>
                   ${(lo.studies || []).map((st) => `
                     <tr>
-                      <td><span class="mono-anchor">${esc(st.group)}</span></td>
-                      <td><strong>${esc(st.author)}</strong></td>
-                      <td>${esc(st.sample)}</td>
-                      <td>${proseText(st.measure_find)}</td>
-                      <td>${proseText(st.gap)}</td>
+                      <td data-label="Nhóm"><span class="mono-anchor">${esc(st.group)}</span></td>
+                      <td data-label="Tác giả"><strong>${esc(st.author)}</strong></td>
+                      <td data-label="Mẫu / Bối cảnh">${esc(st.sample)}</td>
+                      <td data-label="Đo lường & Phát hiện">${proseText(st.measure_find)}</td>
+                      <td data-label="Điểm khác đề tài mình">${proseText(st.gap)}</td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -1844,7 +1885,7 @@
             </button>
             <button type="button" class="ch1-tab ${ch1Tab === "book" ? "active" : ""}" id="ch1-tab-book" role="tab" aria-controls="ch1-panel-book" aria-selected="${ch1Tab === "book"}" tabindex="${ch1Tab === "book" ? 0 : -1}" data-ch1-tab="book">
               <span class="ch1-tab-title">Bản đầy đủ chuẩn sách</span>
-              <span class="ch1-tab-badge">8 phần sâu · v5.4</span>
+              <span class="ch1-tab-badge">8 phần sâu</span>
             </button>
           </div>
           <section class="ch1-panel" id="ch1-panel-visual" role="tabpanel" aria-labelledby="ch1-tab-visual" ${ch1Tab !== "visual" ? "hidden" : ""}>
@@ -1856,11 +1897,6 @@
         ` : renderBookPanelHtml()}
       </div>
     `;
-
-    setMargin([
-      { label: "Lộ trình Học viện", title: "12 học phần · 3 tầng", html: `<p style="margin:0;"><strong>Phần A (01–03):</strong> Học NCKH từ 0.<br/><strong>Phần B (04–07):</strong> Toàn văn 26 trang, Giải mã SPSS &amp; Lab sống.<br/><strong>Phần C (08–12):</strong> Luyện nói 8 phút, phản biện 35 câu, FSRS-5 &amp; thi sát hạch.</p>` },
-      { label: "Phím tắt tìm nhanh", html: `<p style="margin:0;">Nhấn <code>Ctrl+K</code> bất cứ lúc nào để tìm xuyên suốt 12 chương, ${C.glossary.length} thuật ngữ, 35 Q&amp;A, 34 nguồn và toàn văn 26 trang.</p>` },
-    ]);
 
     function switchCh1Tab(nextTab, opts) {
       if (!hasVisual) return;
@@ -2205,11 +2241,6 @@
         ${d.six_survey_traps.map((t) => `<tr><td><strong style="color:var(--terra);">${esc(t.trap)}</strong></td><td>${annotateText(t.why)}</td><td>${annotateText(t.fix)}</td></tr>`).join("")}
       </tbody></table></div>
     `;
-
-    setMargin([
-      { label: "Nhắc nhanh", warn: true, title: "Mẫu thử n = 30 SV", html: `<p style="margin:0;">Chỉ dùng để <strong>phỏng vấn nhận thức</strong> và rà sơ bộ câu chữ trước 01/03/2027. <strong>KHÔNG</strong> chạy EFA và <strong>KHÔNG</strong> gộp vào mẫu chính ≥ 160.</p>` },
-      { label: "Thang đo gốc", html: `<p style="margin:0;">• <strong>CAAS-SF</strong> (12 mục, Câu 1–12)<br/>• <strong>GenAI-LLs</strong> (16/29 mục, Câu 13–28)<br/>• <strong>06 câu bổ sung</strong> (Câu 29–34)</p>` },
-    ]);
   }
 
   /* ================= CH 03: CHỌN MẪU & HAMILTON SANDBOX ================= */
@@ -2295,11 +2326,6 @@
     `;
 
     renderHamTable();
-
-    setMargin([
-      { label: "Phân biệt chuẩn", warn: true, title: "1.639 SV là khung trước sàng lọc", html: `<p style="margin:0;">Không được nói "1.639 SV đã dùng GenAI". Đúng là <strong>khung chọn mẫu K23–K25 trước sàng lọc</strong> (31 lớp).</p>` },
-      { label: "Dự phòng rủi ro", html: `<p style="margin:0;">Ngoài <strong>9 lớp chính</strong> (315–519 SV), Bảng 1 đã khóa sẵn <strong>7 lớp dự phòng</strong> cùng ngành để thay thế nếu lớp chính thiếu chỉ tiêu.</p>` },
-    ]);
 
     const inp = document.getElementById("hamInput");
     inp.addEventListener("input", () => {
@@ -2394,11 +2420,6 @@
       </div>
     `;
 
-    setMargin([
-      { label: "Kỷ luật khoa học", warn: true, title: "Giả thuyết ≠ Kết quả", html: `<p style="margin:0;">${esc(m.warning)}</p>` },
-      { label: "4 chữ viết tắt chuẩn", html: `<ul style="margin:4px 0;padding-left:16px;"><li><strong>NA:</strong> Phân tích nhu cầu</li><li><strong>PLS:</strong> Câu lệnh &amp; ngôn ngữ</li><li><strong>AL:</strong> Tự chủ học tập</li><li><strong>CT:</strong> Tư duy phản biện</li></ul>` },
-    ]);
-
     function bindModelSvg() {
       el.querySelectorAll("[data-model-pick]").forEach((g) => {
         const pick = () => {
@@ -2416,17 +2437,33 @@
 
   /* ================= CH 05: FULL 26-PAGE ANNOTATED READER ================= */
   function renderReaderTable(blk, q) {
-    const colCount = Math.max(blk.headers.length, ...blk.rows.map((r) => r.length));
+    const colCount = blk.col_count || Math.max(blk.headers.length, ...blk.rows.map((r) => r.length));
+    const hdrRows = (Array.isArray(blk.header_rows) && blk.header_rows.length)
+      ? blk.header_rows
+      : [blk.headers.map((h) => ({ text: h, cs: 1, rs: 1 }))];
     return `
       <div class="tbl-wrap">
         <table class="ed-table">
-          <thead><tr>${blk.headers.map((h) => `<th>${annotateText(h.replace(/\n/g, " "), q)}</th>`).join("")}</tr></thead>
+          <thead>
+            ${hdrRows.map((hRow) => `<tr>${hRow.map((cell) => {
+              const txt = typeof cell === "object" ? cell.text : cell;
+              const cs = (typeof cell === "object" && cell.cs > 1) ? ` colspan="${cell.cs}"` : "";
+              const rs = (typeof cell === "object" && cell.rs > 1) ? ` rowspan="${cell.rs}"` : "";
+              return `<th${cs}${rs}>${annotateText(String(txt || "").replace(/\n/g, " "), q)}</th>`;
+            }).join("")}</tr>`).join("")}
+          </thead>
           <tbody>
             ${blk.rows.map((row) => {
               if (row.length === 1 && colCount > 1) {
-                return `<tr class="reader-tbl-subbanner"><td colspan="${colCount}">${annotateText(row[0].replace(/\n/g, " "), q)}</td></tr>`;
+                const only = row[0];
+                const txt = typeof only === "object" ? only.text : only;
+                return `<tr class="reader-tbl-subbanner"><td colspan="${colCount}">${annotateText(String(txt || "").replace(/\n/g, " "), q)}</td></tr>`;
               }
-              return `<tr>${row.map((c) => `<td>${annotateText(c, q).replace(/\n/g, "<br/>")}</td>`).join("")}</tr>`;
+              return `<tr>${row.map((c) => {
+                const txt = typeof c === "object" ? c.text : c;
+                const cs = (typeof c === "object" && c.cs > 1) ? ` colspan="${c.cs}"` : "";
+                return `<td${cs}>${annotateText(txt, q).replace(/\n/g, "<br/>")}</td>`;
+              }).join("")}</tr>`;
             }).join("")}
           </tbody>
         </table>
@@ -2504,11 +2541,6 @@
 
     renderCh5Body();
 
-    setMargin([
-      { label: "Nguồn chuẩn duy nhất", title: "Bản 19/12/2026 (26 trang)", html: `<p style="margin:0;">SHA-256: <code>120bc278c4a5dc12</code>. Đây là bản gửi Hội đồng (không dùng bản Zotero nháp 25 trang).</p>` },
-      { label: "Thang đo trong phụ lục", warn: true, html: `<p style="margin:0;">Câu 1–12: <strong>CAAS-SF (CA)</strong>.<br/>Câu 13–28: <strong>GenAI-LLs (NA, PLS, AL, CT)</strong>.<br/>Câu 29–34: <strong>06 câu bổ sung</strong>.</p>` },
-    ]);
-
     el.querySelectorAll("[data-c5tab]").forEach((b) => b.addEventListener("click", () => {
       ch5Tab = b.getAttribute("data-c5tab");
       el.querySelectorAll("[data-c5tab]").forEach((x) => x.classList.toggle("active-tab", x === b));
@@ -2556,20 +2588,28 @@
       document.getElementById("olsCollinVal").textContent = fmtNum(olsCollin, 2);
       document.getElementById("olsSvgWrap").innerHTML = oRes.svg;
       const vifWarn = oRes.vif >= 5;
-      document.getElementById("olsStatsWrap").innerHTML = `
-        <div class="kpi-strip tabular">
+      const kpiHtml = olsShowBlock2
+        ? `
           <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.r2Block1 * 100, 1)}%</div><div class="kpi-lbl">R² Khối 1 (GPA hệ 4)</div></div>
           <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.r2Block2 * 100, 1)}%</div><div class="kpi-lbl">R² Khối 2 (Adj: ${fmtNum(oRes.adjR2 * 100, 1)}%)</div></div>
           <div class="kpi-item"><div class="kpi-val" style="color:var(--terra);">+${fmtNum(oRes.deltaR2 * 100, 1)}%</div><div class="kpi-lbl">ΔR² đóng góp thêm</div></div>
           <div class="kpi-item"><div class="kpi-val" style="color:${vifWarn ? "var(--terra)" : "var(--forest)"};">${fmtNum(oRes.vif, 2)}</div><div class="kpi-lbl">VIF ${vifWarn ? "(⚠ ≥ 5!)" : "(< 5 an toàn)"}</div></div>
-        </div>
+        `
+        : `
+          <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.r2Block1 * 100, 1)}%</div><div class="kpi-lbl">R² Khối 1 (chỉ GPA hệ 4)</div></div>
+          <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.adjR2Block1 * 100, 1)}%</div><div class="kpi-lbl">Adj. R² Khối 1</div></div>
+        `;
+      document.getElementById("olsStatsWrap").innerHTML = `
+        <div class="kpi-strip tabular">${kpiHtml}</div>
         <div class="tbl-wrap">
           <table class="ed-table">
-            <thead><tr><th>Mô hình &amp; Biến</th><th class="num">B (chưa chuẩn)</th><th class="num">Beta (β chuẩn)</th><th class="num">t</th><th class="num">Sig. (mô phỏng)</th><th class="num">VIF / DW</th></tr></thead>
+            <thead><tr><th>Mô hình &amp; Biến</th><th class="num">B (chưa chuẩn)</th><th class="num">Beta (β chuẩn)</th><th class="num">t</th></tr></thead>
             <tbody>
-              <tr><td>Khối 1 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa1, 3)}</td><td class="num">${fmtNum(oRes.betaGpa1, 3)}</td><td class="num">${fmtNum(oRes.tGpa1, 2)}</td><td class="num">${fmtNum(oRes.pGpa1, 3)}</td><td class="num">—</td></tr>
-              <tr><td>Khối 2 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa2, 3)}</td><td class="num">${fmtNum(oRes.betaGpa2, 3)}</td><td class="num">${fmtNum(oRes.tGpa2, 2)}</td><td class="num">${fmtNum(oRes.pGpa2, 3)}</td><td class="num" style="color:${vifWarn ? "var(--terra)" : "var(--forest)"};">${fmtNum(oRes.vif, 2)}</td></tr>
-              <tr class="highlight-row"><td>Khối 2 · Năng lực GenAI</td><td class="num">${fmtNum(oRes.bGen, 3)}</td><td class="num">${fmtNum(oRes.betaGen, 3)}</td><td class="num">${fmtNum(oRes.tGen, 2)}</td><td class="num">${fmtNum(oRes.pGen, 3)}</td><td class="num">DW = ${fmtNum(oRes.dw, 2)}</td></tr>
+              <tr><td>Khối 1 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa1, 3)}</td><td class="num">${fmtNum(oRes.betaGpa1, 3)}</td><td class="num">${fmtNum(oRes.tGpa1, 2)}</td></tr>
+              ${olsShowBlock2 ? `
+                <tr><td>Khối 2 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa2, 3)}</td><td class="num">${fmtNum(oRes.betaGpa2, 3)}</td><td class="num">${fmtNum(oRes.tGpa2, 2)}</td></tr>
+                <tr class="highlight-row"><td>Khối 2 · Năng lực GenAI</td><td class="num">${fmtNum(oRes.bGen, 3)}</td><td class="num">${fmtNum(oRes.betaGen, 3)}</td><td class="num">${fmtNum(oRes.tGen, 2)}</td></tr>
+              ` : ""}
             </tbody>
           </table>
         </div>`;
@@ -2688,11 +2728,6 @@
     updateEfaDom();
     updateDecoderDom();
 
-    setMargin([
-      { label: "Nhãn trung thực", warn: true, title: "Dữ liệu mô phỏng học tập", html: `<p style="margin:0;">Mọi con số trên 4 Lab là dữ liệu giả lập để anh hiểu cơ chế SPSS — <strong>tuyệt đối không dẫn vào báo cáo thật</strong>.</p>` },
-      { label: "Vì sao PAF + Promax?", html: `<p style="margin:0;">Theo đúng đề cương CS8b §14: các yếu tố tâm lý–hành vi có thể tương quan nhẹ với nhau nên dùng xoay xiên <strong>Promax</strong> và trích phương sai chung <strong>PAF</strong>.</p>` },
-    ]);
-
     // Smooth 60fps partial DOM slider handlers (NEVER destroy <input type="range">!)
     el.querySelectorAll("[data-aslider]").forEach((s) => s.addEventListener("input", () => {
       alphaSliders[Number(s.getAttribute("data-aslider"))] = Number(s.value);
@@ -2797,10 +2832,6 @@
 
     renderCh7Body();
 
-    setMargin([
-      { label: "3 trụ nguồn bắt buộc nhớ", html: `<p style="margin:0;">1) <strong>Savickas &amp; Porfeli</strong> (CCT / CAAS-SF)<br/>2) <strong>Lent, Brown &amp; Hackett</strong> (SCCT)<br/>3) <strong>Gümüş &amp; Kara</strong> (GenAI-LLs) + <strong>NQ 57 &amp; 71</strong>.</p>` },
-    ]);
-
     el.querySelectorAll("[data-c7tab]").forEach((b) => b.addEventListener("click", () => {
       ch7Tab = b.getAttribute("data-c7tab");
       el.querySelectorAll("[data-c7tab]").forEach((x) => x.classList.toggle("active-tab", x === b));
@@ -2862,7 +2893,7 @@
       document.getElementById("stageBody").innerHTML = `
         <div class="stage-grid">
           <div>
-            <div class="slide-canvas"><img src="${slide.image}?v=5.3" alt="${esc(slide.title)}"/></div>
+            <div class="slide-canvas"><img src="${slide.image}?v=6.0" alt="${esc(slide.title)}"/></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;" class="no-print">
               <button type="button" class="btn btn-sm" id="prevSlide" ${idx === 0 ? "disabled" : ""}>← Trước</button>
               <span class="tabular" style="font-size:0.88rem;font-weight:700;">Slide ${idx + 1}/${B.slides.length} · ${esc(slide.time_label)}</span>
@@ -2890,12 +2921,6 @@
       document.getElementById("nextSlide").addEventListener("click", () => {
         if (idx < B.slides.length - 1) { S.setSlideIndex(idx + 1); updateStageView(); }
       });
-
-      setMargin([
-        { label: "Slide đang mở", title: slide.code, html: `<p style="margin:0;">${esc(slide.title)}</p>` },
-        { label: "3 slide ăn điểm nhất", html: `<p style="margin:0;"><strong>S06</strong> (Mô hình H1–H4), <strong>S08</strong> (Hamilton 8 ngành), <strong>S12</strong> (Dự toán 15 triệu Mẫu 3b: K09 = 750k, K07 = 225k).</p>` },
-        { label: "Phương án cắt 5 phút", warn: true, html: `<p style="margin:0;">Nếu bị rút giờ đột ngột: đi thẳng <strong>S01 → S06 → S08 → S12</strong>.</p>` },
-      ]);
       updateClockAndPace();
     }
 
@@ -2945,7 +2970,7 @@
   function renderCh9(el) {
     const c = B.council;
     const topics = ["Tất cả", ...Array.from(new Set(ALL_QA.map((x) => x.topic)))];
-    const levels = ["Tất cả", "Cơ bản", "Chuyên sâu", "Bẫy chết người"];
+    const levels = ["Tất cả", "Cơ bản", "Chuyên sâu", "Điểm dễ nhầm"];
     const wc6 = (C.worked_cases || []).find((w) => w.id === "wc6");
 
     function updateSeatBox() {
@@ -3009,7 +3034,10 @@
     }
 
     function updateQaList() {
-      const filtered = ALL_QA.filter((x) => (qaFilterTopic === "Tất cả" || x.topic === qaFilterTopic) && (qaFilterLevel === "Tất cả" || x.level === qaFilterLevel));
+      const filtered = ALL_QA.filter((x) => {
+        const lvl = x.level === "Bẫy chết người" ? "Điểm dễ nhầm" : x.level;
+        return (qaFilterTopic === "Tất cả" || x.topic === qaFilterTopic) && (qaFilterLevel === "Tất cả" || lvl === qaFilterLevel);
+      });
       const practiced = S.get().defensePracticed || {};
       const listWrap = document.getElementById("qaListWrap");
       listWrap.innerHTML = filtered.map((item) => `
@@ -3037,11 +3065,6 @@
         renderRail();
         updateQaList();
       }));
-
-      setMargin([
-        { label: "Đang lọc", title: `${filtered.length} / ${ALL_QA.length} câu`, html: `<p style="margin:0;">Cơ bản → Chuyên sâu → <strong>Bẫy chết người</strong>. Bấm từng ghế trên bàn để tập hỏi đáp bất ngờ theo đúng Thầy/Cô.</p>` },
-        { label: "Công thức 30s", html: `<ol style="margin:4px 0;padding-left:18px;"><li>Trả lời thẳng</li><li>Dẫn căn cứ CS8b / Mẫu 3b</li><li>Nêu giới hạn trung thực</li></ol>` },
-      ]);
     }
 
     el.innerHTML = `
@@ -3063,7 +3086,7 @@
       </div>
       <div id="mockDefenseBox" aria-live="polite"></div>
 
-      <div class="seg-bar no-print" id="qaLvlBar">${levels.map((lv) => `<button type="button" class="btn btn-sm ${qaFilterLevel === lv ? "active-tab" : ""}" data-qlvl="${esc(lv)}">${esc(lv === "Bẫy chết người" ? "Điểm dễ nhầm" : lv)}</button>`).join("")}</div>
+      <div class="seg-bar no-print" id="qaLvlBar">${levels.map((lv) => `<button type="button" class="btn btn-sm ${qaFilterLevel === lv ? "active-tab" : ""}" data-qlvl="${esc(lv)}">${esc(lv)}</button>`).join("")}</div>
       <div class="seg-bar no-print" id="qaTopicBar">${topics.map((t) => `<button type="button" class="btn btn-sm ${qaFilterTopic === t ? "active-tab" : ""}" data-qtopic="${esc(t)}">${esc(t)}</button>`).join("")}</div>
 
       <div id="qaListWrap" aria-live="polite"></div>
@@ -3165,7 +3188,7 @@
               <p style="margin:0 0 12px;color:var(--ink-muted);">
                 Còn đến hạn ngay: <strong>${freshInfo.dueCount}</strong> thẻ · Thẻ mới chưa học: <strong>${freshInfo.newCount}</strong> · Lượt ôn kế tiếp theo đường cong quên: <strong>${esc(nextTxt)}</strong>.
               </p>
-              <button type="button" class="btn btn-primary" id="btnNextSprint">${freshInfo.dueCount + freshInfo.newCount > 0 ? "Luyện tiếp 10 thẻ kế →" : "Ôn lại sớm (Early Practice)"}</button>
+              <button type="button" class="btn btn-primary" id="btnNextSprint">${freshInfo.dueCount + freshInfo.newCount > 0 ? "Luyện tiếp 10 thẻ kế →" : "Ôn lại sớm"}</button>
             </div>`;
         } else {
           const cardId = sprintState.queue[sprintState.idx];
@@ -3194,10 +3217,10 @@
                 <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);">
                   <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:4px;">Chấm mức nhớ theo FSRS-5 (tự tính lịch ôn tối ưu 90%):</div>
                   <div class="fsrs-grade-grid">
-                    <button type="button" class="fsrs-grade-btn g1" data-fsrs-grade="1">Quên hẳn (Again)<small>${esc(previews[1].intervalLabel)} · lặp lại cuối lượt</small></button>
-                    <button type="button" class="fsrs-grade-btn g2" data-fsrs-grade="2">Còn vấp (Hard)<small>${esc(previews[2].intervalLabel)}</small></button>
-                    <button type="button" class="fsrs-grade-btn g3" data-fsrs-grade="3">Nhớ ổn (Good)<small>${esc(previews[3].intervalLabel)}</small></button>
-                    <button type="button" class="fsrs-grade-btn g4" data-fsrs-grade="4">Thuộc làu (Easy)<small>${esc(previews[4].intervalLabel)}</small></button>
+                    <button type="button" class="fsrs-grade-btn g1" data-fsrs-grade="1">Quên hẳn<small>${esc(previews[1].intervalLabel)} · lặp lại cuối lượt</small></button>
+                    <button type="button" class="fsrs-grade-btn g2" data-fsrs-grade="2">Còn vấp<small>${esc(previews[2].intervalLabel)}</small></button>
+                    <button type="button" class="fsrs-grade-btn g3" data-fsrs-grade="3">Nhớ ổn<small>${esc(previews[3].intervalLabel)}</small></button>
+                    <button type="button" class="fsrs-grade-btn g4" data-fsrs-grade="4">Thuộc làu<small>${esc(previews[4].intervalLabel)}</small></button>
                   </div>
                 </div>` : ""}
             </div>`;
@@ -3241,7 +3264,7 @@
                 }
                 return `<label class="exam-opt ${cls}"><input type="radio" name="${q.id}" value="${oi}" ${picked === oi ? "checked" : ""} ${submitted ? "disabled" : ""}/><span>${esc(op)}</span></label>`;
               }).join("")}
-              ${submitted ? `<div style="font-size:0.86rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);color:var(--ink-muted);"><strong>Giải thích:</strong> ${annotateText(q.explain)} <button type="button" class="btn btn-sm" style="margin-left:8px;" data-ch="${q.remedy}">Ôn lại chương liên quan</button></div>` : ""}
+              ${submitted ? `<div style="font-size:0.86rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);color:var(--ink-muted);"><strong>Giải thích:</strong> ${annotateText(q.explain)} <button type="button" class="btn btn-sm" style="margin-left:8px;" data-ch="${q.remedy}">Ôn lại bài liên quan</button></div>` : ""}
             </div>`;
           }).join("")}
           ${!submitted ? `<button type="button" class="btn btn-primary" id="btnExamSubmit">Nộp bài &amp; Chấm điểm (15 câu)</button>` : ""}`;
@@ -3345,10 +3368,6 @@
         </div>
       `).join("")}
     `;
-
-    setMargin([
-      { label: "Mốc xương sống 2027", html: `<ul style="margin:4px 0;padding-left:16px;"><li><strong>T1–T2:</strong> Thử n=30 &amp; khóa phiếu</li><li><strong>T3–T4:</strong> Khảo sát 08 ngành</li><li><strong>T6–T8:</strong> Chạy SPSS</li><li><strong>T9:</strong> Hội thảo (K04)</li><li><strong>T9–T10:</strong> Viết báo cáo</li><li><strong>T11–T12:</strong> Nghiệm thu (K08)</li></ul>` },
-    ]);
 
     el.querySelectorAll("[data-copysyn]").forEach((b) => b.addEventListener("click", () => {
       const sy = C.spss_syntax[Number(b.getAttribute("data-copysyn"))];
@@ -3611,6 +3630,25 @@
     }
   });
 
+  function trapFocusInModal(container, e) {
+    if (!container || e.key !== "Tab") return;
+    const focusables = Array.from(
+      container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((node) => node.offsetParent !== null || getComputedStyle(node).position === "fixed");
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.altKey && e.key === "ArrowLeft" && navStack.length > 0) {
       e.preventDefault();
@@ -3619,6 +3657,16 @@
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault(); openSearch(); return;
+    }
+    if (e.key === "Tab") {
+      const dr = document.getElementById("settingsDrawer");
+      if (dr && dr.classList.contains("open")) { trapFocusInModal(dr, e); return; }
+      const sb = document.getElementById("searchBackdrop");
+      if (sb && sb.classList.contains("open")) { trapFocusInModal(sb, e); return; }
+      const cb = document.getElementById("cheatBackdrop");
+      if (cb && cb.classList.contains("open")) { trapFocusInModal(cb, e); return; }
+      const bb = document.getElementById("backupBackdrop");
+      if (bb && bb.classList.contains("open")) { trapFocusInModal(bb, e); return; }
     }
     if (e.key === "Escape") {
       closeGloss(true);

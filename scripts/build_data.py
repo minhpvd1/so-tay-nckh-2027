@@ -368,17 +368,17 @@ def build_cs8b_19_sections() -> list[dict]:
         {"num": 4, "title": "Loại hình nghiên cứu", "plain": "Nghiên cứu ứng dụng: đo thực trạng bằng số liệu thật để đề xuất giải pháp cho Khoa và sinh viên.", "official": "Nghiên cứu ứng dụng (định lượng cắt ngang).", "check": "Khác gì giữa nghiên cứu cơ bản và nghiên cứu ứng dụng?", "anchor": "CS8b §4 · tr. 1"},
         {"num": 5, "title": "Thời gian thực hiện", "plain": "Làm trọn 12 tháng trong năm 2027, từ tháng 01/2027 đến tháng 12/2027.", "official": "12 tháng (từ tháng 01/2027 đến tháng 12/2027).", "check": "Nếu khảo sát trễ sang tháng 5 thì ảnh hưởng khâu nào?", "anchor": "CS8b §5 · tr. 1"},
         {"num": 6, "title": "Cơ quan chủ trì", "plain": "Trường Đại học Tây Nguyên, trực tiếp triển khai tại Khoa Kinh tế.", "official": "Trường Đại học Tây Nguyên (đơn vị quản lý chuyên môn: Khoa Kinh tế).", "check": "Đơn vị chủ trì và đơn vị phối hợp khác nhau thế nào?", "anchor": "CS8b §6 · tr. 1"},
-        {"num": 7, "title": "Chủ nhiệm đề tài & GVHD", "plain": "Anh Hồ Sỹ Hoàng Minh làm chủ nhiệm; ThS. Phạm Nghiêm Hồng Ngọc Bích hướng dẫn.", "official": "Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080, QTKD K24B). GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.", "check": "Nghĩa vụ Chủ nhiệm theo Điều 2 QĐ 2835 là gì?", "anchor": "CS8b §7 · tr. 2"},
-        {"num": 8, "title": "Thành viên tham gia (04 SV)", "plain": "Nhóm 4 sinh viên chia theo ND1–ND4: Minh (chủ nhiệm, ND1/3/4), Thảo Vy (chủ trì ND2), Minh Anh (ND2/3/4), Yến Nhi (ND1/2).", "official": "Danh sách 04 sinh viên (01 Chủ nhiệm + 03 Thành viên chính) gắn trực tiếp với từng nội dung nghiên cứu.", "check": "Mỗi thành viên chịu trách nhiệm chính ở nội dung nào?", "anchor": "CS8b §8 · tr. 2"},
-        {"num": 9, "title": "Đơn vị phối hợp", "plain": "Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên hỗ trợ rải phiếu và tiếp nhận báo cáo.", "official": "03 đầu mối phối hợp trong Trường Đại học Tây Nguyên phục vụ thu thập dữ liệu và chuyển giao kết quả.", "check": "Vì sao cần phối hợp Phòng CTSV?", "anchor": "CS8b §9 · tr. 2"},
+        {"num": 7, "title": "Chủ nhiệm đề tài & GVHD", "plain": "Hồ Sỹ Hoàng Minh làm chủ nhiệm; ThS. Phạm Nghiêm Hồng Ngọc Bích hướng dẫn.", "official": "Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080, QTKD K24B). GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.", "check": "Nghĩa vụ Chủ nhiệm theo Điều 2 QĐ 2835 là gì?", "anchor": "CS8b §7 · tr. 2"},
+        {"num": 8, "title": "Thành viên tham gia (04 SV)", "plain": "Nhóm 4 sinh viên chia theo ND1–ND4: Hồ Sỹ Hoàng Minh (chủ nhiệm, ND1/3/4), Nguyễn Thị Thảo Vy (chủ trì ND2), Nguyễn Ngọc Minh Anh (ND2/3/4), Dương Mai Yến Nhi (ND1/2).", "official": "Danh sách 04 sinh viên (01 Chủ nhiệm + 03 Thành viên chính) gắn trực tiếp với từng nội dung nghiên cứu.", "check": "Mỗi thành viên chịu trách nhiệm chính ở nội dung nào?", "anchor": "CS8b §8 · tr. 2"},
+        {"num": 9, "title": "Đơn vị phối hợp", "plain": "Khoa Kinh tế, Bộ môn Quản trị Kinh doanh và Phòng Công tác sinh viên phối hợp hỗ trợ thu phiếu và tiếp nhận kết quả.", "official": "03 đầu mối phối hợp trong Trường Đại học Tây Nguyên phục vụ thu thập dữ liệu và tham khảo kết quả.", "check": "Vì sao cần phối hợp Phòng CTSV?", "anchor": "CS8b §9 · tr. 2"},
         {"num": 10, "title": "Tổng quan tình hình nghiên cứu", "plain": "Điểm lại nghiên cứu trong & ngoài nước: đã có nhiều bài về AI nói chung nhưng còn thiếu đo riêng 4 năng lực cá nhân GenAI gắn với thích ứng nghề nghiệp SV Kinh tế.", "official": "Tổng hợp 34 tài liệu tham khảo (khung CCT, SCCT, năng lực GenAI, thực trạng việc làm sau tốt nghiệp).", "check": "Khoảng trống nghiên cứu lớn nhất của đề tài là gì?", "anchor": "CS8b §10 · tr. 3–7"},
         {"num": 11, "title": "Tính cấp thiết", "plain": "Nhà tuyển dụng đang cần người biết dùng AI có tư duy kiểm chứng, còn khảo sát việc làm hiện nay chỉ đo khi đã ra trường.", "official": "Cần đo năng lực sử dụng GenAI và khả năng thích ứng nghề nghiệp ngay khi sinh viên còn đang học để kịp điều chỉnh hỗ trợ.", "check": "Trả lời 1 câu: Vì sao phải làm đề tài này ngay năm 2027?", "anchor": "CS8b §11 · tr. 7–8"},
         {"num": 12, "title": "Mục tiêu nghiên cứu", "plain": "4 mục tiêu nối tiếp nhau: (1) Hệ thống lý thuyết → (2) Đo thực trạng → (3) Kiểm định H1–H4 → (4) Đề xuất giải pháp.", "official": "04 mục tiêu cụ thể tương ứng với 04 nội dung nghiên cứu (ND1–ND4).", "check": "Kể tên 4 mục tiêu theo đúng thứ tự logic.", "anchor": "CS8b §12 · tr. 8"},
-        {"num": 13, "title": "Đối tượng & Phạm vi", "plain": "Khung chọn mẫu là 1.639 SV K23–K25 thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); phiếu hợp lệ là những bạn đã từng dùng AI tạo sinh.", "official": "Không gian: Khoa Kinh tế, ĐHTN. Khung chọn mẫu trước sàng lọc: 1.639 SV K23–K25 ở 08 ngành đào tạo. Điều kiện lọc: đã từng sử dụng GenAI. Thời gian số liệu sơ cấp: 2027.", "check": "Vì sao không khảo sát năm nhất K26 và cần nói rõ 1.639 là khung trước sàng lọc?", "anchor": "CS8b §13 · tr. 8–9"},
+        {"num": 13, "title": "Đối tượng & Phạm vi", "plain": "Khung chọn mẫu là 1.639 SV (31 lớp) K23–K25 thuộc 08 ngành Khoa Kinh tế trước sàng lọc; đối tượng đủ điều kiện là sinh viên đã từng dùng AI tạo sinh trong học tập.", "official": "Không gian: Khoa Kinh tế, ĐHTN. Khung chọn mẫu trước sàng lọc: 1.639 SV (31 lớp) K23–K25 ở 08 ngành đào tạo. Điều kiện lọc: đã từng sử dụng GenAI trong học tập. Thời gian số liệu sơ cấp: 2027.", "check": "Vì sao không khảo sát năm nhất K26 và cần nói rõ 1.639 là khung trước sàng lọc?", "anchor": "CS8b §13 · tr. 8–9"},
         {"num": 14, "title": "Phương pháp & Cách tiếp cận", "plain": "Lọc 28 câu hỏi chuẩn (từ thang quốc tế), thử 30 bạn trước, rồi phát phiếu phân tầng Hamilton 8 ngành, sau đó chạy SPSS 3 chặng.", "official": "Kết hợp CCT + SCCT; thang GenAI-LLs (16 mục: NA Phân tích nhu cầu, PLS Kỹ năng câu lệnh & ngôn ngữ, AL Tự chủ học tập, CT Tư duy phản biện) + CAAS-SF (12 mục: CA) + 6 câu bổ sung; chọn mẫu phân tầng theo cụm lớp Hamilton (9 chính + 7 dự phòng, mục tiêu ≥160 phiếu hợp lệ); Alpha (mốc ≥0,70) → EFA tách thang → OLS 2 khối.", "check": "Vì sao chọn OLS 2 khối thay vì SEM/PLS-SEM?", "anchor": "CS8b §14 · tr. 9–15"},
         {"num": 15, "title": "Nội dung & Tiến độ (15.1–15.2)", "plain": "4 chặng rõ ràng: T1–T2 chuẩn bị & thử n=30; T3–T4 thu phiếu chính thức; T6–T8 chạy SPSS; T9 hội thảo; T9–T10 viết báo cáo; T11–T12 nghiệm thu.", "official": "Bảng 2 (15.2) khóa thời gian, sản phẩm và người thực hiện cho ND1–ND4 trong 12 tháng (Hội thảo: T9/2027; Viết báo cáo: T9–T10/2027; Nghiệm thu cơ sở: T11–T12/2027; Nộp lưu trữ: T12/2027).", "check": "Khâu khảo sát chính thức và nghiệm thu diễn ra vào tháng nào?", "anchor": "CS8b §15 · tr. 15–17"},
-        {"num": 16, "title": "Sản phẩm giao nộp", "plain": "02 báo cáo thực chứng chính (báo cáo tổng kết + báo cáo tóm tắt/khuyến nghị), bộ dữ liệu sạch và biên bản hội thảo.", "official": "Báo cáo tổng kết đề tài NCKH SV 2027, báo cáo khuyến nghị chuyển giao Khoa/Bộ môn/Phòng CTSV, dữ liệu khảo sát đã làm sạch.", "check": "Sản phẩm bắt buộc phải nộp khi nghiệm thu gồm những gì?", "anchor": "CS8b §16 · tr. 17–18"},
-        {"num": 17, "title": "Khả năng chuyển giao", "plain": "Khoa dùng kết quả để thiết kế workshop AI thực chiến; Phòng CTSV dùng để tư vấn nghề nghiệp cho SV năm 2–3.", "official": "Chuyển giao cho Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên.", "check": "Ai là người hưởng lợi trực tiếp từ đề tài?", "anchor": "CS8b §17 · tr. 18"},
+        {"num": 16, "title": "Sản phẩm giao nộp", "plain": "01 Báo cáo tổng kết nộp Nhà trường, 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế (gửi Phòng CTSV và Nhà trường tham khảo), bộ dữ liệu sạch và biên bản hội thảo.", "official": "01 Báo cáo tổng kết đề tài & hồ sơ lưu trữ nộp Nhà trường (không bàn giao định danh người trả lời); 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo.", "check": "Sản phẩm bắt buộc phải nộp khi nghiệm thu gồm những gì?", "anchor": "CS8b §16 · tr. 17–18"},
+        {"num": 17, "title": "Khả năng chuyển giao", "plain": "Báo cáo khuyến nghị bàn giao Khoa Kinh tế để xây dựng chuyên đề kỹ năng AI, gửi Phòng CTSV tư vấn nghề nghiệp và Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy.", "official": "Bàn giao báo cáo khuyến nghị cho Khoa Kinh tế, gửi Phòng Công tác sinh viên & Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp phục vụ giảng dạy.", "check": "Ai là người tiếp nhận trực tiếp hai báo cáo và sử dụng kết quả đề tài?", "anchor": "CS8b §17 · tr. 18"},
         {"num": 18, "title": "Tác động & Hiệu quả", "plain": "Giúp sinh viên hiểu rõ năng lực AI nào thực sự giúp dễ thích ứng nghề nghiệp nhất (không chỉ 'biết bấm ChatGPT').", "official": "Đóng góp học thuật (bộ dữ liệu thực chứng tại ĐHTN) và thực tiễn (định hướng đào tạo kỹ năng GenAI có trách nhiệm).", "check": "Đề tài giúp gì thiết thực cho sinh viên QTKD?", "anchor": "CS8b §18 · tr. 18–19"},
         {"num": 19, "title": "Dự toán kinh phí", "plain": "Tổng 15 triệu hoàn toàn từ Trường; lớn nhất là thù lao nhóm 11,84 triệu. Lưu ý lệch nhỏ 25k ở Khoản 09 so với Mẫu 3b.", "official": "Tổng kinh phí 15.000.000 đồng (100% nguồn Trường). Mẫu 3b chuẩn hóa: K01=11.840k, K04=985k, K07=225k, K08=1.200k, K09=750k (thay vì K07=250k, K09=725k ở bản nộp).", "check": "Khi ThS. Nguyễn Anh Tuấn hỏi về Khoản 09 thì trả lời thế nào?", "anchor": "CS8b §19 · tr. 19–20 · Mẫu 3b"},
     ]
@@ -390,8 +390,8 @@ def build_model_data() -> dict:
             {
                 "code": "CCT",
                 "full": "Career Construction Theory (Savickas)",
-                "plain": "Lý thuyết Kiến tạo nghề nghiệp: giải thích cách một người chuẩn bị tâm thế để tự xoay xở khi thị trường việc làm đổi thay — gồm 4 chữ C: Quan tâm (Concern), Kiểm soát (Control), Tò mò (Curiosity), Tự tin (Confidence).",
-                "role": "Là gốc rễ tạo ra biến kết quả CA (Khả năng thích ứng nghề nghiệp, đo bằng 12 câu CAAS-SF).",
+                "plain": "Lý thuyết Kiến tạo nghề nghiệp: giải thích cách một người chuẩn bị tâm thế để tự xoay xở khi thị trường việc làm đổi thay — gồm 4 chữ C: Quan tâm, Kiểm soát, Tò mò và Tự tin.",
+                "role": "Là cơ sở hình thành biến kết quả CA (Khả năng thích ứng nghề nghiệp, đo bằng 12 câu CAAS-SF).",
             },
             {
                 "code": "SCCT",
@@ -401,9 +401,9 @@ def build_model_data() -> dict:
             },
         ],
         "nodes": [
-            {"id": "NA", "label": "NA", "name": "Phân tích nhu cầu", "items": "NA1–NA4 (4 mục)", "plain": "Biết xác định mình đang cần gì và chọn đúng công cụ AI tạo sinh phù hợp để giải quyết từng bước của vấn đề.", "example": "Biết lúc nào cần dùng AI tóm tắt tài liệu, lúc nào tự làm mà không phụ thuộc AI.", "pitfall": "Đừng gọi nhầm NA là 'hiểu biết chung' — đúng theo thang GenAI-LLs là năng lực Phân tích nhu cầu (Needs Analysis).", "hyp": "H1 (+)"},
-            {"id": "PLS", "label": "PLS", "name": "Kỹ năng câu lệnh và ngôn ngữ", "items": "PLS1–PLS4 (4 mục)", "plain": "Biết nhập câu lệnh (prompt) chi tiết, dùng ngôn ngữ rõ ràng để nhận được nội dung phù hợp mục tiêu học tập.", "example": "Biết đặt bối cảnh, tiêu chí và tinh chỉnh prompt nhiều lượt để ra đúng kết quả cần.", "pitfall": "PLS không phải 'nhờ AI làm hộ bài thi' mà là kỹ năng câu lệnh và ngôn ngữ có chủ đích.", "hyp": "H2 (+)"},
-            {"id": "AL", "label": "AL", "name": "Tự chủ học tập với GenAI", "items": "AL1–AL4 (4 mục)", "plain": "Biết chủ động dùng AI tạo sinh để tự học, nhận phản hồi, lập kế hoạch và theo dõi tiến độ học tập của chính mình.", "example": "Nhờ AI góp ý bài làm nháp hoặc gợi ý câu hỏi ôn tập để tự lấp lỗ hổng kiến thức.", "pitfall": "Đừng gọi nhầm AL là 'đạo đức AI' — trong bài này AL là Tự chủ học tập với GenAI (Autonomous Learning).", "hyp": "H3 (+)"},
+            {"id": "NA", "label": "NA", "name": "Phân tích nhu cầu", "items": "NA1–NA4 (4 mục)", "plain": "Biết xác định mình đang cần gì và chọn đúng công cụ AI tạo sinh phù hợp để giải quyết từng bước của vấn đề.", "example": "Biết lúc nào cần dùng AI tóm tắt tài liệu, lúc nào tự làm mà không phụ thuộc AI.", "pitfall": "Đừng gọi nhầm NA là 'hiểu biết chung' — đúng theo thang GenAI-LLs là năng lực Phân tích nhu cầu.", "hyp": "H1 (+)"},
+            {"id": "PLS", "label": "PLS", "name": "Kỹ năng câu lệnh và ngôn ngữ", "items": "PLS1–PLS4 (4 mục)", "plain": "Biết nhập câu lệnh (prompt) chi tiết, dùng ngôn ngữ rõ ràng để nhận được nội dung phù hợp mục tiêu học tập.", "example": "Biết đặt bối cảnh, tiêu chí và tinh chỉnh câu lệnh qua nhiều lượt để ra đúng kết quả cần.", "pitfall": "PLS không phải 'nhờ AI làm hộ bài thi' mà là kỹ năng câu lệnh và ngôn ngữ có chủ đích.", "hyp": "H2 (+)"},
+            {"id": "AL", "label": "AL", "name": "Tự chủ học tập với GenAI", "items": "AL1–AL4 (4 mục)", "plain": "Biết chủ động dùng AI tạo sinh để tự học, nhận phản hồi, lập kế hoạch và theo dõi tiến độ học tập của chính mình.", "example": "Nhờ AI góp ý bài làm nháp hoặc gợi ý câu hỏi ôn tập để tự lấp lỗ hổng kiến thức.", "pitfall": "Đừng gọi nhầm AL là 'đạo đức AI' — trong bài này AL là Tự chủ học tập với GenAI.", "hyp": "H3 (+)"},
             {"id": "CT", "label": "CT", "name": "Tư duy phản biện với GenAI", "items": "CT1–CT4 (4 mục)", "plain": "Biết đặt câu hỏi xem xét lại, kiểm tra chéo nguồn và đánh giá độ chính xác câu trả lời của AI trước khi tin dùng.", "example": "Kiểm lại số liệu thống kê hoặc quy định pháp lý AI đưa ra bằng văn bản chính thức.", "pitfall": "Dễ nhầm CT với NA: NA là 'phân tích nhu cầu trước khi dùng', CT là 'kiểm chứng phản biện đầu ra của AI'.", "hyp": "H4 (+)"},
             {"id": "CA", "label": "CA", "name": "Khả năng thích ứng nghề nghiệp", "items": "CA1–CA12 (12 mục · CAAS-SF)", "plain": "Biến kết quả: mức độ sẵn sàng tâm lý và hành vi để đối phó thay đổi nghề nghiệp (Quan tâm, Kiểm soát, Tò mò, Tự tin).", "example": "Chủ động tìm hiểu ngành nghề mới, tự tin xử lý tình huống phát sinh.", "pitfall": "Không phải 'đã xin được việc' (việc làm hậu tốt nghiệp), mà là năng lực thích ứng ngay khi còn đang học.", "hyp": "Biến phụ thuộc (Y)"},
         ],
@@ -425,13 +425,13 @@ def build_qa_20() -> list[dict]:
         {"id": 1, "topic": "Tên đề tài & Phạm vi", "q": "Vì sao tên đề tài trên QĐ 2835 khác tên trong Thuyết minh nhóm gửi?", "direct": "Nhóm và GVHD đã thu hẹp phạm vi về sinh viên Khoa Kinh tế và chuẩn hóa tên biến theo đúng thang đo quốc tế CAAS-SF (khả năng thích ứng nghề nghiệp).", "evidence": "Hồ sơ minh chứng nộp Khoa đã dùng tên mới; đề cương này gắn với CS8b §1, §13.", "limit": "Kính xin Hội đồng cho phép trình bày theo tên mới và ghi nhận điều chỉnh vào Biên bản họp CS10."},
         {"id": 2, "topic": "Tên đề tài & Phạm vi", "q": "Đề tài của em khác gì so với đề tài về AI của HĐ 2 (Nguyễn Yến Nhi) và HĐ 3 (Nguyễn Ngọc Minh Châu)?", "direct": "HĐ 2 tập trung khía cạnh pháp luật/quyền tác giả; HĐ 3 đo 'ý định' sử dụng AI; còn đề tài em đo 'năng lực' sử dụng GenAI (4 thành phần) và gắn với thích ứng nghề nghiệp.", "evidence": "Đối chiếu bảng phân biệt 3 đề tài AI trong QĐ 2835 (18/12/2026).", "limit": "Nhóm không lặp lại nội dung pháp lý chuyên sâu hay mô hình ý định TAM/UTAUT."},
         {"id": 3, "topic": "Tên đề tài & Phạm vi", "q": "Vì sao chỉ khảo sát K23–K25 mà bỏ K26 (năm nhất)?", "direct": "Sinh viên K23–K25 đã có ít nhất 1 năm trải nghiệm học đại học và định hướng nghề nghiệp rõ hơn để trả lời câu hỏi về thích ứng nghề nghiệp.", "evidence": "CS8b §13, tổng thể 1.639 SV ở 08 ngành Khoa Kinh tế.", "limit": "Kết quả chỉ khái quát cho K23–K25 Khoa Kinh tế, không đại diện toàn Trường."},
-        {"id": 4, "topic": "Tên đề tài & Phạm vi", "q": "Vì sao yêu cầu điều kiện lọc 'đã từng sử dụng GenAI'?", "direct": "Thang GenAI-LLs đo trải nghiệm và năng lực thực tế khi tương tác với AI; người chưa từng dùng không thể tự đánh giá các hành vi viết lệnh hay kiểm chứng.", "evidence": "CS8b §13.1b & §14.2b: thông báo rõ tiêu chí đối tượng khi gửi phiếu qua kênh lớp và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch.", "limit": "Nhóm có ghi nhận số sinh viên được mời, phản hồi, đủ điều kiện và bị loại theo mã lớp để phản ánh trung thực độ phủ."},
+        {"id": 4, "topic": "Tên đề tài & Phạm vi", "q": "Vì sao yêu cầu điều kiện lọc 'đã từng sử dụng GenAI trong học tập'?", "direct": "Thang GenAI-LLs đo trải nghiệm và năng lực thực tế khi tương tác với AI trong học tập; người chưa từng dùng không thể tự đánh giá các hành vi viết lệnh hay kiểm chứng.", "evidence": "CS8b §13.1b & §14.2b: thông báo rõ tiêu chí đối tượng khi gửi phiếu qua kênh lớp và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch.", "limit": "Nhóm có ghi nhận số sinh viên được mời, phản hồi, đủ điều kiện và bị loại theo mã lớp để phản ánh trung thực độ phủ."},
         {"id": 5, "topic": "Lý thuyết & Thang đo", "q": "Vì sao nhóm rút thang GenAI-LLs từ bản gốc xuống 16 mục (4 mục/nhóm)?", "direct": "Ưu tiên giữ các mục phản ánh đúng kỹ năng cá nhân hằng ngày của sinh viên, giúp phiếu gọn 28 mục chính để giảm mệt mỏi và tăng độ trung thực.", "evidence": "CS8b §14 & Phụ lục tr. 21–24; đảm bảo mỗi nhân tố ≥ 3–4 mục để kiểm định Alpha và EFA.", "limit": "Mọi mục đều được rà độ rõ nghĩa qua khảo sát thử n = 30 trước khi chốt."},
         {"id": 6, "topic": "Lý thuyết & Thang đo", "q": "Kết hợp CCT và SCCT có bị chồng lấn không?", "direct": "Không. CCT cung cấp cấu trúc biến kết quả (CAAS-SF: thích ứng nghề nghiệp), còn SCCT giải thích cơ chế kỳ vọng vì sao năng lực công nghệ lại thúc đẩy sự thích ứng.", "evidence": "CS8b §10 & §14; hai lý thuyết bổ trợ vai trò biến kết quả – biến giải thích.", "limit": "Đây là khung khái niệm cho nghiên cứu cắt ngang, chưa kiểm định chuỗi trung gian dài hạn."},
-        {"id": 7, "topic": "Lý thuyết & Thang đo", "q": "Thang CAAS-SF (12 mục) gồm 4 khía cạnh nào?", "direct": "Gồm Quan tâm (Concern), Kiểm soát (Control), Tò mò (Curiosity) và Tự tin (Confidence) — mỗi khía cạnh 3 mục.", "evidence": "Phụ lục Bảng câu hỏi tr. 24–25 (CA1–CA12).", "limit": "Khi chạy EFA sẽ kiểm tra xem dữ liệu Khoa Kinh tế có gom về 1 yếu tố tổng hay tách nhánh."},
+        {"id": 7, "topic": "Lý thuyết & Thang đo", "q": "Thang CAAS-SF (12 mục) gồm 4 khía cạnh nào?", "direct": "Gồm Quan tâm, Kiểm soát, Tò mò và Tự tin — mỗi khía cạnh 3 mục.", "evidence": "Phụ lục Bảng câu hỏi tr. 24–25 (CA1–CA12).", "limit": "Khi chạy EFA sẽ kiểm tra xem dữ liệu Khoa Kinh tế có gom về 1 yếu tố tổng hay tách nhánh."},
         {"id": 8, "topic": "Lý thuyết & Thang đo", "q": "Vì sao biến NA và CT dễ nhầm nhau và nhóm tách thế nào?", "direct": "NA (Phân tích nhu cầu) đo khả năng xác định mục tiêu và chọn đúng công cụ AI tạo sinh; CT (Tư duy phản biện) đo hành vi đặt câu hỏi xem xét và kiểm chứng đầu ra AI trước khi sử dụng.", "evidence": "NA1–NA4 vs CT1–CT4 trong Bảng câu hỏi tr. 21–24.", "limit": "Sẽ kiểm tra giá trị phân biệt và đa cộng tuyến (VIF) khi chạy dữ liệu thật."},
         {"id": 9, "topic": "Chọn mẫu Hamilton", "q": "Phương pháp phần dư lớn nhất Hamilton hoạt động ra sao trên 1.639 SV?", "direct": "Tính chỉ tiêu tỷ lệ theo sĩ số từng ngành → lấy phần nguyên → còn bao nhiêu suất lẻ thì cấp lần lượt cho các ngành có phần thập phân lớn nhất cho đủ tròn 160.", "evidence": "CS8b §14 · Bảng 1 chọn mẫu 08 ngành (9 lớp chính + 7 lớp dự phòng).", "limit": "160 là chỉ tiêu phân bổ kế hoạch; mục tiêu thực tế là thu ≥ 160 phiếu hợp lệ sau làm sạch."},
-        {"id": 10, "topic": "Chọn mẫu Hamilton", "q": "Khảo sát thử n = 30 SV có được gộp vào mẫu chính hay dùng để chạy EFA không?", "direct": "Không. Mẫu thử n = 30 chỉ dùng để phỏng vấn nhận thức (xem SV có hiểu sai câu hỏi không) và rà sơ bộ độ tin cậy, sau đó tách riêng khỏi mẫu chính thức.", "evidence": "CS8b §14 & lộ trình ND1 trước 01/03/2027.", "limit": "EFA chỉ được chạy trên mẫu chính thức ≥ 160 phiếu hợp lệ."},
+        {"id": 10, "topic": "Chọn mẫu Hamilton", "q": "Khảo sát thử n = 30 SV có được gộp vào mẫu chính hay dùng để chạy EFA không?", "direct": "Không. Mẫu thử n = 30 chỉ dùng để phỏng vấn nhận thức (kiểm tra xem sinh viên có hiểu đúng câu hỏi trước khi khóa biểu mẫu hay không), sau đó tách riêng 100% khỏi mẫu chính thức.", "evidence": "CS8b §14.2b & lộ trình ND1 trước 01/03/2027.", "limit": "EFA chỉ được chạy trên mẫu chính thức ≥ 160 phiếu hợp lệ."},
         {"id": 11, "topic": "Chọn mẫu Hamilton", "q": "Nếu một lớp chính đi phát phiếu bị vắng nhiều hoặc không đủ phiếu hợp lệ thì xử lý sao?", "direct": "Nhóm đã bố trí sẵn 07 lớp dự phòng cùng ngành để rút thay thế theo đúng cấu trúc phân tầng.", "evidence": "Bảng 1 (9 lớp chính + 7 lớp dự phòng), CS8b §14.", "limit": "Vẫn ghi nhận đầy đủ số phiếu phát ra, thu về và loại bỏ trong báo cáo."},
         {"id": 12, "topic": "Chọn mẫu Hamilton", "q": "Cỡ mẫu ≥ 160 phiếu có đủ cho hồi quy OLS không?", "direct": "Với 4 biến độc lập chính (NA, PLS, AL, CT) và các biến kiểm soát, mốc ≥ 160 phiếu vượt quy tắc kinh nghiệm phổ biến cho hồi quy tuyến tính và đạt chuẩn tối thiểu để thăm dò EFA.", "evidence": "CS8b §14 · tham chiếu Tabachnick & Fidell / Hair và cs.", "limit": "Nhóm ưu tiên vượt mức 160 (dự phòng hao hụt) nếu điều kiện thu phiếu thuận lợi."},
         {"id": 13, "topic": "SPSS, OLS & Nhân quả", "q": "Vì sao chọn hồi quy OLS 2 khối thay vì SEM/PLS-SEM?", "direct": "Với quy mô NCKH SV 12 tháng, 15 triệu đồng và mục tiêu ≥160 phiếu, OLS 2 khối giúp kiểm soát biến nền ở Khối 1 rõ ràng, dễ kiểm tra giả định và phù hợp nguồn lực.", "evidence": "CS8b §14, quy trình SPSS 03 chặng.", "limit": "Khuyến nghị nghiên cứu sau có thể mở rộng cỡ mẫu lớn hơn để chạy SEM/PLS-SEM."},
@@ -441,7 +441,7 @@ def build_qa_20() -> list[dict]:
         {"id": 17, "topic": "Dự toán 3b & Quy chế", "q": "Khoản 09 (Quản lý chung) trong bản nộp ghi 725.000 đ nhưng Mẫu 3b là 750.000 đ, nhóm xử lý sao?", "direct": "Mẫu 3b cố định 5% × 15.000.000 = 750.000 đ; nhóm xin ghi nhận vào Biên bản họp CS10: tăng Khoản 09 thêm 25.000 đ và giảm tương ứng Khoản 07 (VPP) từ 250.000 đ xuống 225.000 đ.", "evidence": "Đối chiếu Mục 19 vs Mẫu 3b P.KHTC; tổng dự toán giữ nguyên 15.000.000 đ.", "limit": "Khoản 07 mới = 1,50% ≤ trần 2% (300.000 đ)."},
         {"id": 18, "topic": "Dự toán 3b & Quy chế", "q": "Chi phí thù lao Chủ nhiệm và các bạn có vượt định mức của Trường không?", "direct": "Không. Định mức Chủ nhiệm 1.600.000 đ/tháng × 2,4 tháng (20% × 12T) = 3.840.000 đ, thấp hơn trần 35% tổng KP (5.250.000 đ).", "evidence": "Bảng chi tiết Khoản 01 Mẫu 3b (tổng 11.840.000 đ).", "limit": "Hồ sơ thanh toán File 4 tách riêng, chỉ giải ngân khi có chứng từ & nghiệm thu."},
         {"id": 19, "topic": "Dự toán 3b & Quy chế", "q": "Đề tài không có mục 'Điều tra, khảo sát' (Khoản 06) thì tiền đi rải phiếu tính ở đâu?", "direct": "Theo hướng dẫn File 2 của P.KHTC, nhóm không lập công tác phí Khoản 06 mà phân bổ thù lao thực hiện thu thập dữ liệu trực tiếp vào Khoản 01 (ND2).", "evidence": "Bảng đối chiếu Mẫu 3b (Khoản 06 = 0 đ; ND2 = 3.520.000 đ trong Khoản 01).", "limit": "Các khoản không phát sinh (02, 03, 05, 06, 10) đều ghi tường minh là 0 đ."},
-        {"id": 20, "topic": "Tiến độ & Nhóm thực hiện", "q": "Liệu 4 sinh viên có làm kịp trong 12 tháng không, và phân công ra sao?", "direct": "Có. Đề tài chia 4 chặng rõ ràng gắn người chủ trì: Minh (CN, ND1/3/4), Thảo Vy (chủ trì ND2), Minh Anh (ND2/3/4), Yến Nhi (ND1/2). Toàn bộ công cụ khảo sát và SPSS đều sẵn sàng.", "evidence": "CS8b §8 & §15.2 (lộ trình 01/2027 – 12/2027).", "limit": "Khâu dễ trễ nhất là thu phiếu T3 nên nhóm đã dành nguyên 1 tháng và chuẩn bị sẵn 7 lớp dự phòng."},
+        {"id": 20, "topic": "Tiến độ & Nhóm thực hiện", "q": "Liệu 4 sinh viên có làm kịp trong 12 tháng không, và phân công ra sao?", "direct": "Có. Đề tài chia 4 chặng rõ ràng gắn người chủ trì: Hồ Sỹ Hoàng Minh (CN, ND1/3/4), Nguyễn Thị Thảo Vy (chủ trì ND2), Nguyễn Ngọc Minh Anh (ND2/3/4), Dương Mai Yến Nhi (ND1/2). Toàn bộ công cụ khảo sát và SPSS đều sẵn sàng.", "evidence": "CS8b §8 & §15.2 (lộ trình 01/2027 – 12/2027).", "limit": "Khâu dễ trễ nhất là thu phiếu T3 nên nhóm đã dành nguyên 1 tháng và chuẩn bị sẵn 7 lớp dự phòng."},
     ]
 
 
@@ -453,9 +453,9 @@ def build_recall_20(qa: list[dict]) -> list[dict]:
         {"id": "R04", "tag": "Mô hình", "prompt": "Kể tên 4 biến độc lập (H1–H4) và 1 biến phụ thuộc.", "hint": "NA, PLS, AL, CT → CA.", "answer": "NA (Phân tích nhu cầu), PLS (Kỹ năng câu lệnh và ngôn ngữ), AL (Tự chủ học tập với GenAI), CT (Tư duy phản biện với GenAI) → CA (Khả năng thích ứng nghề nghiệp).", "anchor": "CS8b §14"},
         {"id": "R05", "tag": "Lý thuyết", "prompt": "Vai trò khác nhau giữa lý thuyết CCT và SCCT trong bài này?", "hint": "1 lý thuyết sinh biến kết quả, 1 lý thuyết giải thích cầu nối.", "answer": "CCT (Savickas) là nền tảng của biến CA (4 chữ C: Concern, Control, Curiosity, Confidence). SCCT giải thích vì sao năng lực GenAI thúc đẩy thích ứng nghề nghiệp.", "anchor": "CS8b §10"},
         {"id": "R06", "tag": "Thang đo", "prompt": "Tổng cộng bảng câu hỏi có bao nhiêu mục thang đo chính và bao nhiêu câu bổ sung?", "hint": "16 + 12 và 6.", "answer": "28 mục thang đo chính (16 mục GenAI-LLs: NA/PLS/AL/CT mỗi nhóm 4 mục + 12 mục CAAS-SF) và 06 câu bổ sung (Câu 29–34).", "anchor": "Phụ lục tr. 21–26"},
-        {"id": "R07", "tag": "Chọn mẫu", "prompt": "Tổng thể nghiên cứu bao nhiêu SV, mấy ngành, mấy lớp chính và dự phòng?", "hint": "K23–K25 · 1.639 · 08 ngành.", "answer": "1.639 SV K23–K25 thuộc 08 ngành Khoa Kinh tế; rút 9 lớp chính + 7 lớp dự phòng; chỉ tiêu phân bổ 160 và mục tiêu ≥ 160 phiếu hợp lệ.", "anchor": "CS8b §14 · Bảng 1"},
+        {"id": "R07", "tag": "Chọn mẫu", "prompt": "Tổng thể nghiên cứu bao nhiêu SV, mấy lớp, mấy ngành, mấy lớp chính và dự phòng?", "hint": "K23–K25 · 1.639 · 31 lớp · 08 ngành.", "answer": "1.639 SV (31 lớp) K23–K25 thuộc 08 ngành Khoa Kinh tế; rút 9 lớp chính + 7 lớp dự phòng; chỉ tiêu phân bổ 160 và mục tiêu ≥ 160 phiếu hợp lệ.", "anchor": "CS8b §14 · Bảng 1"},
         {"id": "R08", "tag": "Chọn mẫu", "prompt": "Phương pháp phân bổ Hamilton hoạt động qua 3 bước nào?", "hint": "Tỷ trọng → Phần nguyên → Phần dư.", "answer": "Bước 1: Tính n_h = 160 × (N_h / 1.639). Bước 2: Lấy phần nguyên của từng ngành. Bước 3: Cấp các suất còn thiếu cho những ngành có phần thập phân lớn nhất.", "anchor": "CS8b §14 · Bảng 1"},
-        {"id": "R09", "tag": "Khảo sát thử", "prompt": "Mẫu khảo sát thử n = 30 dùng để làm gì? Có gộp vào mẫu chính không?", "hint": "Chống hiểu sai câu hỏi; không gộp.", "answer": "Dùng kiểm tra độ dễ hiểu (phỏng vấn nhận thức) và rà sơ bộ độ tin cậy trước 01/03/2027. KHÔNG chạy EFA và KHÔNG gộp vào mẫu chính.", "anchor": "CS8b §14"},
+        {"id": "R09", "tag": "Khảo sát thử", "prompt": "Mẫu khảo sát thử n = 30 dùng để làm gì? Có gộp vào mẫu chính không?", "hint": "Chống hiểu sai câu hỏi; không gộp.", "answer": "Dùng phỏng vấn nhận thức để kiểm tra độ rõ nghĩa của câu chữ trước 01/03/2027. KHÔNG chạy EFA và KHÔNG gộp vào mẫu chính.", "anchor": "CS8b §14.2b"},
         {"id": "R10", "tag": "SPSS", "prompt": "Nêu đúng thứ tự 3 chặng phân tích SPSS trong đề tài.", "hint": "Tin cậy → EFA tách → Hồi quy 2 khối.", "answer": "Chặng 1: Cronbach's Alpha. Chặng 2: EFA tách riêng từng thang (GenAI-LLs riêng, CAAS-SF riêng). Chặng 3: Hồi quy OLS 2 khối (Khối 1 biến kiểm soát, Khối 2 H1–H4).", "anchor": "CS8b §14"},
         {"id": "R11", "tag": "Kỷ luật khoa học", "prompt": "Vì sao không được nói 'dùng AI giỏi gây ra thích ứng nghề nghiệp cao'?", "hint": "Thiết kế thu phiếu mấy lần?", "answer": "Vì đây là khảo sát cắt ngang tại 1 thời điểm (và tự báo cáo), nên chỉ kết luận mức độ liên hệ/giải thích thống kê, không suy diễn nhân quả.", "anchor": "CS8b §14"},
         {"id": "R12", "tag": "Phân biệt HĐ", "prompt": "Điểm khác biệt 1 câu giữa đề tài em với HĐ 2 và HĐ 3?", "hint": "Pháp luật · Ý định · Năng lực.", "answer": "HĐ 2 làm về pháp luật/quyền tác giả AI; HĐ 3 đo ý định dùng AI; nhóm em đo năng lực sử dụng GenAI (4 thành phần) gắn với thích ứng nghề nghiệp.", "anchor": "QĐ 2835"},
@@ -463,7 +463,7 @@ def build_recall_20(qa: list[dict]) -> list[dict]:
         {"id": "R14", "tag": "Dự toán", "prompt": "Xử lý chênh lệch 25.000 đ giữa Thuyết minh và Mẫu 3b thế nào?", "hint": "K09 và K07.", "answer": "Ghi nhận vào Biên bản họp CS10: Khoản 09 (Quản lý chung 5%) từ 725.000 đ → 750.000 đ; giảm bù Khoản 07 (VPP) từ 250.000 đ → 225.000 đ (vẫn ≤ trần 2% = 300k). Tổng vẫn 15 triệu.", "anchor": "Mẫu 3b · CS10"},
         {"id": "R15", "tag": "Lộ trình", "prompt": "4 mốc thời gian quan trọng nhất trong năm 2027?", "hint": "01/03 · 01/03–01/04 · T9 · T12.", "answer": "Trước 01/03: thử n=30 và khóa phiếu. 01/03–01/04: khảo sát chính thức 8 ngành. T9/2027: Hội thảo khoa học (K04). T12/2027: nghiệm thu cơ sở (K08).", "anchor": "CS8b §15.2"},
         {"id": "R16", "tag": "Nhóm", "prompt": "Kể tên 4 thành viên nhóm và ai chủ trì ND nào?", "hint": "Minh, Vy, Anh, Nhi.", "answer": "Hồ Sỹ Hoàng Minh (CN, ND1/3/4), Nguyễn Thị Thảo Vy (chủ trì ND2), Nguyễn Ngọc Minh Anh (TV ND2/3/4), Dương Mai Yến Nhi (TV ND1/2).", "anchor": "CS8b §8 · Mẫu 3b"},
-        {"id": "R17", "tag": "Sản phẩm", "prompt": "2 báo cáo thực chứng cam kết chuyển giao cho những đơn vị nào?", "hint": "Khoa · Bộ môn · Phòng CTSV.", "answer": "Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên (gồm báo cáo tổng kết và báo cáo khuyến nghị).", "anchor": "CS8b §16–17"},
+        {"id": "R17", "tag": "Sản phẩm", "prompt": "02 báo cáo của đề tài được chuyển giao đúng cho những đơn vị nào?", "hint": "Nhà trường · Khoa Kinh tế · CTSV · Bộ môn QTKD.", "answer": "01 Báo cáo tổng kết nộp Nhà trường (không bàn giao định danh người trả lời); 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy).", "anchor": "CS8b §16–17"},
         {"id": "R18", "tag": "Khảo sát", "prompt": "Phân biệt NA và CT trong 1 câu ngắn?", "hint": "Phân tích nhu cầu vs Phản biện đầu ra.", "answer": "NA là phân tích nhu cầu & chọn đúng công cụ GenAI; CT là tư duy phản biện, đặt câu hỏi kiểm chứng đầu ra của GenAI.", "anchor": "Phụ lục tr. 21–24"},
         {"id": "R19", "tag": "Hội đồng", "prompt": "Chủ tịch, Thư ký và thành viên P.KHTC trong Hội đồng 1 là ai?", "hint": "Hoá · Phương · Tuấn.", "answer": "Chủ tịch: TS. Nguyễn Văn Hoá; Thư ký: TS. Nguyễn Thanh Phương; thành viên P.KHTC: ThS. Nguyễn Anh Tuấn.", "anchor": "QĐ 2835"},
         {"id": "R20", "tag": "Giao tiếp", "prompt": "Điều cấm nhớ nằm lòng khi gửi tin nhắn Zalo lên nhóm Hội đồng?", "hint": "Cô Bích dặn về ngày giờ họp.", "answer": "Không hỏi ngày giờ họp trên nhóm Zalo — Thầy Chủ tịch sẽ tự báo lịch. Lời giải trình tên đề tài lệch chỉ nói trực tiếp khi ra họp.", "anchor": "Hướng dẫn 18/12"},
@@ -477,7 +477,7 @@ def build_budget() -> dict:
         "source": "100% nguồn kinh phí Trường ĐHTN (nguồn khác: 0 đ)",
         "note": "Toàn bộ Slide 12, Kịch bản 8 phút và biểu đồ SVG trong Sổ tay đều đã đồng hóa 100% về Mẫu 3b (K09 = 750.000 đ, K07 = 225.000 đ, tổng = 15.000.000 đ).",
         "items": [
-            {"code": "K01", "name": "Thù lao thực hiện nhiệm vụ", "submitted": 11840000, "mau3b": 11840000, "note": "Khớp 100% Mục 8 & 15.2 (Minh 7.360k, Thảo Vy 1.920k, Minh Anh 1.600k, Yến Nhi 960k)."},
+            {"code": "K01", "name": "Thù lao thực hiện nhiệm vụ", "submitted": 11840000, "mau3b": 11840000, "note": "Khớp 100% Mục 8 & 15.2 (Hồ Sỹ Hoàng Minh 7.360k, Nguyễn Thị Thảo Vy 1.920k, Nguyễn Ngọc Minh Anh 1.600k, Dương Mai Yến Nhi 960k)."},
             {"code": "K04", "name": "Chi Hội thảo khoa học (T9/2027)", "submitted": 985000, "mau3b": 985000, "note": "1 chủ trì (75k) + 1 thư ký (60k) + 1 báo cáo viên (100k) + 15 đại biểu (50k)."},
             {"code": "K07", "name": "VPP, thông tin liên lạc, in ấn (≤ 2%)", "submitted": 250000, "mau3b": 225000, "note": "Giảm 25.000 đ (từ 1,67% xuống 1,50% ≤ trần 300.000 đ) để cân đối K09 = 5%."},
             {"code": "K08", "name": "Hội đồng nghiệm thu cơ sở", "submitted": 1200000, "mau3b": 1200000, "note": "Chủ tịch 300k + 4 TV (150k) + 2 nhận xét UVPB (150k)."},
@@ -551,24 +551,88 @@ def extract_full_text_sections() -> list[dict]:
             cur["blocks"].append({"type": "p", "text": txt})
         cur["paragraphs"].append(txt)
 
-    def emit_table(rows_data: list[list[str]]) -> None:
-        clean_rows = [r for r in rows_data if any(c.strip() for c in r)]
+    def emit_table(rows_data: list[list[dict]]) -> None:
+        clean_rows = [r for r in rows_data if any(c["text"].strip() for c in r)]
         if not clean_rows:
             return
-        headers = clean_rows[0]
-        body_rows = clean_rows[1:] if len(clean_rows) > 1 else []
-        cur["blocks"].append({"type": "table", "headers": headers, "rows": body_rows})
+        # Detect 2-row merged header (e.g. sec-8 sampling, sec-13 budget, sec-14 Likert tables)
+        hdr_rows_raw = [clean_rows[0]]
+        body_start = 1
+        if len(clean_rows) >= 2:
+            r0_cols = sum(c["cs"] for c in clean_rows[0])
+            r1_has_blank = any(not c["text"].strip() for c in clean_rows[1])
+            r1_cols = sum(c["cs"] for c in clean_rows[1])
+            if r1_has_blank and r1_cols == r0_cols and any(c["cs"] > 1 for c in clean_rows[0]):
+                hdr_rows_raw.append(clean_rows[1])
+                body_start = 2
+
+        col_count = max(sum(c["cs"] for c in r) for r in clean_rows)
+        header_rows: list[list[dict]] = []
+        if len(hdr_rows_raw) == 2:
+            r0_out: list[dict] = []
+            r1_out: list[dict] = []
+            # Walk grid columns cleanly
+            c_idx = 0
+            r1_flat: list[dict] = []
+            for c in hdr_rows_raw[1]:
+                r1_flat.append(c)
+            r1_pos = 0
+            for c in hdr_rows_raw[0]:
+                if c["cs"] > 1:
+                    r0_out.append({"text": c["text"], "cs": c["cs"], "rs": 1})
+                    span_left = c["cs"]
+                    while span_left > 0 and r1_pos < len(r1_flat):
+                        sc = r1_flat[r1_pos]
+                        r1_out.append({"text": sc["text"], "cs": sc["cs"], "rs": 1})
+                        span_left -= sc["cs"]
+                        r1_pos += 1
+                else:
+                    r0_out.append({"text": c["text"], "cs": 1, "rs": 2})
+                    if r1_pos < len(r1_flat) and not r1_flat[r1_pos]["text"].strip():
+                        r1_pos += 1
+                c_idx += c["cs"]
+            header_rows = [r0_out, r1_out]
+        else:
+            header_rows = [[{"text": c["text"], "cs": c["cs"], "rs": 1} for c in hdr_rows_raw[0]]]
+
+        headers = [c["text"] for c in hdr_rows_raw[0]]
+        body_rows = []
+        for r in clean_rows[body_start:]:
+            if len(r) == 1 and r[0]["cs"] >= col_count:
+                body_rows.append([r[0]["text"]])
+            elif any(c["cs"] > 1 for c in r):
+                body_rows.append([{"text": c["text"], "cs": c["cs"]} if c["cs"] > 1 else c["text"] for c in r])
+            else:
+                body_rows.append([c["text"] for c in r])
+
+        cur["blocks"].append({
+            "type": "table",
+            "col_count": col_count,
+            "headers": headers,
+            "header_rows": header_rows,
+            "rows": body_rows,
+        })
         for r in clean_rows:
-            cur["paragraphs"].append(" | ".join(c.replace("\n", " ") for c in r if c))
+            cur["paragraphs"].append(" | ".join(c["text"].replace("\n", " ") for c in r if c["text"].strip()))
 
     def walk_table(tbl_el) -> None:
-        buffered_rows: list[list[str]] = []
+        buffered_rows: list[list[dict]] = []
 
         def flush_buf() -> None:
             nonlocal buffered_rows
             if buffered_rows:
                 emit_table(buffered_rows)
                 buffered_rows = []
+
+        def tc_gridspan(tc) -> int:
+            gs = tc.find("./w:tcPr/w:gridSpan", NS)
+            if gs is not None:
+                val = gs.attrib.get(f"{{{NS['w']}}}val") or gs.attrib.get("val") or "1"
+                try:
+                    return max(1, int(val))
+                except ValueError:
+                    return 1
+            return 1
 
         for tr in tbl_el.findall("./w:tr", NS):
             tcs = tr.findall("./w:tc", NS)
@@ -579,7 +643,8 @@ def extract_full_text_sections() -> list[dict]:
                 first_txt = "\n".join(cell_lines(tc)).strip()
                 # If we are already inside a multi-col data table (like CAAS-SF / GenAI-LLs / Mục 16) and this is a sub-banner row
                 if buffered_rows and not has_nested_tbl and first_txt and not major_sec_re.match(first_txt):
-                    buffered_rows.append([first_txt])
+                    col_c = max(sum(c["cs"] for c in r) for r in buffered_rows)
+                    buffered_rows.append([{"text": first_txt, "cs": col_c}])
                     continue
                 flush_buf()
                 for child in tc:
@@ -592,14 +657,14 @@ def extract_full_text_sections() -> list[dict]:
                 continue
 
             # Check if this row is a multi-column key/value form block (e.g. Mục 1..7)
-            row_cells = ["\n".join(cell_lines(tc)) for tc in tcs]
-            first_c = row_cells[0] if row_cells else ""
+            row_cells = [{"text": "\n".join(cell_lines(tc)), "cs": tc_gridspan(tc)} for tc in tcs]
+            first_c = row_cells[0]["text"] if row_cells else ""
             if first_c.startswith("1. TÊN ĐỀ TÀI") or first_c.startswith("3. LĨNH VỰC") or first_c.startswith("7. CHỦ NHIỆM"):
                 flush_buf()
                 if first_c.startswith("1. TÊN ĐỀ TÀI"):
                     start_section("1–7. Thông tin chung đề tài")
                 for c in row_cells:
-                    for ln in c.splitlines():
+                    for ln in c["text"].splitlines():
                         if ln.strip():
                             cur["blocks"].append({"type": "p", "text": ln.strip()})
                             cur["paragraphs"].append(ln.strip())
@@ -650,19 +715,19 @@ def main() -> None:
             "total_classes_backup": sum(m["classes_backup"] for m in sampling),
         },
         "story_3min": {
-            "scenario": "Tưởng tượng hai sinh viên QTKD sắp ra trường đều dùng ChatGPT hằng ngày: một bạn chỉ copy nguyên văn làm bài cho xong; một bạn biết đặt câu hỏi rõ, kiểm tra lại số liệu và dùng có trách nhiệm. Theo bạn, khi thị trường việc làm đổi thay nhanh, bạn nào tự tin xoay xở tốt hơn?",
+            "scenario": "Hình dung hai sinh viên QTKD sắp ra trường đều dùng ChatGPT hằng ngày: một bạn chỉ chép nguyên văn làm bài cho xong; một bạn biết đặt câu hỏi rõ, kiểm tra lại số liệu và dùng có trách nhiệm. Theo bạn, khi thị trường việc làm đổi thay nhanh, bạn nào tự tin xoay xở tốt hơn?",
             "three_questions": [
                 {"q": "Mình muốn biết điều gì?", "a": "Trong 4 năng lực dùng AI tạo sinh (Phân tích nhu cầu · Câu lệnh & ngôn ngữ · Tự chủ học tập · Tư duy phản biện), năng lực nào gắn mạnh nhất với khả năng thích ứng nghề nghiệp của sinh viên?"},
-                {"q": "Mình hỏi ai?", "a": "Khung chọn mẫu gồm 1.639 SV năm 2–4 (K23–K25) thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); sau lọc giữ những bạn đã từng dùng GenAI với mục tiêu ≥ 160 phiếu hợp lệ."},
-                {"q": "Mình kiểm tra bằng cách nào?", "a": "Thử trước trên 30 bạn cho dễ hiểu → phát phiếu phân tầng 8 ngành → chạy SPSS 3 chặng (Alpha → EFA tách thang → OLS 2 khối) để kiểm định bằng số liệu thật."},
+                {"q": "Mình hỏi ai?", "a": "Khung chọn mẫu gồm 1.639 SV (31 lớp) năm 2–4 (K23–K25) thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); sau lọc giữ sinh viên đã từng dùng GenAI trong học tập với mục tiêu ≥ 160 phiếu hợp lệ."},
+                {"q": "Mình kiểm tra bằng cách nào?", "a": "Thử trước trên 30 bạn cho rõ câu chữ → phát phiếu phân tầng 8 ngành → chạy SPSS 26.0 theo 3 chặng (Alpha → EFA tách thang → OLS 2 khối) để kiểm định bằng số liệu thật."},
             ],
             "retell_checklist": [
                 "Nêu được tên đề tài bằng lời của mình (không đọc máy móc).",
                 "Giải thích được 4 chữ cái NA, PLS, AL, CT là 4 kỹ năng dùng AI gì.",
-                "Nhớ được phạm vi: K23–K25, 08 ngành Khoa Kinh tế, mục tiêu ≥ 160 phiếu hợp lệ.",
+                "Nhớ được phạm vi: K23–K25, 08 ngành Khoa Kinh tế (1.639 SV / 31 lớp trước sàng lọc), mục tiêu ≥ 160 phiếu hợp lệ.",
                 "Nhớ được 12 tháng, 15 triệu đồng và không kết luận nhân quả tuyệt đối.",
             ],
-            "sample_45s": "Dạ đề tài của nhóm em tìm hiểu xem 4 kỹ năng dùng AI tạo sinh — gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập và tư duy phản biện — liên hệ ra sao với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN. Nhóm lập khung chọn mẫu phân tầng 08 ngành (1.639 SV K23–K25 trước sàng lọc, mục tiêu ít nhất 160 phiếu hợp lệ sau lọc đã dùng GenAI) và thử trước 30 phiếu. Dữ liệu sẽ chạy SPSS qua 3 bước: độ tin cậy Alpha (mốc ≥ 0,70), nhân tố khám phá EFA tách riêng từng thang và hồi quy OLS 2 khối để kiểm soát đặc điểm nền (gồm GPA hệ 4). Đề tài gói gọn trong 12 tháng với 15 triệu đồng kinh phí Trường, cam kết bàn giao 02 báo cáo thực chứng cho Khoa, Bộ môn và Phòng CTSV.",
+            "sample_45s": "Dạ đề tài của nhóm em tìm hiểu xem 4 kỹ năng dùng AI tạo sinh — gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập và tư duy phản biện — liên hệ ra sao với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN. Nhóm lập khung chọn mẫu phân tầng 08 ngành (1.639 SV trên 31 lớp K23–K25 trước sàng lọc, mục tiêu ít nhất 160 phiếu hợp lệ đã từng dùng GenAI trong học tập) và tách riêng 30 phiếu phỏng vấn nhận thức trước 01/03. Dữ liệu sẽ chạy SPSS 26.0 qua 3 bước: độ tin cậy Alpha (mốc ≥ 0,70), nhân tố khám phá EFA tách riêng từng thang và hồi quy OLS 2 khối để kiểm soát đặc điểm nền (gồm GPA hệ 4). Đề tài thực hiện trong 12 tháng với 15 triệu đồng kinh phí Trường; kết thúc sẽ nộp 01 báo cáo tổng kết cho Nhà trường và bàn giao 01 báo cáo khuyến nghị cho Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp).",
         },
         "model": model,
         "cs8b_sections": cs8b,

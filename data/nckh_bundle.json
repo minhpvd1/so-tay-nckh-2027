@@ -13,7 +13,7 @@
     "total_classes_backup": 7
   },
   "story_3min": {
-    "scenario": "Tưởng tượng hai sinh viên QTKD sắp ra trường đều dùng ChatGPT hằng ngày: một bạn chỉ copy nguyên văn làm bài cho xong; một bạn biết đặt câu hỏi rõ, kiểm tra lại số liệu và dùng có trách nhiệm. Theo bạn, khi thị trường việc làm đổi thay nhanh, bạn nào tự tin xoay xở tốt hơn?",
+    "scenario": "Hình dung hai sinh viên QTKD sắp ra trường đều dùng ChatGPT hằng ngày: một bạn chỉ chép nguyên văn làm bài cho xong; một bạn biết đặt câu hỏi rõ, kiểm tra lại số liệu và dùng có trách nhiệm. Theo bạn, khi thị trường việc làm đổi thay nhanh, bạn nào tự tin xoay xở tốt hơn?",
     "three_questions": [
       {
         "q": "Mình muốn biết điều gì?",
@@ -21,28 +21,28 @@
       },
       {
         "q": "Mình hỏi ai?",
-        "a": "Khung chọn mẫu gồm 1.639 SV năm 2–4 (K23–K25) thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); sau lọc giữ những bạn đã từng dùng GenAI với mục tiêu ≥ 160 phiếu hợp lệ."
+        "a": "Khung chọn mẫu gồm 1.639 SV (31 lớp) năm 2–4 (K23–K25) thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); sau lọc giữ sinh viên đã từng dùng GenAI trong học tập với mục tiêu ≥ 160 phiếu hợp lệ."
       },
       {
         "q": "Mình kiểm tra bằng cách nào?",
-        "a": "Thử trước trên 30 bạn cho dễ hiểu → phát phiếu phân tầng 8 ngành → chạy SPSS 3 chặng (Alpha → EFA tách thang → OLS 2 khối) để kiểm định bằng số liệu thật."
+        "a": "Thử trước trên 30 bạn cho rõ câu chữ → phát phiếu phân tầng 8 ngành → chạy SPSS 26.0 theo 3 chặng (Alpha → EFA tách thang → OLS 2 khối) để kiểm định bằng số liệu thật."
       }
     ],
     "retell_checklist": [
       "Nêu được tên đề tài bằng lời của mình (không đọc máy móc).",
       "Giải thích được 4 chữ cái NA, PLS, AL, CT là 4 kỹ năng dùng AI gì.",
-      "Nhớ được phạm vi: K23–K25, 08 ngành Khoa Kinh tế, mục tiêu ≥ 160 phiếu hợp lệ.",
+      "Nhớ được phạm vi: K23–K25, 08 ngành Khoa Kinh tế (1.639 SV / 31 lớp trước sàng lọc), mục tiêu ≥ 160 phiếu hợp lệ.",
       "Nhớ được 12 tháng, 15 triệu đồng và không kết luận nhân quả tuyệt đối."
     ],
-    "sample_45s": "Dạ đề tài của nhóm em tìm hiểu xem 4 kỹ năng dùng AI tạo sinh — gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập và tư duy phản biện — liên hệ ra sao với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN. Nhóm lập khung chọn mẫu phân tầng 08 ngành (1.639 SV K23–K25 trước sàng lọc, mục tiêu ít nhất 160 phiếu hợp lệ sau lọc đã dùng GenAI) và thử trước 30 phiếu. Dữ liệu sẽ chạy SPSS qua 3 bước: độ tin cậy Alpha (mốc ≥ 0,70), nhân tố khám phá EFA tách riêng từng thang và hồi quy OLS 2 khối để kiểm soát đặc điểm nền (gồm GPA hệ 4). Đề tài gói gọn trong 12 tháng với 15 triệu đồng kinh phí Trường, cam kết bàn giao 02 báo cáo thực chứng cho Khoa, Bộ môn và Phòng CTSV."
+    "sample_45s": "Dạ đề tài của nhóm em tìm hiểu xem 4 kỹ năng dùng AI tạo sinh — gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập và tư duy phản biện — liên hệ ra sao với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN. Nhóm lập khung chọn mẫu phân tầng 08 ngành (1.639 SV trên 31 lớp K23–K25 trước sàng lọc, mục tiêu ít nhất 160 phiếu hợp lệ đã từng dùng GenAI trong học tập) và tách riêng 30 phiếu phỏng vấn nhận thức trước 01/03. Dữ liệu sẽ chạy SPSS 26.0 qua 3 bước: độ tin cậy Alpha (mốc ≥ 0,70), nhân tố khám phá EFA tách riêng từng thang và hồi quy OLS 2 khối để kiểm soát đặc điểm nền (gồm GPA hệ 4). Đề tài thực hiện trong 12 tháng với 15 triệu đồng kinh phí Trường; kết thúc sẽ nộp 01 báo cáo tổng kết cho Nhà trường và bàn giao 01 báo cáo khuyến nghị cho Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp)."
   },
   "model": {
     "theories": [
       {
         "code": "CCT",
         "full": "Career Construction Theory (Savickas)",
-        "plain": "Lý thuyết Kiến tạo nghề nghiệp: giải thích cách một người chuẩn bị tâm thế để tự xoay xở khi thị trường việc làm đổi thay — gồm 4 chữ C: Quan tâm (Concern), Kiểm soát (Control), Tò mò (Curiosity), Tự tin (Confidence).",
-        "role": "Là gốc rễ tạo ra biến kết quả CA (Khả năng thích ứng nghề nghiệp, đo bằng 12 câu CAAS-SF)."
+        "plain": "Lý thuyết Kiến tạo nghề nghiệp: giải thích cách một người chuẩn bị tâm thế để tự xoay xở khi thị trường việc làm đổi thay — gồm 4 chữ C: Quan tâm, Kiểm soát, Tò mò và Tự tin.",
+        "role": "Là cơ sở hình thành biến kết quả CA (Khả năng thích ứng nghề nghiệp, đo bằng 12 câu CAAS-SF)."
       },
       {
         "code": "SCCT",
@@ -59,7 +59,7 @@
         "items": "NA1–NA4 (4 mục)",
         "plain": "Biết xác định mình đang cần gì và chọn đúng công cụ AI tạo sinh phù hợp để giải quyết từng bước của vấn đề.",
         "example": "Biết lúc nào cần dùng AI tóm tắt tài liệu, lúc nào tự làm mà không phụ thuộc AI.",
-        "pitfall": "Đừng gọi nhầm NA là 'hiểu biết chung' — đúng theo thang GenAI-LLs là năng lực Phân tích nhu cầu (Needs Analysis).",
+        "pitfall": "Đừng gọi nhầm NA là 'hiểu biết chung' — đúng theo thang GenAI-LLs là năng lực Phân tích nhu cầu.",
         "hyp": "H1 (+)"
       },
       {
@@ -68,7 +68,7 @@
         "name": "Kỹ năng câu lệnh và ngôn ngữ",
         "items": "PLS1–PLS4 (4 mục)",
         "plain": "Biết nhập câu lệnh (prompt) chi tiết, dùng ngôn ngữ rõ ràng để nhận được nội dung phù hợp mục tiêu học tập.",
-        "example": "Biết đặt bối cảnh, tiêu chí và tinh chỉnh prompt nhiều lượt để ra đúng kết quả cần.",
+        "example": "Biết đặt bối cảnh, tiêu chí và tinh chỉnh câu lệnh qua nhiều lượt để ra đúng kết quả cần.",
         "pitfall": "PLS không phải 'nhờ AI làm hộ bài thi' mà là kỹ năng câu lệnh và ngôn ngữ có chủ đích.",
         "hyp": "H2 (+)"
       },
@@ -79,7 +79,7 @@
         "items": "AL1–AL4 (4 mục)",
         "plain": "Biết chủ động dùng AI tạo sinh để tự học, nhận phản hồi, lập kế hoạch và theo dõi tiến độ học tập của chính mình.",
         "example": "Nhờ AI góp ý bài làm nháp hoặc gợi ý câu hỏi ôn tập để tự lấp lỗ hổng kiến thức.",
-        "pitfall": "Đừng gọi nhầm AL là 'đạo đức AI' — trong bài này AL là Tự chủ học tập với GenAI (Autonomous Learning).",
+        "pitfall": "Đừng gọi nhầm AL là 'đạo đức AI' — trong bài này AL là Tự chủ học tập với GenAI.",
         "hyp": "H3 (+)"
       },
       {
@@ -195,7 +195,7 @@
     {
       "num": 7,
       "title": "Chủ nhiệm đề tài & GVHD",
-      "plain": "Anh Hồ Sỹ Hoàng Minh làm chủ nhiệm; ThS. Phạm Nghiêm Hồng Ngọc Bích hướng dẫn.",
+      "plain": "Hồ Sỹ Hoàng Minh làm chủ nhiệm; ThS. Phạm Nghiêm Hồng Ngọc Bích hướng dẫn.",
       "official": "Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080, QTKD K24B). GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.",
       "check": "Nghĩa vụ Chủ nhiệm theo Điều 2 QĐ 2835 là gì?",
       "anchor": "CS8b §7 · tr. 2"
@@ -203,7 +203,7 @@
     {
       "num": 8,
       "title": "Thành viên tham gia (04 SV)",
-      "plain": "Nhóm 4 sinh viên chia theo ND1–ND4: Minh (chủ nhiệm, ND1/3/4), Thảo Vy (chủ trì ND2), Minh Anh (ND2/3/4), Yến Nhi (ND1/2).",
+      "plain": "Nhóm 4 sinh viên chia theo ND1–ND4: Hồ Sỹ Hoàng Minh (chủ nhiệm, ND1/3/4), Nguyễn Thị Thảo Vy (chủ trì ND2), Nguyễn Ngọc Minh Anh (ND2/3/4), Dương Mai Yến Nhi (ND1/2).",
       "official": "Danh sách 04 sinh viên (01 Chủ nhiệm + 03 Thành viên chính) gắn trực tiếp với từng nội dung nghiên cứu.",
       "check": "Mỗi thành viên chịu trách nhiệm chính ở nội dung nào?",
       "anchor": "CS8b §8 · tr. 2"
@@ -211,8 +211,8 @@
     {
       "num": 9,
       "title": "Đơn vị phối hợp",
-      "plain": "Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên hỗ trợ rải phiếu và tiếp nhận báo cáo.",
-      "official": "03 đầu mối phối hợp trong Trường Đại học Tây Nguyên phục vụ thu thập dữ liệu và chuyển giao kết quả.",
+      "plain": "Khoa Kinh tế, Bộ môn Quản trị Kinh doanh và Phòng Công tác sinh viên phối hợp hỗ trợ thu phiếu và tiếp nhận kết quả.",
+      "official": "03 đầu mối phối hợp trong Trường Đại học Tây Nguyên phục vụ thu thập dữ liệu và tham khảo kết quả.",
       "check": "Vì sao cần phối hợp Phòng CTSV?",
       "anchor": "CS8b §9 · tr. 2"
     },
@@ -243,8 +243,8 @@
     {
       "num": 13,
       "title": "Đối tượng & Phạm vi",
-      "plain": "Khung chọn mẫu là 1.639 SV K23–K25 thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); phiếu hợp lệ là những bạn đã từng dùng AI tạo sinh.",
-      "official": "Không gian: Khoa Kinh tế, ĐHTN. Khung chọn mẫu trước sàng lọc: 1.639 SV K23–K25 ở 08 ngành đào tạo. Điều kiện lọc: đã từng sử dụng GenAI. Thời gian số liệu sơ cấp: 2027.",
+      "plain": "Khung chọn mẫu là 1.639 SV (31 lớp) K23–K25 thuộc 08 ngành Khoa Kinh tế trước sàng lọc; đối tượng đủ điều kiện là sinh viên đã từng dùng AI tạo sinh trong học tập.",
+      "official": "Không gian: Khoa Kinh tế, ĐHTN. Khung chọn mẫu trước sàng lọc: 1.639 SV (31 lớp) K23–K25 ở 08 ngành đào tạo. Điều kiện lọc: đã từng sử dụng GenAI trong học tập. Thời gian số liệu sơ cấp: 2027.",
       "check": "Vì sao không khảo sát năm nhất K26 và cần nói rõ 1.639 là khung trước sàng lọc?",
       "anchor": "CS8b §13 · tr. 8–9"
     },
@@ -267,17 +267,17 @@
     {
       "num": 16,
       "title": "Sản phẩm giao nộp",
-      "plain": "02 báo cáo thực chứng chính (báo cáo tổng kết + báo cáo tóm tắt/khuyến nghị), bộ dữ liệu sạch và biên bản hội thảo.",
-      "official": "Báo cáo tổng kết đề tài NCKH SV 2027, báo cáo khuyến nghị chuyển giao Khoa/Bộ môn/Phòng CTSV, dữ liệu khảo sát đã làm sạch.",
+      "plain": "01 Báo cáo tổng kết nộp Nhà trường, 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế (gửi Phòng CTSV và Nhà trường tham khảo), bộ dữ liệu sạch và biên bản hội thảo.",
+      "official": "01 Báo cáo tổng kết đề tài & hồ sơ lưu trữ nộp Nhà trường (không bàn giao định danh người trả lời); 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo.",
       "check": "Sản phẩm bắt buộc phải nộp khi nghiệm thu gồm những gì?",
       "anchor": "CS8b §16 · tr. 17–18"
     },
     {
       "num": 17,
       "title": "Khả năng chuyển giao",
-      "plain": "Khoa dùng kết quả để thiết kế workshop AI thực chiến; Phòng CTSV dùng để tư vấn nghề nghiệp cho SV năm 2–3.",
-      "official": "Chuyển giao cho Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên.",
-      "check": "Ai là người hưởng lợi trực tiếp từ đề tài?",
+      "plain": "Báo cáo khuyến nghị bàn giao Khoa Kinh tế để xây dựng chuyên đề kỹ năng AI, gửi Phòng CTSV tư vấn nghề nghiệp và Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy.",
+      "official": "Bàn giao báo cáo khuyến nghị cho Khoa Kinh tế, gửi Phòng Công tác sinh viên & Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp phục vụ giảng dạy.",
+      "check": "Ai là người tiếp nhận trực tiếp hai báo cáo và sử dụng kết quả đề tài?",
       "anchor": "CS8b §17 · tr. 18"
     },
     {
@@ -1502,8 +1502,8 @@
     {
       "id": 4,
       "topic": "Tên đề tài & Phạm vi",
-      "q": "Vì sao yêu cầu điều kiện lọc 'đã từng sử dụng GenAI'?",
-      "direct": "Thang GenAI-LLs đo trải nghiệm và năng lực thực tế khi tương tác với AI; người chưa từng dùng không thể tự đánh giá các hành vi viết lệnh hay kiểm chứng.",
+      "q": "Vì sao yêu cầu điều kiện lọc 'đã từng sử dụng GenAI trong học tập'?",
+      "direct": "Thang GenAI-LLs đo trải nghiệm và năng lực thực tế khi tương tác với AI trong học tập; người chưa từng dùng không thể tự đánh giá các hành vi viết lệnh hay kiểm chứng.",
       "evidence": "CS8b §13.1b & §14.2b: thông báo rõ tiêu chí đối tượng khi gửi phiếu qua kênh lớp và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch.",
       "limit": "Nhóm có ghi nhận số sinh viên được mời, phản hồi, đủ điều kiện và bị loại theo mã lớp để phản ánh trung thực độ phủ."
     },
@@ -1527,7 +1527,7 @@
       "id": 7,
       "topic": "Lý thuyết & Thang đo",
       "q": "Thang CAAS-SF (12 mục) gồm 4 khía cạnh nào?",
-      "direct": "Gồm Quan tâm (Concern), Kiểm soát (Control), Tò mò (Curiosity) và Tự tin (Confidence) — mỗi khía cạnh 3 mục.",
+      "direct": "Gồm Quan tâm, Kiểm soát, Tò mò và Tự tin — mỗi khía cạnh 3 mục.",
       "evidence": "Phụ lục Bảng câu hỏi tr. 24–25 (CA1–CA12).",
       "limit": "Khi chạy EFA sẽ kiểm tra xem dữ liệu Khoa Kinh tế có gom về 1 yếu tố tổng hay tách nhánh."
     },
@@ -1551,8 +1551,8 @@
       "id": 10,
       "topic": "Chọn mẫu Hamilton",
       "q": "Khảo sát thử n = 30 SV có được gộp vào mẫu chính hay dùng để chạy EFA không?",
-      "direct": "Không. Mẫu thử n = 30 chỉ dùng để phỏng vấn nhận thức (xem SV có hiểu sai câu hỏi không) và rà sơ bộ độ tin cậy, sau đó tách riêng khỏi mẫu chính thức.",
-      "evidence": "CS8b §14 & lộ trình ND1 trước 01/03/2027.",
+      "direct": "Không. Mẫu thử n = 30 chỉ dùng để phỏng vấn nhận thức (kiểm tra xem sinh viên có hiểu đúng câu hỏi trước khi khóa biểu mẫu hay không), sau đó tách riêng 100% khỏi mẫu chính thức.",
+      "evidence": "CS8b §14.2b & lộ trình ND1 trước 01/03/2027.",
       "limit": "EFA chỉ được chạy trên mẫu chính thức ≥ 160 phiếu hợp lệ."
     },
     {
@@ -1631,7 +1631,7 @@
       "id": 20,
       "topic": "Tiến độ & Nhóm thực hiện",
       "q": "Liệu 4 sinh viên có làm kịp trong 12 tháng không, và phân công ra sao?",
-      "direct": "Có. Đề tài chia 4 chặng rõ ràng gắn người chủ trì: Minh (CN, ND1/3/4), Thảo Vy (chủ trì ND2), Minh Anh (ND2/3/4), Yến Nhi (ND1/2). Toàn bộ công cụ khảo sát và SPSS đều sẵn sàng.",
+      "direct": "Có. Đề tài chia 4 chặng rõ ràng gắn người chủ trì: Hồ Sỹ Hoàng Minh (CN, ND1/3/4), Nguyễn Thị Thảo Vy (chủ trì ND2), Nguyễn Ngọc Minh Anh (ND2/3/4), Dương Mai Yến Nhi (ND1/2). Toàn bộ công cụ khảo sát và SPSS đều sẵn sàng.",
       "evidence": "CS8b §8 & §15.2 (lộ trình 01/2027 – 12/2027).",
       "limit": "Khâu dễ trễ nhất là thu phiếu T3 nên nhóm đã dành nguyên 1 tháng và chuẩn bị sẵn 7 lớp dự phòng."
     }
@@ -1688,9 +1688,9 @@
     {
       "id": "R07",
       "tag": "Chọn mẫu",
-      "prompt": "Tổng thể nghiên cứu bao nhiêu SV, mấy ngành, mấy lớp chính và dự phòng?",
-      "hint": "K23–K25 · 1.639 · 08 ngành.",
-      "answer": "1.639 SV K23–K25 thuộc 08 ngành Khoa Kinh tế; rút 9 lớp chính + 7 lớp dự phòng; chỉ tiêu phân bổ 160 và mục tiêu ≥ 160 phiếu hợp lệ.",
+      "prompt": "Tổng thể nghiên cứu bao nhiêu SV, mấy lớp, mấy ngành, mấy lớp chính và dự phòng?",
+      "hint": "K23–K25 · 1.639 · 31 lớp · 08 ngành.",
+      "answer": "1.639 SV (31 lớp) K23–K25 thuộc 08 ngành Khoa Kinh tế; rút 9 lớp chính + 7 lớp dự phòng; chỉ tiêu phân bổ 160 và mục tiêu ≥ 160 phiếu hợp lệ.",
       "anchor": "CS8b §14 · Bảng 1"
     },
     {
@@ -1706,8 +1706,8 @@
       "tag": "Khảo sát thử",
       "prompt": "Mẫu khảo sát thử n = 30 dùng để làm gì? Có gộp vào mẫu chính không?",
       "hint": "Chống hiểu sai câu hỏi; không gộp.",
-      "answer": "Dùng kiểm tra độ dễ hiểu (phỏng vấn nhận thức) và rà sơ bộ độ tin cậy trước 01/03/2027. KHÔNG chạy EFA và KHÔNG gộp vào mẫu chính.",
-      "anchor": "CS8b §14"
+      "answer": "Dùng phỏng vấn nhận thức để kiểm tra độ rõ nghĩa của câu chữ trước 01/03/2027. KHÔNG chạy EFA và KHÔNG gộp vào mẫu chính.",
+      "anchor": "CS8b §14.2b"
     },
     {
       "id": "R10",
@@ -1768,9 +1768,9 @@
     {
       "id": "R17",
       "tag": "Sản phẩm",
-      "prompt": "2 báo cáo thực chứng cam kết chuyển giao cho những đơn vị nào?",
-      "hint": "Khoa · Bộ môn · Phòng CTSV.",
-      "answer": "Khoa Kinh tế, các Bộ môn và Phòng Công tác sinh viên (gồm báo cáo tổng kết và báo cáo khuyến nghị).",
+      "prompt": "02 báo cáo của đề tài được chuyển giao đúng cho những đơn vị nào?",
+      "hint": "Nhà trường · Khoa Kinh tế · CTSV · Bộ môn QTKD.",
+      "answer": "01 Báo cáo tổng kết nộp Nhà trường (không bàn giao định danh người trả lời); 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy).",
       "anchor": "CS8b §16–17"
     },
     {
@@ -1808,7 +1808,7 @@
         "name": "Thù lao thực hiện nhiệm vụ",
         "submitted": 11840000,
         "mau3b": 11840000,
-        "note": "Khớp 100% Mục 8 & 15.2 (Minh 7.360k, Thảo Vy 1.920k, Minh Anh 1.600k, Yến Nhi 960k)."
+        "note": "Khớp 100% Mục 8 & 15.2 (Hồ Sỹ Hoàng Minh 7.360k, Nguyễn Thị Thảo Vy 1.920k, Nguyễn Ngọc Minh Anh 1.600k, Dương Mai Yến Nhi 960k)."
       },
       {
         "code": "K04",
@@ -2051,12 +2051,42 @@
       "blocks": [
         {
           "type": "table",
+          "col_count": 5,
           "headers": [
             "STT",
             "Họ và tên",
             "Đơn vị/lớp",
             "Nội dung nghiên cứu cụ thể được giao",
             "Chữ ký"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Họ và tên",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Đơn vị/lớp",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Nội dung nghiên cứu cụ thể được giao",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Chữ ký",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -2104,10 +2134,30 @@
       "blocks": [
         {
           "type": "table",
+          "col_count": 3,
           "headers": [
             "Tên đơn vị\ntrong và ngoài nước",
             "Nội dung phối hợp nghiên cứu",
             "Chữ ký"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "Tên đơn vị\ntrong và ngoài nước",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Nội dung phối hợp nghiên cứu",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Chữ ký",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -2731,6 +2781,7 @@
         },
         {
           "type": "table",
+          "col_count": 8,
           "headers": [
             "STT",
             "Ngành đào tạo",
@@ -2740,17 +2791,58 @@
             "Số lớp dự kiến rút",
             "Mẫu dự kiến (nh)"
           ],
-          "rows": [
+          "header_rows": [
             [
-              "",
-              "",
-              "",
-              "",
-              "",
-              "Chính",
-              "Dự phòng",
-              ""
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Ngành đào tạo",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Mã ngành",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Số lớp K23–K25",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Sĩ số K23–K25 (Nh)",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Số lớp dự kiến rút",
+                "cs": 2,
+                "rs": 1
+              },
+              {
+                "text": "Mẫu dự kiến (nh)",
+                "cs": 1,
+                "rs": 2
+              }
             ],
+            [
+              {
+                "text": "Chính",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Dự phòng",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
+          ],
+          "rows": [
             [
               "1",
               "Kinh tế",
@@ -2997,11 +3089,36 @@
         },
         {
           "type": "table",
+          "col_count": 4,
           "headers": [
             "Nhân tố",
             "Tên biến",
             "Biến quan sát",
             "Căn cứ chọn biến"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "Nhân tố",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Tên biến",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Biến quan sát",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Căn cứ chọn biến",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -3234,12 +3351,42 @@
         },
         {
           "type": "table",
+          "col_count": 5,
           "headers": [
             "STT",
             "Các nội dung, công việc thực hiện",
             "Thời gian\n(bắt đầu - kết thúc)",
             "Sản phẩm",
             "Người thực hiện"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Các nội dung, công việc thực hiện",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Thời gian\n(bắt đầu - kết thúc)",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Sản phẩm",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Người thực hiện",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -3341,16 +3488,44 @@
       "blocks": [
         {
           "type": "table",
+          "col_count": 4,
           "headers": [
             "STT",
             "Tên sản phẩm",
             "Số lượng",
             "Yêu cầu chất lượng sản phẩm\n(mô tả chi tiết chất lượng sản phẩm đạt được như nội dung, hình thức, các chỉ tiêu, thông số kỹ thuật, v.v.)"
           ],
+          "header_rows": [
+            [
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Tên sản phẩm",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Số lượng",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Yêu cầu chất lượng sản phẩm\n(mô tả chi tiết chất lượng sản phẩm đạt được như nội dung, hình thức, các chỉ tiêu, thông số kỹ thuật, v.v.)",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
+          ],
           "rows": [
             [
               "I",
-              "Sản phẩm khoa học (Các công trình khoa học sẽ được công bố: sách, bài báo khoa học...)"
+              {
+                "text": "Sản phẩm khoa học (Các công trình khoa học sẽ được công bố: sách, bài báo khoa học...)",
+                "cs": 3
+              }
             ],
             [
               "1.1",
@@ -3372,7 +3547,10 @@
             ],
             [
               "II",
-              "Sản phẩm đào tạo (Cử nhân, Thạc sỹ, Tiến sỹ, v.v.)"
+              {
+                "text": "Sản phẩm đào tạo (Cử nhân, Thạc sỹ, Tiến sỹ, v.v.)",
+                "cs": 3
+              }
             ],
             [
               "2.1",
@@ -3394,7 +3572,10 @@
             ],
             [
               "III",
-              "Sản phẩm ứng dụng"
+              {
+                "text": "Sản phẩm ứng dụng",
+                "cs": 3
+              }
             ],
             [
               "3.1",
@@ -3491,11 +3672,11 @@
         },
         {
           "type": "p",
-          "text": "18.2. Đối với lĩnh vực khoa học và công nghệ có liên quan: Đề tài góp phần hệ thống hóa khung lý luận gắn kết năng lực sử dụng AI tạo sinh phục vụ học tập (GenAI-LLs) với Lý thuyết Kiến tạo Nghề nghiệp và Lý thuyết Nhận thức Xã hội về Nghề nghiệp trong bối cảnh giáo dục đại học khối ngành kinh tế tại Tây Nguyên. Bộ thang đo thích ứng 16 mục GenAI-LLs kết hợp 12 mục CAAS-SF cùng kết quả đánh giá độ tin cậy, cấu trúc EFA và ước lượng hồi quy OLS khám phá (khi đáp ứng các điều kiện phân tích ở Mục 14.2d) cung cấp tư liệu tham chiếu hữu ích cho các nghiên cứu tiếp theo."
+          "text": "18.2. Đối với lĩnh vực khoa học và công nghệ có liên quan: Đề tài góp phần hệ thống hóa khung lý luận gắn kết năng lực sử dụng AI tạo sinh phục vụ học tập (GenAI-LLs) với Lý thuyết Kiến tạo Nghề nghiệp và Lý thuyết Nhận thức Xã hội về Nghề nghiệp trong bối cảnh giáo dục đại học khối ngành kinh tế tại Tây Nguyên. Hai thang đo thích ứng độc lập gồm GenAI-LLs (16 mục) và CAAS-SF (12 mục), cùng kết quả đánh giá độ tin cậy, EFA và ước lượng hồi quy OLS khám phá (khi đáp ứng điều kiện ở Mục 14.2d), cung cấp tư liệu tham chiếu cho các nghiên cứu tiếp theo."
         },
         {
           "type": "p",
-          "text": "18.3. Đối với phát triển kinh tế-xã hội: Thông qua việc nhận diện điểm mạnh, khoảng trống kỹ năng và kết quả phân tích mức độ ảnh hưởng (trong phạm vi mẫu đủ điều kiện ở Mục 14.2d), đề tài cung cấp căn cứ tham khảo cho việc định hướng chuẩn bị nguồn nhân lực khối ngành kinh tế – quản trị tại khu vực Tây Nguyên trước yêu cầu chuyển đổi số. Hệ thống khuyến nghị kỳ vọng hỗ trợ Khoa và bộ môn lựa chọn nội dung đào tạo, bồi dưỡng sinh viên sử dụng GenAI chủ động, có tư duy phản biện và trách nhiệm học thuật trong học tập và chuẩn bị nghề nghiệp."
+          "text": "18.3. Đối với phát triển kinh tế-xã hội: Từ kết quả nhận diện khoảng trống kỹ năng và phân tích dữ liệu khảo sát tại Khoa Kinh tế (trong phạm vi mẫu đủ điều kiện ở Mục 14.2d), đề tài cung cấp thêm tư liệu tham khảo phục vụ công tác đào tạo và chuẩn bị nguồn nhân lực khối ngành kinh tế – quản trị tại địa phương trước yêu cầu chuyển đổi số. Hệ thống khuyến nghị kỳ vọng hỗ trợ Khoa và bộ môn lựa chọn nội dung đào tạo, bồi dưỡng sinh viên sử dụng GenAI chủ động, có tư duy phản biện và trách nhiệm học thuật trong học tập và chuẩn bị nghề nghiệp."
         },
         {
           "type": "p",
@@ -3504,8 +3685,8 @@
       ],
       "paragraphs": [
         "18.1. Đối với lĩnh vực giáo dục và đào tạo: Kết quả nghiên cứu cung cấp bằng chứng thực nghiệm về thực trạng bốn thành phần năng lực sử dụng trí tuệ nhân tạo tạo sinh và khả năng thích ứng nghề nghiệp trong mẫu sinh viên khảo sát tại Khoa Kinh tế, Trường Đại học Tây Nguyên. Các phát hiện và khuyến nghị giúp Khoa, bộ môn và giảng viên rà soát mục tiêu học phần, thiết kế bài tập thực hành và tổ chức chuyên đề rèn kỹ năng khai thác AI tạo sinh gắn với tự học, kiểm chứng thông tin và chuẩn bị nghề nghiệp cho người học.",
-        "18.2. Đối với lĩnh vực khoa học và công nghệ có liên quan: Đề tài góp phần hệ thống hóa khung lý luận gắn kết năng lực sử dụng AI tạo sinh phục vụ học tập (GenAI-LLs) với Lý thuyết Kiến tạo Nghề nghiệp và Lý thuyết Nhận thức Xã hội về Nghề nghiệp trong bối cảnh giáo dục đại học khối ngành kinh tế tại Tây Nguyên. Bộ thang đo thích ứng 16 mục GenAI-LLs kết hợp 12 mục CAAS-SF cùng kết quả đánh giá độ tin cậy, cấu trúc EFA và ước lượng hồi quy OLS khám phá (khi đáp ứng các điều kiện phân tích ở Mục 14.2d) cung cấp tư liệu tham chiếu hữu ích cho các nghiên cứu tiếp theo.",
-        "18.3. Đối với phát triển kinh tế-xã hội: Thông qua việc nhận diện điểm mạnh, khoảng trống kỹ năng và kết quả phân tích mức độ ảnh hưởng (trong phạm vi mẫu đủ điều kiện ở Mục 14.2d), đề tài cung cấp căn cứ tham khảo cho việc định hướng chuẩn bị nguồn nhân lực khối ngành kinh tế – quản trị tại khu vực Tây Nguyên trước yêu cầu chuyển đổi số. Hệ thống khuyến nghị kỳ vọng hỗ trợ Khoa và bộ môn lựa chọn nội dung đào tạo, bồi dưỡng sinh viên sử dụng GenAI chủ động, có tư duy phản biện và trách nhiệm học thuật trong học tập và chuẩn bị nghề nghiệp.",
+        "18.2. Đối với lĩnh vực khoa học và công nghệ có liên quan: Đề tài góp phần hệ thống hóa khung lý luận gắn kết năng lực sử dụng AI tạo sinh phục vụ học tập (GenAI-LLs) với Lý thuyết Kiến tạo Nghề nghiệp và Lý thuyết Nhận thức Xã hội về Nghề nghiệp trong bối cảnh giáo dục đại học khối ngành kinh tế tại Tây Nguyên. Hai thang đo thích ứng độc lập gồm GenAI-LLs (16 mục) và CAAS-SF (12 mục), cùng kết quả đánh giá độ tin cậy, EFA và ước lượng hồi quy OLS khám phá (khi đáp ứng điều kiện ở Mục 14.2d), cung cấp tư liệu tham chiếu cho các nghiên cứu tiếp theo.",
+        "18.3. Đối với phát triển kinh tế-xã hội: Từ kết quả nhận diện khoảng trống kỹ năng và phân tích dữ liệu khảo sát tại Khoa Kinh tế (trong phạm vi mẫu đủ điều kiện ở Mục 14.2d), đề tài cung cấp thêm tư liệu tham khảo phục vụ công tác đào tạo và chuẩn bị nguồn nhân lực khối ngành kinh tế – quản trị tại địa phương trước yêu cầu chuyển đổi số. Hệ thống khuyến nghị kỳ vọng hỗ trợ Khoa và bộ môn lựa chọn nội dung đào tạo, bồi dưỡng sinh viên sử dụng GenAI chủ động, có tư duy phản biện và trách nhiệm học thuật trong học tập và chuẩn bị nghề nghiệp.",
         "18.4. Đối với đơn vị chủ trì và các cơ sở ứng dụng kết quả nghiên cứu: Khoa Kinh tế và Phòng Công tác Sinh viên có thể dùng báo cáo khuyến nghị để lựa chọn chủ đề tập huấn và tư vấn. Nhóm sinh viên nghiên cứu có cơ hội rèn kỹ năng khảo sát, xử lý và phản biện kết quả."
       ]
     },
@@ -3527,7 +3708,7 @@
         },
         {
           "type": "p",
-          "text": "Các nguồn khác: - đồng"
+          "text": "Các nguồn khác: 0 đồng"
         },
         {
           "type": "p",
@@ -3535,6 +3716,7 @@
         },
         {
           "type": "table",
+          "col_count": 6,
           "headers": [
             "STT",
             "Khoản chi, nội dung chi",
@@ -3542,37 +3724,70 @@
             "Nguồn kinh phí",
             "Ghi chú"
           ],
-          "rows": [
+          "header_rows": [
             [
-              "",
-              "",
-              "",
-              "Kinh phí từ Trường",
-              "Các nguồn khác",
-              ""
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Khoản chi, nội dung chi",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Tổng kinh phí",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Nguồn kinh phí",
+                "cs": 2,
+                "rs": 1
+              },
+              {
+                "text": "Ghi chú",
+                "cs": 1,
+                "rs": 2
+              }
             ],
+            [
+              {
+                "text": "Kinh phí từ Trường",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Các nguồn khác",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
+          ],
+          "rows": [
             [
               "1",
               "Chi tiền công lao động trực tiếp",
               "11.840.000",
               "11.840.000",
-              "",
+              "0",
               ""
             ],
             [
               "2",
               "Chi mua vật tư, nguyên, nhiên, vật liệu",
-              "-",
-              "-",
-              "",
+              "0",
+              "0",
+              "0",
               ""
             ],
             [
               "3",
               "Chi sửa chữa, mua sắm tài sản cố định",
-              "-",
-              "-",
-              "",
+              "0",
+              "0",
+              "0",
               ""
             ],
             [
@@ -3580,31 +3795,31 @@
               "Chi hội thảo khoa học, công tác phí",
               "985.000",
               "985.000",
-              "",
+              "0",
               ""
             ],
             [
               "5",
               "Chi trả dịch vụ thuê ngoài phục vụ hoạt động nghiên cứu",
-              "-",
-              "-",
-              "",
+              "0",
+              "0",
+              "0",
               ""
             ],
             [
               "6",
               "Chi điều tra, khảo sát thu thập số liệu",
-              "-",
-              "-",
-              "",
+              "0",
+              "0",
+              "0",
               ""
             ],
             [
               "7",
               "Chi văn phòng phẩm, thông tin liên lạc, in ấn\n(Tối đa 2% tổng kinh phí đề tài)",
-              "250.000",
-              "250.000",
-              "",
+              "225.000",
+              "225.000",
+              "0",
               ""
             ],
             [
@@ -3612,23 +3827,23 @@
               "Chi họp hội đồng đánh giá, nghiệm thu cấp cơ sở",
               "1.200.000",
               "1.200.000",
-              "",
+              "0",
               ""
             ],
             [
               "9",
               "Chi quản lý chung",
-              "725.000",
-              "725.000",
-              "",
+              "750.000",
+              "750.000",
+              "0",
               ""
             ],
             [
               "10",
               "Chi khác",
-              "-",
-              "-",
-              "",
+              "0",
+              "0",
+              "0",
               ""
             ],
             [
@@ -3647,10 +3862,30 @@
         },
         {
           "type": "table",
+          "col_count": 3,
           "headers": [
             "Ngày … tháng … năm 20…",
             "Ngày … tháng … năm 20…",
             "Ngày … tháng … năm 20…"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "Ngày … tháng … năm 20…",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Ngày … tháng … năm 20…",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "Ngày … tháng … năm 20…",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -3685,20 +3920,20 @@
         "Kinh phí thực hiện đề tài: 15.000.000 đồng",
         "Trong đó:",
         "Nguồn kinh phí Trường: 15.000.000 đồng",
-        "Các nguồn khác: - đồng",
+        "Các nguồn khác: 0 đồng",
         "Đơn vị tính: Đồng",
         "STT | Khoản chi, nội dung chi | Tổng kinh phí | Nguồn kinh phí | Ghi chú",
         "Kinh phí từ Trường | Các nguồn khác",
-        "1 | Chi tiền công lao động trực tiếp | 11.840.000 | 11.840.000",
-        "2 | Chi mua vật tư, nguyên, nhiên, vật liệu | - | -",
-        "3 | Chi sửa chữa, mua sắm tài sản cố định | - | -",
-        "4 | Chi hội thảo khoa học, công tác phí | 985.000 | 985.000",
-        "5 | Chi trả dịch vụ thuê ngoài phục vụ hoạt động nghiên cứu | - | -",
-        "6 | Chi điều tra, khảo sát thu thập số liệu | - | -",
-        "7 | Chi văn phòng phẩm, thông tin liên lạc, in ấn (Tối đa 2% tổng kinh phí đề tài) | 250.000 | 250.000",
-        "8 | Chi họp hội đồng đánh giá, nghiệm thu cấp cơ sở | 1.200.000 | 1.200.000",
-        "9 | Chi quản lý chung | 725.000 | 725.000",
-        "10 | Chi khác | - | -",
+        "1 | Chi tiền công lao động trực tiếp | 11.840.000 | 11.840.000 | 0",
+        "2 | Chi mua vật tư, nguyên, nhiên, vật liệu | 0 | 0 | 0",
+        "3 | Chi sửa chữa, mua sắm tài sản cố định | 0 | 0 | 0",
+        "4 | Chi hội thảo khoa học, công tác phí | 985.000 | 985.000 | 0",
+        "5 | Chi trả dịch vụ thuê ngoài phục vụ hoạt động nghiên cứu | 0 | 0 | 0",
+        "6 | Chi điều tra, khảo sát thu thập số liệu | 0 | 0 | 0",
+        "7 | Chi văn phòng phẩm, thông tin liên lạc, in ấn (Tối đa 2% tổng kinh phí đề tài) | 225.000 | 225.000 | 0",
+        "8 | Chi họp hội đồng đánh giá, nghiệm thu cấp cơ sở | 1.200.000 | 1.200.000 | 0",
+        "9 | Chi quản lý chung | 750.000 | 750.000 | 0",
+        "10 | Chi khác | 0 | 0 | 0",
         "Tổng cộng | 15.000.000 | 15.000.000 | 0",
         "(Thuyết minh sử dụng kinh phí chi tiết thực hiện theo Quy chế Chi tiêu nội bộ Nhà trường và được xác nhận của Nhà trường).",
         "Ngày … tháng … năm 20… | Ngày … tháng … năm 20… | Ngày … tháng … năm 20…",
@@ -3755,9 +3990,24 @@
         },
         {
           "type": "table",
+          "col_count": 2,
           "headers": [
             "☐ Kinh tế",
             "☐ Kinh tế phát triển"
+          ],
+          "header_rows": [
+            [
+              {
+                "text": "☐ Kinh tế",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "☐ Kinh tế phát triển",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
           ],
           "rows": [
             [
@@ -3812,21 +4062,59 @@
         },
         {
           "type": "table",
+          "col_count": 7,
           "headers": [
             "STT",
             "Nội dung",
             "Mức độ đồng ý"
           ],
-          "rows": [
+          "header_rows": [
             [
-              "",
-              "",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Nội dung",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Mức độ đồng ý",
+                "cs": 5,
+                "rs": 1
+              }
             ],
+            [
+              {
+                "text": "1",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "2",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "3",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "4",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "5",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
+          ],
+          "rows": [
             [
               "Quan tâm"
             ],
@@ -3979,21 +4267,59 @@
         },
         {
           "type": "table",
+          "col_count": 7,
           "headers": [
             "STT",
             "Nội dung",
             "Mức độ đồng ý"
           ],
-          "rows": [
+          "header_rows": [
             [
-              "",
-              "",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              {
+                "text": "STT",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Nội dung",
+                "cs": 1,
+                "rs": 2
+              },
+              {
+                "text": "Mức độ đồng ý",
+                "cs": 5,
+                "rs": 1
+              }
             ],
+            [
+              {
+                "text": "1",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "2",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "3",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "4",
+                "cs": 1,
+                "rs": 1
+              },
+              {
+                "text": "5",
+                "cs": 1,
+                "rs": 1
+              }
+            ]
+          ],
+          "rows": [
             [
               "Phân tích nhu cầu"
             ],

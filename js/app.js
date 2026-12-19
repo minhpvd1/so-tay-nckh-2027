@@ -1,4 +1,4 @@
-/* Học viện Làm chủ NCKH 2027 · v4.0 — Zero-to-Grandmaster Interactive Edition */
+/* Khóa học NCKH 2027 · v5.2 — Unified Full-Mastery Course Edition */
 (function () {
   "use strict";
 
@@ -59,16 +59,16 @@
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
   const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const LESSON_META = {
-    ch1: { stage: "Chặng 1", mins: "8 phút", goal: "Tự kể được trong 45 giây: nhóm mình muốn tìm hiểu điều gì, hỏi ai, làm cách nào — và không nói như đã có kết quả." },
-    ch2: { stage: "Chặng 2", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
-    ch4: { stage: "Chặng 2", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
-    ch3: { stage: "Chặng 3", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
-    ch6: { stage: "Chặng 3", mins: "15 phút", goal: "Đọc hiểu đúng thứ tự 3 bước SPSS: Cronbach's Alpha → EFA (PAF + Promax) → Hồi quy OLS 2 khối." },
-    ch11: { stage: "Chặng 4", mins: "10 phút", goal: "Nắm rõ 12 tháng nhóm mình làm gì theo từng quý và cách chuẩn bị chạy SPSS thật sau khi ký hợp đồng." },
-    ch12: { stage: "Chặng 4", mins: "8 phút", goal: "Nắm chắc lịch họp 09:00 sáng 22/12/2026, cách giải trình tên đề tài lệch QĐ 2835 và dự toán 15.000.000 đ (Mẫu 3b)." },
-    ch8: { stage: "Chặng 5", mins: "15 phút", goal: "Trình bày mượt đủ 14 slide theo đúng mốc 7 phút 40 giây (+ 20 giây đệm)." },
-    ch9: { stage: "Chặng 5", mins: "20 phút", goal: "Phản xạ 30 giây theo công thức: Trả lời thẳng → Dẫn căn cứ → Nêu giới hạn trung thực cho cả 7 Thầy Cô." },
-    ch10: { stage: "Chặng 5", mins: "15 phút", goal: "Kiểm tra trí nhớ dài hạn bằng 30 thẻ FSRS-5 và làm bài thi thử 15 câu tình huống." },
+    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "8 phút", goal: "Tự kể được trong 45 giây: nhóm mình muốn tìm hiểu điều gì, hỏi ai, làm cách nào — và không nói như đã có kết quả." },
+    ch2: { num: "02", stage: "Chặng 2", kicker: "Chặng 2 · Bảng hỏi & 28 câu hỏi đo lường", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
+    ch4: { num: "03", stage: "Chặng 2", kicker: "Chặng 2 · Mô hình & 4 giả thuyết H1–H4", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
+    ch3: { num: "04", stage: "Chặng 3", kicker: "Chặng 3 · Chọn mẫu phân tầng 8 ngành", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
+    ch6: { num: "05", stage: "Chặng 3", kicker: "Chặng 3 · Hiểu SPSS từng bước (mô phỏng)", mins: "15 phút", goal: "Đọc hiểu đúng thứ tự 3 bước SPSS: Cronbach's Alpha → EFA (PAF + Promax) → Hồi quy OLS 2 khối." },
+    ch11: { num: "06", stage: "Chặng 4", kicker: "Chặng 4 · Lộ trình 12 tháng sau xét duyệt", mins: "10 phút", goal: "Nắm rõ 12 tháng nhóm mình làm gì theo từng quý và cách chuẩn bị chạy SPSS thật sau khi ký hợp đồng." },
+    ch12: { num: "07", stage: "Chặng 4", kicker: "Chặng 4 · Dự toán 15 triệu & Lịch họp 22/12", mins: "8 phút", goal: "Nắm chắc lịch họp 09:00 sáng 22/12/2026, cách giải trình tên đề tài lệch QĐ 2835 và dự toán 15.000.000 đ (Mẫu 3b)." },
+    ch8: { num: "08", stage: "Chặng 5", kicker: "Chặng 5 · Diễn tập 14 slide trong 7:40 (+ 0:20 đệm)", mins: "15 phút", goal: "Trình bày mượt đủ 14 slide theo đúng mốc 7 phút 40 giây (+ 20 giây đệm)." },
+    ch9: { num: "09", stage: "Chặng 5", kicker: "Chặng 5 · Luyện phản biện 35 câu hỏi", mins: "20 phút", goal: "Phản xạ 30 giây theo công thức: Trả lời thẳng → Dẫn căn cứ → Nêu giới hạn trung thực cho cả 7 Thầy Cô." },
+    ch10: { num: "10", stage: "Chặng 5", kicker: "Chặng 5 · Ôn thẻ ghi nhớ & Thi thử 15 câu", mins: "15 phút", goal: "Kiểm tra trí nhớ dài hạn bằng 30 thẻ ghi nhớ và đạt mốc ≥ 13/15 câu ở bài thi thử." },
   };
   const STAGES = [
     { num: 1, title: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", goal: "Học xong bạn tự kể được đề tài trong 45 giây mà không cần đọc giấy.", lessons: ["ch1"] },
@@ -203,7 +203,8 @@
 
   function lvlBadge(lvl) {
     const cls = lvl === "Cơ bản" ? "lvl-basic" : (lvl === "Bẫy chết người" ? "lvl-trap" : "lvl-deep");
-    return `<span class="lvl-badge ${cls}">${esc(lvl)}</span>`;
+    const label = lvl === "Bẫy chết người" ? "Điểm dễ nhầm" : lvl;
+    return `<span class="lvl-badge ${cls}">${esc(label)}</span>`;
   }
 
   function workedCaseHtml(wc) {
@@ -233,25 +234,10 @@
       </details>`;
   }
 
-  function renderProfileBar() {
-    const bar = document.getElementById("profileBar");
-    if (!bar) return;
-    const members = S.getMembers();
-    const active = S.getActiveMember();
-    bar.innerHTML = `
-      <label class="profile-label" for="memberSelect">Người đang học</label>
-      <select class="profile-select" id="memberSelect">
-        ${members.map((m) => `<option value="${m.id}" ${m.id === active.id ? "selected" : ""}>${esc(m.name)}</option>`).join("")}
-      </select>
-      <div class="profile-role">${esc(active.role)}</div>
-      <div class="profile-note">Tiến độ lưu riêng trên máy này</div>
-    `;
-    const sel = document.getElementById("memberSelect");
-    if (sel) sel.addEventListener("change", () => {
-      S.setActiveMember(sel.value);
-      sprintState = null;
-      goChapter(S.get().lastChapter || "home");
-    });
+  function lessonKickerHtml(chId) {
+    const meta = LESSON_META[chId];
+    if (!meta) return "";
+    return `<div class="chapter-kicker"><span class="big-num">${esc(meta.num)}</span><span>${esc(meta.kicker)}</span></div>`;
   }
 
   function lessonGoalBoxHtml(chId) {
@@ -273,7 +259,7 @@
     return `
       <div class="lesson-complete-bar no-print">
         <button type="button" class="btn ${done ? "active-tab" : "btn-primary"}" id="toggleLessonDoneBtn">
-          ${done ? "Đã hiểu xong bài này ✓" : "Đánh dấu đã hiểu xong bài này"}
+          ${done ? "Đã hoàn thành bài này ✓" : "Đánh dấu đã hoàn thành bài này"}
         </button>
         ${nextItem
           ? `<button type="button" class="btn" data-ch="${nextItem.id}">Tiếp: ${esc(nextItem.label)} →</button>`
@@ -283,7 +269,6 @@
 
   /* ---------- Rail & Chrome ---------- */
   function renderRail() {
-    renderProfileBar();
     const cur = S.get().lastChapter;
     const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS);
     const list = document.getElementById("chapterList");
@@ -304,15 +289,15 @@
     document.getElementById("railProgress").innerHTML = `
       <div class="rail-progress-title">
         <span>Tiến độ khóa học</span>
-        <span class="tabular">${stats.lessonsDone}/${stats.lessonsTotal} bài</span>
+        <span class="tabular">${stats.lessonsDone}/${stats.lessonsTotal} bài (${stats.pct}%)</span>
       </div>
       <div class="meter" role="progressbar" aria-valuenow="${stats.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${stats.pct}%"></span></div>
       <div class="rail-meta tabular">
-        Tổng tiến độ: <strong>${stats.pct}%</strong><br/>
         Thi thử cao nhất: <strong>${stats.examBest}/15</strong><br/>
         Câu phản biện đã nói: <strong>${stats.defenseCount}/${ALL_QA.length}</strong><br/>
         Thẻ nhớ vững: <strong>${stats.recallOk}/${ALL_RECALL.length}</strong>
       </div>
+      <button type="button" class="rail-backup-btn" id="openBackupBtn">Sao lưu / Khôi phục tiến độ</button>
     `;
 
     list.querySelectorAll("[data-ch]").forEach((btn) => {
@@ -321,6 +306,8 @@
         closeMobileNav();
       });
     });
+    const backupBtn = document.getElementById("openBackupBtn");
+    if (backupBtn) backupBtn.addEventListener("click", openBackupModal);
   }
 
   function setMargin() {
@@ -363,14 +350,14 @@
     return `
       <div class="utility-bar no-print">
         <div class="utility-group">
-          ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Lộ trình tự học 5 chặng · Nhóm 4 SV</span>`}
+          ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Khóa học trọn bộ 5 chặng · 10 bài</span>`}
           <button type="button" class="btn btn-sm ${ig ? "active-tab" : ""}" id="toggleInlineGloss" aria-pressed="${ig}" title="Bật/tắt gạch chân từ khó để bấm xem nghĩa ngay">Gạch chân từ khó: ${ig ? "Bật" : "Tắt"}</button>
         </div>
         <div class="utility-group">
           <button type="button" class="btn btn-sm" id="fontDownBtn" title="Giảm cỡ chữ" ${fsc <= 100 ? "disabled" : ""}>A-</button>
           <span class="tabular" style="font-size:0.8rem;color:var(--ink-muted);min-width:38px;text-align:center;">${fsc}%</span>
           <button type="button" class="btn btn-sm" id="fontUpBtn" title="Tăng cỡ chữ" ${fsc >= 118 ? "disabled" : ""}>A+</button>
-          <button type="button" class="btn btn-sm btn-primary" id="openCheatBtn">In Phao 1 trang A4</button>
+          <button type="button" class="btn btn-sm btn-primary" id="openCheatBtn">Tờ ôn tập A4</button>
         </div>
       </div>`;
   }
@@ -597,7 +584,7 @@
     const el = document.getElementById("cheatSheetContent");
     el.innerHTML = `
       <div style="text-align:center;margin-bottom:10px;border-bottom:2px solid var(--forest);padding-bottom:6px;">
-        <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;">PHAO ÔN 1 TRANG A4 — NCKH SV 2027 · KHOA KINH TẾ ĐHTN</div>
+        <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;">TỜ ÔN TẬP 1 TRANG A4 — NCKH SV 2027 · KHOA KINH TẾ ĐHTN</div>
         <div style="font-size:11.5px;color:var(--ink-muted);">Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080) · GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích · Hạn xét duyệt: Trước 28/12/2026</div>
       </div>
       <div class="cheat-grid">
@@ -693,36 +680,35 @@
     updateReadBar();
   }
 
-  /* ================= HOME: COURSE ROADMAP (5 STAGES FOR ALL 4 TEAMMATES) ================= */
+  /* ================= HOME: UNIFIED FULL-MASTERY COURSE ROADMAP ================= */
   function renderHome(el) {
-    const active = S.getActiveMember();
     const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS);
-    const nextLessonId = CORE_ORDER.find((id) => !S.isLessonComplete(id)) || "ch1";
+    const nextLessonId = CORE_ORDER.find((id) => !S.isLessonComplete(id)) || "ch8";
     const nextLesson = CHAPTERS.find((c) => c.id === nextLessonId) || CHAPTERS[1];
     const ctaText = stats.lessonsDone === 0
       ? "Bắt đầu Bài 1 ngay →"
       : (stats.lessonsDone >= stats.lessonsTotal
-        ? "Ôn lại từ Bài 1 →"
+        ? "Diễn tập lại từ Bài 8 →"
         : `Học tiếp: ${nextLesson.label} →`);
 
     el.innerHTML = `
       <div class="course-hero">
-        <span class="mono-anchor">Khóa tự học nội bộ · Nhóm 4 SV Khoa Kinh tế ĐHTN</span>
-        <h1>Chào ${esc(active.name)}</h1>
-        <p><strong>Vai trò của bạn:</strong> ${esc(active.role)}. Khóa học này đi từ con số 0 đến khi cả 4 bạn (Minh, Vy, Minh Anh, Yến Nhi) tự tin trình bày 14 slide và trả lời gọn câu hỏi của 7 Thầy Cô Hội đồng.</p>
-        <div class="course-schedule-banner">
-          <strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>
-          Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu.
-        </div>
+        <span class="mono-anchor">Khóa học trọn bộ · 5 chặng · 10 bài học</span>
+        <h1>Khóa học NCKH 2027: Từ hiểu đề tài đến tự tin bảo vệ trước Hội đồng</h1>
+        <p>Một lộ trình thống nhất để mọi thành viên trong nhóm đều <strong>nắm trọn 100% đề tài</strong> từ đầu đến cuối — hiểu rõ cách làm, đọc được SPSS, trình bày mượt 14 slide và trả lời gọn câu hỏi Hội đồng.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary" data-ch="${nextLesson.id}">${esc(ctaText)}</button>
           <button type="button" class="btn" data-ch="ch5">Mở toàn văn 26 trang</button>
-          <button type="button" class="btn" data-ch="ch8">Xem nhanh 14 Slide</button>
+          <button type="button" class="btn" id="homeCheatBtnTop">Tờ ôn tập 1 trang A4</button>
+        </div>
+        <div class="schedule-pill">
+          <span><strong>Lịch họp CS10:</strong> 09:00 sáng Thứ 3, 22/12/2026 · VP Bộ môn TTKT – Luật</span>
+          <button type="button" class="btn btn-sm" data-ch="ch12">Xem chi tiết ở Bài 7 →</button>
         </div>
       </div>
 
       <div class="kpi-strip tabular">
-        <div class="kpi-item"><div class="kpi-val">${stats.lessonsDone}/${stats.lessonsTotal}</div><div class="kpi-lbl">Bài đã hiểu xong</div></div>
+        <div class="kpi-item"><div class="kpi-val">${stats.lessonsDone}/${stats.lessonsTotal}</div><div class="kpi-lbl">Bài đã hoàn thành (${stats.pct}%)</div></div>
         <div class="kpi-item"><div class="kpi-val">${stats.examBest}/15</div><div class="kpi-lbl">Điểm thi thử cao nhất</div></div>
         <div class="kpi-item"><div class="kpi-val">${stats.recallOk}/${ALL_RECALL.length}</div><div class="kpi-lbl">Thẻ nhớ đã thuộc vững</div></div>
         <div class="kpi-item"><div class="kpi-val">${stats.defenseCount}/${ALL_QA.length}</div><div class="kpi-lbl">Câu phản biện đã tự nói</div></div>
@@ -757,13 +743,14 @@
       <div class="seg-bar">
         <button type="button" class="btn" data-ch="ch5">Toàn văn thuyết minh 26 trang</button>
         <button type="button" class="btn" data-ch="ch7">34 Nguồn &amp; Từ điển ${C.glossary.length} từ</button>
-        <button type="button" class="btn" id="homeCheatBtn">In Phao 1 trang A4</button>
+        <button type="button" class="btn" id="homeCheatBtn">Tờ ôn tập 1 trang A4</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--ink-soft);margin-top:6px;"><em>Lưu ý: Tiến độ được lưu riêng theo tên từng thành viên ngay trên trình duyệt này (không tự đồng bộ sang điện thoại khác).</em></p>
     `;
     bindPager(el);
     const hcb = document.getElementById("homeCheatBtn");
     if (hcb) hcb.addEventListener("click", openCheatSheet);
+    const hcbt = document.getElementById("homeCheatBtnTop");
+    if (hcbt) hcbt.addEventListener("click", openCheatSheet);
   }
 
   function updateReadBar() {
@@ -794,7 +781,7 @@
     const layer = f.onion_layers.find((x) => x.id === activeOnionId) || f.onion_layers[0];
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">01</span><span>Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì</span></div>
+      ${lessonKickerHtml("ch1")}
       <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
       ${lessonGoalBoxHtml("ch1")}
 
@@ -898,7 +885,7 @@
   function renderCh2(el) {
     const d = C.ch02_scales_survey;
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">02</span><span>Phần A · Nền tảng đo lường</span></div>
+      ${lessonKickerHtml("ch2")}
       <h1 class="chapter-title">Thang đo, Biến tiềm ẩn &amp; Thiết kế bảng hỏi</h1>
       ${lessonGoalBoxHtml("ch2")}
       <p class="chapter-lead">${annotateText(d.intro)}</p>
@@ -906,10 +893,8 @@
 
       <div class="paper-block accent-forest">
         <h3 class="sub-h" style="margin-top:0;">Biến tiềm ẩn vs. Biến quan sát</h3>
-        <div class="dual-card">
-          <div class="lens-beginner-only">${annotateText(d.latent_vs_observed.plain)}</div>
-          <div class="lens-council-only"><strong>Trong bài anh:</strong> ${annotateText(d.latent_vs_observed.in_ours)}</div>
-        </div>
+        <div class="plain-box">${annotateText(d.latent_vs_observed.plain)}</div>
+        <div class="apply-box"><strong>Trong đề tài của nhóm:</strong> ${annotateText(d.latent_vs_observed.in_ours)}</div>
       </div>
 
       <h2 class="section-h">4 loại thang đo trong thống kê kinh tế</h2>
@@ -927,8 +912,8 @@
         ${(C.ch02_item_clinic || []).map((it) => `<tr><td><span class="mono-anchor">${esc(it.rule)}</span></td><td style="color:var(--terra);">${esc(it.bad)}</td><td style="color:var(--forest);">${annotateText(it.good)}</td></tr>`).join("")}
       </tbody></table></div>
 
-      <h2 class="section-h">6 lỗi chết người khi làm phiếu khảo sát (và cách bài anh tránh được)</h2>
-      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Lỗi thường gặp</th><th>Vì sao nguy hiểm?</th><th>Cách bài anh xử lý</th></tr></thead><tbody>
+      <h2 class="section-h">6 điểm dễ nhầm khi làm phiếu khảo sát (và cách nhóm xử lý)</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Lỗi thường gặp</th><th>Vì sao nguy hiểm?</th><th>Cách nhóm xử lý</th></tr></thead><tbody>
         ${d.six_survey_traps.map((t) => `<tr><td><strong style="color:var(--terra);">${esc(t.trap)}</strong></td><td>${annotateText(t.why)}</td><td>${annotateText(t.fix)}</td></tr>`).join("")}
       </tbody></table></div>
     `;
@@ -981,8 +966,9 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">03</span><span>Phần A · Chọn mẫu &amp; Sandbox tương tác</span></div>
+      ${lessonKickerHtml("ch3")}
       <h1 class="chapter-title">Chọn mẫu phân tầng &amp; Mô phỏng Hamilton sống</h1>
+      ${lessonGoalBoxHtml("ch3")}
       <p class="chapter-lead">${annotateText(d.intro)}</p>
       ${glossStripHtml(["N", "Stratified Cluster", "Hamilton", "Valid n"])}
 
@@ -1086,7 +1072,7 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">04</span><span>Phần B · Giải phẫu đề tài 2027</span></div>
+      ${lessonKickerHtml("ch4")}
       <h1 class="chapter-title">Lý thuyết CCT / SCCT &amp; Mô hình H1–H4</h1>
       ${lessonGoalBoxHtml("ch4")}
       <p class="chapter-lead">Bấm vào từng hộp <code>NA</code>, <code>PLS</code>, <code>AL</code>, <code>CT</code>, <code>CA</code>, nhãn <code>H1–H4</code> hoặc khối biến kiểm soát (<code>GPA hệ 4</code>).</p>
@@ -1189,10 +1175,11 @@
             <details class="acc-item" ${s.num === 1 ? "open" : ""}>
               <summary><span><strong style="color:var(--terra);font-family:var(--font-serif);margin-right:8px;">§${s.num}</strong>${esc(s.title)}</span><span class="mono-anchor">${esc(s.anchor)}</span></summary>
               <div class="acc-body">
-                <div class="dual-card" style="margin-top:10px;">
-                  <div class="lens-beginner-only"><strong>Nói dễ hiểu:</strong> ${annotateText(s.plain, ch5Search)}</div>
-                  <div class="lens-council-only"><strong>Bản gốc:</strong> ${annotateText(s.official, ch5Search)}</div>
-                </div>
+                <div class="plain-box" style="margin-top:10px;"><strong>Nói dễ hiểu:</strong> ${annotateText(s.plain, ch5Search)}</div>
+                <details class="academic-details">
+                  <summary>Xem văn bản gốc CS8b ▾</summary>
+                  <p style="margin:0;">${annotateText(s.official, ch5Search)}</p>
+                </details>
                 <p style="margin:8px 0 0;color:var(--forest);"><strong>Tự kiểm:</strong> ${annotateText(s.check, ch5Search)}</p>
               </div>
             </details>`).join("");
@@ -1324,7 +1311,7 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">05</span><span>Chặng 3 · Hiểu SPSS từng bước</span></div>
+      ${lessonKickerHtml("ch6")}
       <h1 class="chapter-title">Bài 5 · Hiểu 3 bước SPSS bằng mô phỏng trực quan</h1>
       ${lessonGoalBoxHtml("ch6")}
       <div class="paper-block accent-amber" style="margin-bottom:18px;">
@@ -1397,7 +1384,7 @@
       <div id="olsStatsWrap" aria-live="polite"></div>
       ${workedCaseHtml(wc4)}
 
-      <h2 class="section-h">Bước 4 · Bộ giải mã bảng SPSS thật (bấm từng con số để hiểu ngay)</h2>
+      <h2 class="section-h">Bước 4 · Bộ giải mã bảng SPSS mô phỏng (bấm từng con số để hiểu ngay)</h2>
       <div class="seg-bar no-print" id="decoderTabs">
         ${(C.spss_decoders || []).map((d) => `<button type="button" class="btn btn-sm ${activeDecoderId === d.id ? "active-tab" : ""}" data-decid="${d.id}">${esc(d.title.split("·")[0].trim())}</button>`).join("")}
       </div>
@@ -1491,8 +1478,8 @@
         const cats = ["Tất cả", ...Array.from(new Set(C.glossary.map((g) => g.cat)))];
         const list = C.glossary.filter((g) => (ch7Cat === "Tất cả" || g.cat === ch7Cat) && (!q || `${g.term} ${g.abbr} ${g.plain} ${g.academic} ${g.ours}`.toLowerCase().includes(q)));
         html = `<div class="seg-bar no-print">${cats.map((ct) => `<button type="button" class="btn btn-sm ${ch7Cat === ct ? "active-tab" : ""}" data-gcat="${esc(ct)}">${esc(ct)}</button>`).join("")}</div>` +
-          `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Thuật ngữ</th><th>Giải thích đời thường</th><th>Góc học thuật &amp; Trong bài anh</th></tr></thead><tbody>` +
-          list.map((g) => `<tr><td><strong>${esc(g.term)}</strong>${g.abbr ? `<br/><span class="mono-anchor">${esc(g.abbr)}</span>` : ""}</td><td>${esc(g.plain)}</td><td style="font-size:0.86rem;"><div>${esc(g.academic)}</div><div style="color:var(--forest);margin-top:3px;"><strong>Bài anh:</strong> ${esc(g.ours)}</div></td></tr>`).join("") +
+          `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Thuật ngữ</th><th>Giải thích đời thường</th><th>Góc học thuật &amp; Áp dụng trong đề tài</th></tr></thead><tbody>` +
+          list.map((g) => `<tr><td><strong>${esc(g.term)}</strong>${g.abbr ? `<br/><span class="mono-anchor">${esc(g.abbr)}</span>` : ""}</td><td>${esc(g.plain)}</td><td style="font-size:0.86rem;"><div>${esc(g.academic)}</div><div style="color:var(--forest);margin-top:3px;"><strong>Trong đề tài:</strong> ${esc(g.ours)}</div></td></tr>`).join("") +
           `</tbody></table></div>`;
       } else {
         const refs = B.references.filter((r) => !q || `${r.authors} ${r.year} ${r.title} ${r.tag} ${r.doi || ""}`.toLowerCase().includes(q));
@@ -1587,7 +1574,7 @@
       document.getElementById("stageBody").innerHTML = `
         <div class="stage-grid">
           <div>
-            <div class="slide-canvas"><img src="${slide.image}?v=5.1" alt="${esc(slide.title)}"/></div>
+            <div class="slide-canvas"><img src="${slide.image}?v=5.2" alt="${esc(slide.title)}"/></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;" class="no-print">
               <button type="button" class="btn btn-sm" id="prevSlide" ${idx === 0 ? "disabled" : ""}>← Trước</button>
               <span class="tabular" style="font-size:0.88rem;font-weight:700;">Slide ${idx + 1}/${B.slides.length} · ${esc(slide.time_label)}</span>
@@ -1626,8 +1613,9 @@
 
     const left = totalSpeak - stageElapsed;
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">08</span><span>Phần C · 14 slide đồng bộ · 7:40 nói + 0:20 đệm</span></div>
+      ${lessonKickerHtml("ch8")}
       <h1 class="chapter-title">Sân khấu thuyết trình 8 phút</h1>
+      ${lessonGoalBoxHtml("ch8")}
       <p class="chapter-lead">Phím tắt: <code>←</code> / <code>→</code> đổi slide, <code>Space</code> chạy / dừng đồng hồ.</p>
       <div class="timer-box no-print">
         <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
@@ -1769,10 +1757,10 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">09</span><span>Phần C · Phòng phản biện Hội đồng 1</span></div>
+      ${lessonKickerHtml("ch9")}
       <h1 class="chapter-title">Bàn 7 ghế &amp; ${ALL_QA.length} câu hỏi phân tầng</h1>
       ${lessonGoalBoxHtml("ch9")}
-      <p class="chapter-lead">Phân 3 cấp độ: <strong>Cơ bản</strong> · <strong>Chuyên sâu</strong> · <strong>Bẫy chết người</strong>. Chọn ghế Thầy/Cô để tập phản xạ 30s như ra họp thật.</p>
+      <p class="chapter-lead">Phân 3 cấp độ: <strong>Cơ bản</strong> · <strong>Chuyên sâu</strong> · <strong>Điểm dễ nhầm</strong>. Chọn ghế Thầy/Cô để tập phản xạ 30s như ra họp thật.</p>
 
       <div class="svg-frame" id="councilSvgWrap"></div>
       <div class="paper-block accent-forest" id="seatDetailWrap" aria-live="polite"></div>
@@ -1787,7 +1775,7 @@
       </div>
       <div id="mockDefenseBox" aria-live="polite"></div>
 
-      <div class="seg-bar no-print" id="qaLvlBar">${levels.map((lv) => `<button type="button" class="btn btn-sm ${qaFilterLevel === lv ? "active-tab" : ""}" data-qlvl="${esc(lv)}">${esc(lv)}</button>`).join("")}</div>
+      <div class="seg-bar no-print" id="qaLvlBar">${levels.map((lv) => `<button type="button" class="btn btn-sm ${qaFilterLevel === lv ? "active-tab" : ""}" data-qlvl="${esc(lv)}">${esc(lv === "Bẫy chết người" ? "Điểm dễ nhầm" : lv)}</button>`).join("")}</div>
       <div class="seg-bar no-print" id="qaTopicBar">${topics.map((t) => `<button type="button" class="btn btn-sm ${qaFilterTopic === t ? "active-tab" : ""}" data-qtopic="${esc(t)}">${esc(t)}</button>`).join("")}</div>
 
       <div id="qaListWrap" aria-live="polite"></div>
@@ -1944,7 +1932,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
               <div>
                 <strong style="font-family:var(--font-serif);font-size:1.3rem;">Kết quả sát hạch: ${score} / 15 câu đúng</strong>
-                <div style="font-size:0.86rem;color:var(--ink-muted);">Cao nhất từng đạt: ${stats.examBest}/15 · ${score >= 13 ? "Đạt mốc kiến thức lý thuyết (13/15+)! Hãy kết hợp luyện nói 8 phút ở Bài 8 và trả lời miệng ở Bài 9 để sẵn sàng ra Hội đồng." : "Xem lại các câu sai và bấm học lại bài liên quan."}</div>
+                <div style="font-size:0.86rem;color:var(--ink-muted);">Cao nhất từng đạt: ${stats.examBest}/15 · ${score >= 13 ? "Đạt chuẩn ≥ 13/15 — Bài 10 đã được đánh dấu hoàn thành ✓. Hãy kết hợp luyện nói 8 phút ở Bài 8 và trả lời miệng ở Bài 9." : "Chưa đạt mốc 13/15 — xem lại các câu sai và bấm học lại bài liên quan."}</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${score < 15 ? `<button type="button" class="btn btn-sm ${examFilterWrongOnly ? "active-tab" : ""}" id="btnToggleWrong">${examFilterWrongOnly ? "Hiện đủ 15 câu" : `Chỉ xem ${15 - score} câu sai`}</button>` : ""}
@@ -2013,56 +2001,30 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">10</span><span>Phần C · Thuật toán FSRS-5 &amp; Kiểm định năng lực</span></div>
-      <h1 class="chapter-title">Active Recall FSRS-5 (${ALL_RECALL.length} thẻ) &amp; Thi sát hạch 15 câu</h1>
+      ${lessonKickerHtml("ch10")}
+      <h1 class="chapter-title">Ôn thẻ ghi nhớ (${ALL_RECALL.length} thẻ) &amp; Thi thử 15 câu</h1>
       ${lessonGoalBoxHtml("ch10")}
+      <p class="chapter-lead" style="margin-top:-6px;">Tự nhắc lại kiến thức bằng thuật toán lặp lại ngắt quãng (FSRS-5), rồi làm bài thi thử 15 câu tình huống để đạt mốc <strong>≥ 13/15</strong>.</p>
       <div class="seg-bar no-print">
-        <button type="button" class="btn ${ch10Tab === "recall" ? "active-tab" : ""}" data-c10="recall">Luyện thẻ FSRS-5 (${ALL_RECALL.length} thẻ)</button>
-        <button type="button" class="btn ${ch10Tab === "exam" ? "active-tab" : ""}" data-c10="exam">Thi sát hạch 15 câu</button>
+        <button type="button" class="btn ${ch10Tab === "recall" ? "active-tab" : ""}" data-c10="recall">Ôn thẻ ghi nhớ (${ALL_RECALL.length} thẻ)</button>
+        <button type="button" class="btn ${ch10Tab === "exam" ? "active-tab" : ""}" data-c10="exam">Thi thử 15 câu</button>
       </div>
       <div id="ch10Body"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;" class="no-print">
-        <button type="button" class="btn btn-sm" id="btnExport">Xuất tiến độ (.json)</button>
-        <label class="btn btn-sm" style="cursor:pointer;">Nhập tiến độ (.json)<input type="file" id="inpImport" accept="application/json" style="display:none;"/></label>
-        <span id="importFeedback" style="font-size:0.82rem;color:var(--forest);" aria-live="polite"></span>
-      </div>
     `;
 
     renderCh10Body();
-
-    setMargin([
-      { label: "FSRS-5 chuẩn Anki", title: "Đích lưu giữ 90% (R = 0,90)", html: `<p style="margin:0;">Thuật toán FSRS-5 tính <strong>Độ ổn định (S)</strong>, <strong>Độ khó (D)</strong> và <strong>Xác suất nhớ (R%)</strong> cho từng thẻ ngay trên máy anh.</p>` },
-      { label: "Mốc sát hạch", html: `<p style="margin:0;">Đạt <strong>≥ 13 / 15 câu</strong> sát hạch trước khi bước vào phòng họp Hội đồng.</p>` },
-    ]);
 
     el.querySelectorAll("[data-c10]").forEach((b) => b.addEventListener("click", () => {
       ch10Tab = b.getAttribute("data-c10");
       el.querySelectorAll("[data-c10]").forEach((x) => x.classList.toggle("active-tab", x === b));
       renderCh10Body();
     }));
-    document.getElementById("btnExport").addEventListener("click", () => S.exportJson());
-    document.getElementById("inpImport").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const fb = document.getElementById("importFeedback");
-      S.importJson(f, (res) => {
-        if (res.ok) {
-          fb.style.color = "var(--forest)";
-          fb.textContent = "Đã khôi phục tiến độ thành công ✓";
-          startNewSprint();
-          renderRail();
-          renderCh10Body();
-        } else {
-          fb.style.color = "var(--terra)";
-          fb.textContent = `Lỗi nhập: ${res.error}`;
-        }
-      });
-    });
   }
 
   /* ================= CH 11: 12-MONTH TIMELINE & SPSS 27 MANUAL ================= */
   function renderCh11(el) {
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">11</span><span>Phần C · Thực chiến sau khi đậu xét duyệt</span></div>
+      ${lessonKickerHtml("ch11")}
       <h1 class="chapter-title">Lộ trình 12 tháng &amp; Cẩm nang SPSS 27 (A–Z)</h1>
       ${lessonGoalBoxHtml("ch11")}
       <p class="chapter-lead">Học trước để sau khi ký Hợp đồng <code>CS12</code>, bạn mở SPSS là làm đúng chuẩn từ bước khai báo biến đến xuất bảng hồi quy OLS 2 khối.</p>
@@ -2119,10 +2081,10 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">12</span><span>Phần C · Hồ sơ, QĐ 2835 &amp; Dự toán 15 triệu</span></div>
+      ${lessonKickerHtml("ch12")}
       <h1 class="chapter-title">Ngày ra Hội đồng &amp; Dự toán Mẫu 3b</h1>
       ${lessonGoalBoxHtml("ch12")}
-      <p class="chapter-lead">Toàn bộ tin nhắn Zalo, lời giải trình tên lệch QĐ 2835, biểu đồ dự toán SVG sống, ghi chú CS10 và checklist chuẩn bị.</p>
+      <p class="chapter-lead">Cách giải trình tên đề tài lệch QĐ 2835, biểu đồ dự toán 15 triệu (Mẫu 3b), kịch bản xử lý tình huống bất ngờ và checklist chuẩn bị.</p>
 
       <div class="paper-block accent-forest"><strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu. GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.</div>
 
@@ -2134,9 +2096,13 @@
       </div>
       <h3 class="sub-h">Lời trình bày trực tiếp khi ra họp (đúng ý Cô Bích dặn)</h3>
       <div class="quote-box">${annotateText(c.say_at_meeting)}</div>
-      <h3 class="sub-h">Tin nhắn mẫu gửi 2 file Thuyết minh lên nhóm Zalo Hội đồng</h3>
-      <div class="quote-box">${esc(c.zalo_message)}</div>
-      <button type="button" class="btn btn-sm no-print" id="copyZalo">Sao chép tin nhắn mẫu</button>
+      <details class="acc-item" style="margin-top:10px;">
+        <summary><span><strong>Tài liệu họp:</strong> Tin nhắn mẫu gửi 2 file Thuyết minh lên nhóm Zalo Hội đồng</span><span>▾</span></summary>
+        <div class="acc-body">
+          <div class="quote-box" style="margin:6px 0 8px;">${esc(c.zalo_message)}</div>
+          <button type="button" class="btn btn-sm no-print" id="copyZalo">Sao chép tin nhắn mẫu</button>
+        </div>
+      </details>
 
       <h2 class="section-h">2. Dải dự toán 15.000.000 đ (đồng bộ 100% Slide 12 &amp; Mẫu 3b)</h2>
       <div class="seg-bar no-print">
@@ -2160,27 +2126,13 @@
         </details>
       `).join("")}
 
-      <h2 class="section-h">4. Sổ ghi nhanh góp ý vào Biên bản họp CS10 (tự động lưu offline)</h2>
-      <div class="paper-block">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <label for="cs10NotesInput" style="font-weight:700;">Ghi chú trực tiếp lúc Hội đồng góp ý:</label>
-          <span id="cs10SavedBadge" style="font-size:0.78rem;color:var(--forest);" aria-live="polite">Tự lưu trên máy</span>
-        </div>
-        <textarea id="cs10NotesInput" rows="4" style="width:100%;padding:10px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--paper-card);resize:vertical;" placeholder="Ví dụ: Thầy Hoá góp ý bổ sung..., Thầy Tuấn xác nhận K09 = 750k / K07 = 225k vào CS10...">${esc(S.get().cs10Notes || "")}</textarea>
-      </div>
-
-      <h2 class="section-h">5. Checklist trước &amp; trong ngày ra Hội đồng</h2>
+      <h2 class="section-h">4. Checklist trước &amp; trong ngày ra Hội đồng</h2>
       <ul class="check-list">
         ${B.checklist_default.map((item) => `<li><label class="${chk[item.id] ? "done" : ""}"><input type="checkbox" data-chk="${item.id}" ${chk[item.id] ? "checked" : ""}/><span><strong style="color:var(--forest);font-size:0.78rem;">[${esc(item.group)}]</strong> ${esc(item.text)}</span></label></li>`).join("")}
       </ul>
     `;
 
     updateBudgetView();
-
-    setMargin([
-      { label: "Hạn mốc QĐ 2835", warn: true, title: "Trước 28/12/2026", html: `<p style="margin:0;">Hạn hoàn thành xét duyệt toàn Hội đồng: <strong>trước 28/12/2026</strong>. Giờ họp cụ thể chờ Thầy Chủ tịch báo trên Zalo.</p>` },
-      { label: "Đầu mối P.KHTC", html: `<p style="margin:0;"><strong>Đ/c Thành</strong><br/>Zalo/Mobile: <strong>098.678.0499</strong></p>` },
-    ]);
 
     document.getElementById("copyZalo").addEventListener("click", () => {
       navigator.clipboard?.writeText(c.zalo_message).then(() => { document.getElementById("copyZalo").textContent = "Đã sao chép ✓"; }).catch(() => {});
@@ -2190,11 +2142,6 @@
       el.querySelectorAll("[data-bmode]").forEach((x) => x.classList.toggle("active-tab", x === btn));
       updateBudgetView();
     }));
-    document.getElementById("cs10NotesInput").addEventListener("input", (e) => {
-      const res = S.setCs10Notes(e.target.value);
-      const badge = document.getElementById("cs10SavedBadge");
-      if (badge) badge.textContent = res.ok ? "Đã lưu offline ✓" : res.error;
-    });
     el.querySelectorAll("[data-chk]").forEach((cb) => cb.addEventListener("change", () => {
       S.toggleChecklist(cb.getAttribute("data-chk"), cb.checked);
       cb.closest("label").classList.toggle("done", cb.checked);
@@ -2225,35 +2172,84 @@
     const q = raw.trim().toLowerCase();
     const hits = [];
     CHAPTERS.forEach((c) => {
-      if (!q || `${c.num} ${c.label}`.toLowerCase().includes(q)) hits.push({ ch: c.id, title: `Học phần ${c.num} · ${c.label}`, sub: "Chuyển thẳng đến học phần" });
+      if (!q || `${c.num} ${c.label}`.toLowerCase().includes(q)) hits.push({ ch: c.id, title: `${c.label}`, sub: "Mở trực tiếp bài học / mục tra cứu" });
     });
     if (q.length >= 1) {
       C.glossary.forEach((g) => {
-        if (`${g.term} ${g.abbr} ${g.plain}`.toLowerCase().includes(q)) hits.push({ ch: "ch7", title: `Từ điển: ${g.term}${g.abbr ? ` (${g.abbr})` : ""}`, sub: g.plain });
+        if (`${g.term} ${g.abbr} ${g.plain}`.toLowerCase().includes(q)) {
+          hits.push({ ch: "ch7", tab: "glossary", q: g.abbr || g.term, title: `Từ điển: ${g.term}${g.abbr ? ` (${g.abbr})` : ""}`, sub: g.plain });
+        }
       });
       ALL_QA.forEach((item) => {
-        if (`${item.q} ${item.direct} ${item.topic}`.toLowerCase().includes(q)) hits.push({ ch: "ch9", title: `Phản biện Câu ${item.id} (${item.level})`, sub: item.q });
+        if (`${item.q} ${item.direct} ${item.topic}`.toLowerCase().includes(q)) {
+          hits.push({ ch: "ch9", qaId: String(item.id), title: `Phản biện Câu ${item.id} (${item.level === "Bẫy chết người" ? "Điểm dễ nhầm" : item.level})`, sub: item.q });
+        }
       });
       B.references.forEach((r) => {
-        if (`${r.authors} ${r.title} ${r.tag}`.toLowerCase().includes(q)) hits.push({ ch: "ch7", title: `Nguồn #${r.index}: ${r.authors} (${r.year})`, sub: r.title });
+        if (`${r.authors} ${r.title} ${r.tag}`.toLowerCase().includes(q)) {
+          hits.push({ ch: "ch7", tab: "refs", q: r.authors, title: `Nguồn #${r.index}: ${r.authors} (${r.year})`, sub: r.title });
+        }
       });
       (B.full_text_sections || []).forEach((s) => {
         if (s.heading.toLowerCase().includes(q) || (s.paragraphs || []).some((p) => p.toLowerCase().includes(q))) {
-          hits.push({ ch: "ch5", title: `Toàn văn 26 trang: ${s.heading}`, sub: "Mở trong Reader Ch.05" });
+          hits.push({ ch: "ch5", tab: "reader", q: s.heading, title: `Toàn văn 26 trang: ${s.heading}`, sub: "Mở đúng mục trong toàn văn" });
         }
       });
     }
     const resEl = document.getElementById("globalSearchResults");
     resEl.innerHTML = hits.slice(0, 24).map((h) => `
-      <button type="button" class="search-hit" data-goto="${h.ch}">
+      <button type="button" class="search-hit" data-goto="${h.ch}" ${h.tab ? `data-tab="${esc(h.tab)}"` : ""} ${h.q ? `data-q="${esc(h.q)}"` : ""} ${h.qaId ? `data-qaid="${esc(h.qaId)}"` : ""}>
         <div class="search-hit-title">${esc(h.title)}</div>
         <div class="search-hit-sub">${esc(h.sub.slice(0, 120))}</div>
       </button>
     `).join("") || `<div style="padding:18px;text-align:center;color:var(--ink-muted);">Không tìm thấy kết quả phù hợp.</div>`;
     resEl.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => {
+      const targetCh = btn.getAttribute("data-goto");
+      const tab = btn.getAttribute("data-tab");
+      const sq = btn.getAttribute("data-q");
+      const qaid = btn.getAttribute("data-qaid");
+      if (targetCh === "ch7") {
+        ch7Tab = tab || "glossary";
+        ch7Cat = "Tất cả";
+        ch7Search = sq || "";
+      } else if (targetCh === "ch5") {
+        ch5Tab = tab || "reader";
+        ch5Search = sq || "";
+      } else if (targetCh === "ch9" && qaid) {
+        qaFilterLevel = "Tất cả";
+        qaFilterTopic = "Tất cả";
+      }
       closeSearch();
-      goChapter(btn.getAttribute("data-goto"));
+      goChapter(targetCh);
+      if (targetCh === "ch9" && qaid) {
+        const qaEl = document.querySelector(`[data-qaid="${qaid}"]`);
+        if (qaEl) {
+          qaEl.open = true;
+          qaEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
     }));
+  }
+
+  /* ---------- Backup / Restore Modal ---------- */
+  let backupReturnFocus = null;
+  function openBackupModal() {
+    backupReturnFocus = document.activeElement;
+    const bd = document.getElementById("backupBackdrop");
+    if (!bd) return;
+    const fb = document.getElementById("importFeedback");
+    if (fb) fb.textContent = "";
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+    const closeBtn = document.getElementById("closeBackupBtn");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeBackupModal() {
+    const bd = document.getElementById("backupBackdrop");
+    if (!bd || !bd.classList.contains("open")) return;
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+    if (backupReturnFocus && document.body.contains(backupReturnFocus)) backupReturnFocus.focus();
   }
 
   /* ---------- Mobile Nav Drawer & Modal Escape Handling ---------- */
@@ -2290,6 +2286,34 @@
     setTimeout(() => document.body.classList.remove("printing-cheatsheet"), 400);
   });
 
+  document.getElementById("closeBackupBtn").addEventListener("click", closeBackupModal);
+  document.getElementById("backupBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "backupBackdrop") closeBackupModal();
+  });
+  document.getElementById("btnExport").addEventListener("click", () => S.exportJson());
+  document.getElementById("inpImport").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const fb = document.getElementById("importFeedback");
+    S.importJson(f, (res) => {
+      if (res.ok) {
+        fb.style.color = "var(--forest)";
+        fb.textContent = "Đã khôi phục tiến độ thành công ✓";
+        sprintState = null;
+        goChapter(S.get().lastChapter || "home");
+      } else {
+        fb.style.color = "var(--terra)";
+        fb.textContent = `Lỗi nhập: ${res.error}`;
+      }
+    });
+  });
+  document.getElementById("btnResetProgress").addEventListener("click", () => {
+    if (!window.confirm("Bạn chắc chắn muốn đặt lại toàn bộ tiến độ học tập về 0%? Hãy xuất sao lưu JSON trước nếu cần giữ lại.")) return;
+    S.resetAll();
+    sprintState = null;
+    closeBackupModal();
+    goChapter("home");
+  });
+
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault(); openSearch(); return;
@@ -2298,6 +2322,7 @@
       closeGloss(true);
       closeSearch();
       closeCheatSheet();
+      closeBackupModal();
       closeMobileNav();
       return;
     }
@@ -2323,6 +2348,6 @@
     }
   });
 
-  // Boot at Course Home (or last active view)
-  goChapter(S.get().lastChapter || "home");
+  // Always boot at unified Course Home (resume button tracks lastLesson)
+  goChapter("home");
 })();

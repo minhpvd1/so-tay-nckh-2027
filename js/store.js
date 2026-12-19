@@ -8,16 +8,12 @@
 })(typeof globalThis !== "undefined" ? globalThis : window, function (FSRS, root) {
   "use strict";
 
-  const TEAM_MEMBERS = [
-    { id: "minh", name: "Hồ Sỹ Hoàng Minh", role: "Chủ nhiệm · ND1, ND3, ND4" },
-    { id: "vy", name: "Nguyễn Thị Thảo Vy", role: "Thành viên chính · Chủ trì ND2" },
-    { id: "minhanh", name: "Nguyễn Ngọc Minh Anh", role: "Thành viên chính · ND2, ND3, ND4" },
-    { id: "yennhi", name: "Dương Mai Yến Nhi", role: "Thành viên chính · ND1, ND2" },
-  ];
-  const VALID_MEMBER_IDS = new Set(TEAM_MEMBERS.map((m) => m.id));
-  const ACTIVE_MEMBER_KEY = "nckh2027_active_member";
-  const KEY_PREFIX = "nckh2027_course_v5_";
+  const STORAGE_KEY = "nckh2027_course_v52";
+  const LEGACY_ACTIVE_MEMBER_KEY = "nckh2027_active_member";
+  const LEGACY_KEY_PREFIX = "nckh2027_course_v5_";
+  const LEGACY_MEMBER_IDS = new Set(["minh", "vy", "minhanh", "yennhi"]);
   const CORE_LESSONS = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
+  const CORE_LESSON_SET = new Set(CORE_LESSONS);
   const VALID_CHAPTERS = new Set([
     "home",
     "ch1", "ch2", "ch3", "ch4", "ch5", "ch6",
@@ -27,8 +23,9 @@
 
   function defaultState() {
     return {
-      schemaVersion: 5,
+      schemaVersion: 52,
       lastChapter: "home",
+      lastLesson: "ch1",
       retellDone: {},
       recallRatings: {}, // legacy { R01: 'chua_nho' | 'con_vap' | 'noi_duoc' }
       fsrsCards: {},     // { R01: FSRS-5 card }
@@ -104,6 +101,9 @@
     }
     const base = defaultState();
     base.lastChapter = VALID_CHAPTERS.has(raw.lastChapter) ? raw.lastChapter : "home";
+    base.lastLesson = CORE_LESSON_SET.has(raw.lastLesson)
+      ? raw.lastLesson
+      : (CORE_LESSON_SET.has(raw.lastChapter) ? raw.lastChapter : "ch1");
     base.retellDone = sanitizeBoolMap(raw.retellDone);
     if (isPlainObject(raw.recallRatings)) {
       for (const [k, v] of Object.entries(raw.recallRatings)) {
@@ -150,44 +150,46 @@
     }
   }
 
-  function loadActiveMemberId() {
-    const ls = getStorage();
-    if (!ls) return "minh";
-    try {
-      const id = ls.getItem(ACTIVE_MEMBER_KEY);
-      return VALID_MEMBER_IDS.has(id) ? id : "minh";
-    } catch (e) {
-      return "minh";
-    }
-  }
-
-  let activeMemberId = loadActiveMemberId();
-
-  function storageKeyFor(memberId) {
-    return KEY_PREFIX + (VALID_MEMBER_IDS.has(memberId) ? memberId : "minh");
-  }
-
-  function load(memberId) {
+  function load() {
     const ls = getStorage();
     if (!ls) return defaultState();
     try {
-      const raw = ls.getItem(storageKeyFor(memberId || activeMemberId));
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      const res = validateAndMigrate(parsed);
-      return res.state;
+      const currentRaw = ls.getItem(STORAGE_KEY);
+      if (currentRaw) {
+        const parsed = JSON.parse(currentRaw);
+        const res = validateAndMigrate(parsed);
+        if (res.ok) return res.state;
+        return defaultState();
+      }
+      // One-time safe migration from the single previously active legacy profile (never merge 4 profiles)
+      const legacyIdRaw = ls.getItem(LEGACY_ACTIVE_MEMBER_KEY);
+      const legacyId = LEGACY_MEMBER_IDS.has(legacyIdRaw) ? legacyIdRaw : "minh";
+      const legacyRaw = ls.getItem(LEGACY_KEY_PREFIX + legacyId);
+      if (legacyRaw) {
+        const parsedLegacy = JSON.parse(legacyRaw);
+        const resLegacy = validateAndMigrate(parsedLegacy);
+        if (resLegacy.ok) {
+          resLegacy.state.schemaVersion = 52;
+          try {
+            ls.setItem(STORAGE_KEY, JSON.stringify(resLegacy.state));
+          } catch (e) {}
+          return resLegacy.state;
+        }
+      }
+      return defaultState();
     } catch (e) {
       return defaultState();
     }
   }
 
-  let state = load(activeMemberId);
+  let state = load();
 
   function save() {
     const ls = getStorage();
     if (!ls) return { ok: true };
     try {
-      ls.setItem(storageKeyFor(activeMemberId), JSON.stringify(state));
+      state.schemaVersion = 52;
+      ls.setItem(STORAGE_KEY, JSON.stringify(state));
       return { ok: true, error: null };
     } catch (e) {
       return { ok: false, error: "Không thể lưu vào bộ nhớ trình duyệt (localStorage đầy hoặc bị khóa)." };
@@ -217,20 +219,6 @@
 
   return {
     get() { return state; },
-    getMembers() { return TEAM_MEMBERS.slice(); },
-    getActiveMember() {
-      return TEAM_MEMBERS.find((m) => m.id === activeMemberId) || TEAM_MEMBERS[0];
-    },
-    setActiveMember(memberId) {
-      const id = VALID_MEMBER_IDS.has(memberId) ? memberId : "minh";
-      activeMemberId = id;
-      const ls = getStorage();
-      if (ls) {
-        try { ls.setItem(ACTIVE_MEMBER_KEY, id); } catch (e) {}
-      }
-      state = load(id);
-      return state;
-    },
     toggleLessonComplete(chId, forceVal) {
       if (!VALID_CHAPTERS.has(chId) || chId === "home") return { ok: false };
       const next = forceVal === undefined ? !state.completedLessons[chId] : Boolean(forceVal);
@@ -246,6 +234,9 @@
     validateAndMigrate,
     setChapter(ch) {
       state.lastChapter = VALID_CHAPTERS.has(ch) ? ch : "home";
+      if (CORE_LESSON_SET.has(state.lastChapter)) {
+        state.lastLesson = state.lastChapter;
+      }
       state.visited[state.lastChapter] = true;
       return save();
     },
@@ -336,6 +327,7 @@
     submitExam(score) {
       state.examSubmitted = true;
       if (score > (state.examBestScore || 0)) state.examBestScore = score;
+      if (score >= 13) state.completedLessons.ch10 = true;
       return save();
     },
     resetExam() {
@@ -388,12 +380,7 @@
       const checkOk = Object.values(state.checklist).filter(Boolean).length;
       const lessonsDone = CORE_LESSONS.filter((id) => Boolean(state.completedLessons[id])).length;
       const defenseCount = Object.values(state.defensePracticed || {}).filter(Boolean).length;
-      const examPart = Math.min(1, (state.examBestScore || 0) / 15);
-      const pct = Math.round(
-        ((lessonsDone / CORE_LESSONS.length) * 0.5 +
-         (recallOk / Math.max(1, totalRecall)) * 0.25 +
-         examPart * 0.25) * 100
-      );
+      const pct = Math.round((lessonsDone / CORE_LESSONS.length) * 100);
       return {
         recallOk,
         recallWeak,
@@ -412,7 +399,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "tien-do-hoc-vien-nckh-2027.json";
+      a.download = "tien-do-khoa-hoc-nckh-2027.json";
       document.body.appendChild(a);
       a.click();
       a.remove();

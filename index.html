@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khóa học NCKH 2027 — Nhóm 4 SV Khoa Kinh tế ĐHTN</title>
+  <title>Khóa học NCKH 2027 — Học trọn bộ từ đầu đến bảo vệ</title>
   <link rel="icon" type="image/png" href="assets/img/logo_dhtn_circle.png">
-  <link rel="stylesheet" href="css/tokens.css?v=5.1">
-  <link rel="stylesheet" href="css/layout.css?v=5.1">
-  <link rel="stylesheet" href="css/components.css?v=5.1">
+  <link rel="stylesheet" href="css/tokens.css?v=5.2">
+  <link rel="stylesheet" href="css/layout.css?v=5.2">
+  <link rel="stylesheet" href="css/components.css?v=5.2">
 </head>
 <body>
   <div class="read-progress no-print" id="readProgress"></div>
@@ -25,11 +25,9 @@
         <img class="brand-logo" src="assets/img/logo_dhtn_circle.png" alt="Logo Trường Đại học Tây Nguyên">
         <div>
           <div class="brand-title">Khóa học NCKH 2027</div>
-          <div class="brand-sub">Nhóm 4 SV · Khoa Kinh tế ĐHTN</div>
+          <div class="brand-sub">Học trọn bộ 10 bài · 5 chặng</div>
         </div>
       </div>
-
-      <div class="profile-bar" id="profileBar" aria-label="Chọn thành viên đang học"></div>
 
       <button class="search-trigger" id="openSearchBtn" type="button">
         <span>Tìm bài học, thuật ngữ, câu hỏi…</span>
@@ -45,7 +43,7 @@
   </div>
 
   <!-- Global Search Modal (Ctrl+K) -->
-  <div class="search-backdrop no-print" id="searchBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tìm kiếm toàn Học viện">
+  <div class="search-backdrop no-print" id="searchBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tìm kiếm toàn khóa học">
     <div class="search-modal">
       <div class="search-modal-head">
         <span style="color:var(--ink-soft);" aria-hidden="true">🔍</span>
@@ -59,11 +57,11 @@
   <!-- Anchored Inline Glossary Popover -->
   <div class="gloss-popover no-print" id="glossPopover" role="dialog" aria-hidden="true" aria-label="Giải thích thuật ngữ"></div>
 
-  <!-- Printable A4 Cheat Sheet Modal -->
-  <div class="search-backdrop" id="cheatBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Phao ôn 1 trang A4">
+  <!-- Printable A4 Study Sheet Modal -->
+  <div class="search-backdrop" id="cheatBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tờ ôn tập 1 trang A4">
     <div class="search-modal" style="max-width:860px;">
       <div class="search-modal-head no-print">
-        <strong style="font-family:var(--font-serif);font-size:1rem;flex:1;">Phao ôn 1 trang A4 · NCKH SV 2027 (ĐHTN)</strong>
+        <strong style="font-family:var(--font-serif);font-size:1rem;flex:1;">Tờ ôn tập 1 trang A4 · NCKH SV 2027 (ĐHTN)</strong>
         <button class="btn btn-primary btn-sm" id="printCheatBtn" type="button">In / Lưu PDF A4</button>
         <button class="btn btn-sm" id="closeCheatBtn" type="button">Đóng (Esc)</button>
       </div>
@@ -71,12 +69,34 @@
     </div>
   </div>
 
-  <script src="data/nckh_bundle.js?v=5.1"></script>
-  <script src="data/academy_curriculum.js?v=5.1"></script>
-  <script src="js/fsrs.js?v=5.1"></script>
-  <script src="js/store.js?v=5.1"></script>
-  <script src="js/svg-diagrams.js?v=5.1"></script>
-  <script src="js/labs.js?v=5.1"></script>
-  <script src="js/app.js?v=5.1"></script>
+  <!-- Backup / Restore Modal -->
+  <div class="search-backdrop no-print" id="backupBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Sao lưu và khôi phục tiến độ">
+    <div class="search-modal" style="max-width:480px;">
+      <div class="search-modal-head">
+        <strong style="font-family:var(--font-serif);font-size:1rem;flex:1;">Sao lưu &amp; Khôi phục tiến độ</strong>
+        <button class="btn btn-sm" id="closeBackupBtn" type="button">Đóng (Esc)</button>
+      </div>
+      <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;">
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">Tiến độ khóa học được lưu trực tiếp trên trình duyệt này. Bạn có thể xuất tệp JSON để sao lưu hoặc chuyển sang máy khác.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExport">Xuất tiến độ (.json)</button>
+          <label class="btn btn-sm" style="cursor:pointer;">Nhập tiến độ (.json)<input type="file" id="inpImport" accept="application/json" style="display:none;"/></label>
+        </div>
+        <div id="importFeedback" style="font-size:0.84rem;color:var(--forest);" aria-live="polite"></div>
+        <div style="border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.8rem;color:var(--ink-soft);">Muốn bắt đầu học lại từ 0%?</span>
+          <button type="button" class="btn btn-sm" id="btnResetProgress" style="color:var(--terra);">Đặt lại tiến độ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/nckh_bundle.js?v=5.2"></script>
+  <script src="data/academy_curriculum.js?v=5.2"></script>
+  <script src="js/fsrs.js?v=5.2"></script>
+  <script src="js/store.js?v=5.2"></script>
+  <script src="js/svg-diagrams.js?v=5.2"></script>
+  <script src="js/labs.js?v=5.2"></script>
+  <script src="js/app.js?v=5.2"></script>
 </body>
 </html>

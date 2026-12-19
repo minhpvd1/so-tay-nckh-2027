@@ -1587,7 +1587,7 @@
       document.getElementById("stageBody").innerHTML = `
         <div class="stage-grid">
           <div>
-            <div class="slide-canvas"><img src="${slide.image}" alt="${esc(slide.title)}"/></div>
+            <div class="slide-canvas"><img src="${slide.image}?v=5.1" alt="${esc(slide.title)}"/></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;" class="no-print">
               <button type="button" class="btn btn-sm" id="prevSlide" ${idx === 0 ? "disabled" : ""}>← Trước</button>
               <span class="tabular" style="font-size:0.88rem;font-weight:700;">Slide ${idx + 1}/${B.slides.length} · ${esc(slide.time_label)}</span>

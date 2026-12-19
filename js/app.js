@@ -1,0 +1,2117 @@
+/* Học viện Làm chủ NCKH 2027 · v4.0 — Zero-to-Grandmaster Interactive Edition */
+(function () {
+  "use strict";
+
+  const B = window.NCKH_BUNDLE;
+  const C = window.NCKH_CURRICULUM;
+  const S = window.NCKHStore;
+  const D = window.NCKHDiagrams;
+  const L = window.NCKHLabs;
+  const F = window.NCKHFSRS;
+  const esc = D.esc;
+  const fmtNum = L.fmtNum;
+
+  const ALL_QA = [
+    ...B.qa.map((x) => ({
+      ...x,
+      level: x.level || (x.id <= 4 || x.id === 19 || x.id === 20 ? "Cơ bản" : (x.id === 15 || x.id === 16 || x.id === 17 ? "Bẫy chết người" : "Chuyên sâu")),
+    })),
+    ...C.qa_extra,
+  ];
+  const ALL_RECALL = [...B.recall, ...C.recall_extra];
+  const ALL_RECALL_IDS = ALL_RECALL.map((c) => c.id);
+
+  const TRACKS = [
+    {
+      label: "PHẦN A · Hiểu gốc từ con số 0",
+      items: [
+        { id: "ch1", num: "01", label: "NCKH dễ hiểu từ 0" },
+        { id: "ch2", num: "02", label: "Thang đo & Bảng hỏi" },
+        { id: "ch3", num: "03", label: "Chọn mẫu & Tính số phiếu" },
+      ],
+    },
+    {
+      label: "PHẦN B · Nắm chắc bài 2027",
+      items: [
+        { id: "ch4", num: "04", label: "Lý thuyết & 4 Giả thuyết" },
+        { id: "ch5", num: "05", label: "Đọc toàn văn 26 trang" },
+        { id: "ch6", num: "06", label: "Thử nghiệm SPSS trực quan" },
+        { id: "ch7", num: "07", label: `34 Nguồn & Từ điển ${C.glossary.length} từ` },
+      ],
+    },
+    {
+      label: "PHẦN C · Ôn thi trước Hội đồng",
+      items: [
+        { id: "ch8", num: "08", label: "Tập nói 8 phút (14 Slide)" },
+        { id: "ch9", num: "09", label: "Hỏi đáp (7 Thầy Cô · 35 câu)" },
+        { id: "ch10", num: "10", label: "Luyện nhớ & Thi thử" },
+        { id: "ch11", num: "11", label: "Lộ trình 12 tháng & SPSS" },
+        { id: "ch12", num: "12", label: "Lịch họp 22/12 & 15 triệu" },
+      ],
+    },
+  ];
+  const CHAPTERS = TRACKS.flatMap((t) => t.items);
+
+  /* ---------- Build Inline Glossary Matcher (longest-match, boundary-safe) ---------- */
+  const GLOSS_LOOKUP = new Map();
+  const GLOSS_KEYS = [];
+  (function initGlossaryIndex() {
+    const skipShort = new Set(["N", "α", "β", "3b", "Item"]);
+    C.glossary.forEach((g) => {
+      if (g.abbr && !skipShort.has(g.abbr) && g.abbr.length >= 2) {
+        GLOSS_LOOKUP.set(g.abbr, g);
+        GLOSS_KEYS.push(g.abbr);
+      }
+      if (g.term && g.term.length >= 5) {
+        GLOSS_LOOKUP.set(g.term.toLowerCase(), g);
+        GLOSS_KEYS.push(g.term);
+      }
+    });
+    // Sort longest first so "Principal Axis Factoring" matches before "PAF" or "OLS"
+    GLOSS_KEYS.sort((a, b) => b.length - a.length);
+  })();
+
+  function escapeRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  const GLOSS_RE = GLOSS_KEYS.length
+    ? new RegExp(`(?<![\\p{L}\\p{N}_])(${GLOSS_KEYS.map(escapeRe).join("|")})(?![\\p{L}\\p{N}_])`, "gu")
+    : null;
+
+  function resolveGloss(key) {
+    if (!key) return null;
+    return GLOSS_LOOKUP.get(key) || GLOSS_LOOKUP.get(key.toLowerCase()) ||
+      C.glossary.find((g) => g.abbr === key || g.term.toLowerCase() === key.toLowerCase()) || null;
+  }
+
+  function annotateText(raw, highlightQuery) {
+    const text = String(raw || "");
+    const enabled = S.get().inlineGlossEnabled !== false;
+    const q = (highlightQuery || "").trim();
+
+    function applyHighlight(safeStr) {
+      if (!q || q.length < 2) return safeStr;
+      const re = new RegExp(`(${escapeRe(q)})`, "gi");
+      return safeStr.replace(re, '<mark class="search-mark">$1</mark>');
+    }
+
+    if (!enabled || !GLOSS_RE) {
+      return applyHighlight(esc(text));
+    }
+
+    // Match on plain text first, then escape segments cleanly
+    let out = "";
+    let last = 0;
+    let m;
+    GLOSS_RE.lastIndex = 0;
+    let capCount = 0;
+    while ((m = GLOSS_RE.exec(text)) !== null) {
+      const idx = m.index;
+      const matched = m[0];
+      const g = resolveGloss(matched);
+      if (!g) continue;
+      out += applyHighlight(esc(text.slice(last, idx)));
+      const key = g.abbr || g.term;
+      out += `<button type="button" class="inline-term" data-gloss="${esc(key)}" aria-expanded="false">${applyHighlight(esc(matched))}</button>`;
+      last = idx + matched.length;
+      capCount++;
+      if (capCount > 45) break; // guard huge paragraphs from excessive buttons
+    }
+    out += applyHighlight(esc(text.slice(last)));
+    return out;
+  }
+
+  /* ---------- Ephemeral UI State ---------- */
+  let activeOnionId = "philosophy";
+  let activeModelId = "NA";
+  let customHamiltonN = 160;
+  let hamiltonStep = 3;
+  let ch5Tab = "reader";
+  let ch5Search = "";
+  let ch7Tab = "glossary";
+  let ch7Search = "";
+  let ch7Cat = "Tất cả";
+
+  let alphaSliders = [0.85, 0.80, 0.78, 0.82];
+  let olsBeta = 0.85;
+  let olsNoise = 0.35;
+  let olsCollin = 0.15;
+  let olsShowBlock2 = true;
+  let activeSpssStage = "s1";
+  let activeEfaId = "good";
+  let efaThreshold = 0.5;
+  let activeDecoderId = "dec_alpha";
+  let activeDecoderCell = "a_tot";
+  let microPicked = {};
+
+  let activeSeat = 1;
+  let qaFilterTopic = "Tất cả";
+  let qaFilterLevel = "Tất cả";
+  let mockDefenseQaId = null;
+
+  let ch10Tab = "recall";
+  let sprintState = null; // { queue: [...ids], idx: 0, done: 0, reQueued: Set, isEarlyPractice }
+  let recallShowHint = false;
+  let recallShowAns = false;
+  let examFilterWrongOnly = false;
+  let budgetMode = "mau3b";
+
+  // Timers & rAF handles
+  let retellTimer = null, retellSec = 45;
+  let stageTimer = null, stageElapsed = 0, stageRunning = false;
+  let qaTimer = null, qaSec = 30;
+  let alphaRaf = null, olsRaf = null;
+  let lastTriggerEl = null;
+
+  function stopTimers() {
+    if (retellTimer) { clearInterval(retellTimer); retellTimer = null; }
+    if (stageTimer) { clearInterval(stageTimer); stageTimer = null; stageRunning = false; }
+    if (qaTimer) { clearInterval(qaTimer); qaTimer = null; }
+  }
+
+  function fmtMMSS(sec) {
+    const s = Math.max(0, Math.round(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function lvlBadge(lvl) {
+    const cls = lvl === "Cơ bản" ? "lvl-basic" : (lvl === "Bẫy chết người" ? "lvl-trap" : "lvl-deep");
+    return `<span class="lvl-badge ${cls}">${esc(lvl)}</span>`;
+  }
+
+  function workedCaseHtml(wc) {
+    if (!wc) return "";
+    return `
+      <details class="acc-item" style="margin-top:12px;">
+        <summary>
+          <span><strong style="color:var(--forest);">Ca thực chiến:</strong> ${esc(wc.title)}</span>
+          <span class="mono-anchor">${esc(wc.anchor)}</span>
+        </summary>
+        <div class="acc-body">
+          <div class="paper-block accent-amber" style="margin-top:10px;">
+            <strong>Tình huống:</strong> ${annotateText(wc.prompt)}
+          </div>
+          <div class="dual-card">
+            <div class="lens-beginner-only">
+              <strong>Cách xử lý từng bước:</strong><br/>
+              ${annotateText(wc.worked_answer).replace(/\n/g, "<br/>")}
+            </div>
+            <div class="lens-council-only">
+              <strong>Bẫy dễ mắc:</strong> ${annotateText(wc.likely_mistake)}<br/>
+              <strong>Câu trả lời 30s trước Hội đồng:</strong> <em>"${annotateText(wc.defense_30s)}"</em>
+            </div>
+          </div>
+        </div>
+      </details>`;
+  }
+
+  /* ---------- Rail & Chrome ---------- */
+  function renderRail() {
+    const cur = S.get().lastChapter;
+    const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS);
+    const list = document.getElementById("chapterList");
+    list.innerHTML = TRACKS.map((tr) => `
+      <li class="track-head">${esc(tr.label)}</li>
+      ${tr.items.map((c) => `
+        <li>
+          <button type="button" class="chapter-btn ${c.id === cur ? "active" : ""}" data-ch="${c.id}" aria-current="${c.id === cur ? "page" : "false"}">
+            <span class="chapter-num">${c.num}</span>
+            <span class="chapter-label">${esc(c.label)}</span>
+          </button>
+        </li>
+      `).join("")}
+    `).join("");
+
+    document.getElementById("railProgress").innerHTML = `
+      <div class="rail-progress-title">
+        <span>Độ làm chủ</span>
+        <span class="tabular">${stats.pct}%</span>
+      </div>
+      <div class="meter" role="progressbar" aria-valuenow="${stats.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${stats.pct}%"></span></div>
+      <div class="rail-meta tabular">
+        Thẻ FSRS vững: <strong>${stats.recallOk}/${ALL_RECALL.length}</strong>${stats.recallDue ? ` · Đến hạn: <strong style="color:var(--terra);">${stats.recallDue}</strong>` : ""}<br/>
+        Thi sát hạch cao nhất: <strong>${stats.examBest}/15</strong><br/>
+        Checklist họp: <strong>${stats.checkOk}/${B.checklist_default.length}</strong>
+      </div>
+    `;
+
+    list.querySelectorAll("[data-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        goChapter(btn.getAttribute("data-ch"));
+        closeMobileNav();
+      });
+    });
+  }
+
+  function setMargin(blocks) {
+    document.getElementById("marginPanel").innerHTML = blocks.map((b) => `
+      <div class="margin-box">
+        <div class="margin-label ${b.warn ? "warn" : ""}">${esc(b.label)}</div>
+        ${b.title ? `<div class="margin-title">${esc(b.title)}</div>` : ""}
+        <div>${b.html}</div>
+      </div>
+    `).join("");
+  }
+
+  function pagerHtml(chId) {
+    const i = CHAPTERS.findIndex((c) => c.id === chId);
+    const prev = i > 0 ? CHAPTERS[i - 1] : null;
+    const next = i < CHAPTERS.length - 1 ? CHAPTERS[i + 1] : null;
+    return `
+      <div class="chapter-pager no-print">
+        ${prev ? `<button type="button" class="btn" data-ch="${prev.id}">← ${prev.num} · ${esc(prev.label)}</button>` : `<span></span>`}
+        ${next ? `<button type="button" class="btn btn-primary" data-ch="${next.id}">Tiếp: ${next.num} · ${esc(next.label)} →</button>` : `<span></span>`}
+      </div>
+    `;
+  }
+
+  function bindPager(container) {
+    container.querySelectorAll("[data-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => goChapter(btn.getAttribute("data-ch")));
+    });
+  }
+
+  function utilityBarHtml() {
+    const st = S.get();
+    const lens = st.lensMode || "beginner";
+    const fsc = st.fontScale || 100;
+    const ig = st.inlineGlossEnabled !== false;
+    return `
+      <div class="utility-bar no-print">
+        <div class="utility-group">
+          <span style="font-size:0.75rem;font-weight:700;color:var(--ink-soft);text-transform:uppercase;">Kiểu giải thích:</span>
+          <button type="button" class="btn btn-sm ${lens === "beginner" ? "active-tab" : ""}" data-lens="beginner" aria-pressed="${lens === "beginner"}" title="Ưu tiên cách nói đời thường, dễ hiểu">Dễ hiểu (Đời thường)</button>
+          <button type="button" class="btn btn-sm ${lens === "council" ? "active-tab" : ""}" data-lens="council" aria-pressed="${lens === "council"}" title="Ưu tiên câu chữ chuẩn học thuật để trình bày trước Hội đồng">Chuẩn nói Hội đồng</button>
+          <button type="button" class="btn btn-sm ${ig ? "active-tab" : ""}" id="toggleInlineGloss" aria-pressed="${ig}" title="Bật/tắt gạch chân từ khó để bấm xem nghĩa ngay">Gạch chân từ khó: ${ig ? "Bật" : "Tắt"}</button>
+        </div>
+        <div class="utility-group">
+          <button type="button" class="btn btn-sm" id="fontDownBtn" title="Giảm cỡ chữ" ${fsc <= 100 ? "disabled" : ""}>A-</button>
+          <span class="tabular" style="font-size:0.8rem;color:var(--ink-muted);min-width:38px;text-align:center;">${fsc}%</span>
+          <button type="button" class="btn btn-sm" id="fontUpBtn" title="Tăng cỡ chữ" ${fsc >= 118 ? "disabled" : ""}>A+</button>
+          <button type="button" class="btn btn-sm btn-primary" id="openCheatBtn">In Phao 1 trang A4</button>
+        </div>
+      </div>`;
+  }
+
+  function glossStripHtml(abbrs) {
+    const found = abbrs.map((ab) => C.glossary.find((g) => g.abbr === ab || g.term === ab)).filter(Boolean);
+    if (!found.length) return "";
+    return `<div class="gloss-strip no-print"><span style="color:var(--ink-soft);font-weight:700;">Bấm tra nhanh thuật ngữ:</span>${found.map((g) => `<button type="button" class="gloss-chip" data-gloss="${esc(g.abbr || g.term)}" aria-expanded="false">${esc(g.abbr || g.term)}</button>`).join("")}</div>`;
+  }
+
+  function microCheckHtml(chId) {
+    const mc = C.micro_checks && C.micro_checks[chId];
+    if (!mc) return "";
+    const picked = microPicked[chId];
+    const answered = picked !== undefined;
+    return `
+      <div class="paper-block accent-amber no-print" style="margin-top:24px;" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="mono-anchor warn">Kiểm tra hiểu ngay cuối chương</span>
+          ${S.get().microChecksDone?.[chId] ? `<span class="lvl-badge lvl-basic">Đã trả lời đúng ✓</span>` : ""}
+        </div>
+        <div style="font-weight:700;margin-bottom:10px;">${esc(mc.q)}</div>
+        ${mc.opts.map((op, i) => {
+          let cls = "";
+          if (answered) {
+            if (i === mc.ans) cls = "correct";
+            else if (i === picked && i !== mc.ans) cls = "wrong";
+          }
+          return `<button type="button" class="exam-opt ${cls}" style="width:100%;text-align:left;" data-mc-ch="${chId}" data-mc-i="${i}">${esc(op)}</button>`;
+        }).join("")}
+        ${answered ? `<div style="font-size:0.88rem;margin-top:8px;color:${picked === mc.ans ? "var(--forest)" : "var(--terra)"};font-weight:600;">${esc(mc.explain)}</div>` : ""}
+      </div>`;
+  }
+
+  function applyPrefs() {
+    const lens = S.get().lensMode || "beginner";
+    const fsc = S.get().fontScale || 100;
+    document.body.classList.toggle("lens-council", lens === "council");
+    document.body.classList.toggle("lens-beginner", lens !== "council");
+    document.documentElement.style.fontSize = `${(16 * fsc) / 100}px`;
+  }
+
+  /* Preserves nearest visible heading/card anchor when fontScale or lensMode changes */
+  function withAnchorPreserved(fn) {
+    const candidates = Array.from(document.querySelectorAll("#chapterContent h1, #chapterContent h2, #chapterContent .paper-block, #chapterContent .reader-section"));
+    let anchor = null;
+    let offset = 0;
+    for (const node of candidates) {
+      const top = node.getBoundingClientRect().top;
+      if (top >= -20) {
+        anchor = node;
+        offset = top;
+        break;
+      }
+    }
+    fn();
+    if (anchor && document.body.contains(anchor)) {
+      const delta = anchor.getBoundingClientRect().top - offset;
+      if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: "instant" });
+    }
+  }
+
+  function refreshUtilityAndPrefs(preserveScroll) {
+    const uo = document.getElementById("utilityOutlet");
+    if (uo) {
+      uo.innerHTML = utilityBarHtml();
+      bindUtilityBar(uo);
+    }
+    applyPrefs();
+    if (!preserveScroll) return;
+  }
+
+  function bindUtilityBar(container) {
+    container.querySelectorAll("[data-lens]").forEach((b) => b.addEventListener("click", () => {
+      withAnchorPreserved(() => {
+        S.setLensMode(b.getAttribute("data-lens"));
+        refreshUtilityAndPrefs(true);
+      });
+    }));
+    const igBtn = container.querySelector("#toggleInlineGloss");
+    if (igBtn) igBtn.addEventListener("click", () => {
+      withAnchorPreserved(() => {
+        S.setInlineGlossEnabled(!(S.get().inlineGlossEnabled !== false));
+        refreshUtilityAndPrefs(true);
+        goChapter(S.get().lastChapter, { preserveScroll: true });
+      });
+    });
+    const fd = container.querySelector("#fontDownBtn");
+    const fu = container.querySelector("#fontUpBtn");
+    if (fd) fd.addEventListener("click", () => {
+      withAnchorPreserved(() => {
+        const cur = S.get().fontScale || 100;
+        S.setFontScale(cur === 118 ? 110 : 100);
+        refreshUtilityAndPrefs(true);
+      });
+    });
+    if (fu) fu.addEventListener("click", () => {
+      withAnchorPreserved(() => {
+        const cur = S.get().fontScale || 100;
+        S.setFontScale(cur === 100 ? 110 : 118);
+        refreshUtilityAndPrefs(true);
+      });
+    });
+    const oc = container.querySelector("#openCheatBtn");
+    if (oc) oc.addEventListener("click", openCheatSheet);
+  }
+
+  function bindMicroCheck(chId) {
+    const mco = document.getElementById("microCheckOutlet");
+    if (!mco) return;
+    mco.innerHTML = microCheckHtml(chId);
+    mco.querySelectorAll("[data-mc-ch]").forEach((b) => b.addEventListener("click", () => {
+      const ch = b.getAttribute("data-mc-ch");
+      const i = Number(b.getAttribute("data-mc-i"));
+      microPicked[ch] = i;
+      if (i === C.micro_checks[ch].ans) S.markMicroCheck(ch, true);
+      bindMicroCheck(ch);
+    }));
+  }
+
+  /* ---------- Anchored Inline Glossary Popover ---------- */
+  function closeGloss(restoreFocus) {
+    const pop = document.getElementById("glossPopover");
+    if (!pop || !pop.classList.contains("open")) return;
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden", "true");
+    document.querySelectorAll('[data-gloss][aria-expanded="true"]').forEach((el) => el.setAttribute("aria-expanded", "false"));
+    if (restoreFocus && lastTriggerEl && document.body.contains(lastTriggerEl)) {
+      lastTriggerEl.focus();
+    }
+    lastTriggerEl = null;
+  }
+
+  function showGloss(key, triggerEl) {
+    const g = resolveGloss(key);
+    if (!g) return;
+    const pop = document.getElementById("glossPopover");
+    if (lastTriggerEl && lastTriggerEl !== triggerEl) {
+      lastTriggerEl.setAttribute("aria-expanded", "false");
+    }
+    lastTriggerEl = triggerEl || null;
+    if (triggerEl) triggerEl.setAttribute("aria-expanded", "true");
+
+    pop.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+        <strong style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);">${esc(g.term)}${g.abbr ? ` (${esc(g.abbr)})` : ""}</strong>
+        <button type="button" class="btn btn-sm" id="closeGlossBtn" aria-label="Đóng giải thích">✕</button>
+      </div>
+      <p style="margin:0 0 6px;"><strong>Đời thường:</strong> ${esc(g.plain)}</p>
+      <p style="margin:0 0 6px;color:var(--ink-muted);font-size:0.84rem;"><strong>Học thuật:</strong> ${esc(g.academic)}</p>
+      <p style="margin:0 0 8px;color:var(--forest);font-size:0.84rem;"><strong>Trong bài anh:</strong> ${esc(g.ours)}</p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" id="jumpGlossCh7">Mở trong Từ điển Ch.07 →</button>
+      </div>
+    `;
+    pop.classList.add("open");
+    pop.setAttribute("aria-hidden", "false");
+
+    // Smart anchored positioning near trigger on desktop; viewport-safe clamped
+    if (triggerEl && window.innerWidth > 680) {
+      const rect = triggerEl.getBoundingClientRect();
+      const popW = Math.min(390, window.innerWidth - 24);
+      const estH = 250;
+      let left = Math.min(window.innerWidth - popW - 12, Math.max(12, rect.left));
+      let top = rect.bottom + 8;
+      if (top + estH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - estH - 8);
+      }
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+      pop.style.right = "auto";
+      pop.style.bottom = "auto";
+    } else {
+      pop.style.left = "";
+      pop.style.top = "";
+      pop.style.right = "12px";
+      pop.style.bottom = "12px";
+    }
+
+    document.getElementById("closeGlossBtn").addEventListener("click", () => closeGloss(true));
+    document.getElementById("jumpGlossCh7").addEventListener("click", () => {
+      closeGloss(false);
+      ch7Tab = "glossary";
+      ch7Cat = "Tất cả";
+      ch7Search = g.abbr || g.term;
+      goChapter("ch7");
+    });
+  }
+
+  // Event delegation on #mainStage for ALL inline glossary triggers!
+  document.getElementById("mainStage").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-gloss]");
+    if (!btn) return;
+    e.stopPropagation();
+    const key = btn.getAttribute("data-gloss");
+    if (btn.getAttribute("aria-expanded") === "true") closeGloss(true);
+    else showGloss(key, btn);
+  });
+
+  document.addEventListener("click", (e) => {
+    const pop = document.getElementById("glossPopover");
+    if (pop && pop.classList.contains("open") && !pop.contains(e.target) && !e.target.closest("[data-gloss]")) {
+      closeGloss(false);
+    }
+  });
+
+  /* ---------- Printable A4 Cheat Sheet ---------- */
+  let cheatReturnFocus = null;
+  function openCheatSheet() {
+    cheatReturnFocus = document.activeElement;
+    const el = document.getElementById("cheatSheetContent");
+    el.innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;border-bottom:2px solid var(--forest);padding-bottom:6px;">
+        <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;">PHAO ÔN 1 TRANG A4 — NCKH SV 2027 · KHOA KINH TẾ ĐHTN</div>
+        <div style="font-size:11.5px;color:var(--ink-muted);">Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080) · GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích · Hạn xét duyệt: Trước 28/12/2026</div>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-card"><h4>1. Mô hình &amp; 4 Biến GenAI-LLs</h4>
+          <strong>NA:</strong> Phân tích nhu cầu (H1+)<br/>
+          <strong>PLS:</strong> Kỹ năng câu lệnh &amp; ngôn ngữ (H2+)<br/>
+          <strong>AL:</strong> Tự chủ học tập với GenAI (H3+)<br/>
+          <strong>CT:</strong> Tư duy phản biện với GenAI (H4+)<br/>
+          <strong>CA:</strong> Khả năng thích ứng nghề nghiệp (12 mục CAAS-SF)<br/>
+          <strong>Khối 1 OLS:</strong> Khóa · Ngành · Giới tính · GPA hệ 4
+        </div>
+        <div class="cheat-card"><h4>2. Mẫu &amp; Quy trình SPSS</h4>
+          <strong>Khung chọn mẫu:</strong> 1.639 SV K23–K25 (trước sàng lọc)<br/>
+          <strong>Phân tầng Hamilton:</strong> 8 ngành (9 chính + 7 dự phòng)<br/>
+          <strong>Chỉ tiêu:</strong> 160 suất · Mục tiêu: ≥160 phiếu hợp lệ<br/>
+          <strong>Thử nghiệm:</strong> n = 30 SV (KHÔNG chạy EFA, KHÔNG gộp)<br/>
+          <strong>SPSS 3 chặng:</strong> α ≥ 0,70 → EFA (PAF + Promax tách thang) → OLS 2 khối (không suy diễn nhân quả)
+        </div>
+        <div class="cheat-card"><h4>3. Dự toán 15.000.000 đ (Mẫu 3b / CS10)</h4>
+          <strong>K01 Thù lao:</strong> 11.840.000 đ (78,9%)<br/>
+          <strong>K08 Nghiệm thu:</strong> 1.200.000 đ<br/>
+          <strong>K04 Hội thảo T9:</strong> 985.000 đ (1+1+1+15)<br/>
+          <strong>K09 Quản lý chung (=5%):</strong> 750.000 đ (bản nộp 725k → +25k)<br/>
+          <strong>K07 VPP (1,5% ≤ 2%):</strong> 225.000 đ (bản nộp 250k → -25k)<br/>
+          <strong>File 4:</strong> Tách riêng, mở sau ký Hợp đồng CS12
+        </div>
+        <div class="cheat-card"><h4>4. Chốt QĐ 2835 &amp; Phân biệt HĐ 2/3</h4>
+          <strong>HĐ 1 (Mình):</strong> NĂNG LỰC GenAI (4 thành phần)<br/>
+          <strong>HĐ 2 (Yến Nhi):</strong> PHÁP LUẬT / quyền tác giả<br/>
+          <strong>HĐ 3 (Minh Châu):</strong> Ý ĐỊNH dùng AI<br/>
+          <strong>Lệch tên QĐ:</strong> 'và / sẵn sàng / toàn Trường' → xin ghi nhận tên mới Khoa Kinh tế vào <strong>CS10</strong><br/>
+          <strong>Điều 2:</strong> Gửi đủ 7 Thầy Cô trước ≥ 3 ngày · Không hỏi lịch Zalo
+        </div>
+      </div>
+      <div class="cheat-card" style="margin-top:10px;"><h4>5. Hội đồng 1 (07 Thầy Cô theo QĐ 2835 · 18/12/2026)</h4>
+        TS. Nguyễn Văn Hoá (Chủ tịch) · ThS. Phạm Thanh Hùng · ThS. Từ Thị Thanh Hiệp · TS. Phan Thị Thuý · TS. Nguyễn Trịnh Thanh Nguyên (KHHT&amp;ĐMST) · ThS. Nguyễn Anh Tuấn (P.KHTC) · TS. Nguyễn Thanh Phương (Thư ký)
+      </div>
+      <div class="cheat-card" style="margin-top:10px;"><h4>6. Mốc giờ 8 phút &amp; 2027</h4>
+        <strong>Thuyết trình:</strong> 14 slide · 7:40 nói + 0:20 đệm · <strong>Lộ trình 2027:</strong> T1–T2 thử n=30 · T3–T4 khảo sát · T6–T8 SPSS · T9 Hội thảo · T9–T10 báo cáo · T11–T12 nghiệm thu cơ sở.
+      </div>
+    `;
+    const bd = document.getElementById("cheatBackdrop");
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+    document.getElementById("printCheatBtn").focus();
+  }
+
+  function closeCheatSheet() {
+    const bd = document.getElementById("cheatBackdrop");
+    if (!bd.classList.contains("open")) return;
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+    if (cheatReturnFocus && document.body.contains(cheatReturnFocus)) cheatReturnFocus.focus();
+  }
+
+  /* ---------- Chapter Router (mounts stable shell ONCE per chapter transition) ---------- */
+  function goChapter(chId, opts) {
+    stopTimers();
+    closeGloss(false);
+    if (!CHAPTERS.some((c) => c.id === chId)) chId = "ch1";
+    S.setChapter(chId);
+    applyPrefs();
+    renderRail();
+
+    const st = document.getElementById("mainStage");
+    st.innerHTML = `
+      <div class="chapter-inner ${chId === "ch8" ? "wide-stage" : ""}" id="chapterInner" ${chId === "ch8" ? 'style="max-width:96ch;"' : ""}>
+        <div id="utilityOutlet">${utilityBarHtml()}</div>
+        <div id="chapterContent"></div>
+        <div id="microCheckOutlet"></div>
+        <div id="pagerOutlet">${pagerHtml(chId)}</div>
+      </div>`;
+
+    bindUtilityBar(document.getElementById("utilityOutlet"));
+    const contentEl = document.getElementById("chapterContent");
+    const fn = {
+      ch1: renderCh1, ch2: renderCh2, ch3: renderCh3, ch4: renderCh4,
+      ch5: renderCh5, ch6: renderCh6, ch7: renderCh7, ch8: renderCh8,
+      ch9: renderCh9, ch10: renderCh10, ch11: renderCh11, ch12: renderCh12,
+    }[chId] || renderCh1;
+    fn(contentEl);
+
+    bindMicroCheck(chId);
+    bindPager(document.getElementById("pagerOutlet"));
+    if (!opts || !opts.preserveScroll) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    updateReadBar();
+  }
+
+  function updateReadBar() {
+    const bar = document.getElementById("readProgress");
+    if (!bar) return;
+    const h = document.documentElement;
+    const max = Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+  }
+  window.addEventListener("scroll", updateReadBar, { passive: true });
+
+  /* ================= CH 01: NHẬP MÔN NCKH TỪ CON SỐ 0 ================= */
+  function renderCh1(el) {
+    const f = C.ch01_fundamentals;
+    const retell = S.get().retellDone || {};
+
+    function onionDetailHtml(layer) {
+      return `
+        <span class="mono-anchor">Lớp ${layer.ring} · ${esc(layer.name)}</span>
+        <div class="dual-card" style="margin-top:8px;">
+          <div class="lens-beginner-only"><strong>Hiểu đời thường:</strong> ${annotateText(layer.plain)}</div>
+          <div class="lens-council-only">
+            <strong>Các lựa chọn học thuật:</strong> ${annotateText(layer.options)}<br/>
+            <strong>Đề tài của anh chọn:</strong> ${annotateText(layer.ours)}
+          </div>
+        </div>`;
+    }
+
+    const layer = f.onion_layers.find((x) => x.id === activeOnionId) || f.onion_layers[0];
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">01</span><span>Phần A · Nền tảng từ con số 0</span></div>
+      <h1 class="chapter-title">Nhập môn NCKH từ con số 0 tuyệt đối</h1>
+      <p class="chapter-lead">${annotateText(f.intro)}</p>
+      ${glossStripHtml(["NCKH", "Deductive", "Cross-sectional", "Research Gap", "Control Var"])}
+
+      <div class="hero-editorial">
+        <div>
+          <span class="mono-anchor">Sổ tay ôn bảo vệ NCKH 2027</span>
+          <h3 class="sub-h" style="margin-top:8px;">Tình huống mở đầu bài của anh</h3>
+          <p style="margin:6px 0 0;">${annotateText(B.story_3min.scenario)}</p>
+        </div>
+        <img src="assets/img/s01_hero_editorial.png" alt="Minh họa đề tài NCKH 2027"/>
+      </div>
+
+      <h2 class="section-h">3 câu hỏi gốc để hiểu trọn đề tài trong 30 giây</h2>
+      <div class="q3-grid">
+        ${(B.story_3min.three_questions || []).map((tq, idx) => `
+          <div class="q3-row">
+            <div class="q3-num">${idx + 1}</div>
+            <div>
+              <strong>${esc(tq.q)}</strong>
+              <p style="margin:4px 0 0;">${annotateText(tq.a)}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <h2 class="section-h">1. “Củ hành nghiên cứu” Saunders (bấm từng lớp để hiểu)</h2>
+      <div class="svg-frame" id="onionSvgWrap">${D.onionSvg(f.onion_layers, activeOnionId)}</div>
+      <div class="paper-block accent-forest" id="onionDetailWrap" aria-live="polite">${onionDetailHtml(layer)}</div>
+
+      <h2 class="section-h">2. 6 bài học nền tảng (đổi kiểu giải thích ở thanh trên cùng)</h2>
+      ${f.core_lessons.map((ls) => `
+        <div class="paper-block">
+          <h3 class="sub-h" style="margin-top:0;">${esc(ls.title)}</h3>
+          <div class="dual-card">
+            <div class="lens-beginner-only"><strong>Hiểu dễ nhất:</strong> ${annotateText(ls.plain).replace(/\n/g, "<br/>")}</div>
+            <div class="lens-council-only">
+              <strong>Góc nhìn giáo trình:</strong> ${annotateText(ls.academic)}<br/>
+              <span style="color:var(--forest);"><strong>Áp dụng trong bài NCKH 2027:</strong> ${annotateText(ls.in_ours)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+
+      <h2 class="section-h">3. Bài tập thực hành: Tự kể lại đề tài trong 45 giây</h2>
+      <div class="timer-box">
+        <div><div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">ĐỒNG HỒ TỰ KỂ LẠI</div><div class="timer-readout" id="retellClock" aria-live="polite">${fmtMMSS(retellSec)}</div></div>
+        <div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" id="retellStart">Bắt đầu 45s</button><button type="button" class="btn" id="retellReset">Đặt lại</button></div>
+      </div>
+      <ul class="check-list">
+        ${B.story_3min.retell_checklist.map((txt, i) => `<li><label class="${retell[i] ? "done" : ""}"><input type="checkbox" data-retell="${i}" ${retell[i] ? "checked" : ""}/><span>${esc(txt)}</span></label></li>`).join("")}
+      </ul>
+      <details class="acc-item"><summary><span>Xem bản nói mẫu 45 giây (chỉ mở sau khi đã tự nói)</span><span>▾</span></summary><div class="acc-body"><div class="quote-box">${annotateText(B.story_3min.sample_45s)}</div></div></details>
+    `;
+
+    setMargin([
+      { label: "Lộ trình Học viện", title: "12 học phần · 3 tầng", html: `<p style="margin:0;"><strong>Phần A (01–03):</strong> Học NCKH từ 0.<br/><strong>Phần B (04–07):</strong> Toàn văn 26 trang, Giải mã SPSS &amp; Lab sống.<br/><strong>Phần C (08–12):</strong> Luyện nói 8 phút, phản biện 35 câu, FSRS-5 &amp; thi sát hạch.</p>` },
+      { label: "Phím tắt tìm nhanh", html: `<p style="margin:0;">Nhấn <code>Ctrl+K</code> bất cứ lúc nào để tìm xuyên suốt 12 chương, ${C.glossary.length} thuật ngữ, 35 Q&amp;A, 34 nguồn và toàn văn 26 trang.</p>` },
+    ]);
+
+    function bindOnion() {
+      el.querySelectorAll("[data-onion-pick]").forEach((g) => {
+        const pick = () => {
+          activeOnionId = g.getAttribute("data-onion-pick");
+          const chosen = f.onion_layers.find((x) => x.id === activeOnionId) || f.onion_layers[0];
+          document.getElementById("onionSvgWrap").innerHTML = D.onionSvg(f.onion_layers, activeOnionId);
+          document.getElementById("onionDetailWrap").innerHTML = onionDetailHtml(chosen);
+          bindOnion();
+        };
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    }
+    bindOnion();
+
+    document.getElementById("retellStart").addEventListener("click", () => {
+      if (retellTimer) return;
+      retellTimer = setInterval(() => {
+        retellSec = Math.max(0, retellSec - 1);
+        const c = document.getElementById("retellClock");
+        if (c) { c.textContent = fmtMMSS(retellSec); c.classList.toggle("warn", retellSec <= 10); }
+        if (retellSec === 0) { clearInterval(retellTimer); retellTimer = null; }
+      }, 1000);
+    });
+    document.getElementById("retellReset").addEventListener("click", () => {
+      if (retellTimer) { clearInterval(retellTimer); retellTimer = null; }
+      retellSec = 45;
+      const c = document.getElementById("retellClock");
+      if (c) { c.textContent = fmtMMSS(retellSec); c.classList.remove("warn"); }
+    });
+    el.querySelectorAll("[data-retell]").forEach((cb) => cb.addEventListener("change", () => {
+      S.toggleRetell(cb.getAttribute("data-retell"), cb.checked);
+      cb.closest("label").classList.toggle("done", cb.checked);
+    }));
+  }
+
+  /* ================= CH 02: THANG ĐO & BẢNG HỎI ================= */
+  function renderCh2(el) {
+    const d = C.ch02_scales_survey;
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">02</span><span>Phần A · Nền tảng đo lường</span></div>
+      <h1 class="chapter-title">Thang đo, Biến tiềm ẩn &amp; Thiết kế bảng hỏi</h1>
+      <p class="chapter-lead">${annotateText(d.intro)}</p>
+      ${glossStripHtml(["Latent Var", "Item", "Likert 1–5", "CAAS-SF", "GenAI-LLs", "Cognitive Int.", "CMB"])}
+
+      <div class="paper-block accent-forest">
+        <h3 class="sub-h" style="margin-top:0;">Biến tiềm ẩn vs. Biến quan sát</h3>
+        <div class="dual-card">
+          <div class="lens-beginner-only">${annotateText(d.latent_vs_observed.plain)}</div>
+          <div class="lens-council-only"><strong>Trong bài anh:</strong> ${annotateText(d.latent_vs_observed.in_ours)}</div>
+        </div>
+      </div>
+
+      <h2 class="section-h">4 loại thang đo trong thống kê kinh tế</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Loại thang đo</th><th>Đặc điểm</th><th>Ví dụ trong đề tài NCKH 2027</th></tr></thead><tbody>
+        ${d.four_scales.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${annotateText(s.desc)}</td><td>${annotateText(s.example)}</td></tr>`).join("")}
+      </tbody></table></div>
+
+      <h2 class="section-h">Quy trình 5 bước chuẩn hóa thang đo (từ quốc tế về ĐHTN)</h2>
+      <div class="q3-grid">
+        ${d.five_steps_scale.map((txt, i) => `<div class="q3-row"><div class="q3-num">${i + 1}</div><div>${annotateText(txt)}</div></div>`).join("")}
+      </div>
+
+      <h2 class="section-h">Phòng khám câu hỏi khảo sát (Soi câu lỗi vs. Câu chuẩn)</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Nguyên tắc</th><th>Ví dụ lỗi cần tránh</th><th>Cách đề tài xử lý chuẩn</th></tr></thead><tbody>
+        ${(C.ch02_item_clinic || []).map((it) => `<tr><td><span class="mono-anchor">${esc(it.rule)}</span></td><td style="color:var(--terra);">${esc(it.bad)}</td><td style="color:var(--forest);">${annotateText(it.good)}</td></tr>`).join("")}
+      </tbody></table></div>
+
+      <h2 class="section-h">6 lỗi chết người khi làm phiếu khảo sát (và cách bài anh tránh được)</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Lỗi thường gặp</th><th>Vì sao nguy hiểm?</th><th>Cách bài anh xử lý</th></tr></thead><tbody>
+        ${d.six_survey_traps.map((t) => `<tr><td><strong style="color:var(--terra);">${esc(t.trap)}</strong></td><td>${annotateText(t.why)}</td><td>${annotateText(t.fix)}</td></tr>`).join("")}
+      </tbody></table></div>
+    `;
+
+    setMargin([
+      { label: "Nhắc nhanh", warn: true, title: "Mẫu thử n = 30 SV", html: `<p style="margin:0;">Chỉ dùng để <strong>phỏng vấn nhận thức</strong> và rà sơ bộ câu chữ trước 01/03/2027. <strong>KHÔNG</strong> chạy EFA và <strong>KHÔNG</strong> gộp vào mẫu chính ≥ 160.</p>` },
+      { label: "Thang đo gốc", html: `<p style="margin:0;">• <strong>CAAS-SF</strong> (12 mục, Câu 1–12)<br/>• <strong>GenAI-LLs</strong> (16/29 mục, Câu 13–28)<br/>• <strong>06 câu bổ sung</strong> (Câu 29–34)</p>` },
+    ]);
+  }
+
+  /* ================= CH 03: CHỌN MẪU & HAMILTON SANDBOX ================= */
+  function renderCh3(el) {
+    const d = C.ch03_sampling_stats;
+    const totalPop = B.meta.total_population;
+    const wc1 = (C.worked_cases || []).find((w) => w.id === "wc1");
+
+    function renderHamTable() {
+      const target = Math.max(40, Math.min(800, customHamiltonN));
+      const rowsCalc = B.sampling.map((m) => {
+        const exact = (target * m.population) / totalPop;
+        const floor = Math.floor(exact);
+        const rem = exact - floor;
+        return { ...m, exact, floor, rem };
+      });
+      const sumFloor = rowsCalc.reduce((s, r) => s + r.floor, 0);
+      const needExtra = target - sumFloor;
+      const winners = new Set([...rowsCalc].sort((a, b) => b.rem - a.rem).slice(0, needExtra).map((r) => r.stt));
+
+      const stepBtn = document.querySelector('[data-hstep="3"]');
+      if (stepBtn) stepBtn.textContent = `Bước 3: Cấp phần dư (+${needExtra})`;
+
+      document.getElementById("hamTableWrap").innerHTML = `
+        <table class="ed-table"><thead><tr><th>Ngành đào tạo</th><th class="num">Lớp chính / DP</th><th class="num">Sĩ số (Nₕ)</th><th class="num">${target} × tỷ trọng</th>${hamiltonStep >= 2 ? `<th class="num">Phần nguyên</th><th class="num">Phần dư</th>` : ""}${hamiltonStep >= 3 ? `<th class="num">Chốt nₕ</th>` : ""}</tr></thead><tbody>
+          ${rowsCalc.map((r) => `
+            <tr class="${hamiltonStep === 3 && winners.has(r.stt) ? "highlight-row" : ""}">
+              <td>${esc(r.major)} <span style="font-size:0.76rem;color:var(--ink-soft);">(${esc(r.code)})</span></td>
+              <td class="num">${r.classes_main} chính / ${r.classes_backup} DP</td>
+              <td class="num">${r.population}</td>
+              <td class="num">${fmtNum(r.exact, 2)}</td>
+              ${hamiltonStep >= 2 ? `<td class="num">${r.floor}</td><td class="num">${fmtNum(r.rem, 2)}</td>` : ""}
+              ${hamiltonStep >= 3 ? `<td class="num">${r.floor + (winners.has(r.stt) ? 1 : 0)}${winners.has(r.stt) ? " (+1)" : ""}</td>` : ""}
+            </tr>
+          `).join("")}
+          <tr style="font-weight:700;background:var(--paper-2);">
+            <td>Tổng cộng (08 ngành)</td><td class="num">9 chính / 7 DP</td><td class="num">${totalPop}</td><td class="num">${target},00</td>
+            ${hamiltonStep >= 2 ? `<td class="num">${sumFloor}</td><td class="num">→ dư ${needExtra}</td>` : ""}
+            ${hamiltonStep >= 3 ? `<td class="num">${target}</td>` : ""}
+          </tr>
+        </tbody></table>`;
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">03</span><span>Phần A · Chọn mẫu &amp; Sandbox tương tác</span></div>
+      <h1 class="chapter-title">Chọn mẫu phân tầng &amp; Mô phỏng Hamilton sống</h1>
+      <p class="chapter-lead">${annotateText(d.intro)}</p>
+      ${glossStripHtml(["N", "Stratified Cluster", "Hamilton", "Valid n"])}
+
+      <h2 class="section-h">Phân biệt 4 con số rất dễ gọi nhầm trước Hội đồng</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Khái niệm</th><th>Giá trị trong bài</th><th>Ý nghĩa chính xác</th></tr></thead><tbody>
+        ${d.population_vs_sample.map((p) => `<tr><td><strong>${esc(p.term)}</strong></td><td style="white-space:nowrap;font-weight:700;color:var(--forest);">${esc(p.val)}</td><td>${annotateText(p.desc)}</td></tr>`).join("")}
+      </tbody></table></div>
+
+      <h2 class="section-h">Vì sao cỡ mẫu ≥ 160 phiếu hợp lệ là đủ?</h2>
+      ${d.sample_size_rules.map((r) => `
+        <div class="paper-block accent-forest">
+          <strong>${esc(r.source)}:</strong> <code>${esc(r.formula)}</code><br/>
+          <span style="font-size:0.92rem;">${annotateText(r.calc)}</span>
+          <div style="font-size:0.88rem;color:var(--forest);margin-top:4px;">→ ${annotateText(r.note)}</div>
+        </div>
+      `).join("")}
+
+      <h2 class="section-h">Phòng thử nghiệm Hamilton sống (nhập thử cỡ mẫu bất kỳ!)</h2>
+      <div class="timer-box no-print">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label for="hamInput" style="font-weight:700;font-size:0.92rem;">Tổng chỉ tiêu thử nghiệm (n):</label>
+          <input id="hamInput" type="number" min="40" max="800" value="${customHamiltonN}" style="width:90px;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:4px;font-weight:700;"/>
+          <button type="button" class="btn btn-sm ${customHamiltonN === 160 ? "active-tab" : ""}" data-ham-preset="160">160 (chuẩn đề tài)</button>
+          <button type="button" class="btn btn-sm ${customHamiltonN === 200 ? "active-tab" : ""}" data-ham-preset="200">200</button>
+          <button type="button" class="btn btn-sm ${customHamiltonN === 240 ? "active-tab" : ""}" data-ham-preset="240">240</button>
+        </div>
+      </div>
+      <div class="seg-bar no-print" id="hamStepBar">
+        <button type="button" class="btn btn-sm ${hamiltonStep === 1 ? "active-tab" : ""}" data-hstep="1">Bước 1: Tỷ trọng</button>
+        <button type="button" class="btn btn-sm ${hamiltonStep === 2 ? "active-tab" : ""}" data-hstep="2">Bước 2: Phần nguyên</button>
+        <button type="button" class="btn btn-sm ${hamiltonStep === 3 ? "active-tab" : ""}" data-hstep="3">Bước 3: Cấp phần dư</button>
+      </div>
+      <div class="tbl-wrap" id="hamTableWrap" aria-live="polite"></div>
+
+      ${workedCaseHtml(wc1)}
+    `;
+
+    renderHamTable();
+
+    setMargin([
+      { label: "Phân biệt chuẩn", warn: true, title: "1.639 SV là khung trước sàng lọc", html: `<p style="margin:0;">Không được nói "1.639 SV đã dùng GenAI". Đúng là <strong>khung chọn mẫu K23–K25 trước sàng lọc</strong> (31 lớp).</p>` },
+      { label: "Dự phòng rủi ro", html: `<p style="margin:0;">Ngoài <strong>9 lớp chính</strong> (315–519 SV), Bảng 1 đã khóa sẵn <strong>7 lớp dự phòng</strong> cùng ngành để thay thế nếu lớp chính thiếu chỉ tiêu.</p>` },
+    ]);
+
+    const inp = document.getElementById("hamInput");
+    inp.addEventListener("input", () => {
+      const val = Number(inp.value);
+      if (Number.isFinite(val) && val >= 40 && val <= 800) {
+        customHamiltonN = val;
+        el.querySelectorAll("[data-ham-preset]").forEach((b) => b.classList.toggle("active-tab", Number(b.getAttribute("data-ham-preset")) === customHamiltonN));
+        renderHamTable();
+      }
+    });
+    el.querySelectorAll("[data-ham-preset]").forEach((btn) => btn.addEventListener("click", () => {
+      customHamiltonN = Number(btn.getAttribute("data-ham-preset"));
+      inp.value = customHamiltonN;
+      el.querySelectorAll("[data-ham-preset]").forEach((b) => b.classList.toggle("active-tab", b === btn));
+      renderHamTable();
+    }));
+    el.querySelectorAll("[data-hstep]").forEach((btn) => btn.addEventListener("click", () => {
+      hamiltonStep = Number(btn.getAttribute("data-hstep"));
+      el.querySelectorAll("[data-hstep]").forEach((b) => b.classList.toggle("active-tab", b === btn));
+      renderHamTable();
+    }));
+  }
+
+  /* ================= CH 04: CCT, SCCT & H1-H4 MODEL ================= */
+  function renderCh4(el) {
+    const m = B.model;
+
+    function detailHtmlFor(id) {
+      const node = m.nodes.find((x) => x.id === id);
+      const hyp = m.hypotheses.find((x) => x.id === id);
+      const ctrl = id === "CTRL" ? m.controls[0] : null;
+      if (node) {
+        return `<div class="paper-block accent-forest">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="icon-chip"><img src="assets/icons/ico_${node.id.toLowerCase()}.png" alt="${node.id}" onerror="this.style.display='none'"/><strong style="font-family:var(--font-serif);font-size:1.2rem;">${node.label} · ${esc(node.name)}</strong></div>
+            <span class="mono-anchor">${esc(node.hyp)}</span>
+          </div>
+          <div class="dual-card" style="margin-top:10px;">
+            <div class="lens-beginner-only"><strong>Hiểu đời thường:</strong> ${annotateText(node.plain)}<br/><strong>Ví dụ thực tế:</strong> ${annotateText(node.example)}</div>
+            <div class="lens-council-only"><strong>Số câu đo:</strong> ${esc(node.items)}<br/><strong style="color:var(--terra);">Dễ nói sai trước Hội đồng:</strong> ${annotateText(node.pitfall)}</div>
+          </div>
+        </div>`;
+      }
+      if (hyp) {
+        return `<div class="paper-block accent-forest"><span class="mono-anchor">Giả thuyết ${hyp.id} (${hyp.sign})</span><h3 class="sub-h" style="margin-top:8px;">${hyp.from} → ${hyp.to}</h3><p style="margin:0;">${annotateText(hyp.text)}</p></div>`;
+      }
+      if (ctrl) {
+        return `<div class="paper-block accent-amber"><span class="mono-anchor warn">Khối 1 · Hồi quy OLS</span><h3 class="sub-h" style="margin-top:8px;color:var(--amber);">${esc(ctrl.label)}</h3><p style="margin:4px 0;">${annotateText(ctrl.plain)}</p></div>`;
+      }
+      return "";
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">04</span><span>Phần B · Giải phẫu đề tài 2027</span></div>
+      <h1 class="chapter-title">Lý thuyết CCT / SCCT &amp; Mô hình H1–H4</h1>
+      <p class="chapter-lead">Bấm vào từng hộp <code>NA</code>, <code>PLS</code>, <code>AL</code>, <code>CT</code>, <code>CA</code>, nhãn <code>H1–H4</code> hoặc khối biến kiểm soát (<code>GPA hệ 4</code>).</p>
+      ${glossStripHtml(["CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "Control Var", "H1–H4"])}
+
+      <div class="svg-frame" id="modelSvgWrap">${D.modelSvg(m, activeModelId)}</div>
+      <div id="modelDetailWrap" aria-live="polite">${detailHtmlFor(activeModelId)}</div>
+
+      <h2 class="section-h">Hai lý thuyết nền tảng (CCT + SCCT)</h2>
+      ${m.theories.map((t) => `
+        <div class="paper-block">
+          <span class="mono-anchor">${t.code}</span>
+          <h3 class="sub-h" style="margin-top:6px;">${esc(t.full)}</h3>
+          <div class="dual-card">
+            <div class="lens-beginner-only">${annotateText(t.plain)}</div>
+            <div class="lens-council-only"><strong>Vai trò trong đề tài:</strong> ${annotateText(t.role)}</div>
+          </div>
+        </div>
+      `).join("")}
+
+      <h2 class="section-h">4 chân dung sinh viên minh họa (Hiểu bản chất mô hình qua tình huống)</h2>
+      <div class="q3-grid">
+        ${(C.ch04_personas || []).map((p, idx) => `
+          <div class="q3-row">
+            <div class="q3-num">${idx + 1}</div>
+            <div>
+              <strong>${esc(p.name)}</strong> <span class="mono-anchor" style="margin-left:6px;">${esc(p.profile)}</span>
+              <p style="margin:6px 0 4px;"><strong>Ảnh hưởng lên 4 chữ C (CA):</strong> ${annotateText(p.ca_effect)}</p>
+              <p style="margin:0;color:var(--forest);font-size:0.9rem;"><strong>Bài học phương pháp:</strong> ${annotateText(p.lesson)}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    setMargin([
+      { label: "Kỷ luật khoa học", warn: true, title: "Giả thuyết ≠ Kết quả", html: `<p style="margin:0;">${esc(m.warning)}</p>` },
+      { label: "4 chữ viết tắt chuẩn", html: `<ul style="margin:4px 0;padding-left:16px;"><li><strong>NA:</strong> Phân tích nhu cầu</li><li><strong>PLS:</strong> Câu lệnh &amp; ngôn ngữ</li><li><strong>AL:</strong> Tự chủ học tập</li><li><strong>CT:</strong> Tư duy phản biện</li></ul>` },
+    ]);
+
+    function bindModelSvg() {
+      el.querySelectorAll("[data-model-pick]").forEach((g) => {
+        const pick = () => {
+          activeModelId = g.getAttribute("data-model-pick");
+          document.getElementById("modelSvgWrap").innerHTML = D.modelSvg(m, activeModelId);
+          document.getElementById("modelDetailWrap").innerHTML = detailHtmlFor(activeModelId);
+          bindModelSvg();
+        };
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    }
+    bindModelSvg();
+  }
+
+  /* ================= CH 05: FULL 26-PAGE ANNOTATED READER ================= */
+  function renderReaderTable(blk, q) {
+    const colCount = Math.max(blk.headers.length, ...blk.rows.map((r) => r.length));
+    return `
+      <div class="tbl-wrap">
+        <table class="ed-table">
+          <thead><tr>${blk.headers.map((h) => `<th>${annotateText(h.replace(/\n/g, " "), q)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${blk.rows.map((row) => {
+              if (row.length === 1 && colCount > 1) {
+                return `<tr class="reader-tbl-subbanner"><td colspan="${colCount}">${annotateText(row[0].replace(/\n/g, " "), q)}</td></tr>`;
+              }
+              return `<tr>${row.map((c) => `<td>${annotateText(c, q).replace(/\n/g, "<br/>")}</td>`).join("")}</tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderCh5(el) {
+    function renderCh5Body() {
+      const q = ch5Search.trim().toLowerCase();
+      let html = "";
+      if (ch5Tab === "reader") {
+        const secs = (B.full_text_sections || []).filter((s) =>
+          !q || s.heading.toLowerCase().includes(q) || (s.paragraphs || []).some((p) => p.toLowerCase().includes(q))
+        );
+        const toc = !q ? `
+          <div class="reader-toc no-print" aria-label="Mục lục nhảy nhanh 26 trang">
+            ${secs.map((s) => `<button type="button" class="reader-toc-btn" data-secjump="${esc(s.id)}">${esc(s.heading.slice(0, 34))}${s.heading.length > 34 ? "…" : ""}</button>`).join("")}
+          </div>` : "";
+
+        html = `<p style="font-size:0.88rem;color:var(--ink-muted);margin-top:0;">Trích xuất <strong>nguyên văn 100%</strong> từ <code>THUYET-MINH-2027-HO-SY-HOANG-MINH.docx</code> (19/12, 26 trang). Đang hiện <strong>${secs.length}</strong> phần. Bấm vào bất kỳ thuật ngữ gạch chân nào để tra nghĩa tại chỗ.</p>${toc}` +
+          secs.map((s) => `
+            <div class="reader-section" id="reader_${esc(s.id)}">
+              <h3>${esc(s.heading)}</h3>
+              ${(s.blocks && s.blocks.length ? s.blocks : (s.paragraphs || []).map((p) => ({ type: "p", text: p }))).map((blk) => {
+                if (blk.type === "table") return renderReaderTable(blk, ch5Search);
+                if (blk.type === "subh") return `<div class="reader-subh">${annotateText(blk.text, ch5Search)}</div>`;
+                return `<p class="reader-para">${annotateText(blk.text, ch5Search)}</p>`;
+              }).join("")}
+            </div>
+          `).join("");
+      } else if (ch5Tab === "cs8b") {
+        html = B.cs8b_sections.filter((s) => !q || `${s.num} ${s.title} ${s.plain} ${s.official}`.toLowerCase().includes(q))
+          .map((s) => `
+            <details class="acc-item" ${s.num === 1 ? "open" : ""}>
+              <summary><span><strong style="color:var(--terra);font-family:var(--font-serif);margin-right:8px;">§${s.num}</strong>${esc(s.title)}</span><span class="mono-anchor">${esc(s.anchor)}</span></summary>
+              <div class="acc-body">
+                <div class="dual-card" style="margin-top:10px;">
+                  <div class="lens-beginner-only"><strong>Nói dễ hiểu:</strong> ${annotateText(s.plain, ch5Search)}</div>
+                  <div class="lens-council-only"><strong>Bản gốc:</strong> ${annotateText(s.official, ch5Search)}</div>
+                </div>
+                <p style="margin:8px 0 0;color:var(--forest);"><strong>Tự kiểm:</strong> ${annotateText(s.check, ch5Search)}</p>
+              </div>
+            </details>`).join("");
+      } else {
+        const items = B.survey.scales.filter((it) => !q || `${it.code} ${it.subdimension} ${it.text}`.toLowerCase().includes(q));
+        const extras = B.survey.extra_questions.filter((ex) => !q || `${ex.code} ${ex.text}`.toLowerCase().includes(q));
+        html = `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Mã</th><th>Nhóm</th><th>Nội dung Likert 1–5</th></tr></thead><tbody>${items.map((it) => `<tr><td><span class="mono-anchor">${esc(it.code)}</span></td><td style="font-size:0.82rem;white-space:nowrap;">${esc(it.subdimension)}</td><td>${annotateText(it.text, ch5Search)}</td></tr>`).join("")}</tbody></table></div>
+        <h3 class="sub-h">06 câu bổ sung cuối phiếu (Câu 29–34)</h3>
+        <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Câu</th><th>Nội dung gốc</th></tr></thead><tbody>${extras.map((ex) => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(ex.code)}</td><td>${annotateText(ex.text, ch5Search)}</td></tr>`).join("")}</tbody></table></div>`;
+      }
+
+      const bodyEl = document.getElementById("ch5Body");
+      bodyEl.innerHTML = html || `<p style="color:var(--ink-muted);">Không có kết quả khớp.</p>`;
+      bodyEl.querySelectorAll("[data-secjump]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const target = document.getElementById(`reader_${b.getAttribute("data-secjump")}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">05</span><span>Phần B · Hồ sơ nguyên văn 26 trang</span></div>
+      <h1 class="chapter-title">Đọc toàn văn Thuyết minh &amp; 19 mục CS8b</h1>
+      <p class="chapter-lead">Chuyển qua lại giữa <strong>Toàn văn 26 trang</strong> (có bảng thật &amp; popover giải thích thuật ngữ tại chỗ), <strong>Tóm tắt 19 mục CS8b</strong> và <strong>28+6 câu hỏi khảo sát</strong>.</p>
+      <div class="seg-bar no-print" id="ch5Tabs">
+        <button type="button" class="btn ${ch5Tab === "reader" ? "active-tab" : ""}" data-c5tab="reader">Toàn văn 26 trang</button>
+        <button type="button" class="btn ${ch5Tab === "cs8b" ? "active-tab" : ""}" data-c5tab="cs8b">Tóm tắt 19 mục CS8b</button>
+        <button type="button" class="btn ${ch5Tab === "survey" ? "active-tab" : ""}" data-c5tab="survey">28 thang đo + 6 câu bổ sung</button>
+      </div>
+      <div style="margin-bottom:14px;" class="no-print"><input class="search-input" id="ch5Search" type="search" placeholder="Lọc nhanh đoạn văn, mục hoặc câu hỏi…" value="${esc(ch5Search)}"/></div>
+      <div id="ch5Body" aria-live="polite"></div>
+    `;
+
+    renderCh5Body();
+
+    setMargin([
+      { label: "Nguồn chuẩn duy nhất", title: "Bản 19/12/2026 (26 trang)", html: `<p style="margin:0;">SHA-256: <code>120bc278c4a5dc12</code>. Đây là bản gửi Hội đồng (không dùng bản Zotero nháp 25 trang).</p>` },
+      { label: "Thang đo trong phụ lục", warn: true, html: `<p style="margin:0;">Câu 1–12: <strong>CAAS-SF (CA)</strong>.<br/>Câu 13–28: <strong>GenAI-LLs (NA, PLS, AL, CT)</strong>.<br/>Câu 29–34: <strong>06 câu bổ sung</strong>.</p>` },
+    ]);
+
+    el.querySelectorAll("[data-c5tab]").forEach((b) => b.addEventListener("click", () => {
+      ch5Tab = b.getAttribute("data-c5tab");
+      el.querySelectorAll("[data-c5tab]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      renderCh5Body();
+    }));
+    // Keep <input id="ch5Search"> mounted so IME & focus stay 100% intact!
+    document.getElementById("ch5Search").addEventListener("input", (e) => {
+      ch5Search = e.target.value;
+      renderCh5Body();
+    });
+  }
+
+  /* ================= CH 06: LIVE STATS, OLS LAB & SPSS DECODER ================= */
+  function renderCh6(el) {
+    const wc2 = (C.worked_cases || []).find((w) => w.id === "wc2");
+    const wc3 = (C.worked_cases || []).find((w) => w.id === "wc3");
+    const wc4 = (C.worked_cases || []).find((w) => w.id === "wc4");
+
+    function updateAlphaDom() {
+      const aRes = L.computeAlpha(alphaSliders);
+      const alphaOk = aRes.alpha >= 0.7;
+      const box = document.getElementById("alphaBox");
+      box.className = `paper-block ${alphaOk ? "accent-forest" : "accent-terra"}`;
+      const rd = document.getElementById("alphaReadout");
+      rd.textContent = `α = ${fmtNum(aRes.alpha, 3)}`;
+      rd.className = `timer-readout ${alphaOk ? "" : "warn"}`;
+      const bd = document.getElementById("alphaBadge");
+      bd.textContent = alphaOk ? "ĐẠT MỐC THAM KHẢO (≥ 0,70)" : "DỪNG · RÀ LẠI MỤC (< 0,70)";
+      bd.className = `lvl-badge ${alphaOk ? "lvl-basic" : "lvl-trap"}`;
+
+      aRes.citc.forEach((c, i) => {
+        const valEl = document.getElementById(`alphaVal_${i}`);
+        const citcEl = document.getElementById(`alphaCitc_${i}`);
+        if (valEl) valEl.textContent = fmtNum(alphaSliders[i], 2);
+        if (citcEl) {
+          citcEl.innerHTML = `<span style="color:${c.r >= 0.3 ? "var(--forest)" : "var(--terra)"};font-weight:600;">CITC = ${fmtNum(c.r, 3)}</span> · Nếu xóa: <strong>${fmtNum(c.alphaIfDeleted, 3)}</strong>`;
+        }
+      });
+    }
+
+    function updateOlsDom() {
+      const oRes = L.computeOlsLab(olsBeta, olsNoise, olsShowBlock2, olsCollin);
+      document.getElementById("olsBetaVal").textContent = fmtNum(olsBeta, 2);
+      document.getElementById("olsNoiseVal").textContent = fmtNum(olsNoise, 2);
+      document.getElementById("olsCollinVal").textContent = fmtNum(olsCollin, 2);
+      document.getElementById("olsSvgWrap").innerHTML = oRes.svg;
+      const vifWarn = oRes.vif >= 5;
+      document.getElementById("olsStatsWrap").innerHTML = `
+        <div class="kpi-strip tabular">
+          <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.r2Block1 * 100, 1)}%</div><div class="kpi-lbl">R² Khối 1 (GPA hệ 4)</div></div>
+          <div class="kpi-item"><div class="kpi-val">${fmtNum(oRes.r2Block2 * 100, 1)}%</div><div class="kpi-lbl">R² Khối 2 (Adj: ${fmtNum(oRes.adjR2 * 100, 1)}%)</div></div>
+          <div class="kpi-item"><div class="kpi-val" style="color:var(--terra);">+${fmtNum(oRes.deltaR2 * 100, 1)}%</div><div class="kpi-lbl">ΔR² đóng góp thêm</div></div>
+          <div class="kpi-item"><div class="kpi-val" style="color:${vifWarn ? "var(--terra)" : "var(--forest)"};">${fmtNum(oRes.vif, 2)}</div><div class="kpi-lbl">VIF ${vifWarn ? "(⚠ ≥ 5!)" : "(< 5 an toàn)"}</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="ed-table">
+            <thead><tr><th>Mô hình &amp; Biến</th><th class="num">B (chưa chuẩn)</th><th class="num">Beta (β chuẩn)</th><th class="num">t</th><th class="num">Sig. (mô phỏng)</th><th class="num">VIF / DW</th></tr></thead>
+            <tbody>
+              <tr><td>Khối 1 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa1, 3)}</td><td class="num">${fmtNum(oRes.betaGpa1, 3)}</td><td class="num">${fmtNum(oRes.tGpa1, 2)}</td><td class="num">${fmtNum(oRes.pGpa1, 3)}</td><td class="num">—</td></tr>
+              <tr><td>Khối 2 · GPA hệ 4</td><td class="num">${fmtNum(oRes.bGpa2, 3)}</td><td class="num">${fmtNum(oRes.betaGpa2, 3)}</td><td class="num">${fmtNum(oRes.tGpa2, 2)}</td><td class="num">${fmtNum(oRes.pGpa2, 3)}</td><td class="num" style="color:${vifWarn ? "var(--terra)" : "var(--forest)"};">${fmtNum(oRes.vif, 2)}</td></tr>
+              <tr class="highlight-row"><td>Khối 2 · Năng lực GenAI</td><td class="num">${fmtNum(oRes.bGen, 3)}</td><td class="num">${fmtNum(oRes.betaGen, 3)}</td><td class="num">${fmtNum(oRes.tGen, 2)}</td><td class="num">${fmtNum(oRes.pGen, 3)}</td><td class="num">DW = ${fmtNum(oRes.dw, 2)}</td></tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function updateEfaDom() {
+      const sc = (C.efa_scenarios || []).find((x) => x.id === activeEfaId) || C.efa_scenarios[0];
+      document.getElementById("efaBody").innerHTML = L.renderEfaHeatmap(sc, efaThreshold);
+    }
+
+    function updateDecoderDom() {
+      const dec = (C.spss_decoders || []).find((x) => x.id === activeDecoderId) || (C.spss_decoders || [])[0];
+      const wrap = document.getElementById("spssDecoderBody");
+      wrap.innerHTML = L.renderSpssDecoder(dec, activeDecoderCell);
+      wrap.querySelectorAll("[data-spss-cell]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDecoderCell = btn.getAttribute("data-spss-cell");
+          updateDecoderDom();
+        });
+      });
+    }
+
+    function spssStageText(st) {
+      if (st === "s1") return "<strong>Chặng 1 (Cronbach's Alpha):</strong> Mốc tham khảo α ≥ 0,70 và tương quan biến–tổng ≥ 0,30. Nếu thấp hơn mốc → dừng và rà lại mục hỏi lỗi.";
+      if (st === "s2") return "<strong>Chặng 2 (EFA tách riêng từng thang):</strong> Dùng <strong>PAF + Promax</strong> (không dùng PCA + Varimax). Chạy riêng GenAI-LLs (16 mục) và riêng CAAS-SF (12 mục). Cần KMO ≥ 0,50, Bartlett Sig. &lt; 0,05.";
+      return "<strong>Chặng 3 (OLS 2 khối):</strong> Khối 1 đưa biến kiểm soát (khóa/năm, ngành, giới tính, <strong>GPA hệ 4</strong>). Khối 2 thêm NA, PLS, AL, CT. Kiểm tra ΔR², VIF &lt; 5, Cook và diễn giải không suy diễn nhân quả.";
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">06</span><span>Phần B · Explorable Explanations (Mô phỏng sống 60fps)</span></div>
+      <h1 class="chapter-title">Phòng thí nghiệm Cronbach's Alpha, EFA, OLS &amp; Giải mã SPSS</h1>
+      <p class="chapter-lead">Kéo thanh trượt để <strong>tự tay cảm nhận</strong> công thức thống kê hoạt động thế nào! <em>(Dữ liệu mô phỏng học tập — KHÔNG phải kết quả khảo sát thật của đề tài.)</em></p>
+      ${glossStripHtml(["α", "CITC", "EFA", "PAF", "Promax", "KMO", "OLS", "R² / ΔR²", "VIF", "DW"])}
+
+      <h2 class="section-h">Lab 1 · Kéo độ nhất quán của 4 câu hỏi (Cronbach's Alpha &amp; Alpha if Deleted)</h2>
+      <div class="paper-block accent-forest" id="alphaBox" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--ink-soft);">CRONBACH'S ALPHA (TÍNH THẬT TRÊN 80 QUAN SÁT MÔ PHỎNG)</div>
+            <div class="timer-readout" id="alphaReadout">α = 0,850</div>
+          </div>
+          <span class="lvl-badge lvl-basic" id="alphaBadge">ĐẠT MỐC THAM KHẢO (≥ 0,70)</span>
+        </div>
+        <div class="seg-bar no-print" style="margin:10px 0 4px;">
+          <button type="button" class="btn btn-sm" data-apreset="good">Thang chuẩn</button>
+          <button type="button" class="btn btn-sm" data-apreset="onebad">1 mục lạc nhịp</button>
+          <button type="button" class="btn btn-sm" data-apreset="collapse">Vỡ toàn thang</button>
+        </div>
+        <div class="lab-grid">
+          ${alphaSliders.map((v, i) => `
+            <div class="slider-row">
+              <label for="aSlider_${i}"><span>Độ nhất quán Mục ${i + 1}</span><span class="tabular" id="alphaVal_${i}">${fmtNum(v, 2)}</span></label>
+              <input id="aSlider_${i}" type="range" min="0.15" max="0.96" step="0.01" value="${v}" data-aslider="${i}"/>
+              <div style="font-size:0.76rem;" id="alphaCitc_${i}">CITC = —</div>
+            </div>
+          `).join("")}
+        </div>
+        <p style="font-size:0.86rem;margin:4px 0 0;color:var(--ink-muted);">Thử kéo <strong>1 mục xuống 0,20</strong> hoặc bấm <em>1 mục lạc nhịp</em>: CITC tụt dưới 0,30 và cột <em>Nếu xóa</em> tăng vượt 0,70 ngay!</p>
+      </div>
+      ${workedCaseHtml(wc2)}
+
+      <h2 class="section-h">Lab 2 · Mô phỏng hồi quy OLS 2 khối (GPA hệ 4 → + GenAI &amp; Đa cộng tuyến VIF)</h2>
+      <div class="seg-bar no-print" id="olsModeBar">
+        <button type="button" class="btn btn-sm ${!olsShowBlock2 ? "active-tab" : ""}" data-olsmode="b1">Xem Khối 1 (chỉ GPA hệ 4)</button>
+        <button type="button" class="btn btn-sm ${olsShowBlock2 ? "active-tab" : ""}" data-olsmode="b2">Xem Khối 2 (thêm GenAI · giữ GPA TB)</button>
+      </div>
+      <div class="svg-frame" id="olsSvgWrap"></div>
+      <div class="lab-grid">
+        <div class="slider-row">
+          <label for="olsBetaSlider"><span>Độ mạnh thật của GenAI (β)</span><span class="tabular" id="olsBetaVal">${fmtNum(olsBeta, 2)}</span></label>
+          <input type="range" min="0.0" max="1.2" step="0.05" value="${olsBeta}" id="olsBetaSlider"/>
+        </div>
+        <div class="slider-row">
+          <label for="olsNoiseSlider"><span>Nhiễu ngẫu nhiên (tản mạn)</span><span class="tabular" id="olsNoiseVal">${fmtNum(olsNoise, 2)}</span></label>
+          <input type="range" min="0.10" max="1.00" step="0.05" value="${olsNoise}" id="olsNoiseSlider"/>
+        </div>
+        <div class="slider-row">
+          <label for="olsCollinSlider"><span>Trùng lắp GPA ↔ GenAI (thử VIF)</span><span class="tabular" id="olsCollinVal">${fmtNum(olsCollin, 2)}</span></label>
+          <input type="range" min="0.00" max="0.92" step="0.02" value="${olsCollin}" id="olsCollinSlider"/>
+        </div>
+      </div>
+      <div id="olsStatsWrap" aria-live="polite"></div>
+      ${workedCaseHtml(wc4)}
+
+      <h2 class="section-h">Lab 3 · Mô phỏng ma trận nhân tố EFA (PAF + Promax)</h2>
+      <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0;">Chuyển 3 kịch bản thật hay gặp trên SPSS để biết khi nào <strong>đi tiếp</strong>, khi nào <strong>loại mục tải chéo</strong>, và khi nào <strong>dừng ngay</strong>.</p>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
+        <div class="seg-bar" style="margin:6px 0;" id="efaBtns">
+          ${(C.efa_scenarios || []).map((sc) => `<button type="button" class="btn btn-sm ${activeEfaId === sc.id ? "active-tab" : ""}" data-efasc="${sc.id}">${esc(sc.title.split("·")[0].trim())}</button>`).join("")}
+        </div>
+        <div class="seg-bar" style="margin:6px 0;">
+          <span style="font-size:0.8rem;color:var(--ink-soft);">Ngưỡng tải:</span>
+          <button type="button" class="btn btn-sm ${efaThreshold === 0.5 ? "active-tab" : ""}" data-efath="0.5">0,50 (chuẩn)</button>
+          <button type="button" class="btn btn-sm ${efaThreshold === 0.4 ? "active-tab" : ""}" data-efath="0.4">0,40 (nới nhẹ)</button>
+        </div>
+      </div>
+      <div id="efaBody" aria-live="polite"></div>
+      ${workedCaseHtml(wc3)}
+
+      <h2 class="section-h">Lab 4 · Bộ giải mã bảng SPSS thật (bấm từng con số để hiểu ngay)</h2>
+      <div class="seg-bar no-print" id="decoderTabs">
+        ${(C.spss_decoders || []).map((d) => `<button type="button" class="btn btn-sm ${activeDecoderId === d.id ? "active-tab" : ""}" data-decid="${d.id}">${esc(d.title.split("·")[0].trim())}</button>`).join("")}
+      </div>
+      <div id="spssDecoderBody" aria-live="polite"></div>
+
+      <h2 class="section-h">Sơ đồ quyết định SPSS 03 chặng (EFA: PAF + Promax)</h2>
+      <div class="svg-frame" id="spssSvgWrap">${D.spssSvg(activeSpssStage)}</div>
+      <div class="paper-block accent-forest" id="spssStageDetail" aria-live="polite">${spssStageText(activeSpssStage)}</div>
+    `;
+
+    updateAlphaDom();
+    updateOlsDom();
+    updateEfaDom();
+    updateDecoderDom();
+
+    setMargin([
+      { label: "Nhãn trung thực", warn: true, title: "Dữ liệu mô phỏng học tập", html: `<p style="margin:0;">Mọi con số trên 4 Lab là dữ liệu giả lập để anh hiểu cơ chế SPSS — <strong>tuyệt đối không dẫn vào báo cáo thật</strong>.</p>` },
+      { label: "Vì sao PAF + Promax?", html: `<p style="margin:0;">Theo đúng đề cương CS8b §14: các yếu tố tâm lý–hành vi có thể tương quan nhẹ với nhau nên dùng xoay xiên <strong>Promax</strong> và trích phương sai chung <strong>PAF</strong>.</p>` },
+    ]);
+
+    // Smooth 60fps partial DOM slider handlers (NEVER destroy <input type="range">!)
+    el.querySelectorAll("[data-aslider]").forEach((s) => s.addEventListener("input", () => {
+      alphaSliders[Number(s.getAttribute("data-aslider"))] = Number(s.value);
+      if (alphaRaf) cancelAnimationFrame(alphaRaf);
+      alphaRaf = requestAnimationFrame(updateAlphaDom);
+    }));
+    el.querySelectorAll("[data-apreset]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.getAttribute("data-apreset");
+      if (k === "good") alphaSliders = [0.85, 0.80, 0.78, 0.82];
+      else if (k === "onebad") alphaSliders = [0.86, 0.83, 0.20, 0.81];
+      else alphaSliders = [0.35, 0.28, 0.31, 0.25];
+      alphaSliders.forEach((v, i) => {
+        const inp = document.getElementById(`aSlider_${i}`);
+        if (inp) inp.value = v;
+      });
+      updateAlphaDom();
+    }));
+
+    function scheduleOls() {
+      if (olsRaf) cancelAnimationFrame(olsRaf);
+      olsRaf = requestAnimationFrame(updateOlsDom);
+    }
+    document.getElementById("olsBetaSlider").addEventListener("input", (e) => { olsBeta = Number(e.target.value); scheduleOls(); });
+    document.getElementById("olsNoiseSlider").addEventListener("input", (e) => { olsNoise = Number(e.target.value); scheduleOls(); });
+    document.getElementById("olsCollinSlider").addEventListener("input", (e) => { olsCollin = Number(e.target.value); scheduleOls(); });
+    el.querySelectorAll("[data-olsmode]").forEach((b) => b.addEventListener("click", () => {
+      olsShowBlock2 = b.getAttribute("data-olsmode") === "b2";
+      el.querySelectorAll("[data-olsmode]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateOlsDom();
+    }));
+
+    el.querySelectorAll("[data-efasc]").forEach((b) => b.addEventListener("click", () => {
+      activeEfaId = b.getAttribute("data-efasc");
+      el.querySelectorAll("[data-efasc]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateEfaDom();
+    }));
+    el.querySelectorAll("[data-efath]").forEach((b) => b.addEventListener("click", () => {
+      efaThreshold = Number(b.getAttribute("data-efath"));
+      el.querySelectorAll("[data-efath]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateEfaDom();
+    }));
+    el.querySelectorAll("[data-decid]").forEach((b) => b.addEventListener("click", () => {
+      activeDecoderId = b.getAttribute("data-decid");
+      const dec = (C.spss_decoders || []).find((x) => x.id === activeDecoderId);
+      activeDecoderCell = dec && dec.cells && dec.cells[0] ? dec.cells[0].id : null;
+      el.querySelectorAll("[data-decid]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateDecoderDom();
+    }));
+
+    function bindSpssSvg() {
+      el.querySelectorAll("[data-spss-pick]").forEach((g) => {
+        const pick = () => {
+          activeSpssStage = g.getAttribute("data-spss-pick");
+          document.getElementById("spssSvgWrap").innerHTML = D.spssSvg(activeSpssStage);
+          document.getElementById("spssStageDetail").innerHTML = spssStageText(activeSpssStage);
+          bindSpssSvg();
+        };
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    }
+    bindSpssSvg();
+  }
+
+  /* ================= CH 07: 34 REFS & 49-TERM GLOSSARY ================= */
+  function renderCh7(el) {
+    function renderCh7Body() {
+      const q = ch7Search.trim().toLowerCase();
+      let html = "";
+      if (ch7Tab === "glossary") {
+        const cats = ["Tất cả", ...Array.from(new Set(C.glossary.map((g) => g.cat)))];
+        const list = C.glossary.filter((g) => (ch7Cat === "Tất cả" || g.cat === ch7Cat) && (!q || `${g.term} ${g.abbr} ${g.plain} ${g.academic} ${g.ours}`.toLowerCase().includes(q)));
+        html = `<div class="seg-bar no-print">${cats.map((ct) => `<button type="button" class="btn btn-sm ${ch7Cat === ct ? "active-tab" : ""}" data-gcat="${esc(ct)}">${esc(ct)}</button>`).join("")}</div>` +
+          `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Thuật ngữ</th><th>Giải thích đời thường</th><th>Góc học thuật &amp; Trong bài anh</th></tr></thead><tbody>` +
+          list.map((g) => `<tr><td><strong>${esc(g.term)}</strong>${g.abbr ? `<br/><span class="mono-anchor">${esc(g.abbr)}</span>` : ""}</td><td>${esc(g.plain)}</td><td style="font-size:0.86rem;"><div>${esc(g.academic)}</div><div style="color:var(--forest);margin-top:3px;"><strong>Bài anh:</strong> ${esc(g.ours)}</div></td></tr>`).join("") +
+          `</tbody></table></div>`;
+      } else {
+        const refs = B.references.filter((r) => !q || `${r.authors} ${r.year} ${r.title} ${r.tag} ${r.doi || ""}`.toLowerCase().includes(q));
+        html = `<div class="tbl-wrap"><table class="ed-table"><thead><tr><th>#</th><th>Tác giả &amp; Năm</th><th>Tên tài liệu &amp; DOI</th><th>Luận điểm gắn kết</th></tr></thead><tbody>` +
+          refs.map((r) => `<tr><td class="num">${r.index}</td><td><strong>${esc(r.authors)}</strong><br/><span style="font-size:0.78rem;color:var(--ink-soft);">${esc(r.year)}</span></td><td>${esc(r.title)}${r.source ? `<div style="font-size:0.78rem;color:var(--ink-soft);">${esc(r.source)}</div>` : ""}${r.doi ? `<div style="font-size:0.75rem;color:var(--forest);">DOI: <code>${esc(r.doi)}</code></div>` : ""}</td><td><span class="mono-anchor">${esc(r.tag)}</span></td></tr>`).join("") +
+          `</tbody></table></div>`;
+      }
+      const body = document.getElementById("ch7Body");
+      body.innerHTML = html;
+      body.querySelectorAll("[data-gcat]").forEach((b) => b.addEventListener("click", () => {
+        ch7Cat = b.getAttribute("data-gcat");
+        renderCh7Body();
+      }));
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">07</span><span>Phần B · Từ điển &amp; Thư viện chuẩn APA</span></div>
+      <h1 class="chapter-title">Từ điển ${C.glossary.length} thuật ngữ &amp; 34 nguồn gốc</h1>
+      <p class="chapter-lead">Bất cứ chữ nào nghe lạ khi đọc bài hoặc nghe Thầy Cô hỏi, tra ngay tại đây trong 1 giây.</p>
+      <div class="seg-bar no-print">
+        <button type="button" class="btn ${ch7Tab === "glossary" ? "active-tab" : ""}" data-c7tab="glossary">Từ điển ${C.glossary.length} thuật ngữ</button>
+        <button type="button" class="btn ${ch7Tab === "refs" ? "active-tab" : ""}" data-c7tab="refs">34 tài liệu tham khảo</button>
+      </div>
+      <div style="margin-bottom:14px;" class="no-print"><input class="search-input" id="ch7Search" type="search" placeholder="Tìm thuật ngữ hoặc DOI (vd: VIF, PAF, Hamilton, Savickas…)" value="${esc(ch7Search)}"/></div>
+      <div id="ch7Body" aria-live="polite"></div>
+    `;
+
+    renderCh7Body();
+
+    setMargin([
+      { label: "3 trụ nguồn bắt buộc nhớ", html: `<p style="margin:0;">1) <strong>Savickas &amp; Porfeli</strong> (CCT / CAAS-SF)<br/>2) <strong>Lent, Brown &amp; Hackett</strong> (SCCT)<br/>3) <strong>Gümüş &amp; Kara</strong> (GenAI-LLs) + <strong>NQ 57 &amp; 71</strong>.</p>` },
+    ]);
+
+    el.querySelectorAll("[data-c7tab]").forEach((b) => b.addEventListener("click", () => {
+      ch7Tab = b.getAttribute("data-c7tab");
+      el.querySelectorAll("[data-c7tab]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      renderCh7Body();
+    }));
+    document.getElementById("ch7Search").addEventListener("input", (e) => {
+      ch7Search = e.target.value;
+      renderCh7Body();
+    });
+  }
+
+  /* ================= CH 08: 8-MINUTE STAGE (14 SLIDES) ================= */
+  function renderCh8(el) {
+    const totalSpeak = 460;
+
+    function currentSlide() {
+      const idx = Math.max(0, Math.min(B.slides.length - 1, S.get().slideIndex || 0));
+      return { idx, slide: B.slides[idx] };
+    }
+
+    function updateClockAndPace() {
+      const { slide } = currentSlide();
+      const elp = document.getElementById("stageElapsed");
+      const rem = document.getElementById("stageRemain");
+      const pace = document.getElementById("stagePaceBadge");
+      if (elp) elp.textContent = fmtMMSS(stageElapsed);
+      if (rem) {
+        const l = totalSpeak - stageElapsed;
+        rem.textContent = l >= 0 ? fmtMMSS(l) : "Vượt giờ";
+        rem.style.color = l < 60 ? "var(--terra)" : "var(--forest)";
+      }
+      if (pace) {
+        if (!stageRunning && stageElapsed === 0) {
+          pace.className = "pace-pill";
+          pace.textContent = `Cửa sổ chuẩn: ${slide.time_label} (${slide.duration_sec}s)`;
+        } else if (stageElapsed > slide.end_sec) {
+          pace.className = "pace-pill behind";
+          pace.textContent = `Quá nhịp ${slide.code} (+${stageElapsed - slide.end_sec}s) · Nên bấm Sau →`;
+        } else if (stageElapsed < slide.start_sec) {
+          pace.className = "pace-pill";
+          pace.textContent = `Đang sớm hơn ${slide.code} (${slide.start_sec - stageElapsed}s)`;
+        } else {
+          pace.className = "pace-pill";
+          pace.textContent = `Đúng nhịp ${slide.code} · Còn ${slide.end_sec - stageElapsed}s`;
+        }
+      }
+    }
+
+    function updateStageView() {
+      const { idx, slide } = currentSlide();
+      const mode = S.get().stageMode || "script";
+      let prompterInner = mode === "script"
+        ? `<div class="prompter-script">${annotateText(slide.script || "")}</div>`
+        : mode === "keywords"
+          ? `<ul class="keyword-list">${slide.keywords.map((k) => `<li>${annotateText(k)}</li>`).join("")}</ul>`
+          : `<div style="padding:26px 10px;text-align:center;color:var(--ink-muted);"><strong style="color:var(--forest);">Chế độ Thi thật</strong><p style="margin:6px 0 0;">Ẩn chữ — tự trình bày trong <strong>${slide.duration_sec}s</strong> (${esc(slide.time_label)}).</p></div>`;
+
+      document.getElementById("stageModes").querySelectorAll("[data-smode]").forEach((b) => b.classList.toggle("active-tab", b.getAttribute("data-smode") === mode));
+      document.getElementById("stageBody").innerHTML = `
+        <div class="stage-grid">
+          <div>
+            <div class="slide-canvas"><img src="${slide.image}" alt="${esc(slide.title)}"/></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;" class="no-print">
+              <button type="button" class="btn btn-sm" id="prevSlide" ${idx === 0 ? "disabled" : ""}>← Trước</button>
+              <span class="tabular" style="font-size:0.88rem;font-weight:700;">Slide ${idx + 1}/${B.slides.length} · ${esc(slide.time_label)}</span>
+              <button type="button" class="btn btn-sm btn-primary" id="nextSlide" ${idx === B.slides.length - 1 ? "disabled" : ""}>Sau →</button>
+            </div>
+          </div>
+          <div class="prompter-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px;">
+              <span class="mono-anchor">${esc(slide.code)} · ${slide.duration_sec}s</span>
+              <span class="pace-pill" id="stagePaceBadge"></span>
+            </div>
+            ${slide.pace_cue ? `<div style="font-size:0.78rem;color:var(--terra);font-weight:600;margin-bottom:8px;">${esc(slide.pace_cue)}</div>` : ""}
+            ${prompterInner}
+          </div>
+        </div>
+        <div class="slide-strip no-print">${B.slides.map((sl, i) => `<button type="button" class="slide-pill ${i === idx ? "active" : ""}" data-sidx="${i}">${sl.code}</button>`).join("")}</div>`;
+
+      document.getElementById("stageBody").querySelectorAll("[data-sidx]").forEach((b) => b.addEventListener("click", () => {
+        S.setSlideIndex(Number(b.getAttribute("data-sidx")));
+        updateStageView();
+      }));
+      document.getElementById("prevSlide").addEventListener("click", () => {
+        if (idx > 0) { S.setSlideIndex(idx - 1); updateStageView(); }
+      });
+      document.getElementById("nextSlide").addEventListener("click", () => {
+        if (idx < B.slides.length - 1) { S.setSlideIndex(idx + 1); updateStageView(); }
+      });
+
+      setMargin([
+        { label: "Slide đang mở", title: slide.code, html: `<p style="margin:0;">${esc(slide.title)}</p>` },
+        { label: "3 slide ăn điểm nhất", html: `<p style="margin:0;"><strong>S06</strong> (Mô hình H1–H4), <strong>S08</strong> (Hamilton 8 ngành), <strong>S12</strong> (Dự toán 15 triệu Mẫu 3b: K09 = 750k, K07 = 225k).</p>` },
+        { label: "Phương án cắt 5 phút", warn: true, html: `<p style="margin:0;">Nếu bị rút giờ đột ngột: đi thẳng <strong>S01 → S06 → S08 → S12</strong>.</p>` },
+      ]);
+      updateClockAndPace();
+    }
+
+    const left = totalSpeak - stageElapsed;
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">08</span><span>Phần C · 14 slide đồng bộ · 7:40 nói + 0:20 đệm</span></div>
+      <h1 class="chapter-title">Sân khấu thuyết trình 8 phút</h1>
+      <p class="chapter-lead">Phím tắt: <code>←</code> / <code>→</code> đổi slide, <code>Space</code> chạy / dừng đồng hồ.</p>
+      <div class="timer-box no-print">
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
+          <div><div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">ĐÃ NÓI</div><div class="timer-readout" id="stageElapsed" aria-live="polite">${fmtMMSS(stageElapsed)}</div></div>
+          <div class="tabular" style="font-size:0.88rem;color:var(--ink-muted);">Mục tiêu: <strong>7:40</strong> · Còn: <strong id="stageRemain" style="color:${left < 60 ? "var(--terra)" : "var(--forest)"};">${left >= 0 ? fmtMMSS(left) : "Vượt giờ"}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" id="stageToggle">${stageRunning ? "Tạm dừng" : "Bắt đầu"}</button><button type="button" class="btn" id="stageReset">Đặt lại</button></div>
+      </div>
+      <div class="seg-bar no-print" id="stageModes">
+        <button type="button" class="btn btn-sm" data-smode="script">1. Đọc lời</button>
+        <button type="button" class="btn btn-sm" data-smode="keywords">2. Từ khóa</button>
+        <button type="button" class="btn btn-sm" data-smode="exam">3. Thi thật</button>
+      </div>
+      <div id="stageBody"></div>
+    `;
+
+    updateStageView();
+
+    // Expose hook for keyboard ArrowLeft / ArrowRight without full chapter reload
+    el._updateStageView = updateStageView;
+
+    document.getElementById("stageToggle").addEventListener("click", () => {
+      if (stageRunning) { clearInterval(stageTimer); stageTimer = null; stageRunning = false; }
+      else { stageRunning = true; stageTimer = setInterval(() => { stageElapsed++; updateClockAndPace(); }, 1000); }
+      document.getElementById("stageToggle").textContent = stageRunning ? "Tạm dừng" : "Bắt đầu";
+    });
+    document.getElementById("stageReset").addEventListener("click", () => {
+      if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
+      stageRunning = false; stageElapsed = 0; updateClockAndPace();
+      document.getElementById("stageToggle").textContent = "Bắt đầu";
+    });
+    el.querySelectorAll("[data-smode]").forEach((b) => b.addEventListener("click", () => {
+      S.setStageMode(b.getAttribute("data-smode"));
+      updateStageView();
+    }));
+  }
+
+  /* ================= CH 09: DEFENSE ROOM (7 SEATS, 35 Q&A & SIMULATOR) ================= */
+  function renderCh9(el) {
+    const c = B.council;
+    const topics = ["Tất cả", ...Array.from(new Set(ALL_QA.map((x) => x.topic)))];
+    const levels = ["Tất cả", "Cơ bản", "Chuyên sâu", "Bẫy chết người"];
+    const wc6 = (C.worked_cases || []).find((w) => w.id === "wc6");
+
+    function updateSeatBox() {
+      const seatMember = c.members.find((m) => m.seat === activeSeat) || c.members[0];
+      document.getElementById("councilSvgWrap").innerHTML = D.councilSvg(c.members, activeSeat);
+      document.getElementById("seatDetailWrap").innerHTML = seatMember
+        ? `<span class="mono-anchor">Ghế ${seatMember.seat} · ${esc(seatMember.role)}</span>
+           <h3 class="sub-h" style="margin-top:6px;">${esc(seatMember.name)} (${esc(seatMember.unit)})</h3>
+           <p style="margin:0 0 8px;"><strong>Trọng tâm ôn:</strong> ${annotateText(seatMember.focus_topic)}</p>
+           <button type="button" class="btn btn-sm btn-primary" id="drawSeatQuestion">Rút 1 câu hỏi mô phỏng từ Ghế ${seatMember.seat}</button>`
+        : "";
+      const drawBtn = document.getElementById("drawSeatQuestion");
+      if (drawBtn) drawBtn.addEventListener("click", () => drawMockQuestion(seatMember.seat));
+      bindSeatSvg();
+    }
+
+    function drawMockQuestion(seatNum) {
+      const poolIds = (C.seat_qa_map && C.seat_qa_map[String(seatNum)]) || ALL_QA.map((x) => x.id);
+      const candidates = ALL_QA.filter((x) => poolIds.includes(x.id));
+      const pick = candidates[Math.floor(Math.random() * candidates.length)] || ALL_QA[0];
+      mockDefenseQaId = pick.id;
+      qaSec = 30;
+      if (qaTimer) { clearInterval(qaTimer); qaTimer = null; }
+      const cEl = document.getElementById("qaClock");
+      if (cEl) { cEl.textContent = fmtMMSS(qaSec); cEl.classList.remove("warn"); }
+      document.getElementById("qaStart").click();
+
+      const member = c.members.find((m) => m.seat === seatNum);
+      const box = document.getElementById("mockDefenseBox");
+      box.innerHTML = `
+        <div class="paper-block accent-terra" style="margin:10px 0;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <span class="mono-anchor warn">Hỏi đáp giả lập · ${member ? esc(member.name) : "Hội đồng"}</span>
+            ${lvlBadge(pick.level)}
+          </div>
+          <div style="font-family:var(--font-serif);font-size:1.08rem;font-weight:700;margin-bottom:8px;">Câu ${pick.id}: ${esc(pick.q)}</div>
+          <details class="acc-item" style="margin:6px 0 0;">
+            <summary><span>Mở khung đáp án chuẩn 3 phần (sau khi đã tự nói xong)</span><span>▾</span></summary>
+            <div class="acc-body">
+              <p><strong>1. Trả lời thẳng:</strong> ${annotateText(pick.direct)}</p>
+              <p><strong>2. Dẫn căn cứ:</strong> ${annotateText(pick.evidence)}</p>
+              <p style="margin:0;color:var(--terra);"><strong>3. Giới hạn trung thực:</strong> ${annotateText(pick.limit)}</p>
+            </div>
+          </details>
+        </div>`;
+      S.markDefensePracticed(pick.id);
+    }
+
+    function updateQaList() {
+      const filtered = ALL_QA.filter((x) => (qaFilterTopic === "Tất cả" || x.topic === qaFilterTopic) && (qaFilterLevel === "Tất cả" || x.level === qaFilterLevel));
+      const practiced = S.get().defensePracticed || {};
+      document.getElementById("qaListWrap").innerHTML = filtered.map((item) => `
+        <details class="acc-item" data-qaid="${item.id}">
+          <summary>
+            <span><strong style="color:var(--terra);margin-right:6px;">Câu ${item.id}.</strong> ${esc(item.q)}</span>
+            <span style="display:flex;gap:6px;flex-shrink:0;align-items:center;">${practiced[item.id] ? `<span class="mono-anchor">Đã tập ✓</span>` : ""}${lvlBadge(item.level)}</span>
+          </summary>
+          <div class="acc-body">
+            <div class="dual-card" style="margin-top:10px;">
+              <div class="lens-beginner-only"><strong>1. Trả lời thẳng:</strong> ${annotateText(item.direct)}</div>
+              <div class="lens-council-only">
+                <strong>2. Dẫn căn cứ:</strong> ${annotateText(item.evidence)}<br/>
+                <span style="color:var(--terra);"><strong>3. Giới hạn trung thực:</strong> ${annotateText(item.limit)}</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      `).join("");
+
+      setMargin([
+        { label: "Đang lọc", title: `${filtered.length} / ${ALL_QA.length} câu`, html: `<p style="margin:0;">Cơ bản → Chuyên sâu → <strong>Bẫy chết người</strong>. Bấm từng ghế trên bàn để tập hỏi đáp bất ngờ theo đúng Thầy/Cô.</p>` },
+        { label: "Công thức 30s", html: `<ol style="margin:4px 0;padding-left:18px;"><li>Trả lời thẳng</li><li>Dẫn căn cứ CS8b / Mẫu 3b</li><li>Nêu giới hạn trung thực</li></ol>` },
+      ]);
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">09</span><span>Phần C · Phòng phản biện Hội đồng 1</span></div>
+      <h1 class="chapter-title">Bàn 7 ghế &amp; ${ALL_QA.length} câu hỏi phân tầng</h1>
+      <p class="chapter-lead">Phân 3 cấp độ: <strong>Cơ bản</strong> · <strong>Chuyên sâu</strong> · <strong>Bẫy chết người</strong>. Chọn ghế Thầy/Cô để tập phản xạ 30s như ra họp thật.</p>
+
+      <div class="svg-frame" id="councilSvgWrap"></div>
+      <div class="paper-block accent-forest" id="seatDetailWrap" aria-live="polite"></div>
+
+      <div class="timer-box no-print">
+        <div><div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">TRẢ LỜI NHANH</div><div class="timer-readout" id="qaClock" aria-live="polite">${fmtMMSS(qaSec)}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-terra" id="qaStart">Tập 30s</button>
+          <button type="button" class="btn" id="qaReset">Đặt lại</button>
+          <button type="button" class="btn btn-primary" id="qaRandom">Hỏi ngẫu nhiên!</button>
+        </div>
+      </div>
+      <div id="mockDefenseBox" aria-live="polite"></div>
+
+      <div class="seg-bar no-print" id="qaLvlBar">${levels.map((lv) => `<button type="button" class="btn btn-sm ${qaFilterLevel === lv ? "active-tab" : ""}" data-qlvl="${esc(lv)}">${esc(lv)}</button>`).join("")}</div>
+      <div class="seg-bar no-print" id="qaTopicBar">${topics.map((t) => `<button type="button" class="btn btn-sm ${qaFilterTopic === t ? "active-tab" : ""}" data-qtopic="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+
+      <div id="qaListWrap" aria-live="polite"></div>
+
+      ${workedCaseHtml(wc6)}
+
+      <h2 class="section-h">Phân biệt nhanh với HĐ 2 &amp; HĐ 3 (QĐ 2835)</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Hội đồng</th><th>Chủ nhiệm / GVHD</th><th>Điểm khác biệt cốt lõi</th></tr></thead><tbody>
+        ${c.compare_councils.map((r, i) => `<tr class="${i === 0 ? "highlight-row" : ""}"><td><strong>${esc(r.council)}</strong></td><td style="font-size:0.84rem;">${esc(r.lead).replace(/\n/g, "<br/>")}</td><td>${annotateText(r.difference)}</td></tr>`).join("")}
+      </tbody></table></div>
+    `;
+
+    function bindSeatSvg() {
+      el.querySelectorAll("[data-seat-pick]").forEach((g) => {
+        const pick = () => {
+          activeSeat = Number(g.getAttribute("data-seat-pick"));
+          updateSeatBox();
+        };
+        g.addEventListener("click", pick);
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    }
+
+    updateSeatBox();
+    updateQaList();
+
+    el.querySelectorAll("[data-qlvl]").forEach((b) => b.addEventListener("click", () => {
+      qaFilterLevel = b.getAttribute("data-qlvl");
+      el.querySelectorAll("[data-qlvl]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateQaList();
+    }));
+    el.querySelectorAll("[data-qtopic]").forEach((b) => b.addEventListener("click", () => {
+      qaFilterTopic = b.getAttribute("data-qtopic");
+      el.querySelectorAll("[data-qtopic]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      updateQaList();
+    }));
+    document.getElementById("qaStart").addEventListener("click", () => {
+      if (qaTimer) return;
+      qaTimer = setInterval(() => {
+        qaSec = Math.max(0, qaSec - 1);
+        const cEl = document.getElementById("qaClock");
+        if (cEl) { cEl.textContent = fmtMMSS(qaSec); cEl.classList.toggle("warn", qaSec <= 8); }
+        if (qaSec === 0) { clearInterval(qaTimer); qaTimer = null; }
+      }, 1000);
+    });
+    document.getElementById("qaReset").addEventListener("click", () => {
+      if (qaTimer) { clearInterval(qaTimer); qaTimer = null; }
+      qaSec = 30;
+      const cEl = document.getElementById("qaClock");
+      if (cEl) { cEl.textContent = fmtMMSS(qaSec); cEl.classList.remove("warn"); }
+    });
+    document.getElementById("qaRandom").addEventListener("click", () => drawMockQuestion(activeSeat));
+  }
+
+  /* ================= CH 10: REAL FSRS-5 SPRINT & EXAM (15) ================= */
+  function startNewSprint() {
+    const info = S.buildSprintQueue(ALL_RECALL, Date.now(), 10);
+    sprintState = {
+      queue: info.queue,
+      idx: 0,
+      done: 0,
+      reQueued: new Set(),
+      dueTotal: info.dueCount,
+      newTotal: info.newCount,
+      nextDueAt: info.nextDueAt,
+      isEarlyPractice: info.isEarlyPractice,
+    };
+    recallShowHint = false;
+    recallShowAns = false;
+  }
+
+  function renderCh10(el) {
+    if (!sprintState) startNewSprint();
+
+    function renderCh10Body() {
+      const st = S.get();
+      const now = Date.now();
+      const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS, now);
+      const body = document.getElementById("ch10Body");
+      let html = "";
+
+      if (ch10Tab === "recall") {
+        const sprintDoneAll = !sprintState.queue.length || sprintState.idx >= sprintState.queue.length;
+        const freshInfo = S.buildSprintQueue(ALL_RECALL, now, 10);
+        const kpi = `
+          <div class="kpi-strip tabular">
+            <div class="kpi-item"><div class="kpi-val">${stats.recallOk}/${ALL_RECALL.length}</div><div class="kpi-lbl">Thẻ nhớ vững (FSRS R ≥ 75%)</div></div>
+            <div class="kpi-item"><div class="kpi-val" style="color:var(--terra);">${freshInfo.dueCount}</div><div class="kpi-lbl">Đến hạn / còn yếu</div></div>
+            <div class="kpi-item"><div class="kpi-val">${freshInfo.newCount}</div><div class="kpi-lbl">Thẻ chưa học lần nào</div></div>
+            <div class="kpi-item"><div class="kpi-val">${sprintState.done}</div><div class="kpi-lbl">Lượt đã chấm phiên này</div></div>
+          </div>`;
+
+        if (sprintDoneAll) {
+          const nextTxt = freshInfo.nextDueAt ? F.formatDueDelta(Math.max(0, freshInfo.nextDueAt - now)) : "Đã xong toàn bộ";
+          html = kpi + `
+            <div class="recall-card" aria-live="polite">
+              <span class="mono-anchor">Hoàn thành lượt luyện FSRS-5 ✓</span>
+              <div class="recall-prompt">Đã chấm xong ${sprintState.done} lượt trong phiên này!</div>
+              <p style="margin:0 0 12px;color:var(--ink-muted);">
+                Còn đến hạn ngay: <strong>${freshInfo.dueCount}</strong> thẻ · Thẻ mới chưa học: <strong>${freshInfo.newCount}</strong> · Lượt ôn kế tiếp theo đường cong quên: <strong>${esc(nextTxt)}</strong>.
+              </p>
+              <button type="button" class="btn btn-primary" id="btnNextSprint">${freshInfo.dueCount + freshInfo.newCount > 0 ? "Luyện tiếp 10 thẻ kế →" : "Ôn lại sớm (Early Practice)"}</button>
+            </div>`;
+        } else {
+          const cardId = sprintState.queue[sprintState.idx];
+          const card = ALL_RECALL.find((c) => c.id === cardId) || ALL_RECALL[0];
+          const fCard = S.getFsrsCard(card.id, now);
+          const rPct = F.currentRetrievability(fCard, now);
+          const previews = F.previewRatings(fCard, now);
+          const legacyNote = !fCard.reps && st.recallRatings[card.id] ? ` · Mốc cũ: ${st.recallRatings[card.id]}` : "";
+
+          html = kpi + `
+            <div class="recall-card" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+                <span class="mono-anchor">${card.id} · ${esc(card.tag)} · Thẻ ${sprintState.idx + 1}/${sprintState.queue.length}${sprintState.isEarlyPractice ? " (Ôn sớm)" : ""}</span>
+                <span style="font-size:0.78rem;color:var(--ink-soft);" class="tabular">
+                  ${esc(card.anchor)} · ${fCard.reps ? `S=${fmtNum(fCard.stability, 1)}d · D=${fmtNum(fCard.difficulty, 1)} · Nhớ≈${Math.round((rPct || 0) * 100)}%` : `Thẻ mới${legacyNote}`}
+                </span>
+              </div>
+              <div class="recall-prompt">${esc(card.prompt)}</div>
+              ${recallShowHint ? `<div class="paper-block accent-amber" style="margin-bottom:10px;"><strong>Gợi ý:</strong> ${annotateText(card.hint)}</div>` : ""}
+              ${recallShowAns ? `<div class="paper-block accent-forest" style="margin-bottom:12px;"><strong>Đáp án chuẩn:</strong> ${annotateText(card.answer)}</div>` : ""}
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${!recallShowAns ? `<button type="button" class="btn" id="btnHint">${recallShowHint ? "Ẩn gợi ý" : "Gợi ý nhẹ"}</button>` : ""}
+                <button type="button" class="btn btn-primary" id="btnAns">${recallShowAns ? "Ẩn đáp án" : "Mở đáp án"}</button>
+              </div>
+              ${recallShowAns ? `
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);">
+                  <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:4px;">Chấm mức nhớ theo FSRS-5 (tự tính lịch ôn tối ưu 90%):</div>
+                  <div class="fsrs-grade-grid">
+                    <button type="button" class="fsrs-grade-btn g1" data-fsrs-grade="1">Quên hẳn (Again)<small>${esc(previews[1].intervalLabel)} · lặp lại cuối lượt</small></button>
+                    <button type="button" class="fsrs-grade-btn g2" data-fsrs-grade="2">Còn vấp (Hard)<small>${esc(previews[2].intervalLabel)}</small></button>
+                    <button type="button" class="fsrs-grade-btn g3" data-fsrs-grade="3">Nhớ ổn (Good)<small>${esc(previews[3].intervalLabel)}</small></button>
+                    <button type="button" class="fsrs-grade-btn g4" data-fsrs-grade="4">Thuộc làu (Easy)<small>${esc(previews[4].intervalLabel)}</small></button>
+                  </div>
+                </div>` : ""}
+            </div>`;
+        }
+      } else {
+        const answers = st.examAnswers || {};
+        const submitted = !!st.examSubmitted;
+        let score = 0;
+        const weakRemedyMap = new Map();
+        C.exam_15.forEach((q) => {
+          if (answers[q.id] === q.ans) score++;
+          else if (submitted) weakRemedyMap.set(q.remedy, (weakRemedyMap.get(q.remedy) || 0) + 1);
+        });
+        const shownList = (submitted && examFilterWrongOnly)
+          ? C.exam_15.filter((q) => answers[q.id] !== q.ans)
+          : C.exam_15;
+
+        html = `
+          ${submitted ? `<div class="paper-block ${score >= 12 ? "accent-forest" : "accent-terra"}" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong style="font-family:var(--font-serif);font-size:1.3rem;">Kết quả sát hạch: ${score} / 15 câu đúng</strong>
+                <div style="font-size:0.86rem;color:var(--ink-muted);">Cao nhất từng đạt: ${stats.examBest}/15 · ${score >= 13 ? "SẴN SÀNG RA HỘI ĐỒNG!" : "Xem lại các câu sai và bấm học lại chương gợi ý."}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${score < 15 ? `<button type="button" class="btn btn-sm ${examFilterWrongOnly ? "active-tab" : ""}" id="btnToggleWrong">${examFilterWrongOnly ? "Hiện đủ 15 câu" : `Chỉ xem ${15 - score} câu sai`}</button>` : ""}
+                <button type="button" class="btn btn-sm" id="btnExamReset">Làm lại đề</button>
+              </div>
+            </div>
+          </div>` : `<p style="color:var(--ink-muted);margin-top:0;">15 câu tình huống tổng hợp toàn bộ NCKH 2027. Chọn hết rồi bấm <strong>Nộp bài chấm điểm</strong>.</p>`}
+          ${shownList.map((q) => {
+            const qNum = C.exam_15.indexOf(q) + 1;
+            const picked = answers[q.id];
+            return `<div class="paper-block">
+              <div style="font-weight:700;margin-bottom:8px;">Câu ${qNum}. ${esc(q.q)}</div>
+              ${q.opts.map((op, oi) => {
+                let cls = "";
+                if (submitted) {
+                  if (oi === q.ans) cls = "correct";
+                  else if (oi === picked && oi !== q.ans) cls = "wrong";
+                }
+                return `<label class="exam-opt ${cls}"><input type="radio" name="${q.id}" value="${oi}" ${picked === oi ? "checked" : ""} ${submitted ? "disabled" : ""}/><span>${esc(op)}</span></label>`;
+              }).join("")}
+              ${submitted ? `<div style="font-size:0.86rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);color:var(--ink-muted);"><strong>Giải thích:</strong> ${annotateText(q.explain)} <button type="button" class="btn btn-sm" style="margin-left:8px;" data-ch="${q.remedy}">Ôn lại chương liên quan</button></div>` : ""}
+            </div>`;
+          }).join("")}
+          ${!submitted ? `<button type="button" class="btn btn-primary" id="btnExamSubmit">Nộp bài &amp; Chấm điểm (15 câu)</button>` : ""}`;
+      }
+
+      body.innerHTML = html;
+      bindPager(body);
+
+      if (ch10Tab === "recall") {
+        const bns = document.getElementById("btnNextSprint");
+        if (bns) bns.addEventListener("click", () => { startNewSprint(); renderCh10Body(); });
+        const bh = document.getElementById("btnHint");
+        if (bh) bh.addEventListener("click", () => { recallShowHint = !recallShowHint; renderCh10Body(); });
+        const ba = document.getElementById("btnAns");
+        if (ba) ba.addEventListener("click", () => { recallShowAns = !recallShowAns; renderCh10Body(); });
+        body.querySelectorAll("[data-fsrs-grade]").forEach((btn) => btn.addEventListener("click", () => {
+          const cardId = sprintState.queue[sprintState.idx];
+          const grade = Number(btn.getAttribute("data-fsrs-grade"));
+          S.gradeFsrsCard(cardId, grade, Date.now());
+          sprintState.done++;
+          // Re-queue failed card ONCE at end of current sprint so user masters it before leaving
+          if (grade === 1 && !sprintState.reQueued.has(cardId)) {
+            sprintState.reQueued.add(cardId);
+            sprintState.queue.push(cardId);
+          }
+          sprintState.idx++;
+          recallShowHint = false;
+          recallShowAns = false;
+          renderRail();
+          renderCh10Body();
+        }));
+      } else {
+        body.querySelectorAll("input[type='radio']").forEach((rd) => rd.addEventListener("change", () => S.setExamAnswer(rd.name, Number(rd.value))));
+        const sub = document.getElementById("btnExamSubmit");
+        if (sub) sub.addEventListener("click", () => {
+          let sc = 0; const a = S.get().examAnswers || {};
+          C.exam_15.forEach((q) => { if (a[q.id] === q.ans) sc++; });
+          S.submitExam(sc); renderRail(); renderCh10Body();
+        });
+        const tw = document.getElementById("btnToggleWrong");
+        if (tw) tw.addEventListener("click", () => { examFilterWrongOnly = !examFilterWrongOnly; renderCh10Body(); });
+        const rst = document.getElementById("btnExamReset");
+        if (rst) rst.addEventListener("click", () => { examFilterWrongOnly = false; S.resetExam(); renderCh10Body(); });
+      }
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">10</span><span>Phần C · Thuật toán FSRS-5 &amp; Kiểm định năng lực</span></div>
+      <h1 class="chapter-title">Active Recall FSRS-5 (${ALL_RECALL.length} thẻ) &amp; Thi sát hạch 15 câu</h1>
+      <div class="seg-bar no-print">
+        <button type="button" class="btn ${ch10Tab === "recall" ? "active-tab" : ""}" data-c10="recall">Luyện thẻ FSRS-5 (${ALL_RECALL.length} thẻ)</button>
+        <button type="button" class="btn ${ch10Tab === "exam" ? "active-tab" : ""}" data-c10="exam">Thi sát hạch 15 câu</button>
+      </div>
+      <div id="ch10Body"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;" class="no-print">
+        <button type="button" class="btn btn-sm" id="btnExport">Xuất tiến độ (.json)</button>
+        <label class="btn btn-sm" style="cursor:pointer;">Nhập tiến độ (.json)<input type="file" id="inpImport" accept="application/json" style="display:none;"/></label>
+        <span id="importFeedback" style="font-size:0.82rem;color:var(--forest);" aria-live="polite"></span>
+      </div>
+    `;
+
+    renderCh10Body();
+
+    setMargin([
+      { label: "FSRS-5 chuẩn Anki", title: "Đích lưu giữ 90% (R = 0,90)", html: `<p style="margin:0;">Thuật toán FSRS-5 tính <strong>Độ ổn định (S)</strong>, <strong>Độ khó (D)</strong> và <strong>Xác suất nhớ (R%)</strong> cho từng thẻ ngay trên máy anh.</p>` },
+      { label: "Mốc sát hạch", html: `<p style="margin:0;">Đạt <strong>≥ 13 / 15 câu</strong> sát hạch trước khi bước vào phòng họp Hội đồng.</p>` },
+    ]);
+
+    el.querySelectorAll("[data-c10]").forEach((b) => b.addEventListener("click", () => {
+      ch10Tab = b.getAttribute("data-c10");
+      el.querySelectorAll("[data-c10]").forEach((x) => x.classList.toggle("active-tab", x === b));
+      renderCh10Body();
+    }));
+    document.getElementById("btnExport").addEventListener("click", () => S.exportJson());
+    document.getElementById("inpImport").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const fb = document.getElementById("importFeedback");
+      S.importJson(f, (res) => {
+        if (res.ok) {
+          fb.style.color = "var(--forest)";
+          fb.textContent = "Đã khôi phục tiến độ thành công ✓";
+          startNewSprint();
+          renderRail();
+          renderCh10Body();
+        } else {
+          fb.style.color = "var(--terra)";
+          fb.textContent = `Lỗi nhập: ${res.error}`;
+        }
+      });
+    });
+  }
+
+  /* ================= CH 11: 12-MONTH TIMELINE & SPSS 27 MANUAL ================= */
+  function renderCh11(el) {
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">11</span><span>Phần C · Thực chiến sau khi đậu xét duyệt</span></div>
+      <h1 class="chapter-title">Lộ trình 12 tháng &amp; Cẩm nang SPSS 27 (A–Z)</h1>
+      <p class="chapter-lead">Học trước để sau khi ký Hợp đồng <code>CS12</code>, anh mở SPSS là làm đúng chuẩn từ bước khai báo biến đến xuất bảng hồi quy OLS 2 khối.</p>
+
+      <h2 class="section-h">1. Tiến độ thực hiện 12 tháng (Mục 15.2 nguyên bản)</h2>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>STT</th><th>Nội dung công việc</th><th>Thời gian</th><th>Sản phẩm</th><th>Người thực hiện</th></tr></thead><tbody>
+        ${B.schedule.map((sc) => `<tr><td class="num">${esc(sc.stt)}</td><td>${annotateText(sc.task)}</td><td style="white-space:nowrap;">${esc(sc.period)}</td><td style="font-size:0.84rem;">${annotateText(sc.product)}</td><td style="font-size:0.8rem;color:var(--ink-muted);">${esc(sc.owners)}</td></tr>`).join("")}
+      </tbody></table></div>
+
+      <h2 class="section-h">2. Cẩm nang thao tác SPSS 27 (7 bước chi tiết)</h2>
+      ${C.spss_manual.map((st) => `
+        <div class="paper-block">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-family:var(--font-serif);font-size:1.05rem;">Bước ${st.step} · ${esc(st.name)}</strong>
+            <span class="mono-anchor">${esc(st.menu)}</span>
+          </div>
+          <p style="margin:8px 0 4px;">${annotateText(st.action)}</p>
+          <p style="margin:0;font-size:0.88rem;color:var(--forest);"><strong>Kiểm tra bắt buộc:</strong> ${annotateText(st.check)}</p>
+        </div>
+      `).join("")}
+
+      <h2 class="section-h">3. Bộ lệnh SPSS Syntax chạy nhanh (bấm sao chép khi làm thật)</h2>
+      ${(C.spss_syntax || []).map((sy, idx) => `
+        <div class="paper-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${esc(sy.title)}</strong>
+            <button type="button" class="btn btn-sm" data-copysyn="${idx}">Sao chép lệnh</button>
+          </div>
+          <pre class="code-block">${esc(sy.code)}</pre>
+        </div>
+      `).join("")}
+    `;
+
+    setMargin([
+      { label: "Mốc xương sống 2027", html: `<ul style="margin:4px 0;padding-left:16px;"><li><strong>T1–T2:</strong> Thử n=30 &amp; khóa phiếu</li><li><strong>T3–T4:</strong> Khảo sát 08 ngành</li><li><strong>T6–T8:</strong> Chạy SPSS</li><li><strong>T9:</strong> Hội thảo (K04)</li><li><strong>T9–T10:</strong> Viết báo cáo</li><li><strong>T11–T12:</strong> Nghiệm thu (K08)</li></ul>` },
+    ]);
+
+    el.querySelectorAll("[data-copysyn]").forEach((b) => b.addEventListener("click", () => {
+      const sy = C.spss_syntax[Number(b.getAttribute("data-copysyn"))];
+      if (!sy) return;
+      navigator.clipboard?.writeText(sy.code).then(() => { b.textContent = "Đã sao chép ✓"; }).catch(() => {});
+    }));
+  }
+
+  /* ================= CH 12: COUNCIL DAY, BUDGET 15M & CS10 NOTES ================= */
+  function renderCh12(el) {
+    const c = B.council;
+    const b = B.budget;
+    const chk = S.get().checklist || {};
+    const wc5 = (C.worked_cases || []).find((w) => w.id === "wc5");
+
+    function updateBudgetView() {
+      document.getElementById("budgetSvgWrap").innerHTML = D.budgetSvg(b, budgetMode);
+    }
+
+    el.innerHTML = `
+      <div class="chapter-kicker"><span class="big-num">12</span><span>Phần C · Hồ sơ, QĐ 2835 &amp; Dự toán 15 triệu</span></div>
+      <h1 class="chapter-title">Ngày ra Hội đồng &amp; Dự toán Mẫu 3b</h1>
+      <p class="chapter-lead">Toàn bộ tin nhắn Zalo, lời giải trình tên lệch QĐ 2835, biểu đồ dự toán SVG sống, ghi chú CS10 và checklist chuẩn bị.</p>
+
+      <div class="paper-block accent-forest"><strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu. GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.</div>
+
+      <h2 class="section-h">1. Tên đề tài lệch QĐ 2835 ↔ CS8b</h2>
+      <div class="paper-block accent-terra">
+        <div style="font-size:0.88rem;"><strong>QĐ 2835:</strong> ${esc(c.name_qd)}</div>
+        <div style="font-size:0.88rem;margin-top:6px;"><strong>CS8b mới:</strong> ${esc(c.name_cs8b)}</div>
+        <ul style="margin:8px 0 0;padding-left:18px;font-size:0.88rem;">${c.name_diffs.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+      </div>
+      <h3 class="sub-h">Lời trình bày trực tiếp khi ra họp (đúng ý Cô Bích dặn)</h3>
+      <div class="quote-box">${annotateText(c.say_at_meeting)}</div>
+      <h3 class="sub-h">Tin nhắn mẫu gửi 2 file Thuyết minh lên nhóm Zalo Hội đồng</h3>
+      <div class="quote-box">${esc(c.zalo_message)}</div>
+      <button type="button" class="btn btn-sm no-print" id="copyZalo">Sao chép tin nhắn mẫu</button>
+
+      <h2 class="section-h">2. Dải dự toán 15.000.000 đ (đồng bộ 100% Slide 12 &amp; Mẫu 3b)</h2>
+      <div class="seg-bar no-print">
+        <button type="button" class="btn btn-sm ${budgetMode === "mau3b" ? "active-tab" : ""}" data-bmode="mau3b">Mẫu 3b / CS10 (K09 = 750k)</button>
+        <button type="button" class="btn btn-sm ${budgetMode === "submitted" ? "active-tab" : ""}" data-bmode="submitted">Bản nộp Mục 19 (K09 = 725k)</button>
+      </div>
+      <div class="svg-frame" id="budgetSvgWrap"></div>
+      <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Khoản</th><th>Nội dung</th><th class="num">Bản nộp</th><th class="num">Mẫu 3b</th><th>Ghi chú</th></tr></thead><tbody>
+        ${b.items.map((it) => `<tr class="${it.submitted !== it.mau3b ? "highlight-row" : ""}"><td><strong>${it.code}</strong></td><td>${esc(it.name)}</td><td class="num">${D.fmtMoney(it.submitted)}</td><td class="num">${D.fmtMoney(it.mau3b)}</td><td style="font-size:0.82rem;color:var(--ink-muted);">${annotateText(it.note)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p style="font-size:0.84rem;color:var(--ink-muted);">Các khoản không phát sinh (0 đ): ${esc(b.zero_items.join(" · "))}</p>
+      <div class="paper-block"><strong>Tách riêng Mẫu File 4:</strong> ${annotateText(b.file4_note)}</div>
+
+      ${workedCaseHtml(wc5)}
+
+      <h2 class="section-h">3. Kịch bản cứu nguy khi gặp tình huống bất ngờ</h2>
+      ${(C.emergency_playbooks || []).map((em) => `
+        <details class="acc-item">
+          <summary><span><strong>${esc(em.title)}</strong></span><span class="mono-anchor warn">${esc(em.tag)}</span></summary>
+          <div class="acc-body"><div class="quote-box" style="margin:6px 0 0;">${annotateText(em.script)}</div></div>
+        </details>
+      `).join("")}
+
+      <h2 class="section-h">4. Sổ ghi nhanh góp ý vào Biên bản họp CS10 (tự động lưu offline)</h2>
+      <div class="paper-block">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label for="cs10NotesInput" style="font-weight:700;">Ghi chú trực tiếp lúc Hội đồng góp ý:</label>
+          <span id="cs10SavedBadge" style="font-size:0.78rem;color:var(--forest);" aria-live="polite">Tự lưu trên máy</span>
+        </div>
+        <textarea id="cs10NotesInput" rows="4" style="width:100%;padding:10px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--paper-card);resize:vertical;" placeholder="Ví dụ: Thầy Hoá góp ý bổ sung..., Thầy Tuấn xác nhận K09 = 750k / K07 = 225k vào CS10...">${esc(S.get().cs10Notes || "")}</textarea>
+      </div>
+
+      <h2 class="section-h">5. Checklist trước &amp; trong ngày ra Hội đồng</h2>
+      <ul class="check-list">
+        ${B.checklist_default.map((item) => `<li><label class="${chk[item.id] ? "done" : ""}"><input type="checkbox" data-chk="${item.id}" ${chk[item.id] ? "checked" : ""}/><span><strong style="color:var(--forest);font-size:0.78rem;">[${esc(item.group)}]</strong> ${esc(item.text)}</span></label></li>`).join("")}
+      </ul>
+    `;
+
+    updateBudgetView();
+
+    setMargin([
+      { label: "Hạn mốc QĐ 2835", warn: true, title: "Trước 28/12/2026", html: `<p style="margin:0;">Hạn hoàn thành xét duyệt toàn Hội đồng: <strong>trước 28/12/2026</strong>. Giờ họp cụ thể chờ Thầy Chủ tịch báo trên Zalo.</p>` },
+      { label: "Đầu mối P.KHTC", html: `<p style="margin:0;"><strong>Đ/c Thành</strong><br/>Zalo/Mobile: <strong>098.678.0499</strong></p>` },
+    ]);
+
+    document.getElementById("copyZalo").addEventListener("click", () => {
+      navigator.clipboard?.writeText(c.zalo_message).then(() => { document.getElementById("copyZalo").textContent = "Đã sao chép ✓"; }).catch(() => {});
+    });
+    el.querySelectorAll("[data-bmode]").forEach((btn) => btn.addEventListener("click", () => {
+      budgetMode = btn.getAttribute("data-bmode");
+      el.querySelectorAll("[data-bmode]").forEach((x) => x.classList.toggle("active-tab", x === btn));
+      updateBudgetView();
+    }));
+    document.getElementById("cs10NotesInput").addEventListener("input", (e) => {
+      const res = S.setCs10Notes(e.target.value);
+      const badge = document.getElementById("cs10SavedBadge");
+      if (badge) badge.textContent = res.ok ? "Đã lưu offline ✓" : res.error;
+    });
+    el.querySelectorAll("[data-chk]").forEach((cb) => cb.addEventListener("change", () => {
+      S.toggleChecklist(cb.getAttribute("data-chk"), cb.checked);
+      cb.closest("label").classList.toggle("done", cb.checked);
+      renderRail();
+    }));
+  }
+
+  /* ================= GLOBAL SEARCH (Ctrl+K) ================= */
+  let searchReturnFocus = null;
+  function openSearch() {
+    searchReturnFocus = document.activeElement;
+    const bd = document.getElementById("searchBackdrop");
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+    const inp = document.getElementById("globalSearchInput");
+    inp.value = "";
+    inp.focus();
+    renderSearchHits("");
+  }
+  function closeSearch() {
+    const bd = document.getElementById("searchBackdrop");
+    if (!bd.classList.contains("open")) return;
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+    if (searchReturnFocus && document.body.contains(searchReturnFocus)) searchReturnFocus.focus();
+  }
+  function renderSearchHits(raw) {
+    const q = raw.trim().toLowerCase();
+    const hits = [];
+    CHAPTERS.forEach((c) => {
+      if (!q || `${c.num} ${c.label}`.toLowerCase().includes(q)) hits.push({ ch: c.id, title: `Học phần ${c.num} · ${c.label}`, sub: "Chuyển thẳng đến học phần" });
+    });
+    if (q.length >= 1) {
+      C.glossary.forEach((g) => {
+        if (`${g.term} ${g.abbr} ${g.plain}`.toLowerCase().includes(q)) hits.push({ ch: "ch7", title: `Từ điển: ${g.term}${g.abbr ? ` (${g.abbr})` : ""}`, sub: g.plain });
+      });
+      ALL_QA.forEach((item) => {
+        if (`${item.q} ${item.direct} ${item.topic}`.toLowerCase().includes(q)) hits.push({ ch: "ch9", title: `Phản biện Câu ${item.id} (${item.level})`, sub: item.q });
+      });
+      B.references.forEach((r) => {
+        if (`${r.authors} ${r.title} ${r.tag}`.toLowerCase().includes(q)) hits.push({ ch: "ch7", title: `Nguồn #${r.index}: ${r.authors} (${r.year})`, sub: r.title });
+      });
+      (B.full_text_sections || []).forEach((s) => {
+        if (s.heading.toLowerCase().includes(q) || (s.paragraphs || []).some((p) => p.toLowerCase().includes(q))) {
+          hits.push({ ch: "ch5", title: `Toàn văn 26 trang: ${s.heading}`, sub: "Mở trong Reader Ch.05" });
+        }
+      });
+    }
+    const resEl = document.getElementById("globalSearchResults");
+    resEl.innerHTML = hits.slice(0, 24).map((h) => `
+      <button type="button" class="search-hit" data-goto="${h.ch}">
+        <div class="search-hit-title">${esc(h.title)}</div>
+        <div class="search-hit-sub">${esc(h.sub.slice(0, 120))}</div>
+      </button>
+    `).join("") || `<div style="padding:18px;text-align:center;color:var(--ink-muted);">Không tìm thấy kết quả phù hợp.</div>`;
+    resEl.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => {
+      closeSearch();
+      goChapter(btn.getAttribute("data-goto"));
+    }));
+  }
+
+  /* ---------- Mobile Nav Drawer & Modal Escape Handling ---------- */
+  function closeMobileNav() {
+    document.getElementById("navRail").classList.remove("open");
+    document.getElementById("mobileBackdrop").classList.remove("open");
+    document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
+  }
+  function openMobileNav() {
+    document.getElementById("navRail").classList.add("open");
+    document.getElementById("mobileBackdrop").classList.add("open");
+    document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "true");
+  }
+
+  document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("mobileSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
+  document.getElementById("searchBackdrop").addEventListener("click", (e) => { if (e.target.id === "searchBackdrop") closeSearch(); });
+  document.getElementById("globalSearchInput").addEventListener("input", (e) => renderSearchHits(e.target.value));
+
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    const isOpen = document.getElementById("navRail").classList.contains("open");
+    if (isOpen) closeMobileNav(); else openMobileNav();
+  });
+  document.getElementById("mobileBackdrop").addEventListener("click", closeMobileNav);
+
+  document.getElementById("closeCheatBtn").addEventListener("click", closeCheatSheet);
+  document.getElementById("cheatBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "cheatBackdrop") closeCheatSheet();
+  });
+  document.getElementById("printCheatBtn").addEventListener("click", () => {
+    document.body.classList.add("printing-cheatsheet");
+    window.print();
+    setTimeout(() => document.body.classList.remove("printing-cheatsheet"), 400);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); openSearch(); return;
+    }
+    if (e.key === "Escape") {
+      closeGloss(true);
+      closeSearch();
+      closeCheatSheet();
+      closeMobileNav();
+      return;
+    }
+    if (S.get().lastChapter !== "ch8") return;
+    if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    const chEl = document.getElementById("chapterContent");
+    if (e.key === "ArrowRight") {
+      const i = S.get().slideIndex || 0;
+      if (i < B.slides.length - 1) {
+        S.setSlideIndex(i + 1);
+        if (chEl && chEl._updateStageView) chEl._updateStageView();
+      }
+    } else if (e.key === "ArrowLeft") {
+      const i = S.get().slideIndex || 0;
+      if (i > 0) {
+        S.setSlideIndex(i - 1);
+        if (chEl && chEl._updateStageView) chEl._updateStageView();
+      }
+    } else if (e.key === " ") {
+      e.preventDefault();
+      const btn = document.getElementById("stageToggle");
+      if (btn) btn.click();
+    }
+  });
+
+  // Boot at last chapter
+  goChapter(S.get().lastChapter || "ch1");
+})();

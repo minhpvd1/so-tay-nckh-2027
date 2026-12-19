@@ -1,0 +1,155 @@
+/* Local Vietnamese-ready fonts — 100% offline, zero CDN */
+@font-face {
+  font-family: "Noto Serif Local";
+  src: url("../assets/fonts/NotoSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Local";
+  src: url("../assets/fonts/NotoSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Local";
+  src: url("../assets/fonts/NotoSerif-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Local";
+  src: url("../assets/fonts/NotoSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Local";
+  src: url("../assets/fonts/NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Local";
+  src: url("../assets/fonts/NotoSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Local";
+  src: url("../assets/fonts/NotoSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Local";
+  src: url("../assets/fonts/NotoSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Local";
+  src: url("../assets/fonts/NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paper & Ink palette (Codex Editorial Academic Studio · WCAG AA Verified) */
+  --paper: #F7F4EC;
+  --paper-2: #EFECE2;
+  --paper-card: #FCFBF7;
+  --ink: #202521;
+  --ink-muted: #454D47;
+  --ink-soft: #555D57;
+  --forest: #244A3A;
+  --forest-hover: #1B392C;
+  --forest-tint: #E6EEE9;
+  --terra: #8A3E28;
+  --terra-tint: #F5E8E3;
+  --amber: #75530F;
+  --amber-tint: #F7F0DE;
+  --rule: #D8D1C3;
+  --rule-strong: #BFB5A2;
+
+  /* Typography */
+  --font-serif: "Noto Serif Local", Georgia, serif;
+  --font-sans: "Noto Sans Local", system-ui, -apple-system, sans-serif;
+
+  /* Layout metrics */
+  --rail-w: 256px;
+  --margin-w: 296px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-anchor {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--forest);
+  background: var(--forest-tint);
+  border: 1px solid #C6D8CE;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.mono-anchor.warn {
+  color: var(--terra);
+  background: var(--terra-tint);
+  border-color: #E2C3B9;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

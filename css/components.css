@@ -2136,6 +2136,45 @@ table.ed-table.book-table td.num {
 }
 
 /* ===== Chapter 1 · 2-Tab Visual-First Architecture (v5.5) ===== */
+.ch1-summary-card {
+  margin: 14px 0 16px;
+  padding: 14px 16px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--forest);
+  border-radius: var(--radius-lg);
+}
+.ch1-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ch1-summary-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--forest);
+}
+.ch1-summary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.ch1-summary-list code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--paper-2);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
 .ch1-shell {
   display: block;
 }

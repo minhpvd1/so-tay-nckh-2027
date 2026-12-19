@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v6.1 — Hồ sơ bảo vệ & tra cứu (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.2 — Tinh gọn đầu Bài 1 & Hồ sơ bảo vệ (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -59,7 +59,7 @@
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
   const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const LESSON_META = {
-    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "11 phút", goal: "Quét trực quan toàn bộ đề tài trong 11 phút ở Tab 1 (hoặc tra cứu 8 phần chuẩn sách ở Tab 2) và tự kể mạch lạc trong 45 giây." },
+    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "", goal: "Quét trực quan toàn bộ đề tài ở Tab 1 (hoặc tra cứu 8 phần chuẩn sách ở Tab 2) và tự kể mạch lạc trong 45 giây." },
     ch2: { num: "02", stage: "Chặng 2", kicker: "Chặng 2 · Bảng hỏi & 28 câu hỏi đo lường", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
     ch4: { num: "03", stage: "Chặng 2", kicker: "Chặng 2 · Mô hình & 4 giả thuyết H1–H4", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
     ch3: { num: "04", stage: "Chặng 3", kicker: "Chặng 3 · Chọn mẫu phân tầng 8 ngành", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
@@ -285,10 +285,11 @@
   function lessonGoalBoxHtml(chId) {
     const meta = LESSON_META[chId];
     if (!meta) return "";
+    const goalLabel = chId === "ch1" ? "Bài 1" : meta.stage;
     return `
       <div class="lesson-goal-box">
-        <div><strong>Mục tiêu ${esc(meta.stage)}:</strong> ${esc(meta.goal)}</div>
-        <span class="mono-anchor">⏱ ~${esc(meta.mins)}</span>
+        <div><strong>Mục tiêu ${esc(goalLabel)}:</strong> ${esc(meta.goal)}</div>
+        ${meta.mins ? `<span class="mono-anchor">⏱ ~${esc(meta.mins)}</span>` : ""}
       </div>`;
   }
 
@@ -1615,7 +1616,7 @@
                 return `
                   <button type="button" class="stage-lesson-btn ${isDone ? "done" : ""}" data-ch="${id}">
                     <span>${isDone ? "✓ " : ""}${esc(item ? item.label : id)}</span>
-                    <span class="stage-lesson-meta">~${esc(meta ? meta.mins : "10 phút")}</span>
+                    ${meta && meta.mins ? `<span class="stage-lesson-meta">~${esc(meta.mins)}</span>` : ""}
                   </button>`;
               }).join("")}
             </div>
@@ -1938,7 +1939,7 @@
           <section class="ch1-vis-block" aria-label="4 con số xương sống của đề tài">
             <div class="ch1-vis-head">
               <span class="mono-anchor">Nhịp 1 · 4 con số khóa cứng (CS8b 19/12)</span>
-              <span class="ch1-pace-note">⏱ Quét nhanh ~1 phút · Bấm thẻ để mở chi tiết sâu</span>
+              <span class="ch1-pace-note">Bấm thẻ để mở chi tiết sâu</span>
             </div>
             <div class="ch1-kpi-grid">
               ${vc.kpis.map((kp) => `
@@ -2474,6 +2475,18 @@
         ${lessonKickerHtml("ch1")}
         <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
         ${lessonGoalBoxHtml("ch1")}
+        <section class="ch1-summary-card" aria-label="Tóm tắt Bài 1">
+          <div class="ch1-summary-head">
+            <h2>Tóm tắt Bài 1</h2>
+            <span class="mono-anchor">Chốt CS8b · 19/12</span>
+          </div>
+          <ul class="ch1-summary-list">
+            <li><strong>Đề tài làm gì?</strong> Kiểm tra mức độ liên hệ giữa <strong>4 năng lực sử dụng GenAI</strong> (<code>NA</code>, <code>PLS</code>, <code>AL</code>, <code>CT</code> — 16 mục <code>GenAI-LLs</code>) với <strong>khả năng thích ứng nghề nghiệp</strong> (<code>CA</code> — 12 mục <code>CAAS-SF</code>) của sinh viên Khoa Kinh tế, ĐHTN.</li>
+            <li><strong>Hỏi ai &amp; bao nhiêu người?</strong> Khung chọn mẫu <strong>1.639 SV / 31 lớp / 08 ngành</strong> (K23–K25, trước sàng lọc), phân tầng Hamilton <strong>160 suất</strong> (mục tiêu <strong>≥ 160 phiếu hợp lệ</strong> đã từng dùng GenAI trong học tập) và <strong>thử nghiệm n = 30</strong> tách riêng (không gộp, không chạy EFA).</li>
+            <li><strong>Phân tích ra sao?</strong> IBM SPSS 26.0 theo 3 chặng: <strong>Cronbach's Alpha (α ≥ 0,70) → EFA (PAF + Promax, tách riêng 2 thang) → Hồi quy OLS 2 khối</strong> (Khối 1 kiểm soát Giới tính, Khóa, Biến giả ngành, GPA hệ 4; không suy diễn nhân quả, không dùng DW làm kiểm định chính, không báo p-value mặc định).</li>
+            <li><strong>Đầu ra &amp; mốc chốt:</strong> Thực hiện <strong>12 tháng (2027)</strong>, dự toán <strong>15.000.000 đ</strong> (Mẫu 3b); nộp <strong>01 Báo cáo tổng kết</strong> (Nhà trường) và bàn giao <strong>01 Báo cáo khuyến nghị</strong> (Khoa Kinh tế, gửi Phòng CTSV &amp; Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp).</li>
+          </ul>
+        </section>
         <p class="chapter-lead">${proseText(f.intro)}</p>
         ${glossStripHtml(["NCKH", "CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "CAAS-SF", "GenAI-LLs"])}
 
@@ -2481,7 +2494,7 @@
           <div class="ch1-tabs no-print" role="tablist" aria-label="Chế độ học Bài 1">
             <button type="button" class="ch1-tab ${ch1Tab === "visual" ? "active" : ""}" id="ch1-tab-visual" role="tab" aria-controls="ch1-panel-visual" aria-selected="${ch1Tab === "visual"}" tabindex="${ch1Tab === "visual" ? 0 : -1}" data-ch1-tab="visual">
               <span class="ch1-tab-title">Học tinh gọn · Trực quan</span>
-              <span class="ch1-tab-badge">~11 phút · Mặc định</span>
+              <span class="ch1-tab-badge">Mặc định</span>
             </button>
             <button type="button" class="ch1-tab ${ch1Tab === "book" ? "active" : ""}" id="ch1-tab-book" role="tab" aria-controls="ch1-panel-book" aria-selected="${ch1Tab === "book"}" tabindex="${ch1Tab === "book" ? 0 : -1}" data-ch1-tab="book">
               <span class="ch1-tab-title">Bản đầy đủ chuẩn sách</span>

@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v6.4 — Chuẩn hóa 49 thuật ngữ 5 tầng & Popover (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.5 — Rút gọn nhãn Thuật ngữ (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -506,7 +506,7 @@
   function glossStripHtml(abbrs) {
     const found = abbrs.map((ab) => C.glossary.find((g) => g.abbr === ab || g.term === ab)).filter(Boolean);
     if (!found.length) return "";
-    return `<div class="gloss-strip no-print"><span style="color:var(--ink-soft);font-weight:700;">Bấm tra nhanh thuật ngữ:</span>${found.map((g) => `<button type="button" class="gloss-chip" data-gloss="${esc(g.abbr || g.term)}" aria-expanded="false">${esc(g.abbr || g.term)}</button>`).join("")}</div>`;
+    return `<div class="gloss-strip no-print"><span style="color:var(--ink-soft);font-weight:700;">Thuật ngữ:</span>${found.map((g) => `<button type="button" class="gloss-chip" data-gloss="${esc(g.abbr || g.term)}" aria-expanded="false">${esc(g.abbr || g.term)}</button>`).join("")}</div>`;
   }
 
   function microCheckHtml(chId) {

@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v6.2 — Tinh gọn đầu Bài 1 & Hồ sơ bảo vệ (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.3 — Chuẩn hóa nhãn tab/mục Bài 1 & Hồ sơ bảo vệ (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -59,7 +59,7 @@
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
   const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const LESSON_META = {
-    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "", goal: "Quét trực quan toàn bộ đề tài ở Tab 1 (hoặc tra cứu 8 phần chuẩn sách ở Tab 2) và tự kể mạch lạc trong 45 giây." },
+    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "", goal: "Nắm toàn bộ khung đề tài ở Tab Tổng quan trực quan (hoặc đọc 8 mục ở Tab Nội dung chi tiết) và tự kể mạch lạc trong 45 giây." },
     ch2: { num: "02", stage: "Chặng 2", kicker: "Chặng 2 · Bảng hỏi & 28 câu hỏi đo lường", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
     ch4: { num: "03", stage: "Chặng 2", kicker: "Chặng 2 · Mô hình & 4 giả thuyết H1–H4", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
     ch3: { num: "04", stage: "Chặng 3", kicker: "Chặng 3 · Chọn mẫu phân tầng 8 ngành", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
@@ -297,7 +297,7 @@
     if (!chId || chId === "home") return "Trang chủ";
     if (chId === "ch1") {
       const t = (snap && snap.ch1Tab) || ch1Tab;
-      return t === "book" ? "Bài 1 · Chuẩn sách" : "Bài 1 · Tinh gọn";
+      return t === "book" ? "Bài 1 · Chi tiết" : "Bài 1 · Tổng quan";
     }
     if (chId === "ch5") return "Toàn văn 26 trang";
     if (chId === "ch7") return "34 Nguồn & Từ điển";
@@ -1881,7 +1881,7 @@
         ${dp.trap ? `<div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Bẫy cần tránh trước Hội đồng</span><div>${proseText(dp.trap)}</div></div>` : ""}
         <div class="ch1-drill-foot no-print">
           ${sourceJumpButtonsHtml(dp.source_refs)}
-          ${dp.book_sec ? `<button type="button" class="source-jump-btn" data-open-book-sec="${esc(dp.book_sec)}">Mở phần sâu ở Tab 2 →</button>` : ""}
+          ${dp.book_sec ? `<button type="button" class="source-jump-btn" data-open-book-sec="${esc(dp.book_sec)}">Xem chi tiết ở Tab 2 →</button>` : ""}
         </div>`;
     }
 
@@ -1903,7 +1903,7 @@
         ${dp.say_tip ? `<div class="apply-box" style="margin:8px 0;"><strong>Câu nói 15 giây gợi ý:</strong> <em>${proseText(dp.say_tip)}</em></div>` : ""}
         <div class="ch1-drill-foot no-print">
           ${sourceJumpButtonsHtml(dp.source_refs)}
-          <button type="button" class="source-jump-btn" data-open-book-sec="sec-scope">Mở phần sâu ở Tab 2 →</button>
+          <button type="button" class="source-jump-btn" data-open-book-sec="sec-scope">Xem chi tiết ở Tab 2 →</button>
         </div>`;
     }
 
@@ -1924,7 +1924,7 @@
         <div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Nhánh dừng / Kỷ luật trung thực</span><div>${proseText(dp.stop_rule)}</div></div>
         <div class="ch1-drill-foot no-print">
           ${sourceJumpButtonsHtml(dp.source_refs)}
-          <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Mở phần sâu ở Tab 2 →</button>
+          <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Xem chi tiết ở Tab 2 →</button>
         </div>`;
     }
 
@@ -1938,8 +1938,8 @@
           <!-- 1. KPI Strip -->
           <section class="ch1-vis-block" aria-label="4 con số xương sống của đề tài">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 1 · 4 con số khóa cứng (CS8b 19/12)</span>
-              <span class="ch1-pace-note">Bấm thẻ để mở chi tiết sâu</span>
+              <span class="mono-anchor">Mục 1 · 4 con số cốt lõi (CS8b 19/12)</span>
+              <span class="ch1-pace-note">Bấm vào từng thẻ để xem chi tiết</span>
             </div>
             <div class="ch1-kpi-grid">
               ${vc.kpis.map((kp) => `
@@ -1960,7 +1960,7 @@
           <!-- 2. Story + Interactive Contrast SVG -->
           <section class="ch1-vis-block" id="vis-story">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 2 · Câu chuyện mở đầu &amp; 4 năng lực</span>
+              <span class="mono-anchor">Mục 2 · Tình huống mở đầu &amp; 4 năng lực</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-context">Đọc luận giải đầy đủ →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">Hai sinh viên cùng mở ChatGPT mỗi ngày — khác nhau ở đâu?</h2>
@@ -1984,7 +1984,7 @@
           <!-- 3. Title Anatomy + CS10 + 3 Councils -->
           <section class="ch1-vis-block" id="vis-title">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 3 · Giải phẫu tên đề tài &amp; Thủ tục QĐ 2835</span>
+              <span class="mono-anchor">Mục 3 · Cấu trúc tên đề tài &amp; QĐ 2835</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-title">Xem bảng đối chiếu sâu →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">4 cụm tên đề tài CS8b · 3 điểm chỉnh từ QĐ 2835</h2>
@@ -2012,7 +2012,7 @@
           <!-- 4. 3 Research Gaps + 2 Reports -->
           <section class="ch1-vis-block" id="vis-gaps">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 4a · 3 Khoảng trống &amp; 2 Báo cáo giao nộp</span>
+              <span class="mono-anchor">Mục 4 · 3 khoảng trống nghiên cứu &amp; 2 báo cáo bàn giao</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-literature">Xem 34 nguồn tổng quan →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">Khoa học còn thiếu gì — và đề tài NCKH 2027 trả lời ra sao?</h2>
@@ -2035,7 +2035,7 @@
           <!-- 5. 4-Variable Map + Timeline + SPSS 3 Steps -->
           <section class="ch1-vis-block" id="vis-model">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 4b · Bản đồ 4 biến &amp; Quy trình SPSS 26.0</span>
+              <span class="mono-anchor">Mục 5 · Mô hình 4 biến &amp; Quy trình SPSS 26.0</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-scope">Xem phạm vi &amp; mẫu 8 ngành →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">Bản đồ biến số (X · Y · Khối 1) &amp; 3 chặng triển khai</h2>
@@ -2078,7 +2078,7 @@
           <!-- 6. Compact Saunders Onion -->
           <section class="ch1-vis-block" id="vis-onion">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 5 · Củ hành Saunders (6 lớp quyết định)</span>
+              <span class="mono-anchor">Mục 6 · Khung phương pháp Saunders (6 lớp)</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-onion">Mở bản đầy đủ 6 lớp →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">Bóc 6 lớp phương pháp luận (từ ngoài vào lõi SPSS)</h2>
@@ -2096,7 +2096,7 @@
           <!-- 7. Speaking Discipline (Compact) + 45s Retell + Switch to Tab 2 -->
           <section class="ch1-vis-block" id="vis-speak">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Nhịp 6 · 5 cặp Nên nói / Cấm nói &amp; Tự kể 45 giây</span>
+              <span class="mono-anchor">Mục 7 · 5 cặp Nên nói / Cấm nói &amp; Tự kể 45 giây</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-practice">Mở 4 tình huống luyện miệng →</button>
             </div>
             <h2 class="section-h" style="margin-top:6px;">5 ranh giới phát ngôn tuyệt đối không được nhầm</h2>
@@ -2487,18 +2487,17 @@
             <li><strong>Đầu ra &amp; mốc chốt:</strong> Thực hiện <strong>12 tháng (2027)</strong>, dự toán <strong>15.000.000 đ</strong> (Mẫu 3b); nộp <strong>01 Báo cáo tổng kết</strong> (Nhà trường) và bàn giao <strong>01 Báo cáo khuyến nghị</strong> (Khoa Kinh tế, gửi Phòng CTSV &amp; Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp).</li>
           </ul>
         </section>
-        <p class="chapter-lead">${proseText(f.intro)}</p>
         ${glossStripHtml(["NCKH", "CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "CAAS-SF", "GenAI-LLs"])}
 
         ${hasVisual ? `
           <div class="ch1-tabs no-print" role="tablist" aria-label="Chế độ học Bài 1">
             <button type="button" class="ch1-tab ${ch1Tab === "visual" ? "active" : ""}" id="ch1-tab-visual" role="tab" aria-controls="ch1-panel-visual" aria-selected="${ch1Tab === "visual"}" tabindex="${ch1Tab === "visual" ? 0 : -1}" data-ch1-tab="visual">
-              <span class="ch1-tab-title">Học tinh gọn · Trực quan</span>
-              <span class="ch1-tab-badge">Mặc định</span>
+              <span class="ch1-tab-title">Tổng quan trực quan</span>
+              <span class="ch1-tab-badge">7 mục ngắn</span>
             </button>
             <button type="button" class="ch1-tab ${ch1Tab === "book" ? "active" : ""}" id="ch1-tab-book" role="tab" aria-controls="ch1-panel-book" aria-selected="${ch1Tab === "book"}" tabindex="${ch1Tab === "book" ? 0 : -1}" data-ch1-tab="book">
-              <span class="ch1-tab-title">Bản đầy đủ chuẩn sách</span>
-              <span class="ch1-tab-badge">8 phần sâu</span>
+              <span class="ch1-tab-title">Nội dung chi tiết</span>
+              <span class="ch1-tab-badge">8 mục đầy đủ</span>
             </button>
           </div>
           <section class="ch1-panel" id="ch1-panel-visual" role="tabpanel" aria-labelledby="ch1-tab-visual" ${ch1Tab !== "visual" ? "hidden" : ""}>

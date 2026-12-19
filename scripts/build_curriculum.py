@@ -16,13 +16,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch01_content import build_ch01_fundamentals
+from ch01_content import build_ch01_fundamentals, build_ch1_visual_core
 
 APP = Path("/home/minh/Downloads/luna-gui/nckh-v9-lan-3/10-so-tay-hoi-dong-nckh-2027")
 
 
 def build_curriculum() -> dict:
     ch01_fundamentals = build_ch01_fundamentals()
+    ch1_visual_core = build_ch1_visual_core()
 
     ch02_scales_survey = {
         "intro": "Không thể đo 'năng lực AI' bằng thước kẻ hay cân ký. Chương này dạy anh cách biến một khái niệm trừu tượng thành bảng câu hỏi khoa học chuẩn quốc tế.",
@@ -475,6 +476,7 @@ def build_curriculum() -> dict:
     data = {
         "version": "4.0.0",
         "ch01_fundamentals": ch01_fundamentals,
+        "ch1_visual_core": ch1_visual_core,
         "ch02_scales_survey": ch02_scales_survey,
         "ch03_sampling_stats": ch03_sampling_stats,
         "spss_manual": spss_manual,

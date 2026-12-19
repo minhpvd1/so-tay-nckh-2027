@@ -630,6 +630,571 @@ window.NCKH_CURRICULUM = {
       }
     ]
   },
+  "ch1_visual_core": {
+    "schema_version": 1,
+    "review_minutes": 11,
+    "kpis": [
+      {
+        "id": "frame",
+        "icon": "assets/icons/ico_kpi_frame.png",
+        "label": "Khung chọn mẫu",
+        "value": "1.639 SV · 31 lớp · 8 ngành",
+        "qualifier": "K23–K25 Khoa Kinh tế ĐHTN (lập trước sàng lọc)",
+        "deep": {
+          "title": "Khung chọn mẫu 1.639 SV · 31 lớp · 8 ngành (CS8b §13)",
+          "bullets": [
+            "**3 khái niệm tách bạch:** Đối tượng NC là mối liên hệ GenAI → CA · Đối tượng khảo sát là SV chính quy K23–K25 thuộc 8 ngành đã từng dùng GenAI · Đơn vị phân tích là từng cá nhân SV (lớp học chỉ là cụm rút mẫu).",
+            "**Vì sao chọn K23–K25 mà không lấy K26?** K23–K25 đã có thời gian học chuyên ngành nên có trải nghiệm để đánh giá thích ứng nghề nghiệp — đây là lựa chọn phạm vi có chủ đích, KHÔNG phải nhận định K26 chưa biết dùng AI.",
+            "**Giới hạn không gian:** Toàn bộ 08 ngành thuộc Khoa Kinh tế, Trường ĐHTN; không suy rộng kết quả ra toàn Trường."
+          ],
+          "show_sampling_table": true,
+          "trap": "Không nói 'khảo sát 1.639 SV đã dùng AI' — 1.639 là khung chọn mẫu lập trước sàng lọc.",
+          "book_sec": "sec-scope",
+          "source_refs": [
+            {
+              "section_id": "sec-7",
+              "label": "CS8b §13 · Đối tượng & Phạm vi"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sample",
+        "icon": "assets/icons/ico_kpi_sample.png",
+        "label": "Cỡ mẫu mục tiêu",
+        "value": "≥ 160 phiếu hợp lệ",
+        "qualifier": "Tách riêng n = 30 pilot trước 01/03 (không gộp)",
+        "deep": {
+          "title": "Cỡ mẫu mục tiêu ≥ 160 & Pilot n = 30 tách riêng (CS8b §14.2b)",
+          "bullets": [
+            "**Phân tầng cụm Hamilton n = 160:** Chia chỉ tiêu theo tỷ trọng sĩ số 8 ngành, rút cụm **9 lớp chính + tối đa 7 lớp dự phòng** (thu chính thức 01/03–01/04/2027).",
+            "**Tỷ lệ biến quan sát đạt chuẩn EFA:** 16 mục GenAI-LLs → **10:1**, 12 mục CAAS-SF → **13,3:1** ở mức n = 160.",
+            "**Pilot n = 30 tách riêng:** Hoàn tất trước 01/03/2027 để phỏng vấn nhận thức rà chữ; tách 100% khỏi mẫu chính và **KHÔNG chạy EFA**.",
+            "**Không câu lọc đầu phiếu:** Thông báo tiêu chí qua kênh lớp, đối chiếu Phần I–III khi làm sạch; Câu 30 (tần suất 30 ngày) không thay tiêu chí đã từng dùng."
+          ],
+          "trap": "Tuyệt đối không cộng gộp 30 phiếu thử vào 160 phiếu chính thành 190.",
+          "book_sec": "sec-scope",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2b · Chọn mẫu & Làm sạch"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scale",
+        "icon": "assets/icons/ico_kpi_scale.png",
+        "label": "Bộ công cụ đo",
+        "value": "28 mục + 6 câu bổ sung",
+        "qualifier": "12 CAAS-SF + 16 GenAI-LLs; Câu 29–34 mô tả",
+        "deep": {
+          "title": "Cấu trúc bảng hỏi: 28 mục thang đo + 6 câu bổ sung (CS8b §14.2a)",
+          "bullets": [
+            "**28 mục chính (Likert 5 mức):** Câu 1–12 đo **CA (CAAS-SF, 4 chữ C)** đặt trước; Câu 13–28 đo 4 thành phần **GenAI-LLs (NA, PLS, AL, CT — mỗi chiều 4 mục)** chọn lọc từ 29 mục gốc đặt sau.",
+            "**06 câu bổ sung (Câu 29–34):** Hỏi công cụ AI, tần suất 30 ngày qua, mục đích, khó khăn và đề xuất hỗ trợ để mô tả bối cảnh — **KHÔNG đưa vào phương trình H1–H4**.",
+            "**Chuyển ngữ xuyên văn hóa 5 bước:** Dịch xuôi → dịch ngược (Brislin, 1970) → CVI (Polit & Beck, 2006) → phỏng vấn nhận thức & pilot n = 30."
+          ],
+          "trap": "Không nhầm 6 câu bổ sung cuối phiếu thành biến độc lập hay biến trung gian.",
+          "book_sec": "sec-concepts",
+          "source_refs": [
+            {
+              "section_id": "sec-14",
+              "label": "Phụ lục · Bảng câu hỏi (tr. 21–26)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "budget",
+        "icon": "assets/icons/ico_kpi_budget.png",
+        "label": "Quy mô & Sản phẩm",
+        "value": "12 tháng · 15 triệu · 2 báo cáo",
+        "qualifier": "T01–T12/2027 · 100% nguồn Trường (Mẫu 3b)",
+        "deep": {
+          "title": "Tiến độ 12 tháng · Dự toán 15 triệu · 02 báo cáo (CS8b §15–19)",
+          "bullets": [
+            "**Tiến độ 12 tháng (T01–T12/2027):** T1–T2 chuẩn hóa & pilot n = 30 · 01/03–01/04 thu phiếu · T6–T8 SPSS 26.0 · T9 hội thảo · T11–T12 nghiệm thu.",
+            "**Kinh phí khóa cứng 15.000.000 đ:** 100% nguồn ngân sách Trường ĐHTN, điều chỉnh theo chuẩn **Mẫu 3b / CS10** (VPP ≤ 2%, QLC ≤ 5%).",
+            "**02 báo cáo tách đúng đầu mối:** **01 Báo cáo tổng kết + hồ sơ lưu trữ** nộp Nhà trường (không bàn giao định danh) · **01 Báo cáo khuyến nghị** bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy)."
+          ],
+          "trap": "Không nói cả hai báo cáo đều giao cho cả 3 đơn vị, và không bàn giao thông tin định danh người trả lời.",
+          "book_sec": "sec-literature",
+          "source_refs": [
+            {
+              "section_id": "sec-10",
+              "label": "CS8b §16 · Sản phẩm"
+            },
+            {
+              "section_id": "sec-11",
+              "label": "CS8b §17 · Chuyển giao"
+            },
+            {
+              "section_id": "sec-13",
+              "label": "CS8b §19 · Dự toán 15 triệu"
+            }
+          ]
+        }
+      }
+    ],
+    "story": {
+      "image": "assets/img/s01_hero_editorial.png",
+      "alt": "Minh họa hai sinh viên QTKD sử dụng GenAI khác nhau mỗi ngày",
+      "setup": "Cùng mở ChatGPT mỗi ngày, khác biệt nằm ở 4 năng lực hành vi (NA, PLS, AL, CT) chứ không phải số phút bấm máy:",
+      "examples": [
+        {
+          "id": "NA",
+          "name": "Phân tích nhu cầu",
+          "icon": "assets/icons/ico_na.png",
+          "items": "4 mục GenAI-LLs",
+          "sv1": "Dán thẳng đề bài vào khung chat, không phân biệt phần nào cần tự đọc số liệu gốc.",
+          "sv2": "Xác định rõ phần nào cần AI gợi ý cấu trúc và phần nào phải tự kiểm chứng số liệu gốc."
+        },
+        {
+          "id": "PLS",
+          "name": "Câu lệnh & Ngôn ngữ",
+          "icon": "assets/icons/ico_pls.png",
+          "items": "4 mục GenAI-LLs",
+          "sv1": "Gõ một câu cụt lủn ('viết cho tôi báo cáo') rồi dừng ngay ở kết quả đầu tiên.",
+          "sv2": "Nêu rõ bối cảnh, tiêu chí, định dạng đầu ra và tinh chỉnh câu lệnh qua nhiều lượt."
+        },
+        {
+          "id": "AL",
+          "name": "Tự chủ học tập",
+          "icon": "assets/icons/ico_al.png",
+          "items": "4 mục GenAI-LLs",
+          "sv1": "Chép nguyên văn bài máy trả lời để nộp cho xong, không rút ra kiến thức mới.",
+          "sv2": "Nhờ AI phản hồi bản nháp tự viết để tự nhận ra lỗ hổng và điều chỉnh kế hoạch ôn tập."
+        },
+        {
+          "id": "CT",
+          "name": "Tư duy phản biện",
+          "icon": "assets/icons/ico_ct.png",
+          "items": "4 mục GenAI-LLs",
+          "sv1": "Tin tuyệt đối mọi trích dẫn và con số do AI sinh ra mà không kiểm tra lại.",
+          "sv2": "Đặt nghi vấn, kiểm tra chéo nguồn gốc và phát hiện thiên lệch trước khi sử dụng."
+        }
+      ],
+      "ca_guardrail": "CA (Khả năng thích ứng nghề nghiệp — 4 chữ C) là biến cần đo bằng 12 mục CAAS-SF, KHÔNG phải kết quả đã chứng minh sẵn từ câu chuyện.",
+      "source_refs": [
+        {
+          "section_id": "sec-5",
+          "label": "CS8b §11 · Tính cấp thiết"
+        }
+      ]
+    },
+    "title_check": {
+      "official_cs8b": "Ảnh hưởng của năng lực sử dụng trí tuệ nhân tạo tạo sinh đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên",
+      "old_qd": "Năng lực sử dụng trí tuệ nhân tạo tạo sinh và mức độ sẵn sàng nghề nghiệp của sinh viên Trường Đại học Tây Nguyên",
+      "segments": [
+        {
+          "id": "rel",
+          "label": "1. Quan hệ",
+          "changed": true,
+          "qd2835": "… và … (mơ hồ chiều tác động)",
+          "cs8b": "Ảnh hưởng của … đến …",
+          "why": "Khóa chiều kiểm định X → Y trong OLS khám phá; vì thu cắt ngang nên chỉ kết luận liên hệ thống kê, không nhân quả."
+        },
+        {
+          "id": "x",
+          "label": "2. Biến X",
+          "changed": false,
+          "qd2835": "năng lực sử dụng trí tuệ nhân tạo tạo sinh",
+          "cs8b": "năng lực sử dụng trí tuệ nhân tạo tạo sinh (Giữ nguyên)",
+          "why": "Đo 4 năng lực hành vi (NA, PLS, AL, CT · 16 mục), tách hẳn pháp luật bản quyền (HĐ 2) và ý định dùng (HĐ 3)."
+        },
+        {
+          "id": "y",
+          "label": "3. Biến Y",
+          "changed": true,
+          "qd2835": "mức độ sẵn sàng nghề nghiệp",
+          "cs8b": "khả năng thích ứng nghề nghiệp",
+          "why": "Khớp chuẩn khái niệm Career Adaptability (4 chữ C) của thang đo quốc tế CAAS-SF (12 mục)."
+        },
+        {
+          "id": "scope",
+          "label": "4. Phạm vi",
+          "changed": true,
+          "qd2835": "sinh viên Trường ĐHTN",
+          "cs8b": "sinh viên Khoa Kinh tế, Trường ĐHTN",
+          "why": "Thu hẹp về 08 ngành Khoa Kinh tế (1.639 SV K23–K25) để mẫu phân tầng khả thi trong 12 tháng & 15 triệu."
+        }
+      ],
+      "cs10": "Tại họp xét duyệt, Chủ nhiệm chủ động xin phép Hội đồng trình bày theo tên mới CS8b và kính đề nghị Thư ký ghi nhận vào Biên bản họp CS10 (không nói tên mới đã được duyệt).",
+      "councils": [
+        {
+          "id": "h1",
+          "label": "HĐ 1 (Nhóm mình)",
+          "focus": "Đo năng lực GenAI (4 thành phần) → CA ở 08 ngành Khoa KT."
+        },
+        {
+          "id": "h2",
+          "label": "HĐ 2 (Nguyễn Yến Nhi*)",
+          "focus": "Pháp luật & quyền tác giả (*không phải Dương Mai Yến Nhi)."
+        },
+        {
+          "id": "h3",
+          "label": "HĐ 3 (Nguyễn Ngọc Minh Châu)",
+          "focus": "Ý định sử dụng AI (trước hành vi), chỉ trong ngành Kế toán."
+        }
+      ],
+      "source_refs": [
+        {
+          "section_id": "sec-1",
+          "label": "CS8b §1 · Tên đề tài"
+        },
+        {
+          "section_id": "sec-7",
+          "label": "CS8b §13 · Phạm vi"
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "id": "g1",
+        "label": "1. Công cụ đo lường",
+        "gap": "Chưa có nghiên cứu trong nước ghép đủ 4 thành phần GenAI-LLs + CAAS-SF ở Tây Nguyên.",
+        "response": "Chuyển ngữ 5 bước (dịch xuôi/ngược, CVI, phỏng vấn nhận thức n = 30) 16 mục GenAI-LLs + 12 mục CAAS-SF.",
+        "source_refs": [
+          {
+            "section_id": "sec-4",
+            "label": "CS8b §10 · Tổng quan"
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "label": "2. Dữ liệu thực chứng",
+        "gap": "Bài trước thường gộp AI làm 1 biến hoặc khảo sát ngành kỹ thuật / cựu sinh viên.",
+        "response": "OLS 2 khối tách đóng góp riêng của NA, PLS, AL, CT sau khi kiểm soát GPA hệ 4, Giới, Khóa, Ngành.",
+        "source_refs": [
+          {
+            "section_id": "sec-8",
+            "label": "CS8b §14.2d · OLS 2 khối"
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "label": "3. Giải pháp đào tạo",
+        "gap": "Khoa chưa có số liệu đo ngay khi SV K23–K25 đang học để thiết kế tập huấn sát nhu cầu.",
+        "response": "Hoàn thành 02 báo cáo thực chứng; trong đó báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV tham khảo.",
+        "source_refs": [
+          {
+            "section_id": "sec-10",
+            "label": "CS8b §16 · Sản phẩm"
+          },
+          {
+            "section_id": "sec-11",
+            "label": "CS8b §17 · Chuyển giao"
+          }
+        ]
+      }
+    ],
+    "reports": {
+      "image": "assets/img/s13_two_reports_editorial.png",
+      "alt": "Hai báo cáo sản phẩm của đề tài NCKH 2027",
+      "outputs": [
+        {
+          "id": "r1",
+          "label": "01 Báo cáo tổng kết đề tài & hồ sơ lưu trữ",
+          "recipient_note": "Nộp Nhà trường khi nghiệm thu (kết quả 4 nội dung & giới hạn; không bàn giao định danh người trả lời)."
+        },
+        {
+          "id": "r2",
+          "label": "01 Báo cáo khuyến nghị bồi dưỡng GenAI & CA",
+          "recipient_note": "Bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy."
+        }
+      ]
+    },
+    "model": {
+      "x": [
+        {
+          "id": "NA",
+          "label": "Phân tích nhu cầu",
+          "icon": "assets/icons/ico_na.png"
+        },
+        {
+          "id": "PLS",
+          "label": "Câu lệnh & Ngôn ngữ",
+          "icon": "assets/icons/ico_pls.png"
+        },
+        {
+          "id": "AL",
+          "label": "Tự chủ học tập",
+          "icon": "assets/icons/ico_al.png"
+        },
+        {
+          "id": "CT",
+          "label": "Tư duy phản biện",
+          "icon": "assets/icons/ico_ct.png"
+        }
+      ],
+      "y": {
+        "id": "CA",
+        "label": "Khả năng thích ứng nghề nghiệp",
+        "items": "12 mục CAAS-SF",
+        "icon": "assets/icons/ico_ca.png",
+        "four_c": [
+          {
+            "en": "Concern",
+            "vi": "Quan tâm"
+          },
+          {
+            "en": "Control",
+            "vi": "Kiểm soát"
+          },
+          {
+            "en": "Curiosity",
+            "vi": "Tò mò"
+          },
+          {
+            "en": "Confidence",
+            "vi": "Tự tin"
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "gender",
+          "label": "Giới tính (Nữ = 0)"
+        },
+        {
+          "id": "cohort",
+          "label": "Khóa (K23 = 0)"
+        },
+        {
+          "id": "major",
+          "label": "Ngành (Kế toán = 0*)"
+        },
+        {
+          "id": "gpa",
+          "label": "GPA hệ 4 (liên tục)"
+        }
+      ],
+      "control_note": "*Ngành < 10 phiếu đủ dữ liệu loại khỏi OLS chính, không gộp vào nhóm tham chiếu. Câu 29–34 chỉ mô tả bối cảnh.",
+      "guardrail": "Mô hình 1 tầng trực tiếp — KHÔNG biến trung gian, KHÔNG biến điều tiết. Mũi tên biểu thị liên hệ thống kê, không khẳng định nhân quả.",
+      "source_refs": [
+        {
+          "section_id": "sec-8",
+          "label": "CS8b §14.2c–d · Thiết kế phân tích"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "id": "t1",
+        "when": "Trước 01/03/2027",
+        "label": "Pilot & Khóa phiếu",
+        "detail": "Phỏng vấn nhận thức & thử n = 30 SV rà câu chữ; tách 100% khỏi mẫu chính ≥ 160 và không chạy EFA.",
+        "deep": {
+          "title": "Mốc 1 · Chuẩn hóa thang đo & Pilot n = 30 (T1–T2/2027)",
+          "bullets": [
+            "Dịch xuôi – dịch ngược (Brislin, 1970) và đánh giá chuyên gia CVI (Polit & Beck, 2006) trên 28 mục gốc.",
+            "Phỏng vấn nhận thức & khảo sát thử n = 30 SV xong trước 01/03/2027 để sửa câu khó hiểu trước khi khóa biểu mẫu.",
+            "Tách riêng 100% khỏi mẫu chính ≥ 160: không chạy EFA và không gộp chung."
+          ],
+          "say_tip": "“30 phiếu thử chỉ để rà câu chữ tiếng Việt trước ngày 01/03, không gộp vào 160 phiếu chính và không dùng chạy EFA ạ.”",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2b · Quy trình pilot"
+            }
+          ]
+        }
+      },
+      {
+        "id": "t2",
+        "when": "01/03 – 01/04/2027",
+        "label": "Thu mẫu 8 ngành",
+        "detail": "Rút cụm phân tầng Hamilton: 9 lớp chính + tối đa 7 dự phòng; KHÔNG câu lọc đầu phiếu (đối chiếu Phần I–III; Câu 30 không thay tiêu chí đã từng dùng).",
+        "deep": {
+          "title": "Mốc 2 · Thu thập số liệu chính thức (01/03 – 01/04/2027)",
+          "bullets": [
+            "Rút cụm lớp phân tầng 08 ngành từ khung 1.639 SV / 31 lớp: **9 lớp chính** (+ tối đa **7 lớp dự phòng** nếu thiếu chỉ tiêu).",
+            "KHÔNG đặt câu lọc ở đầu phiếu; thông báo rõ tiêu chí qua kênh lớp và đối chiếu Phần I–III ở bước làm sạch.",
+            "Không đồng nhất Câu 30 ('tần suất 30 ngày qua') với tiêu chí 'đã từng sử dụng GenAI trong học tập'."
+          ],
+          "say_tip": "“Nhóm phát phiếu theo 9 lớp chính cộng tối đa 7 dự phòng để phủ đủ 8 ngành, mục tiêu ≥ 160 phiếu hợp lệ ạ.”",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2b · Thu mẫu 8 ngành"
+            }
+          ]
+        }
+      },
+      {
+        "id": "t3",
+        "when": "T6 – T12/2027",
+        "label": "SPSS 26.0 & Nghiệm thu",
+        "detail": "Alpha → EFA tách thang → OLS 2 khối (VIF, phần dư, Cook; bỏ DW chính & không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận).",
+        "deep": {
+          "title": "Mốc 3 · Phân tích SPSS 26.0, Hội thảo & Nghiệm thu (T6–T12/2027)",
+          "bullets": [
+            "T6–T8/2027: Làm sạch Excel → chạy IBM SPSS Statistics 26.0 qua 3 chặng (Alpha → EFA tách thang → OLS 2 khối khám phá).",
+            "T9/2027: Tổ chức hội thảo khoa học góp ý để hoàn thiện báo cáo khuyến nghị.",
+            "T11–T12/2027: Hoàn thiện 02 báo cáo sản phẩm và nộp hồ sơ nghiệm thu cấp cơ sở."
+          ],
+          "say_tip": "“Từ tháng 6–8 chạy SPSS 26.0 theo 3 chặng, tháng 9 hội thảo lấy góp ý và tháng 11–12 hoàn tất 2 báo cáo nghiệm thu ạ.”",
+          "source_refs": [
+            {
+              "section_id": "sec-9",
+              "label": "CS8b §15.2 · Tiến độ 12 tháng"
+            }
+          ]
+        }
+      }
+    ],
+    "spss_steps": [
+      {
+        "id": "s1",
+        "icon": "assets/icons/ico_spss_clean.png",
+        "label": "Làm sạch & Alpha",
+        "rule": "α ≥ 0,70 · CITC ≥ 0,30",
+        "deep": {
+          "title": "Chặng 1 · Làm sạch Excel & Cronbach's Alpha",
+          "meaning": "Kiểm tra xem các câu hỏi trong cùng một nhóm năng lực (ví dụ 4 câu NA) có đang đo cùng một ý ổn định hay không.",
+          "thresholds": "Mốc tham khảo: Cronbach's Alpha **α ≥ 0,70** và hệ số tương quan biến – tổng hiệu chỉnh **CITC ≥ 0,30**.",
+          "stop_rule": "Nếu thang đo α < 0,70 hoặc loại mục vẫn không đạt → dừng diễn giải riêng biến đó và báo cáo trung thực thay vì ép chạy.",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2d · Chặng 1 Alpha"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "icon": "assets/icons/ico_spss_efa.png",
+        "label": "EFA tách riêng",
+        "rule": "PAF + Promax · Horn 1965",
+        "deep": {
+          "title": "Chặng 2 · Nhân tố khám phá EFA (tách riêng từng thang)",
+          "meaning": "Chạy EFA riêng cho GenAI-LLs (16 mục) và riêng cho CAAS-SF (12 mục) để không trộn lẫn biến X với biến Y.",
+          "thresholds": "Phép trích **PAF**, xoay **Promax**, kiểm tra KMO, Bartlett và đối chiếu số nhân tố bằng phân tích song song **Horn (1965)**.",
+          "stop_rule": "Nếu cấu trúc nhân tố không tách bạch hoặc mục bị loại hết → dừng diễn giải riêng thành phần đó và nêu rõ giới hạn.",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2d · Chặng 2 EFA"
+            }
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "icon": "assets/icons/ico_spss_ols.png",
+        "label": "OLS 2 khối",
+        "rule": "VIF < 5 · Cook · ΔR²",
+        "deep": {
+          "title": "Chặng 3 · Hồi quy tuyến tính OLS 2 khối khám phá",
+          "meaning": "Đưa 4 biến kiểm soát (Giới, Khóa, Ngành, GPA hệ 4) vào Khối 1 trước, rồi mới thêm 4 năng lực GenAI ở Khối 2 để đo phần giải thích tăng thêm (**ΔR²**).",
+          "thresholds": "Báo cáo **R², ΔR², hệ số hồi quy, VIF (< 5), biểu đồ phần dư, phần dư chuẩn hóa và khoảng cách Cook**.",
+          "stop_rule": "Do mẫu rút theo cụm lớp cắt ngang: **bỏ Durbin–Watson làm kiểm định chính** và **không báo p-value / KTC 95% mặc định** khi chưa đủ căn cứ suy luận.",
+          "source_refs": [
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2d · Chặng 3 OLS"
+            }
+          ]
+        }
+      }
+    ],
+    "onion": [
+      {
+        "layer_id": "philosophy",
+        "choice": "Thực chứng (Positivism): đo bằng thang Likert & thống kê.",
+        "caveat": "Tự báo cáo vẫn chịu sai lệch chủ quan và thiên lệch phương pháp chung (CMB)."
+      },
+      {
+        "layer_id": "approach",
+        "choice": "Diễn dịch: đi từ CCT + SCCT → đặt H1–H4 → thu số liệu kiểm định.",
+        "caveat": "Dùng SCCT lý giải kỳ vọng dương, không đo trực tiếp biến trung gian của SCCT."
+      },
+      {
+        "layer_id": "choice",
+        "choice": "Định lượng chủ đạo (≥ 160 phiếu) + pilot nhận thức n = 30.",
+        "caveat": "Pilot n = 30 chỉ để rà câu chữ trước 01/03; KHÔNG phải Mixed Methods, KHÔNG gộp mẫu."
+      },
+      {
+        "layer_id": "strategy",
+        "choice": "Khảo sát cụm lớp phân tầng 08 ngành (9 chính + tối đa 7 dự phòng).",
+        "caveat": "Không suy rộng kết quả ra toàn Trường ĐHTN ngoài 08 ngành Khoa Kinh tế."
+      },
+      {
+        "layer_id": "time",
+        "choice": "Cắt ngang (01/03–01/04/2027): đo X và Y cùng một đợt.",
+        "caveat": "Thiết kế cắt ngang KHÔNG cho phép kết luận quan hệ nhân quả tuyệt đối."
+      },
+      {
+        "layer_id": "technique",
+        "choice": "IBM SPSS 26.0: Alpha → EFA tách thang → OLS 2 khối khám phá.",
+        "caveat": "Dữ liệu cụm lớp: bỏ DW làm kiểm định chính; không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận."
+      }
+    ],
+    "speaking": [
+      {
+        "id": "sd1",
+        "topic": "1. Liên hệ ≠ Nhân quả",
+        "say": "Xem xét mối liên hệ và mức giải thích thống kê (R², ΔR²) của 4 năng lực GenAI lên CA sau khi kiểm soát biến nền.",
+        "avoid": "Nhóm chứng minh dùng ChatGPT làm tăng / gây ra khả năng thích ứng nghề nghiệp.",
+        "why": "Thiết kế cắt ngang đo X và Y cùng thời điểm (CS8b §14.1).",
+        "source_ref": {
+          "section_id": "sec-8",
+          "label": "CS8b §14.1"
+        }
+      },
+      {
+        "id": "sd2",
+        "topic": "2. CA ≠ Sẵn sàng / Có việc",
+        "say": "CA đo 4 nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) của SV khi đang học qua 12 mục CAAS-SF.",
+        "avoid": "Biến Y đo tỷ lệ sinh viên có việc làm hay mức độ sẵn sàng nghề nghiệp.",
+        "why": "Tên CS8b đã đổi sang 'khả năng thích ứng nghề nghiệp' cho khớp CAAS-SF.",
+        "source_ref": {
+          "section_id": "sec-4",
+          "label": "CS8b §10.1.2"
+        }
+      },
+      {
+        "id": "sd3",
+        "topic": "3. 1.639 ≠ ≥ 160 ≠ n = 30",
+        "say": "1.639 SV (31 lớp, 8 ngành) là khung chọn mẫu; rút cụm 9 chính (+ tối đa 7 DP) hướng tới ≥ 160 phiếu; pilot n = 30 tách riêng.",
+        "avoid": "Nhóm khảo sát 1.639 SV, hoặc cộng gộp 30 phiếu thử vào cho đủ 190 phiếu.",
+        "why": "Nhầm khung chọn mẫu với cỡ mẫu hoặc gộp phiếu thử sẽ làm sai thiết kế mẫu.",
+        "source_ref": {
+          "section_id": "sec-7",
+          "label": "CS8b §13–14"
+        }
+      },
+      {
+        "id": "sd4",
+        "topic": "4. Không câu lọc đầu phiếu",
+        "say": "Không đặt câu lọc đầu phiếu; thông báo tiêu chí qua kênh lớp và đối chiếu Phần I–III khi làm sạch (Câu 30 không thay tiêu chí).",
+        "avoid": "Câu đầu phiếu là câu lọc 'Bạn đã từng dùng GenAI chưa? Nếu chưa thì dừng'.",
+        "why": "CS8b 19/12 (§14.2b) bỏ câu lọc đầu phiếu và tách bạch Câu 30 (tần suất 30 ngày).",
+        "source_ref": {
+          "section_id": "sec-8",
+          "label": "CS8b §14.2b"
+        }
+      },
+      {
+        "id": "sd5",
+        "topic": "5. SPSS: bỏ DW chính & p-value",
+        "say": "Dùng SPSS 26.0 kiểm VIF, phần dư, Cook; bỏ DW làm kiểm định chính và không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận.",
+        "avoid": "Cứ đủ 160 phiếu và DW trong 1,5–2,5 là đương nhiên đọc Sig. < 0,05 để kết luận.",
+        "why": "Dữ liệu cụm lớp cắt ngang phải giữ kỷ luật suy luận ở CS8b §14.2d.",
+        "source_ref": {
+          "section_id": "sec-8",
+          "label": "CS8b §14.2d"
+        }
+      }
+    ],
+    "retell": {
+      "seconds": 45
+    }
+  },
   "ch02_scales_survey": {
     "intro": "Không thể đo 'năng lực AI' bằng thước kẻ hay cân ký. Chương này dạy anh cách biến một khái niệm trừu tượng thành bảng câu hỏi khoa học chuẩn quốc tế.",
     "latent_vs_observed": {

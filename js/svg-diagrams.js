@@ -223,10 +223,30 @@ window.NCKHDiagrams = (function () {
       </svg>`;
   }
 
+  function shortOpt(str, maxLen) {
+    const s = String(str || "").trim();
+    if (s.length <= maxLen) return s;
+    const cut = s.slice(0, maxLen - 1);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 20 ? cut.slice(0, sp) : cut).replace(/[·,;+(\s]+$/, "") + "…";
+  }
+
   /* 5. Interactive Saunders' Research Onion SVG (6 layers) */
-  function onionSvg(layers, activeId) {
-    const cx = 240, cy = 175;
-    const radii = [160, 134, 108, 82, 58, 36];
+  function onionSvg(layers, activeId, opts) {
+    const o = opts || {};
+    const compact = Boolean(o.compact);
+    const pickAttr = o.pickAttr || "data-onion-pick";
+    const cx = compact ? 180 : 210;
+    const cy = compact ? 160 : 175;
+    const radii = compact ? [150, 126, 103, 79, 57, 29] : [162, 137, 113, 88, 65, 34];
+    const ringShort = {
+      philosophy: "1. Triết lý",
+      approach: "2. Tiếp cận",
+      choice: "3. Phương pháp",
+      strategy: "4. Chiến lược",
+      time: "5. Thời gian",
+      technique: "SPSS",
+    };
     const fills = ["#EFECE2", "#F4F1E8", "#E6EEE9", "#EDF2EF", "#F5E8E3", "#244A3A"];
     const actRing = layers.find((l) => l.id === activeId)?.id || layers[0].id;
 
@@ -236,25 +256,34 @@ window.NCKHDiagrams = (function () {
       const stroke = isAct ? "#8A3E28" : "#BFB5A2";
       const sw = isAct ? 3 : 1.2;
       const fill = isAct && idx < 5 ? "#E1ECE5" : fills[idx];
-      const txtY = cy - r + 17;
+      const txtY = cy - r + (compact ? (idx === 4 ? 19 : 17) : (idx === 4 ? 20 : 18));
+      const txtSize = idx === 4 ? (compact ? 9.2 : 9.6) : (idx === 2 ? (compact ? 9.8 : 10.2) : (compact ? 10.4 : 10.8));
       const txtFill = idx === 5 ? "#F7F4EC" : (isAct ? "#244A3A" : "#4E5650");
+      const label = ringShort[l.id] || `${l.ring}. ${l.name}`;
       return `
-        <g class="svg-node" tabindex="0" role="button" aria-label="Lớp ${l.ring}: ${esc(l.name)}" aria-pressed="${isAct}" data-onion-pick="${l.id}">
+        <g class="svg-node" tabindex="0" role="button" aria-label="Lớp ${l.ring}: ${esc(l.name)}" aria-pressed="${isAct}" ${pickAttr}="${l.id}">
           <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
-          ${idx < 5 ? `<text x="${cx}" y="${txtY}" text-anchor="middle" font-size="11.2" font-weight="${isAct ? 700 : 600}" fill="${txtFill}">${l.ring}. ${esc(l.name)}</text>` : `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${txtFill}">SPSS</text>`}
+          ${idx < 5 ? `<text x="${cx}" y="${txtY}" text-anchor="middle" font-size="${txtSize}" font-weight="${isAct ? 700 : 600}" fill="${txtFill}">${esc(label)}</text>` : `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${txtFill}">SPSS</text>`}
         </g>`;
     }).join("");
+
+    if (compact) {
+      return `
+        <svg viewBox="0 0 360 320" aria-label="Củ hành nghiên cứu Saunders 6 lớp">
+          ${circles}
+        </svg>`;
+    }
 
     const legend = layers.map((l, idx) => {
       const isAct = l.id === actRing;
       const ly = 36 + idx * 46;
       return `
-        <g class="svg-node" tabindex="0" role="button" aria-label="Chọn lớp ${l.ring}: ${esc(l.name)}" aria-pressed="${isAct}" data-onion-pick="${l.id}">
-          <rect x="424" y="${ly - 14}" width="276" height="38" rx="5"
+        <g class="svg-node" tabindex="0" role="button" aria-label="Chọn lớp ${l.ring}: ${esc(l.name)}" aria-pressed="${isAct}" ${pickAttr}="${l.id}">
+          <rect x="404" y="${ly - 14}" width="298" height="38" rx="5"
                 fill="${isAct ? '#E6EEE9' : '#FCFBF7'}"
                 stroke="${isAct ? '#244A3A' : '#D8D1C3'}" stroke-width="${isAct ? 2 : 1}"/>
-          <text x="438" y="${ly + 2}" font-size="12" font-weight="700" fill="${isAct ? '#244A3A' : '#202521'}">Lớp ${l.ring}: ${esc(l.name)}</text>
-          <text x="438" y="${ly + 16}" font-size="10.5" fill="#6C746E">${esc(l.options.slice(0, 46))}</text>
+          <text x="418" y="${ly + 2}" font-size="12" font-weight="700" fill="${isAct ? '#244A3A' : '#202521'}">Lớp ${l.ring}: ${esc(l.name)}</text>
+          <text x="418" y="${ly + 16}" font-size="10.5" fill="#6C746E">${esc(shortOpt(l.options, 46))}</text>
         </g>`;
     }).join("");
 
@@ -265,5 +294,237 @@ window.NCKHDiagrams = (function () {
       </svg>`;
   }
 
-  return { modelSvg, spssSvg, councilSvg, budgetSvg, onionSvg, fmtMoney, esc };
+  /* 6. Ch1 Tab 1: Two Students vs 4 GenAI Skills -> CA SVG */
+  function ch1StudentContrastSvg(examples, activeId) {
+    const posY = { NA: 14, PLS: 76, AL: 138, CT: 200 };
+    const boxH = 48;
+    const isCaAct = activeId === "CA";
+
+    const lines = (examples || []).map((ex) => {
+      const y = posY[ex.id] || 14;
+      const act = activeId === ex.id;
+      const cy = y + boxH / 2;
+      return `
+        <line x1="106" y1="68" x2="132" y2="${cy - 5}" stroke="${act ? '#8A3E28' : '#D4C7BE'}" stroke-width="${act ? 2.1 : 1.2}"/>
+        <line x1="106" y1="196" x2="132" y2="${cy + 5}" stroke="${act ? '#244A3A' : '#B7CBC0'}" stroke-width="${act ? 2.2 : 1.3}"/>
+        <line x1="316" y1="${cy}" x2="340" y2="${132 + (cy - 132) * 0.42}" stroke="${act ? '#244A3A' : '#9E9686'}" stroke-width="${act ? 2.2 : 1.3}" stroke-dasharray="4 3" marker-end="url(#${act ? 'ch1-sc-act' : 'ch1-sc-dim'})"/>`;
+    }).join("");
+
+    const nodes = (examples || []).map((ex) => {
+      const y = posY[ex.id] || 14;
+      const act = activeId === ex.id;
+      return `
+        <g class="svg-node" tabindex="0" role="button" aria-label="${esc(ex.id)} — ${esc(ex.name)}" aria-pressed="${act}" data-story-pick="${esc(ex.id)}">
+          <rect x="134" y="${y}" width="182" height="${boxH}" rx="7"
+                fill="${act ? '#244A3A' : '#FCFBF7'}"
+                stroke="${act ? '#244A3A' : '#BFB5A2'}" stroke-width="${act ? 2.4 : 1.3}"/>
+          <text x="145" y="${y + 20}" font-size="11.2" font-weight="700" fill="${act ? '#F7F4EC' : '#244A3A'}">${esc(ex.id)} · ${esc(ex.name)}</text>
+          <text x="145" y="${y + 37}" font-size="10.2" fill="${act ? '#DCE7E0' : '#555D57'}">Bấm đối chiếu SV1 / SV2</text>
+        </g>`;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 440 282" aria-label="Sơ đồ 2 sinh viên và 4 năng lực sử dụng GenAI">
+        <defs>
+          <marker id="ch1-sc-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E9686"/>
+          </marker>
+          <marker id="ch1-sc-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#244A3A"/>
+          </marker>
+        </defs>
+        <rect x="8" y="20" width="98" height="96" rx="8" fill="#F5E8E3" stroke="#D8B3A7" stroke-width="1.3"/>
+        <text x="57" y="46" text-anchor="middle" font-size="12.2" font-weight="700" fill="#8A3E28">SV 1</text>
+        <text x="57" y="65" text-anchor="middle" font-size="10.6" fill="#202521">Copy–paste</text>
+        <text x="57" y="81" text-anchor="middle" font-size="10.6" fill="#202521">cho xong bài</text>
+        <text x="57" y="102" text-anchor="middle" font-size="9.6" fill="#8A3E28">Dùng AI thụ động</text>
+
+        <rect x="8" y="148" width="98" height="96" rx="8" fill="#E6EEE9" stroke="#9EC0AE" stroke-width="1.3"/>
+        <text x="57" y="174" text-anchor="middle" font-size="12.2" font-weight="700" fill="#244A3A">SV 2</text>
+        <text x="57" y="193" text-anchor="middle" font-size="10.6" fill="#202521">Có 4 năng lực</text>
+        <text x="57" y="209" text-anchor="middle" font-size="10.6" fill="#202521">chủ động</text>
+        <text x="57" y="230" text-anchor="middle" font-size="9.6" fill="#244A3A">Kiểm chứng &amp; tự học</text>
+
+        ${lines}
+        ${nodes}
+
+        <g class="svg-node" tabindex="0" role="button" aria-label="Biến cần đo CA: Khả năng thích ứng nghề nghiệp" aria-pressed="${isCaAct}" data-story-pick="CA">
+          <rect x="342" y="70" width="90" height="124" rx="8"
+                fill="${isCaAct ? '#F7F0DE' : '#FCFBF7'}"
+                stroke="#75530F" stroke-width="${isCaAct ? 2.5 : 1.5}" stroke-dasharray="5 3"/>
+          <text x="387" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#75530F">CA (?)</text>
+          <text x="387" y="116" text-anchor="middle" font-size="10.8" font-weight="600" fill="#202521">Thích ứng</text>
+          <text x="387" y="132" text-anchor="middle" font-size="10.8" font-weight="600" fill="#202521">nghề nghiệp</text>
+          <text x="387" y="154" text-anchor="middle" font-size="9.8" fill="#555D57">12 mục CAAS-SF</text>
+          <text x="387" y="176" text-anchor="middle" font-size="9.8" font-weight="700" fill="#8A3E28">Chờ ≥160 đo</text>
+        </g>
+
+        <text x="10" y="272" font-size="11" fill="#555D57">Chạm NA, PLS, AL, CT để so 2 hành vi · Chạm CA (?) để xem giới hạn kết luận.</text>
+      </svg>`;
+  }
+
+  /* 7. Ch1 Tab 1: Title Anatomy 2x2 Interactive SVG */
+  function ch1TitleAnatomySvg(segments, activeId) {
+    const slots = [
+      { x: 10, y: 10 },
+      { x: 226, y: 10 },
+      { x: 10, y: 84 },
+      { x: 226, y: 84 },
+    ];
+    const cards = (segments || []).slice(0, 4).map((seg, i) => {
+      const p = slots[i];
+      const act = activeId === seg.id;
+      const badgeColor = seg.changed ? "#8A3E28" : "#244A3A";
+      const badgeBg = seg.changed ? "#F5E8E3" : "#E6EEE9";
+      const badgeTxt = seg.changed ? "ĐỔI SO VỚI QĐ" : "GIỮ NGUYÊN";
+      const shortLine = seg.id === "rel"
+        ? "Ảnh hưởng của … đến …"
+        : (seg.id === "x"
+          ? "Năng lực dùng GenAI"
+          : (seg.id === "y" ? "Thích ứng nghề nghiệp" : "SV Khoa Kinh tế ĐHTN"));
+      return `
+        <g class="svg-node" tabindex="0" role="button" aria-label="${esc(seg.label)}: ${esc(shortLine)}" aria-pressed="${act}" data-title-pick="${esc(seg.id)}">
+          <rect x="${p.x}" y="${p.y}" width="204" height="62" rx="7"
+                fill="${act ? '#E6EEE9' : '#FCFBF7'}"
+                stroke="${act ? '#244A3A' : '#BFB5A2'}" stroke-width="${act ? 2.5 : 1.3}"/>
+          <text x="${p.x + 12}" y="${p.y + 22}" font-size="11.5" font-weight="700" fill="#555D57">${esc(seg.label)}</text>
+          <rect x="${p.x + 106}" y="${p.y + 9}" width="88" height="18" rx="3" fill="${badgeBg}"/>
+          <text x="${p.x + 150}" y="${p.y + 21.5}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${badgeColor}">${badgeTxt}</text>
+          <text x="${p.x + 12}" y="${p.y + 46}" font-size="12.5" font-weight="700" fill="#202521">${esc(shortLine)}</text>
+        </g>`;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 440 156" aria-label="Giải phẫu 4 cụm tên đề tài CS8b đối chiếu QĐ 2835">
+        ${cards}
+      </svg>`;
+  }
+
+  /* 8. Ch1 Tab 1: 3 Research Gaps -> Responses SVG */
+  function ch1ResearchGapsSvg(gaps, activeId) {
+    const shortGap = {
+      g1: ["Thiếu bộ đo kép", "GenAI-LLs + CAAS-SF"],
+      g2: ["Hay gộp AI chung", "hoặc khác bối cảnh"],
+      g3: ["Chưa có số liệu", "SV K23–K25 đang học"],
+    };
+    const shortResp = {
+      g1: ["Chuyển ngữ 5 bước", "Pilot n=30 · 28 mục"],
+      g2: ["OLS 2 khối tách 4 X", "Kiểm soát GPA hệ 4"],
+      g3: ["02 báo cáo thực chứng", "Bàn giao Khoa & CTSV"],
+    };
+    const rows = (gaps || []).slice(0, 3).map((gp, i) => {
+      const y = 10 + i * 74;
+      const act = activeId === gp.id;
+      const gLines = shortGap[gp.id] || [gp.label, ""];
+      const rLines = shortResp[gp.id] || [gp.label, ""];
+      return `
+        <g class="svg-node" tabindex="0" role="button" aria-label="${esc(gp.label)}" aria-pressed="${act}" data-gap-pick="${esc(gp.id)}">
+          <rect x="6" y="${y - 4}" width="428" height="66" rx="9"
+                fill="${act ? '#EFECE2' : 'transparent'}"
+                stroke="${act ? '#244A3A' : 'transparent'}" stroke-width="2" pointer-events="all"/>
+          <rect x="12" y="${y}" width="186" height="58" rx="6" fill="#FBF6F3" stroke="${act ? '#8A3E28' : '#DFC2B8'}" stroke-width="1.4"/>
+          <text x="22" y="${y + 18}" font-size="10.5" font-weight="700" fill="#8A3E28">${esc(gp.label)}</text>
+          <text x="22" y="${y + 35}" font-size="11.5" font-weight="600" fill="#202521">${esc(gLines[0])}</text>
+          <text x="22" y="${y + 50}" font-size="10.5" fill="#555D57">${esc(gLines[1])}</text>
+
+          <line x1="202" y1="${y + 29}" x2="230" y2="${y + 29}" stroke="${act ? '#244A3A' : '#8E887B'}" stroke-width="2" marker-end="url(#ch1-gap-arr)"/>
+
+          <rect x="234" y="${y}" width="194" height="58" rx="6" fill="${act ? '#E6EEE9' : '#FCFBF7'}" stroke="${act ? '#244A3A' : '#BDD2C6'}" stroke-width="1.4"/>
+          <text x="244" y="${y + 18}" font-size="10.5" font-weight="700" fill="#244A3A">Nhóm đáp ứng</text>
+          <text x="244" y="${y + 35}" font-size="11.5" font-weight="600" fill="#202521">${esc(rLines[0])}</text>
+          <text x="244" y="${y + 50}" font-size="10.5" fill="#555D57">${esc(rLines[1])}</text>
+        </g>`;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 440 232" aria-label="Bản đồ 3 khoảng trống nghiên cứu và cách đáp ứng">
+        <defs>
+          <marker id="ch1-gap-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#244A3A"/>
+          </marker>
+        </defs>
+        ${rows}
+      </svg>`;
+  }
+
+  /* 9. Ch1 Tab 1: 4 Variables + Control Block 1 Map SVG */
+  function ch1VariableMapSvg(model, activeId) {
+    const xs = (model && model.x) || [];
+    const hyps = ["H1 (+)", "H2 (+)", "H3 (+)", "H4 (+)"];
+    const xLines = xs.slice(0, 4).map((xItem, i) => {
+      const y = 12 + i * 58;
+      const cy = y + 23;
+      const act = activeId === xItem.id;
+      const targetY = 74 + i * 16;
+      return `
+        <line x1="176" y1="${cy}" x2="254" y2="${targetY}" stroke="${act ? '#244A3A' : '#9E9686'}" stroke-width="${act ? 2.4 : 1.4}" marker-end="url(#${act ? 'ch1-vm-act' : 'ch1-vm-dim'})"/>
+        <rect x="192" y="${(cy + targetY) / 2 - 10}" width="44" height="18" rx="3" fill="${act ? '#244A3A' : '#EFECE2'}" stroke="${act ? '#244A3A' : '#BFB5A2'}" stroke-width="1"/>
+        <text x="214" y="${(cy + targetY) / 2 + 2.5}" text-anchor="middle" font-size="10" font-weight="700" fill="${act ? '#F7F4EC' : '#202521'}">${hyps[i]}</text>`;
+    }).join("");
+
+    const xNodes = xs.slice(0, 4).map((xItem, i) => {
+      const y = 12 + i * 58;
+      const act = activeId === xItem.id;
+      return `
+        <g class="svg-node" tabindex="0" role="button" aria-label="${esc(xItem.id)}: ${esc(xItem.label)}" aria-pressed="${act}" data-varmap-pick="${esc(xItem.id)}">
+          <rect x="10" y="${y}" width="166" height="46" rx="6" fill="${act ? '#E6EEE9' : '#FCFBF7'}" stroke="${act ? '#244A3A' : '#BFB5A2'}" stroke-width="${act ? 2.4 : 1.3}"/>
+          <text x="22" y="${y + 20}" font-size="12" font-weight="700" fill="#244A3A">${esc(xItem.id)} · 4 mục</text>
+          <text x="22" y="${y + 36}" font-size="11" fill="#202521">${esc(xItem.label)}</text>
+        </g>`;
+    }).join("");
+
+    const caAct = activeId === "CA";
+    const ctrlAct = activeId === "CTRL";
+
+    return `
+      <svg viewBox="0 0 440 296" aria-label="Bản đồ 4 biến độc lập X, biến phụ thuộc CA và Khối 1 kiểm soát">
+        <defs>
+          <marker id="ch1-vm-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E9686"/>
+          </marker>
+          <marker id="ch1-vm-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#244A3A"/>
+          </marker>
+          <marker id="ch1-vm-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8A3E28"/>
+          </marker>
+        </defs>
+
+        ${xLines}
+        ${xNodes}
+        <line x1="343" y1="194" x2="343" y2="158" stroke="#8A3E28" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ch1-vm-dash)"/>
+
+        <g class="svg-node" tabindex="0" role="button" aria-label="Biến phụ thuộc CA: Khả năng thích ứng nghề nghiệp" aria-pressed="${caAct}" data-varmap-pick="CA">
+          <rect x="256" y="40" width="174" height="114" rx="8" fill="${caAct ? '#E6EEE9' : '#FCFBF7'}" stroke="${caAct ? '#244A3A' : '#202521'}" stroke-width="${caAct ? 2.6 : 1.7}"/>
+          <text x="268" y="64" font-size="13" font-weight="700" fill="#244A3A">CA · Biến phụ thuộc (Y)</text>
+          <text x="268" y="84" font-size="12" font-weight="600" fill="#202521">Khả năng thích ứng</text>
+          <text x="268" y="100" font-size="12" font-weight="600" fill="#202521">nghề nghiệp (CAAS-SF)</text>
+          <text x="268" y="122" font-size="10.5" fill="#555D57">12 mục · 4 chữ C (CCT)</text>
+          <text x="268" y="140" font-size="10" font-weight="600" fill="#244A3A">Bấm xem 4 chữ C</text>
+        </g>
+
+        <g class="svg-node" tabindex="0" role="button" aria-label="Khối 1 OLS: 4 nhóm biến kiểm soát" aria-pressed="${ctrlAct}" data-varmap-pick="CTRL">
+          <rect x="256" y="194" width="174" height="68" rx="6" fill="${ctrlAct ? '#F5E8E3' : '#EFECE2'}" stroke="#8A3E28" stroke-width="${ctrlAct ? 2.3 : 1.4}" stroke-dasharray="5 3"/>
+          <text x="343" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A3E28">Khối 1 · Kiểm soát</text>
+          <text x="343" y="234" text-anchor="middle" font-size="10.5" fill="#202521">Giới · Khóa · Ngành · GPA 4</text>
+          <text x="343" y="250" text-anchor="middle" font-size="10" fill="#555D57">Không trung gian / điều tiết</text>
+        </g>
+
+        <text x="10" y="282" font-size="10.8" font-weight="600" fill="#8A3E28">Mũi tên = liên hệ thống kê (không kết luận nhân quả) · Câu 29–34 chỉ mô tả.</text>
+      </svg>`;
+  }
+
+  return {
+    modelSvg,
+    spssSvg,
+    councilSvg,
+    budgetSvg,
+    onionSvg,
+    ch1StudentContrastSvg,
+    ch1TitleAnatomySvg,
+    ch1ResearchGapsSvg,
+    ch1VariableMapSvg,
+    fmtMoney,
+    esc,
+  };
 })();

@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v5.4 — Textbook Ch.01 & Unified Full-Mastery Course (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v5.5 — 2-Tab Visual-First & Textbook Ch.01 (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -59,7 +59,7 @@
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
   const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const LESSON_META = {
-    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "20 phút", goal: "Đọc hiểu trọn vẹn đề tài từ con số 0 (bối cảnh, giải phẫu tên đề tài, tổng quan CS8b §10–13, 6 khái niệm nền, Củ hành Saunders, 5 kỷ luật phát ngôn) và tự kể mạch lạc trong 45 giây." },
+    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "11 phút", goal: "Quét trực quan toàn bộ đề tài trong 11 phút ở Tab 1 (hoặc tra cứu 8 phần chuẩn sách ở Tab 2) và tự kể mạch lạc trong 45 giây." },
     ch2: { num: "02", stage: "Chặng 2", kicker: "Chặng 2 · Bảng hỏi & 28 câu hỏi đo lường", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
     ch4: { num: "03", stage: "Chặng 2", kicker: "Chặng 2 · Mô hình & 4 giả thuyết H1–H4", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
     ch3: { num: "04", stage: "Chặng 3", kicker: "Chặng 3 · Chọn mẫu phân tầng 8 ngành", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
@@ -173,6 +173,14 @@
   }
 
   /* ---------- Ephemeral UI State ---------- */
+  let ch1Tab = "visual";
+  let ch1KpiOpen = null;
+  let ch1TimeOpen = null;
+  let ch1SpssOpen = null;
+  let ch1StoryPick = "NA";
+  let ch1TitlePick = "rel";
+  let ch1GapPick = "g1";
+  let ch1VarPick = "NA";
   let activeOnionId = "philosophy";
   let activeModelId = "NA";
   let customHamiltonN = 160;
@@ -814,11 +822,15 @@
         <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
         ${lessonGoalBoxHtml("ch1")}
         <p class="chapter-lead">${proseText(f.intro)}</p>
-        <div class="svg-frame" id="onionSvgWrap">${D.onionSvg(f.onion_layers, activeOnionId)}</div>
-        <div class="paper-block accent-forest" id="onionDetailWrap" aria-live="polite">${onionDetailHtml(layer)}</div>
+        <div class="svg-frame" data-book-onion-wrap>${D.onionSvg(f.onion_layers, activeOnionId, { pickAttr: "data-book-onion-pick" })}</div>
+        <div class="paper-block accent-forest" data-book-onion-detail aria-live="polite">${onionDetailHtml(layer)}</div>
       `;
       return;
     }
+
+    const vc = C.ch1_visual_core;
+    const hasVisual = Boolean(vc && Array.isArray(vc.kpis) && vc.kpis.length);
+    if (!hasVisual) ch1Tab = "book";
 
     const ce = f.context_essay;
     const ca = f.case_analysis;
@@ -827,354 +839,873 @@
     const so = f.scope_and_objectives;
     const cInfo = B.council || {};
 
+    function storyDetailHtml(pickId) {
+      const st = vc.story;
+      if (pickId === "CA") {
+        return `
+          <div class="ch1-detail-head">
+            <img src="${esc(vc.model.y.icon)}" alt="CA" class="ch1-mini-ico" onerror="this.style.display='none'"/>
+            <div>
+              <span class="mono-anchor">Biến phụ thuộc (Y) · Cần kiểm chứng</span>
+              <h3 class="sub-h" style="margin:2px 0 0;">CA · Khả năng thích ứng nghề nghiệp (12 mục CAAS-SF)</h3>
+            </div>
+          </div>
+          <div class="book-callout amber" style="margin:10px 0 6px;">
+            <span class="book-callout-tag">Giới hạn không được đoán mò</span>
+            <div>${proseText(st.ca_guardrail)}</div>
+          </div>
+          <div class="ch1-fourc-row">
+            ${vc.model.y.four_c.map((c4) => `<span class="ch1-fourc-pill"><strong>${esc(c4.en)}</strong> · ${esc(c4.vi)}</span>`).join("")}
+          </div>`;
+      }
+      const ex = st.examples.find((x) => x.id === pickId) || st.examples[0];
+      return `
+        <div class="ch1-detail-head">
+          <img src="${esc(ex.icon)}" alt="${esc(ex.id)}" class="ch1-mini-ico" onerror="this.style.display='none'"/>
+          <div>
+            <span class="mono-anchor">${esc(ex.id)} · ${esc(ex.items)}</span>
+            <h3 class="sub-h" style="margin:2px 0 0;">${esc(ex.name)}</h3>
+          </div>
+        </div>
+        <div class="distinction-grid" style="margin:10px 0 4px;">
+          <div class="speak-avoid">
+            <span class="speak-badge">SV 1 · Copy–paste</span>
+            <div style="font-size:0.9rem;">${proseText(ex.sv1)}</div>
+          </div>
+          <div class="speak-say">
+            <span class="speak-badge">SV 2 · Có năng lực</span>
+            <div style="font-size:0.9rem;">${proseText(ex.sv2)}</div>
+          </div>
+        </div>`;
+    }
+
+    function titleDetailHtml(pickId) {
+      const tc = vc.title_check;
+      const seg = tc.segments.find((x) => x.id === pickId) || tc.segments[0];
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="mono-anchor">${esc(seg.label)}</span>
+          <span class="ch1-status-tag ${seg.changed ? "changed" : "kept"}">${seg.changed ? "Đã chỉnh so với QĐ 2835" : "Giữ nguyên khái niệm"}</span>
+        </div>
+        <div class="distinction-grid" style="margin:0 0 8px;">
+          <div class="distinction-card">
+            <div class="book-callout-tag" style="color:var(--terra);">Trên QĐ 2835 (18/12/2026)</div>
+            <div style="font-size:0.9rem;">${proseText(seg.qd2835)}</div>
+          </div>
+          <div class="distinction-card right">
+            <div class="book-callout-tag">Trên Thuyết minh CS8b</div>
+            <div style="font-size:0.9rem;font-weight:600;">${proseText(seg.cs8b)}</div>
+          </div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--ink-muted);"><strong>Lý do học thuật:</strong> ${proseText(seg.why)}</div>`;
+    }
+
+    function gapDetailHtml(pickId) {
+      const gp = vc.gaps.find((x) => x.id === pickId) || vc.gaps[0];
+      return `
+        <span class="mono-anchor">${esc(gp.label)}</span>
+        <div class="distinction-grid" style="margin:8px 0 6px;">
+          <div class="distinction-card">
+            <div class="book-callout-tag" style="color:var(--terra);">Phần còn thiếu</div>
+            <div style="font-size:0.9rem;">${proseText(gp.gap)}</div>
+          </div>
+          <div class="distinction-card right">
+            <div class="book-callout-tag">Đề tài 2027 đáp ứng</div>
+            <div style="font-size:0.9rem;">${proseText(gp.response)}</div>
+          </div>
+        </div>
+        ${sourceJumpButtonsHtml(gp.source_refs)}`;
+    }
+
+    function varDetailHtml(pickId) {
+      const m = vc.model;
+      if (pickId === "CA") {
+        return `
+          <div class="ch1-detail-head">
+            <img src="${esc(m.y.icon)}" alt="CA" class="ch1-mini-ico" onerror="this.style.display='none'"/>
+            <div>
+              <span class="mono-anchor">Biến phụ thuộc (Y) · ${esc(m.y.items)}</span>
+              <h3 class="sub-h" style="margin:2px 0 0;">${esc(m.y.label)}</h3>
+            </div>
+          </div>
+          <p style="margin:8px 0 6px;font-size:0.9rem;">Đo 4 nguồn lực tâm lý tự điều chỉnh (Savickas &amp; Porfeli, 2012; Maggiori và cs., 2017) ngay khi sinh viên còn đang học:</p>
+          <div class="ch1-fourc-row">
+            ${m.y.four_c.map((c4) => `<span class="ch1-fourc-pill"><strong>${esc(c4.en)}</strong> · ${esc(c4.vi)}</span>`).join("")}
+          </div>`;
+      }
+      if (pickId === "CTRL") {
+        return `
+          <span class="mono-anchor">Khối 1 OLS · Kiểm soát đặc điểm nền</span>
+          <h3 class="sub-h" style="margin:6px 0;">Tách phần nền cá nhân trước khi đánh giá 4 năng lực GenAI</h3>
+          <div class="ch1-fourc-row">
+            ${m.controls.map((ct) => `<span class="ch1-fourc-pill">${esc(ct.label)}</span>`).join("")}
+          </div>
+          <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:8px;">${proseText(m.control_note)}</div>`;
+      }
+      const xNode = m.x.find((item) => item.id === pickId) || m.x[0];
+      const storyEx = vc.story.examples.find((ex) => ex.id === xNode.id);
+      return `
+        <div class="ch1-detail-head">
+          <img src="${esc(xNode.icon)}" alt="${esc(xNode.id)}" class="ch1-mini-ico" onerror="this.style.display='none'"/>
+          <div>
+            <span class="mono-anchor">Biến độc lập (X) · 4 mục GenAI-LLs</span>
+            <h3 class="sub-h" style="margin:2px 0 0;">${esc(xNode.id)} · ${esc(xNode.label)}</h3>
+          </div>
+        </div>
+        ${storyEx ? `<div class="apply-box" style="margin:10px 0 0;"><strong>Biểu hiện đo lường:</strong> ${proseText(storyEx.sv2)}</div>` : ""}`;
+    }
+
+    function compactOnionDetailHtml(layerObj) {
+      const ov = (vc.onion || []).find((o) => o.layer_id === layerObj.id);
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="mono-anchor">Lớp ${Number(layerObj.ring)} · ${esc(layerObj.name)}</span>
+          <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-onion">Xem bản đầy đủ lớp này →</button>
+        </div>
+        <div class="apply-box" style="margin-bottom:8px;"><strong>Nhóm chọn:</strong> ${proseText(ov ? ov.choice : layerObj.ours)}</div>
+        <div class="book-callout warn" style="margin:0;"><span class="book-callout-tag">Giới hạn cốt lõi</span><div>${proseText(ov ? ov.caveat : layerObj.limit)}</div></div>`;
+    }
+
+    function retellWidgetHtml(prefix) {
+      return `
+        <div class="timer-box">
+          <div>
+            <div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">ĐỒNG HỒ TỰ KỂ LẠI</div>
+            <div class="timer-readout" data-retell-clock>${fmtMMSS(retellSec)}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" data-retell-start>${retellTimer ? "Đang chạy…" : "Bắt đầu 45s"}</button>
+            <button type="button" class="btn" data-retell-reset>Đặt lại</button>
+          </div>
+        </div>
+        <div class="sr-only" aria-live="polite" data-retell-status></div>
+        <ul class="check-list">
+          ${B.story_3min.retell_checklist.map((txt, i) => `<li><label class="${retell[i] ? "done" : ""}"><input type="checkbox" data-retell="${i}" ${retell[i] ? "checked" : ""}/><span>${esc(txt)}</span></label></li>`).join("")}
+        </ul>
+        <details class="acc-item" data-retell-sample="${esc(prefix)}">
+          <summary><span>Xem bản nói mẫu 45 giây (chỉ mở sau khi đã tự nói)</span><span>▾</span></summary>
+          <div class="acc-body"><div class="quote-box">${proseText(B.story_3min.sample_45s)}</div></div>
+        </details>`;
+    }
+
+    function kpiDrawerHtml(pickId) {
+      const kp = vc.kpis.find((x) => x.id === pickId);
+      if (!kp || !kp.deep) return "";
+      const dp = kp.deep;
+      const samplingTbl = dp.show_sampling_table ? `
+        <div class="tbl-wrap" style="margin:10px 0 8px;">
+          <table class="ed-table ch1-mini-table">
+            <thead><tr><th>Ngành</th><th class="num">Nₕ</th><th class="num">Lớp (C/DP)</th><th class="num">nₕ</th></tr></thead>
+            <tbody>
+              ${(B.sampling || []).map((r) => `
+                <tr>
+                  <td><strong>${esc(r.major)}</strong></td>
+                  <td class="num tabular">${Number(r.population)}</td>
+                  <td class="num tabular">${Number(r.classes_main)}/${Number(r.classes_backup)}</td>
+                  <td class="num tabular"><strong>${Number(r.quota)}</strong></td>
+                </tr>
+              `).join("")}
+              <tr class="highlight-row">
+                <td><strong>Tổng 8 ngành (31 lớp)</strong></td>
+                <td class="num tabular">1.639</td>
+                <td class="num tabular">9/7</td>
+                <td class="num tabular">160</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>` : "";
+      return `
+        <div class="ch1-drill-head">
+          <div>
+            <span class="mono-anchor">Chi tiết sâu · ${esc(kp.label)}</span>
+            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
+          </div>
+          <button type="button" class="btn btn-sm no-print" data-close-drawer="kpi">✕ Thu gọn</button>
+        </div>
+        <ul class="ch1-drill-list">
+          ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
+        </ul>
+        ${samplingTbl}
+        ${dp.trap ? `<div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Bẫy cần tránh trước Hội đồng</span><div>${proseText(dp.trap)}</div></div>` : ""}
+        <div class="ch1-drill-foot no-print">
+          ${sourceJumpButtonsHtml(dp.source_refs)}
+          ${dp.book_sec ? `<button type="button" class="source-jump-btn" data-open-book-sec="${esc(dp.book_sec)}">Mở phần sâu ở Tab 2 →</button>` : ""}
+        </div>`;
+    }
+
+    function timeDrawerHtml(pickId) {
+      const tm = vc.timeline.find((x) => x.id === pickId);
+      if (!tm || !tm.deep) return "";
+      const dp = tm.deep;
+      return `
+        <div class="ch1-drill-head">
+          <div>
+            <span class="mono-anchor">Chi tiết mốc · ${esc(tm.when)}</span>
+            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
+          </div>
+          <button type="button" class="btn btn-sm no-print" data-close-drawer="time">✕ Thu gọn</button>
+        </div>
+        <ul class="ch1-drill-list">
+          ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
+        </ul>
+        ${dp.say_tip ? `<div class="apply-box" style="margin:8px 0;"><strong>Câu nói 15 giây gợi ý:</strong> <em>${proseText(dp.say_tip)}</em></div>` : ""}
+        <div class="ch1-drill-foot no-print">
+          ${sourceJumpButtonsHtml(dp.source_refs)}
+          <button type="button" class="source-jump-btn" data-open-book-sec="sec-scope">Mở phần sâu ở Tab 2 →</button>
+        </div>`;
+    }
+
+    function spssDrawerHtml(pickId) {
+      const sp = vc.spss_steps.find((x) => x.id === pickId);
+      if (!sp || !sp.deep) return "";
+      const dp = sp.deep;
+      return `
+        <div class="ch1-drill-head">
+          <div>
+            <span class="mono-anchor">Chi tiết kỹ thuật · ${esc(sp.label)}</span>
+            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
+          </div>
+          <button type="button" class="btn btn-sm no-print" data-close-drawer="spss">✕ Thu gọn</button>
+        </div>
+        <div class="plain-box" style="margin:8px 0;"><strong>Hiểu đời thường:</strong> ${proseText(dp.meaning)}</div>
+        <div class="apply-box" style="margin:8px 0;"><strong>Ngưỡng chuẩn CS8b §14.2d:</strong> ${proseText(dp.thresholds)}</div>
+        <div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Nhánh dừng / Kỷ luật trung thực</span><div>${proseText(dp.stop_rule)}</div></div>
+        <div class="ch1-drill-foot no-print">
+          ${sourceJumpButtonsHtml(dp.source_refs)}
+          <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Mở phần sâu ở Tab 2 →</button>
+        </div>`;
+    }
+
+    function renderVisualPanelHtml() {
+      const tc = vc.title_check;
+      const st = vc.story;
+      const rp = vc.reports;
+      const m = vc.model;
+      return `
+        <div class="ch1-visual">
+          <!-- 1. KPI Strip -->
+          <section class="ch1-vis-block" aria-label="4 con số xương sống của đề tài">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 1 · 4 con số khóa cứng (CS8b 19/12)</span>
+              <span class="ch1-pace-note">⏱ Quét nhanh ~1 phút · Bấm thẻ để mở chi tiết sâu</span>
+            </div>
+            <div class="ch1-kpi-grid">
+              ${vc.kpis.map((kp) => `
+                <button type="button" class="ch1-kpi-card ch1-clickable ${ch1KpiOpen === kp.id ? "is-open" : ""}" data-kpi-pick="${esc(kp.id)}" aria-expanded="${ch1KpiOpen === kp.id}">
+                  <img src="${esc(kp.icon)}" alt="" class="ch1-kpi-ico" width="44" height="44" onerror="this.style.display='none'"/>
+                  <div class="ch1-kpi-meta">
+                    <div class="ch1-kpi-label">${esc(kp.label)}</div>
+                    <div class="ch1-kpi-val">${esc(kp.value)}</div>
+                    <div class="ch1-kpi-qual">${proseText(kp.qualifier)}</div>
+                    <div class="ch1-tap-hint">${ch1KpiOpen === kp.id ? "Đang mở chi tiết ▴" : "Bấm xem chi tiết ▾"}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="ch1-drill-drawer" data-kpi-drawer aria-live="polite" ${!ch1KpiOpen ? "hidden" : ""}>${ch1KpiOpen ? kpiDrawerHtml(ch1KpiOpen) : ""}</div>
+          </section>
+
+          <!-- 2. Story + Interactive Contrast SVG -->
+          <section class="ch1-vis-block" id="vis-story">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 2 · Câu chuyện mở đầu &amp; 4 năng lực</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-context">Đọc luận giải đầy đủ →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">Hai sinh viên cùng mở ChatGPT mỗi ngày — khác nhau ở đâu?</h2>
+            <div class="ch1-figure">
+              <img src="${esc(st.image)}" alt="${esc(st.alt)}" class="ch1-story-img"/>
+              <div>
+                <p class="book-prose" style="margin:0 0 8px;font-size:0.96rem;">${proseText(st.setup)}</p>
+                <div class="ch1-pill-row" role="group" aria-label="Chọn 4 năng lực hoặc CA">
+                  ${st.examples.map((ex) => `
+                    <button type="button" class="btn btn-sm ${ch1StoryPick === ex.id ? "active-tab" : ""}" data-story-btn="${esc(ex.id)}">${esc(ex.id)}</button>
+                  `).join("")}
+                  <button type="button" class="btn btn-sm ${ch1StoryPick === "CA" ? "active-tab" : ""}" data-story-btn="CA">CA (?)</button>
+                </div>
+              </div>
+            </div>
+            <div class="svg-frame ch1-diagram" data-story-svg>${D.ch1StudentContrastSvg(st.examples, ch1StoryPick)}</div>
+            <div class="paper-block accent-forest ch1-detail" data-story-detail aria-live="polite">${storyDetailHtml(ch1StoryPick)}</div>
+            ${sourceJumpButtonsHtml(st.source_refs)}
+          </section>
+
+          <!-- 3. Title Anatomy + CS10 + 3 Councils -->
+          <section class="ch1-vis-block" id="vis-title">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 3 · Giải phẫu tên đề tài &amp; Thủ tục QĐ 2835</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-title">Xem bảng đối chiếu sâu →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">4 cụm tên đề tài CS8b · 3 điểm chỉnh từ QĐ 2835</h2>
+            <div class="title-banner-card" style="margin-bottom:12px;">
+              <span class="mono-anchor">Tên chính thức trên Thuyết minh CS8b</span>
+              <p class="title-banner-quote" style="font-size:1.03rem;">“${esc(tc.official_cs8b)}”</p>
+            </div>
+            <div class="svg-frame ch1-diagram" data-title-svg>${D.ch1TitleAnatomySvg(tc.segments, ch1TitlePick)}</div>
+            <div class="paper-block accent-forest ch1-detail" data-title-detail aria-live="polite">${titleDetailHtml(ch1TitlePick)}</div>
+            <div class="book-callout warn" style="margin:12px 0;">
+              <span class="book-callout-tag">Thủ tục CS10 bắt buộc khi họp</span>
+              <div>${proseText(tc.cs10)}</div>
+            </div>
+            <div class="ch1-council-strip">
+              ${tc.councils.map((cc, idx) => `
+                <div class="ch1-council-pill ${idx === 0 ? "mine" : ""}">
+                  <strong>${esc(cc.label)}</strong>
+                  <div>${proseText(cc.focus)}</div>
+                </div>
+              `).join("")}
+            </div>
+            ${sourceJumpButtonsHtml(tc.source_refs)}
+          </section>
+
+          <!-- 4. 3 Research Gaps + 2 Reports -->
+          <section class="ch1-vis-block" id="vis-gaps">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 4a · 3 Khoảng trống &amp; 2 Báo cáo giao nộp</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-literature">Xem 34 nguồn tổng quan →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">Khoa học còn thiếu gì — và đề tài NCKH 2027 trả lời ra sao?</h2>
+            <div class="svg-frame ch1-diagram" data-gap-svg>${D.ch1ResearchGapsSvg(vc.gaps, ch1GapPick)}</div>
+            <div class="paper-block accent-forest ch1-detail" data-gap-detail aria-live="polite">${gapDetailHtml(ch1GapPick)}</div>
+            <div class="ch1-reports-card">
+              <img src="${esc(rp.image)}" alt="${esc(rp.alt)}" class="ch1-reports-img"/>
+              <div class="ch1-reports-list">
+                <span class="mono-anchor">CS8b §16–17 · Sản phẩm &amp; Địa chỉ chuyển giao</span>
+                ${rp.outputs.map((out) => `
+                  <div class="ch1-report-item">
+                    <strong>${esc(out.label)}</strong>
+                    <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">${proseText(out.recipient_note)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. 4-Variable Map + Timeline + SPSS 3 Steps -->
+          <section class="ch1-vis-block" id="vis-model">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 4b · Bản đồ 4 biến &amp; Quy trình SPSS 26.0</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-scope">Xem phạm vi &amp; mẫu 8 ngành →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">Bản đồ biến số (X · Y · Khối 1) &amp; 3 chặng triển khai</h2>
+            <div class="svg-frame ch1-diagram" data-varmap-svg>${D.ch1VariableMapSvg(m, ch1VarPick)}</div>
+            <div class="paper-block accent-forest ch1-detail" data-varmap-detail aria-live="polite">${varDetailHtml(ch1VarPick)}</div>
+            <div class="book-callout amber" style="margin:10px 0 14px;">
+              <span class="book-callout-tag">Ranh giới mô hình</span>
+              <div>${proseText(m.guardrail)}</div>
+            </div>
+
+            <div class="ch1-timeline">
+              ${vc.timeline.map((tm, idx) => `
+                <button type="button" class="ch1-timeline-card ch1-clickable ${ch1TimeOpen === tm.id ? "is-open" : ""}" data-time-pick="${esc(tm.id)}" aria-expanded="${ch1TimeOpen === tm.id}">
+                  <span class="mono-anchor">Mốc ${idx + 1} · ${esc(tm.when)}</span>
+                  <div style="font-weight:700;margin:5px 0 4px;color:var(--forest);">${esc(tm.label)}</div>
+                  <div style="font-size:0.86rem;color:var(--ink-muted);">${proseText(tm.detail)}</div>
+                  <div class="ch1-tap-hint">${ch1TimeOpen === tm.id ? "Đang mở chi tiết ▴" : "Chi tiết mốc ▾"}</div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="ch1-drill-drawer" data-time-drawer aria-live="polite" ${!ch1TimeOpen ? "hidden" : ""}>${ch1TimeOpen ? timeDrawerHtml(ch1TimeOpen) : ""}</div>
+
+            <div class="ch1-spss-strip">
+              ${vc.spss_steps.map((sp, idx) => `
+                <button type="button" class="ch1-spss-step ch1-clickable ${ch1SpssOpen === sp.id ? "is-open" : ""}" data-spss-pick="${esc(sp.id)}" aria-expanded="${ch1SpssOpen === sp.id}">
+                  <img src="${esc(sp.icon)}" alt="" class="ch1-spss-ico" width="38" height="38" onerror="this.style.display='none'"/>
+                  <div style="min-width:0;">
+                    <div style="font-size:0.75rem;color:var(--ink-soft);font-weight:700;">CHẶNG ${idx + 1}</div>
+                    <div style="font-weight:700;font-size:0.92rem;">${esc(sp.label)}</div>
+                    <div style="font-size:0.8rem;color:var(--forest);">${esc(sp.rule)}</div>
+                    <div class="ch1-tap-hint">${ch1SpssOpen === sp.id ? "Thu gọn ▴" : "Chi tiết ▾"}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="ch1-drill-drawer" data-spss-drawer aria-live="polite" ${!ch1SpssOpen ? "hidden" : ""}>${ch1SpssOpen ? spssDrawerHtml(ch1SpssOpen) : ""}</div>
+            ${sourceJumpButtonsHtml(m.source_refs)}
+          </section>
+
+          <!-- 6. Compact Saunders Onion -->
+          <section class="ch1-vis-block" id="vis-onion">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 5 · Củ hành Saunders (6 lớp quyết định)</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-onion">Mở bản đầy đủ 6 lớp →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">Bóc 6 lớp phương pháp luận (từ ngoài vào lõi SPSS)</h2>
+            <div class="ch1-pill-row no-print" role="group" aria-label="Chọn 6 lớp Saunders">
+              ${f.onion_layers.map((ol) => `
+                <button type="button" class="btn btn-sm ${ol.id === activeOnionId ? "active-tab" : ""}" data-onion-pill="${esc(ol.id)}">Lớp ${Number(ol.ring)}: ${esc(ol.name)}</button>
+              `).join("")}
+            </div>
+            <div class="ch1-onion-grid">
+              <div class="svg-frame ch1-diagram" data-vis-onion-wrap>${D.onionSvg(f.onion_layers, activeOnionId, { compact: true, pickAttr: "data-vis-onion-pick" })}</div>
+              <div class="paper-block accent-forest ch1-detail" data-vis-onion-detail aria-live="polite" style="margin-bottom:0;">${compactOnionDetailHtml(layer)}</div>
+            </div>
+          </section>
+
+          <!-- 7. Speaking Discipline (Compact) + 45s Retell + Switch to Tab 2 -->
+          <section class="ch1-vis-block" id="vis-speak">
+            <div class="ch1-vis-head">
+              <span class="mono-anchor">Nhịp 6 · 5 cặp Nên nói / Cấm nói &amp; Tự kể 45 giây</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-practice">Mở 4 tình huống luyện miệng →</button>
+            </div>
+            <h2 class="section-h" style="margin-top:6px;">5 ranh giới phát ngôn tuyệt đối không được nhầm</h2>
+            <div class="ch1-speak-list">
+              ${vc.speaking.map((sd) => `
+                <div class="ch1-speak-item">
+                  <div class="ch1-speak-head">
+                    <strong>${esc(sd.topic).replace(/≠/g, '<span class="ch1-neq">≠</span>')}</strong>
+                    ${sd.source_ref ? `<button type="button" class="source-jump-btn no-print" data-open-cs8b="${esc(sd.source_ref.section_id)}">📖 ${esc(sd.source_ref.label)}</button>` : ""}
+                  </div>
+                  <div class="ch1-speak-grid">
+                    <div class="speak-say">
+                      <span class="speak-badge">✓ Nên nói</span>
+                      <div style="font-size:0.89rem;">${proseText(sd.say)}</div>
+                    </div>
+                    <div class="speak-avoid">
+                      <span class="speak-badge">✕ Cấm nói</span>
+                      <div style="font-size:0.89rem;">${proseText(sd.avoid)}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:6px;"><strong>Căn cứ:</strong> ${proseText(sd.why)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <h3 class="sub-h" style="margin-top:20px;">Đồng hồ tự kể tổng quan đề tài trong 45 giây</h3>
+            ${retellWidgetHtml("vis")}
+
+            <div class="ch1-switch-book-cta no-print">
+              <div>
+                <strong>Cần tra cứu sâu hơn (34 tài liệu, 6 khái niệm nền &amp; 4 tình huống Q&amp;A)?</strong>
+                <div style="font-size:0.86rem;color:var(--ink-muted);">Toàn bộ 8 phần giáo trình đầy đủ (v5.4) được giữ nguyên vẹn ở Tab 2.</div>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-book-sec="sec-context">Đọc Bản đầy đủ chuẩn sách (Tab 2) →</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBookPanelHtml() {
+      return `
+        <article class="book-article">
+          <nav class="book-toc no-print" aria-label="Mục lục Bài 1">
+            <div class="book-toc-head">
+              <span class="book-toc-title">Mục lục chương sách · Bài 1 (8 phần đọc liền mạch)</span>
+              <span class="mono-anchor">Đồng bộ 100% CS8b</span>
+            </div>
+            <div class="book-toc-grid">
+              ${(f.chapter_toc || []).map((item) => `
+                <button type="button" class="book-toc-btn" data-ch1-jump="${esc(item.id)}">
+                  <span class="book-toc-num">${esc(item.num)}.</span>
+                  <span>${esc(item.title)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </nav>
+
+          <!-- SECTION I: CONTEXT & CASE STUDY -->
+          <section class="book-section" id="sec-context">
+            <span class="mono-anchor">${esc(ce.kicker)}</span>
+            <h2 class="section-h">I. Bối cảnh 2027 &amp; Câu chuyện mở đầu</h2>
+            <h3 class="sub-h">${esc(ce.title)}</h3>
+            ${(ce.paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
+            ${sourceJumpButtonsHtml(ce.source_refs)}
+
+            <div class="hero-editorial" style="margin-top:20px;">
+              <div>
+                <span class="mono-anchor">Tình huống nhập môn</span>
+                <h3 class="sub-h" style="margin-top:8px;">Hai sinh viên cùng dùng AI mỗi ngày</h3>
+                <p class="book-prose" style="margin:6px 0 0;font-size:0.98rem;">${proseText(B.story_3min.scenario)}</p>
+              </div>
+              <img src="assets/img/s01_hero_editorial.png" alt="Minh họa đề tài NCKH 2027"/>
+            </div>
+
+            <h3 class="sub-h">${esc(ca.title)}</h3>
+            ${(ca.paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
+            <div class="distinction-grid">
+              ${(ca.observations || []).map((ob, idx) => `
+                <div class="distinction-card ${idx === 0 ? "right" : ""}">
+                  <div class="book-callout-tag">${esc(ob.label)}</div>
+                  <p style="margin:0;font-size:0.93rem;">${proseText(ob.text)}</p>
+                </div>
+              `).join("")}
+            </div>
+            <div class="book-callout amber">
+              <span class="book-callout-tag">Chốt bản chất tình huống</span>
+              <div>${proseText(ca.takeaway)}</div>
+            </div>
+
+            <h3 class="sub-h">Tóm gọn đề tài qua 3 câu hỏi gốc</h3>
+            <div class="q3-grid">
+              ${threeQs.map((tq, idx) => `
+                <div class="q3-row">
+                  <div class="q3-num">${idx + 1}</div>
+                  <div>
+                    <strong>${esc(tq.q)}</strong>
+                    <p style="margin:4px 0 0;">${proseText(tq.a)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- SECTION II: TITLE ANATOMY & QD 2835 -->
+          <section class="book-section" id="sec-title">
+            <span class="mono-anchor">CS8b §1 · Đối chiếu QĐ 2835/QĐ-ĐHTN</span>
+            <h2 class="section-h">II. Giải phẫu trọn tên đề tài &amp; Đối chiếu QĐ 2835</h2>
+            <p class="book-prose">${proseText(ta.intro)}</p>
+
+            <div class="title-banner-card">
+              <span class="mono-anchor">Tên đề tài chính thức trong Thuyết minh CS8b</span>
+              <p class="title-banner-quote">“${esc(cInfo.name_cs8b || B.meta.topic_title)}”</p>
+              <p style="margin:10px 0 0;font-size:0.88rem;color:var(--ink-muted);"><strong>Đối chiếu tên cũ trên QĐ 2835 (18/12/2026):</strong> “${esc(cInfo.name_qd || "")}”</p>
+            </div>
+
+            <div class="anatomy-grid">
+              ${(ta.segments || []).map((seg, i) => `
+                <div class="anatomy-card">
+                  <span class="mono-anchor">Cụm ${i + 1} · ${esc(seg.role)}</span>
+                  <h3 class="sub-h" style="margin:8px 0 6px;">“${esc(seg.part)}”</h3>
+                  <p style="margin:0 0 8px;font-size:0.92rem;">${proseText(seg.meaning)}</p>
+                  <div style="font-size:0.84rem;color:var(--terra);border-top:1px dashed var(--rule);padding-top:6px;"><strong>Điểm đổi so với QĐ 2835:</strong> ${proseText(seg.diff)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="book-callout warn">
+              <span class="book-callout-tag">Thủ tục bắt buộc tại buổi họp xét duyệt</span>
+              <div>${proseText(ta.cs10_rule)}</div>
+            </div>
+
+            <h3 class="sub-h">Phân biệt 3 đề tài về AI trong QĐ 2835 (tránh nhầm khi Hội đồng hỏi trùng lặp)</h3>
+            <div class="tbl-wrap">
+              <table class="ed-table book-table">
+                <thead><tr><th>Hội đồng</th><th>Chủ nhiệm &amp; GVHD</th><th>Trọng tâm phân biệt</th></tr></thead>
+                <tbody>
+                  ${(cInfo.compare_councils || []).map((cc, idx) => `
+                    <tr class="${idx === 0 ? "highlight-row" : ""}">
+                      <td><strong>${esc(cc.council)}</strong></td>
+                      <td>${esc(cc.lead).replace(/\n/g, "<br/>")}</td>
+                      <td>${proseText(cc.difference)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+            ${sourceJumpButtonsHtml(ta.source_refs)}
+          </section>
+
+          <!-- SECTION III: LITERATURE OVERVIEW & RESEARCH GAPS -->
+          <section class="book-section" id="sec-literature">
+            <span class="mono-anchor">CS8b §10–11 · 34 tài liệu tham khảo</span>
+            <h2 class="section-h">III. Tổng quan nghiên cứu trong nước, quốc tế &amp; 3 khoảng trống</h2>
+            <p class="book-prose">${proseText(lo.intro)}</p>
+            ${(lo.narrative_paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
+
+            <h3 class="sub-h">Bảng đối chiếu nhanh các công trình tiêu biểu (CS8b §10.1)</h3>
+            <div class="tbl-wrap">
+              <table class="ed-table book-table">
+                <thead><tr><th>Nhóm</th><th>Tác giả</th><th>Mẫu / Bối cảnh</th><th>Đo lường &amp; Phát hiện chính</th><th>Giới hạn / Điểm khác đề tài mình</th></tr></thead>
+                <tbody>
+                  ${(lo.studies || []).map((st) => `
+                    <tr>
+                      <td><span class="mono-anchor">${esc(st.group)}</span></td>
+                      <td><strong>${esc(st.author)}</strong></td>
+                      <td>${esc(st.sample)}</td>
+                      <td>${proseText(st.measure_find)}</td>
+                      <td>${proseText(st.gap)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-h">Ba khoảng trống nghiên cứu mà đề tài trực tiếp giải quyết</h3>
+            ${(lo.gaps || []).map((gp) => `
+              <div class="paper-block accent-forest">
+                <span class="mono-anchor">${esc(gp.num)}</span>
+                <p class="book-prose" style="margin:8px 0 8px;font-size:0.98rem;"><strong>Khoảng trống đã chỉ ra:</strong> ${proseText(gp.claim)}</p>
+                <div class="apply-box" style="margin-bottom:0;"><strong>Cách đề tài NCKH 2027 đáp ứng:</strong> ${proseText(gp.response)}</div>
+              </div>
+            `).join("")}
+            ${sourceJumpButtonsHtml(lo.source_refs)}
+          </section>
+
+          <!-- SECTION IV: OBJECTIVES & SCOPE -->
+          <section class="book-section" id="sec-scope">
+            <span class="mono-anchor">CS8b §12–13 · Khung mẫu 1.639 SV · 08 ngành</span>
+            <h2 class="section-h">IV. Mục tiêu, Đối tượng &amp; Phạm vi nghiên cứu</h2>
+            <div class="paper-block accent-forest">
+              <div class="book-callout-tag">Mục tiêu chung (CS8b §12.1)</div>
+              <p class="book-prose" style="margin:0;">${proseText(so.overall)}</p>
+            </div>
+
+            <h3 class="sub-h">Bốn mục tiêu cụ thể nối tiếp nhau (ND1 → ND4)</h3>
+            <div class="q3-grid">
+              ${(so.specific || []).map((sp, i) => `
+                <div class="q3-row">
+                  <div class="q3-num">${i + 1}</div>
+                  <div>${proseText(sp)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <h3 class="sub-h">Tách bạch 3 khái niệm: Đối tượng nghiên cứu · Đối tượng khảo sát · Đơn vị phân tích</h3>
+            <div class="q3-grid">
+              ${(so.distinctions_three || []).map((d3, i) => `
+                <div class="q3-row">
+                  <div class="q3-num">${i + 1}</div>
+                  <div><strong>${esc(d3.role)}:</strong> ${proseText(d3.desc)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <h3 class="sub-h">Ba chiều phạm vi nghiên cứu (CS8b §13.2)</h3>
+            ${(so.scope_dims || []).map((sd) => `
+              <div class="plain-box"><strong>${esc(sd.dim)}:</strong> ${proseText(sd.detail)}</div>
+            `).join("")}
+
+            <div class="book-callout amber">
+              <span class="book-callout-tag">Vì sao chọn K23–K25 mà không khảo sát năm nhất K26?</span>
+              <div>${proseText(so.why_k23_k25)}</div>
+            </div>
+
+            <div class="book-callout warn">
+              <span class="book-callout-tag">Kỷ luật sàng lọc đối tượng (CS8b §14.2b)</span>
+              <div>${proseText(so.cleaning_rule)}</div>
+            </div>
+
+            <h3 class="sub-h">Toàn cảnh khung chọn mẫu 08 ngành (N = 1.639 SV K23–K25 → Chỉ tiêu Hamilton n = 160)</h3>
+            <div class="tbl-wrap">
+              <table class="ed-table book-table">
+                <thead><tr><th>STT</th><th>Ngành đào tạo</th><th class="num">Lớp K23–K25</th><th class="num">Sĩ số (Nₕ)</th><th class="num">Lớp rút (Chính / DP)</th><th class="num">Chỉ tiêu (nₕ)</th></tr></thead>
+                <tbody>
+                  ${(B.sampling || []).map((r) => `
+                    <tr>
+                      <td>${Number(r.stt)}</td>
+                      <td><strong>${esc(r.major)}</strong> <span style="font-size:0.78rem;color:var(--ink-soft);">(${esc(r.code)})</span></td>
+                      <td class="num tabular">${Number(r.classes_total)}</td>
+                      <td class="num tabular">${Number(r.population)}</td>
+                      <td class="num tabular">${Number(r.classes_main)} / ${Number(r.classes_backup)}</td>
+                      <td class="num tabular"><strong>${Number(r.quota)}</strong></td>
+                    </tr>
+                  `).join("")}
+                  <tr class="highlight-row">
+                    <td>—</td>
+                    <td><strong>Tổng cộng 08 ngành</strong></td>
+                    <td class="num tabular">31</td>
+                    <td class="num tabular">1.639</td>
+                    <td class="num tabular">9 / 7</td>
+                    <td class="num tabular">160</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            ${sourceJumpButtonsHtml(so.source_refs)}
+          </section>
+
+          <!-- SECTION V: 6 CORE CONCEPTS -->
+          <section class="book-section" id="sec-concepts">
+            <span class="mono-anchor">Giáo trình nền tảng từ con số 0</span>
+            <h2 class="section-h">V. Bản đồ 6 khái niệm nền tảng NCKH chuyên sâu</h2>
+            ${f.core_lessons.map((ls) => `
+              <div class="paper-block" id="${esc(ls.id || "")}">
+                <h3 class="sub-h" style="margin-top:0;font-size:1.08rem;">${esc(ls.title)}</h3>
+                <div class="plain-box"><strong>Tóm tắt dễ hiểu nhất:</strong> ${proseText(ls.plain)}</div>
+                ${(ls.paragraphs || []).map((p) => `<p class="book-prose" style="margin-top:10px;">${proseText(p)}</p>`).join("")}
+                <div class="apply-box"><strong>Áp dụng trực tiếp vào đề tài nhóm mình:</strong> ${proseText(ls.in_ours)}</div>
+                ${ls.distinction ? `
+                  <div class="distinction-grid">
+                    <div class="distinction-card">
+                      <div class="book-callout-tag" style="color:var(--terra);">${esc(ls.distinction.left_title)}</div>
+                      <p style="margin:0;font-size:0.9rem;">${proseText(ls.distinction.left_text)}</p>
+                    </div>
+                    <div class="distinction-card right">
+                      <div class="book-callout-tag">${esc(ls.distinction.right_title)}</div>
+                      <p style="margin:0;font-size:0.9rem;">${proseText(ls.distinction.right_text)}</p>
+                    </div>
+                  </div>
+                ` : ""}
+                <div class="book-callout" style="margin-bottom:4px;">
+                  <span class="book-callout-tag">Căn cứ giáo trình &amp; Thuyết minh</span>
+                  <div>${proseText(ls.academic)}</div>
+                </div>
+                ${sourceJumpButtonsHtml(ls.source_refs)}
+              </div>
+            `).join("")}
+
+            <h3 class="sub-h">Vòng đời 7 bước của đề tài NCKH 2027 (Nhóm đang bảo vệ ở cuối Bước 4)</h3>
+            <div class="lifecycle-strip">
+              ${(f.lifecycle_steps || []).map((st) => `
+                <div class="lifecycle-step">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="color:var(--forest);">Bước ${esc(st.step)}</strong>
+                    <span class="mono-anchor">${esc(st.when)}</span>
+                  </div>
+                  <div style="font-weight:700;margin:6px 0 4px;">${esc(st.name)}</div>
+                  <div style="font-size:0.84rem;color:var(--ink-muted);">${proseText(st.detail)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- SECTION VI: SAUNDERS RESEARCH ONION -->
+          <section class="book-section" id="sec-onion">
+            <span class="mono-anchor">Khung diễn giải phương pháp luận Saunders (6 lớp)</span>
+            <h2 class="section-h">VI. Sơ đồ “Củ hành nghiên cứu” Saunders cho đề tài của nhóm</h2>
+            <p class="book-prose">Trong giảng dạy phương pháp NCKH kinh doanh quốc tế, mô hình “Củ hành nghiên cứu” (Saunders và cộng sự) giúp người học bóc từng lớp quyết định từ ngoài vào trong — từ quan niệm triết học cho tới kỹ thuật thống kê cụ thể. Đây là <strong>khung hệ thống hóa sư phạm</strong> giúp bạn giải thích mạch lạc toàn bộ thiết kế nghiên cứu (chứ không phải 6 tiêu đề nguyên văn trong CS8b).</p>
+            <div class="onion-pill-strip no-print" role="group" aria-label="Chọn 6 lớp Củ hành nghiên cứu">
+              ${f.onion_layers.map((ol) => `
+                <button type="button" class="btn btn-sm ${ol.id === activeOnionId ? "active-tab" : ""}" data-onion-pill="${esc(ol.id)}">Lớp ${Number(ol.ring)}: ${esc(ol.name)}</button>
+              `).join("")}
+            </div>
+            <div class="svg-frame" data-book-onion-wrap>${D.onionSvg(f.onion_layers, activeOnionId, { pickAttr: "data-book-onion-pick" })}</div>
+            <div class="paper-block accent-forest" data-book-onion-detail aria-live="polite">${onionDetailHtml(layer)}</div>
+          </section>
+
+          <!-- SECTION VII: SPEAKING DISCIPLINE -->
+          <section class="book-section" id="sec-discipline">
+            <span class="mono-anchor">Kỷ luật khoa học &amp; Bảo vệ đề cương</span>
+            <h2 class="section-h">VII. Kỷ luật phát ngôn: 5 cặp “Nên nói / Cấm nói”</h2>
+            <p class="book-prose">Chỉ cần một câu lỡ miệng như “nhóm em chứng minh dùng ChatGPT làm tăng cơ hội việc làm” hay “câu đầu phiếu hỏi bạn đã từng dùng AI chưa”, cả phần chuẩn bị công phu có thể bị Hội đồng bắt bẻ ngay. Hãy thuộc nằm lòng 5 cặp ranh giới dưới đây:</p>
+            ${(f.speaking_discipline || []).map((sd) => `
+              <div class="speak-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <strong>${esc(sd.topic)}</strong>
+                  ${sd.source_ref ? `<button type="button" class="source-jump-btn no-print" data-open-cs8b="${esc(sd.source_ref.section_id)}">📖 ${esc(sd.source_ref.label)}</button>` : ""}
+                </div>
+                <div class="speak-pair-grid">
+                  <div class="speak-say">
+                    <span class="speak-badge">✓ Nên nói</span>
+                    <div>${proseText(sd.say)}</div>
+                  </div>
+                  <div class="speak-avoid">
+                    <span class="speak-badge">✕ Cấm nói</span>
+                    <div>${proseText(sd.avoid)}</div>
+                  </div>
+                </div>
+                <div style="font-size:0.86rem;color:var(--ink-muted);"><strong>Lý do phương pháp:</strong> ${proseText(sd.why)}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- SECTION VIII: PRACTICE SCENARIOS & 45S RETELL -->
+          <section class="book-section" id="sec-practice">
+            <span class="mono-anchor">Thực hành ngay sau khi đọc xong Bài 1</span>
+            <h2 class="section-h">VIII. Luyện tập phản xạ &amp; Tự kể đề tài trong 45 giây</h2>
+            <p class="book-prose">Trước khi chuyển sang Bài 2, hãy tự trả lời bằng lời nói của chính bạn 4 tình huống ngắn dưới đây (theo nhịp <strong>Trả lời thẳng → Dẫn căn cứ CS8b → Chốt giới hạn</strong>), rồi kiểm tra bằng đồng hồ 45 giây.</p>
+
+            ${(f.practice_scenarios || []).map((ps) => `
+              <div class="practice-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="color:var(--forest);">${esc(ps.title)}</strong>
+                  <span class="mono-anchor">⏱ ~${Number(ps.seconds)} giây</span>
+                </div>
+                <p style="margin:8px 0 6px;">${proseText(ps.prompt)}</p>
+                <div style="font-size:0.85rem;color:var(--amber);margin-bottom:8px;"><strong>Gợi ý sườn ý:</strong> ${proseText(ps.hint)}</div>
+                <details class="academic-details">
+                  <summary>Mở câu trả lời mẫu (chỉ mở sau khi bạn tự nói xong) ▾</summary>
+                  <div class="quote-box" style="margin-top:8px;">${proseText(ps.model_answer)}</div>
+                  ${ps.source_ref ? sourceJumpButtonsHtml([ps.source_ref]) : ""}
+                </details>
+              </div>
+            `).join("")}
+
+            <h3 class="sub-h">Đồng hồ tự kể tổng quan đề tài trong 45 giây</h3>
+            ${retellWidgetHtml("book")}
+          </section>
+        </article>
+      `;
+    }
+
     el.innerHTML = `
-      <article class="book-article">
+      <div class="ch1-shell">
         ${lessonKickerHtml("ch1")}
         <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
         ${lessonGoalBoxHtml("ch1")}
         <p class="chapter-lead">${proseText(f.intro)}</p>
         ${glossStripHtml(["NCKH", "CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "CAAS-SF", "GenAI-LLs"])}
 
-        <nav class="book-toc no-print" aria-label="Mục lục Bài 1">
-          <div class="book-toc-head">
-            <span class="book-toc-title">Mục lục chương sách · Bài 1 (8 phần đọc liền mạch)</span>
-            <span class="mono-anchor">Đồng bộ 100% CS8b</span>
+        ${hasVisual ? `
+          <div class="ch1-tabs no-print" role="tablist" aria-label="Chế độ học Bài 1">
+            <button type="button" class="ch1-tab ${ch1Tab === "visual" ? "active" : ""}" id="ch1-tab-visual" role="tab" aria-controls="ch1-panel-visual" aria-selected="${ch1Tab === "visual"}" tabindex="${ch1Tab === "visual" ? 0 : -1}" data-ch1-tab="visual">
+              <span class="ch1-tab-title">Học tinh gọn · Trực quan</span>
+              <span class="ch1-tab-badge">~11 phút · Mặc định</span>
+            </button>
+            <button type="button" class="ch1-tab ${ch1Tab === "book" ? "active" : ""}" id="ch1-tab-book" role="tab" aria-controls="ch1-panel-book" aria-selected="${ch1Tab === "book"}" tabindex="${ch1Tab === "book" ? 0 : -1}" data-ch1-tab="book">
+              <span class="ch1-tab-title">Bản đầy đủ chuẩn sách</span>
+              <span class="ch1-tab-badge">8 phần sâu · v5.4</span>
+            </button>
           </div>
-          <div class="book-toc-grid">
-            ${(f.chapter_toc || []).map((item) => `
-              <button type="button" class="book-toc-btn" data-ch1-jump="${esc(item.id)}">
-                <span class="book-toc-num">${esc(item.num)}.</span>
-                <span>${esc(item.title)}</span>
-              </button>
-            `).join("")}
-          </div>
-        </nav>
-
-        <!-- SECTION I: CONTEXT & CASE STUDY -->
-        <section class="book-section" id="sec-context">
-          <span class="mono-anchor">${esc(ce.kicker)}</span>
-          <h2 class="section-h">I. Bối cảnh 2027 &amp; Câu chuyện mở đầu</h2>
-          <h3 class="sub-h">${esc(ce.title)}</h3>
-          ${(ce.paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
-          ${sourceJumpButtonsHtml(ce.source_refs)}
-
-          <div class="hero-editorial" style="margin-top:20px;">
-            <div>
-              <span class="mono-anchor">Tình huống nhập môn</span>
-              <h3 class="sub-h" style="margin-top:8px;">Hai sinh viên cùng dùng AI mỗi ngày</h3>
-              <p class="book-prose" style="margin:6px 0 0;font-size:0.98rem;">${proseText(B.story_3min.scenario)}</p>
-            </div>
-            <img src="assets/img/s01_hero_editorial.png" alt="Minh họa đề tài NCKH 2027"/>
-          </div>
-
-          <h3 class="sub-h">${esc(ca.title)}</h3>
-          ${(ca.paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
-          <div class="distinction-grid">
-            ${(ca.observations || []).map((ob, idx) => `
-              <div class="distinction-card ${idx === 0 ? "right" : ""}">
-                <div class="book-callout-tag">${esc(ob.label)}</div>
-                <p style="margin:0;font-size:0.93rem;">${proseText(ob.text)}</p>
-              </div>
-            `).join("")}
-          </div>
-          <div class="book-callout amber">
-            <span class="book-callout-tag">Chốt bản chất tình huống</span>
-            <div>${proseText(ca.takeaway)}</div>
-          </div>
-
-          <h3 class="sub-h">Tóm gọn đề tài qua 3 câu hỏi gốc</h3>
-          <div class="q3-grid">
-            ${threeQs.map((tq, idx) => `
-              <div class="q3-row">
-                <div class="q3-num">${idx + 1}</div>
-                <div>
-                  <strong>${esc(tq.q)}</strong>
-                  <p style="margin:4px 0 0;">${proseText(tq.a)}</p>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <!-- SECTION II: TITLE ANATOMY & QD 2835 -->
-        <section class="book-section" id="sec-title">
-          <span class="mono-anchor">CS8b §1 · Đối chiếu QĐ 2835/QĐ-ĐHTN</span>
-          <h2 class="section-h">II. Giải phẫu trọn tên đề tài &amp; Đối chiếu QĐ 2835</h2>
-          <p class="book-prose">${proseText(ta.intro)}</p>
-
-          <div class="title-banner-card">
-            <span class="mono-anchor">Tên đề tài chính thức trong Thuyết minh CS8b</span>
-            <p class="title-banner-quote">“${esc(cInfo.name_cs8b || B.meta.topic_title)}”</p>
-            <p style="margin:10px 0 0;font-size:0.88rem;color:var(--ink-muted);"><strong>Đối chiếu tên cũ trên QĐ 2835 (18/12/2026):</strong> “${esc(cInfo.name_qd || "")}”</p>
-          </div>
-
-          <div class="anatomy-grid">
-            ${(ta.segments || []).map((seg, i) => `
-              <div class="anatomy-card">
-                <span class="mono-anchor">Cụm ${i + 1} · ${esc(seg.role)}</span>
-                <h3 class="sub-h" style="margin:8px 0 6px;">“${esc(seg.part)}”</h3>
-                <p style="margin:0 0 8px;font-size:0.92rem;">${proseText(seg.meaning)}</p>
-                <div style="font-size:0.84rem;color:var(--terra);border-top:1px dashed var(--rule);padding-top:6px;"><strong>Điểm đổi so với QĐ 2835:</strong> ${proseText(seg.diff)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="book-callout warn">
-            <span class="book-callout-tag">Thủ tục bắt buộc tại buổi họp xét duyệt</span>
-            <div>${proseText(ta.cs10_rule)}</div>
-          </div>
-
-          <h3 class="sub-h">Phân biệt 3 đề tài về AI trong QĐ 2835 (tránh nhầm khi Hội đồng hỏi trùng lặp)</h3>
-          <div class="tbl-wrap">
-            <table class="ed-table book-table">
-              <thead><tr><th>Hội đồng</th><th>Chủ nhiệm &amp; GVHD</th><th>Trọng tâm phân biệt</th></tr></thead>
-              <tbody>
-                ${(cInfo.compare_councils || []).map((cc, idx) => `
-                  <tr class="${idx === 0 ? "highlight-row" : ""}">
-                    <td><strong>${esc(cc.council)}</strong></td>
-                    <td>${esc(cc.lead).replace(/\n/g, "<br/>")}</td>
-                    <td>${proseText(cc.difference)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-          ${sourceJumpButtonsHtml(ta.source_refs)}
-        </section>
-
-        <!-- SECTION III: LITERATURE OVERVIEW & RESEARCH GAPS -->
-        <section class="book-section" id="sec-literature">
-          <span class="mono-anchor">CS8b §10–11 · 34 tài liệu tham khảo</span>
-          <h2 class="section-h">III. Tổng quan nghiên cứu trong nước, quốc tế &amp; 3 khoảng trống</h2>
-          <p class="book-prose">${proseText(lo.intro)}</p>
-          ${(lo.narrative_paragraphs || []).map((p) => `<p class="book-prose">${proseText(p)}</p>`).join("")}
-
-          <h3 class="sub-h">Bảng đối chiếu nhanh các công trình tiêu biểu (CS8b §10.1)</h3>
-          <div class="tbl-wrap">
-            <table class="ed-table book-table">
-              <thead><tr><th>Nhóm</th><th>Tác giả</th><th>Mẫu / Bối cảnh</th><th>Đo lường &amp; Phát hiện chính</th><th>Giới hạn / Điểm khác đề tài mình</th></tr></thead>
-              <tbody>
-                ${(lo.studies || []).map((st) => `
-                  <tr>
-                    <td><span class="mono-anchor">${esc(st.group)}</span></td>
-                    <td><strong>${esc(st.author)}</strong></td>
-                    <td>${esc(st.sample)}</td>
-                    <td>${proseText(st.measure_find)}</td>
-                    <td>${proseText(st.gap)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-
-          <h3 class="sub-h">Ba khoảng trống nghiên cứu mà đề tài trực tiếp giải quyết</h3>
-          ${(lo.gaps || []).map((gp) => `
-            <div class="paper-block accent-forest">
-              <span class="mono-anchor">${esc(gp.num)}</span>
-              <p class="book-prose" style="margin:8px 0 8px;font-size:0.98rem;"><strong>Khoảng trống đã chỉ ra:</strong> ${proseText(gp.claim)}</p>
-              <div class="apply-box" style="margin-bottom:0;"><strong>Cách đề tài NCKH 2027 đáp ứng:</strong> ${proseText(gp.response)}</div>
-            </div>
-          `).join("")}
-          ${sourceJumpButtonsHtml(lo.source_refs)}
-        </section>
-
-        <!-- SECTION IV: OBJECTIVES & SCOPE -->
-        <section class="book-section" id="sec-scope">
-          <span class="mono-anchor">CS8b §12–13 · Khung mẫu 1.639 SV · 08 ngành</span>
-          <h2 class="section-h">IV. Mục tiêu, Đối tượng &amp; Phạm vi nghiên cứu</h2>
-          <div class="paper-block accent-forest">
-            <div class="book-callout-tag">Mục tiêu chung (CS8b §12.1)</div>
-            <p class="book-prose" style="margin:0;">${proseText(so.overall)}</p>
-          </div>
-
-          <h3 class="sub-h">Bốn mục tiêu cụ thể nối tiếp nhau (ND1 → ND4)</h3>
-          <div class="q3-grid">
-            ${(so.specific || []).map((sp, i) => `
-              <div class="q3-row">
-                <div class="q3-num">${i + 1}</div>
-                <div>${proseText(sp)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <h3 class="sub-h">Tách bạch 3 khái niệm: Đối tượng nghiên cứu · Đối tượng khảo sát · Đơn vị phân tích</h3>
-          <div class="q3-grid">
-            ${(so.distinctions_three || []).map((d3, i) => `
-              <div class="q3-row">
-                <div class="q3-num">${i + 1}</div>
-                <div><strong>${esc(d3.role)}:</strong> ${proseText(d3.desc)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <h3 class="sub-h">Ba chiều phạm vi nghiên cứu (CS8b §13.2)</h3>
-          ${(so.scope_dims || []).map((sd) => `
-            <div class="plain-box"><strong>${esc(sd.dim)}:</strong> ${proseText(sd.detail)}</div>
-          `).join("")}
-
-          <div class="book-callout amber">
-            <span class="book-callout-tag">Vì sao chọn K23–K25 mà không khảo sát năm nhất K26?</span>
-            <div>${proseText(so.why_k23_k25)}</div>
-          </div>
-
-          <div class="book-callout warn">
-            <span class="book-callout-tag">Kỷ luật sàng lọc đối tượng (CS8b §14.2b)</span>
-            <div>${proseText(so.cleaning_rule)}</div>
-          </div>
-
-          <h3 class="sub-h">Toàn cảnh khung chọn mẫu 08 ngành (N = 1.639 SV K23–K25 → Chỉ tiêu Hamilton n = 160)</h3>
-          <div class="tbl-wrap">
-            <table class="ed-table book-table">
-              <thead><tr><th>STT</th><th>Ngành đào tạo</th><th class="num">Lớp K23–K25</th><th class="num">Sĩ số (Nₕ)</th><th class="num">Lớp rút (Chính / DP)</th><th class="num">Chỉ tiêu (nₕ)</th></tr></thead>
-              <tbody>
-                ${(B.sampling || []).map((r) => `
-                  <tr>
-                    <td>${Number(r.stt)}</td>
-                    <td><strong>${esc(r.major)}</strong> <span style="font-size:0.78rem;color:var(--ink-soft);">(${esc(r.code)})</span></td>
-                    <td class="num tabular">${Number(r.classes_total)}</td>
-                    <td class="num tabular">${Number(r.population)}</td>
-                    <td class="num tabular">${Number(r.classes_main)} / ${Number(r.classes_backup)}</td>
-                    <td class="num tabular"><strong>${Number(r.quota)}</strong></td>
-                  </tr>
-                `).join("")}
-                <tr class="highlight-row">
-                  <td>—</td>
-                  <td><strong>Tổng cộng 08 ngành</strong></td>
-                  <td class="num tabular">31</td>
-                  <td class="num tabular">1.639</td>
-                  <td class="num tabular">9 / 7</td>
-                  <td class="num tabular">160</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          ${sourceJumpButtonsHtml(so.source_refs)}
-        </section>
-
-        <!-- SECTION V: 6 CORE CONCEPTS -->
-        <section class="book-section" id="sec-concepts">
-          <span class="mono-anchor">Giáo trình nền tảng từ con số 0</span>
-          <h2 class="section-h">V. Bản đồ 6 khái niệm nền tảng NCKH chuyên sâu</h2>
-          ${f.core_lessons.map((ls) => `
-            <div class="paper-block" id="${esc(ls.id || "")}">
-              <h3 class="sub-h" style="margin-top:0;font-size:1.08rem;">${esc(ls.title)}</h3>
-              <div class="plain-box"><strong>Tóm tắt dễ hiểu nhất:</strong> ${proseText(ls.plain)}</div>
-              ${(ls.paragraphs || []).map((p) => `<p class="book-prose" style="margin-top:10px;">${proseText(p)}</p>`).join("")}
-              <div class="apply-box"><strong>Áp dụng trực tiếp vào đề tài nhóm mình:</strong> ${proseText(ls.in_ours)}</div>
-              ${ls.distinction ? `
-                <div class="distinction-grid">
-                  <div class="distinction-card">
-                    <div class="book-callout-tag" style="color:var(--terra);">${esc(ls.distinction.left_title)}</div>
-                    <p style="margin:0;font-size:0.9rem;">${proseText(ls.distinction.left_text)}</p>
-                  </div>
-                  <div class="distinction-card right">
-                    <div class="book-callout-tag">${esc(ls.distinction.right_title)}</div>
-                    <p style="margin:0;font-size:0.9rem;">${proseText(ls.distinction.right_text)}</p>
-                  </div>
-                </div>
-              ` : ""}
-              <div class="book-callout" style="margin-bottom:4px;">
-                <span class="book-callout-tag">Căn cứ giáo trình &amp; Thuyết minh</span>
-                <div>${proseText(ls.academic)}</div>
-              </div>
-              ${sourceJumpButtonsHtml(ls.source_refs)}
-            </div>
-          `).join("")}
-
-          <h3 class="sub-h">Vòng đời 7 bước của đề tài NCKH 2027 (Nhóm đang bảo vệ ở cuối Bước 4)</h3>
-          <div class="lifecycle-strip">
-            ${(f.lifecycle_steps || []).map((st) => `
-              <div class="lifecycle-step">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="color:var(--forest);">Bước ${esc(st.step)}</strong>
-                  <span class="mono-anchor">${esc(st.when)}</span>
-                </div>
-                <div style="font-weight:700;margin:6px 0 4px;">${esc(st.name)}</div>
-                <div style="font-size:0.84rem;color:var(--ink-muted);">${proseText(st.detail)}</div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <!-- SECTION VI: SAUNDERS RESEARCH ONION -->
-        <section class="book-section" id="sec-onion">
-          <span class="mono-anchor">Khung diễn giải phương pháp luận Saunders (6 lớp)</span>
-          <h2 class="section-h">VI. Sơ đồ “Củ hành nghiên cứu” Saunders cho đề tài của nhóm</h2>
-          <p class="book-prose">Trong giảng dạy phương pháp NCKH kinh doanh quốc tế, mô hình “Củ hành nghiên cứu” (Saunders và cộng sự) giúp người học bóc từng lớp quyết định từ ngoài vào trong — từ quan niệm triết học cho tới kỹ thuật thống kê cụ thể. Đây là <strong>khung hệ thống hóa sư phạm</strong> giúp bạn giải thích mạch lạc toàn bộ thiết kế nghiên cứu (chứ không phải 6 tiêu đề nguyên văn trong CS8b).</p>
-          <div class="onion-pill-strip no-print" role="tablist" aria-label="Chọn 6 lớp Củ hành nghiên cứu">
-            ${f.onion_layers.map((ol) => `
-              <button type="button" class="btn btn-sm ${ol.id === activeOnionId ? "active-tab" : ""}" data-onion-pill="${esc(ol.id)}">Lớp ${Number(ol.ring)}: ${esc(ol.name)}</button>
-            `).join("")}
-          </div>
-          <div class="svg-frame" id="onionSvgWrap">${D.onionSvg(f.onion_layers, activeOnionId)}</div>
-          <div class="paper-block accent-forest" id="onionDetailWrap" aria-live="polite">${onionDetailHtml(layer)}</div>
-        </section>
-
-        <!-- SECTION VII: SPEAKING DISCIPLINE -->
-        <section class="book-section" id="sec-discipline">
-          <span class="mono-anchor">Kỷ luật khoa học &amp; Bảo vệ đề cương</span>
-          <h2 class="section-h">VII. Kỷ luật phát ngôn: 5 cặp “Nên nói / Cấm nói”</h2>
-          <p class="book-prose">Chỉ cần một câu lỡ miệng như “nhóm em chứng minh dùng ChatGPT làm tăng cơ hội việc làm” hay “câu đầu phiếu hỏi bạn đã từng dùng AI chưa”, cả phần chuẩn bị công phu có thể bị Hội đồng bắt bẻ ngay. Hãy thuộc nằm lòng 5 cặp ranh giới dưới đây:</p>
-          ${(f.speaking_discipline || []).map((sd) => `
-            <div class="speak-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <strong>${esc(sd.topic)}</strong>
-                ${sd.source_ref ? `<button type="button" class="source-jump-btn no-print" data-open-cs8b="${esc(sd.source_ref.section_id)}">📖 ${esc(sd.source_ref.label)}</button>` : ""}
-              </div>
-              <div class="speak-pair-grid">
-                <div class="speak-say">
-                  <span class="speak-badge">✓ Nên nói</span>
-                  <div>${proseText(sd.say)}</div>
-                </div>
-                <div class="speak-avoid">
-                  <span class="speak-badge">✕ Cấm nói</span>
-                  <div>${proseText(sd.avoid)}</div>
-                </div>
-              </div>
-              <div style="font-size:0.86rem;color:var(--ink-muted);"><strong>Lý do phương pháp:</strong> ${proseText(sd.why)}</div>
-            </div>
-          `).join("")}
-        </section>
-
-        <!-- SECTION VIII: PRACTICE SCENARIOS & 45S RETELL -->
-        <section class="book-section" id="sec-practice">
-          <span class="mono-anchor">Thực hành ngay sau khi đọc xong Bài 1</span>
-          <h2 class="section-h">VIII. Luyện tập phản xạ &amp; Tự kể đề tài trong 45 giây</h2>
-          <p class="book-prose">Trước khi chuyển sang Bài 2, hãy tự trả lời bằng lời nói của chính bạn 4 tình huống ngắn dưới đây (theo nhịp <strong>Trả lời thẳng → Dẫn căn cứ CS8b → Chốt giới hạn</strong>), rồi kiểm tra bằng đồng hồ 45 giây.</p>
-
-          ${(f.practice_scenarios || []).map((ps) => `
-            <div class="practice-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="color:var(--forest);">${esc(ps.title)}</strong>
-                <span class="mono-anchor">⏱ ~${Number(ps.seconds)} giây</span>
-              </div>
-              <p style="margin:8px 0 6px;">${proseText(ps.prompt)}</p>
-              <div style="font-size:0.85rem;color:var(--amber);margin-bottom:8px;"><strong>Gợi ý sườn ý:</strong> ${proseText(ps.hint)}</div>
-              <details class="academic-details">
-                <summary>Mở câu trả lời mẫu (chỉ mở sau khi bạn tự nói xong) ▾</summary>
-                <div class="quote-box" style="margin-top:8px;">${proseText(ps.model_answer)}</div>
-                ${ps.source_ref ? sourceJumpButtonsHtml([ps.source_ref]) : ""}
-              </details>
-            </div>
-          `).join("")}
-
-          <h3 class="sub-h">Đồng hồ tự kể tổng quan đề tài trong 45 giây</h3>
-          <div class="timer-box">
-            <div><div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">ĐỒNG HỒ TỰ KỂ LẠI</div><div class="timer-readout" id="retellClock" aria-live="polite">${fmtMMSS(retellSec)}</div></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" id="retellStart">Bắt đầu 45s</button><button type="button" class="btn" id="retellReset">Đặt lại</button></div>
-          </div>
-          <ul class="check-list">
-            ${B.story_3min.retell_checklist.map((txt, i) => `<li><label class="${retell[i] ? "done" : ""}"><input type="checkbox" data-retell="${i}" ${retell[i] ? "checked" : ""}/><span>${esc(txt)}</span></label></li>`).join("")}
-          </ul>
-          <details class="acc-item"><summary><span>Xem bản nói mẫu 45 giây (chỉ mở sau khi đã tự nói)</span><span>▾</span></summary><div class="acc-body"><div class="quote-box">${proseText(B.story_3min.sample_45s)}</div></div></details>
-        </section>
-      </article>
+          <section class="ch1-panel" id="ch1-panel-visual" role="tabpanel" aria-labelledby="ch1-tab-visual" ${ch1Tab !== "visual" ? "hidden" : ""}>
+            ${renderVisualPanelHtml()}
+          </section>
+          <section class="ch1-panel" id="ch1-panel-book" role="tabpanel" aria-labelledby="ch1-tab-book" ${ch1Tab !== "book" ? "hidden" : ""}>
+            ${renderBookPanelHtml()}
+          </section>
+        ` : renderBookPanelHtml()}
+      </div>
     `;
 
     setMargin([
       { label: "Lộ trình Học viện", title: "12 học phần · 3 tầng", html: `<p style="margin:0;"><strong>Phần A (01–03):</strong> Học NCKH từ 0.<br/><strong>Phần B (04–07):</strong> Toàn văn 26 trang, Giải mã SPSS &amp; Lab sống.<br/><strong>Phần C (08–12):</strong> Luyện nói 8 phút, phản biện 35 câu, FSRS-5 &amp; thi sát hạch.</p>` },
       { label: "Phím tắt tìm nhanh", html: `<p style="margin:0;">Nhấn <code>Ctrl+K</code> bất cứ lúc nào để tìm xuyên suốt 12 chương, ${C.glossary.length} thuật ngữ, 35 Q&amp;A, 34 nguồn và toàn văn 26 trang.</p>` },
     ]);
+
+    function switchCh1Tab(nextTab, opts) {
+      if (!hasVisual) return;
+      ch1Tab = nextTab === "book" ? "book" : "visual";
+      const tabs = el.querySelectorAll("[data-ch1-tab]");
+      tabs.forEach((t) => {
+        const isAct = t.getAttribute("data-ch1-tab") === ch1Tab;
+        t.classList.toggle("active", isAct);
+        t.setAttribute("aria-selected", String(isAct));
+        t.setAttribute("tabindex", isAct ? "0" : "-1");
+      });
+      const pVis = el.querySelector("#ch1-panel-visual");
+      const pBook = el.querySelector("#ch1-panel-book");
+      if (pVis) pVis.hidden = ch1Tab !== "visual";
+      if (pBook) pBook.hidden = ch1Tab !== "book";
+      if (opts && opts.focusTab) {
+        const activeTabBtn = el.querySelector(`[data-ch1-tab="${ch1Tab}"]`);
+        if (activeTabBtn) activeTabBtn.focus();
+      }
+      if (opts && opts.scrollToId) {
+        const target = document.getElementById(opts.scrollToId);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          const heading = target.querySelector("h2, h3");
+          if (heading) {
+            heading.setAttribute("tabindex", "-1");
+            heading.focus({ preventScroll: true });
+          }
+        }
+      }
+      updateReadBar();
+    }
+
+    const tabBtns = Array.from(el.querySelectorAll("[data-ch1-tab]"));
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => switchCh1Tab(btn.getAttribute("data-ch1-tab")));
+      btn.addEventListener("keydown", (e) => {
+        if (!tabBtns.length) return;
+        let nextIdx = null;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabBtns.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabBtns.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          switchCh1Tab(tabBtns[nextIdx].getAttribute("data-ch1-tab"), { focusTab: true });
+        }
+      });
+    });
+
+    el.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") });
+      });
+    });
 
     el.querySelectorAll("[data-ch1-jump]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1185,47 +1716,231 @@
 
     bindSourceJumps(el);
 
-    function selectOnion(nextId) {
+    function refocusSvgNode(wrap, attr, val) {
+      if (!wrap) return;
+      const node = wrap.querySelector(`[${attr}="${val}"]`);
+      if (node) node.focus({ preventScroll: true });
+    }
+
+    function bindInteractiveSvg(wrap, attr, onPick) {
+      if (!wrap) return;
+      wrap.querySelectorAll(`[${attr}]`).forEach((node) => {
+        const run = (viaKeyboard) => onPick(node.getAttribute(attr), viaKeyboard);
+        node.addEventListener("click", () => run(false));
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(true); }
+        });
+      });
+    }
+
+    if (hasVisual) {
+      function bindDrawerLinks(container, onClose) {
+        if (!container) return;
+        bindSourceJumps(container);
+        container.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
+          btn.addEventListener("click", () => switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") }));
+        });
+        container.querySelectorAll("[data-close-drawer]").forEach((btn) => {
+          btn.addEventListener("click", onClose);
+        });
+      }
+
+      function setupDrawerGroup(kind, pickAttr, drawerSel, btnHintLabels, renderHtml) {
+        const getState = () => (kind === "kpi" ? ch1KpiOpen : (kind === "time" ? ch1TimeOpen : ch1SpssOpen));
+        const setState = (val) => {
+          if (kind === "kpi") ch1KpiOpen = val;
+          else if (kind === "time") ch1TimeOpen = val;
+          else ch1SpssOpen = val;
+        };
+        const drawer = el.querySelector(drawerSel);
+        const cards = el.querySelectorAll(`[${pickAttr}]`);
+
+        function refresh() {
+          const cur = getState();
+          cards.forEach((c) => {
+            const isOpen = c.getAttribute(pickAttr) === cur;
+            c.classList.toggle("is-open", isOpen);
+            c.setAttribute("aria-expanded", String(isOpen));
+            const hint = c.querySelector(".ch1-tap-hint");
+            if (hint) hint.textContent = isOpen ? btnHintLabels.open : btnHintLabels.closed;
+          });
+          if (drawer) {
+            if (cur) {
+              drawer.innerHTML = renderHtml(cur);
+              drawer.hidden = false;
+              bindDrawerLinks(drawer, () => { setState(null); refresh(); });
+            } else {
+              drawer.innerHTML = "";
+              drawer.hidden = true;
+            }
+          }
+        }
+
+        cards.forEach((c) => {
+          c.addEventListener("click", () => {
+            const id = c.getAttribute(pickAttr);
+            setState(getState() === id ? null : id);
+            refresh();
+          });
+        });
+        if (getState() && drawer) {
+          bindDrawerLinks(drawer, () => { setState(null); refresh(); });
+        }
+      }
+
+      setupDrawerGroup("kpi", "data-kpi-pick", "[data-kpi-drawer]", { open: "Đang mở chi tiết ▴", closed: "Bấm xem chi tiết ▾" }, kpiDrawerHtml);
+      setupDrawerGroup("time", "data-time-pick", "[data-time-drawer]", { open: "Đang mở chi tiết ▴", closed: "Chi tiết mốc ▾" }, timeDrawerHtml);
+      setupDrawerGroup("spss", "data-spss-pick", "[data-spss-drawer]", { open: "Thu gọn ▴", closed: "Chi tiết ▾" }, spssDrawerHtml);
+
+      // Story contrast interactive picker
+      function pickStory(nextId, viaKeyboard) {
+        ch1StoryPick = nextId;
+        const svgWrap = el.querySelector("[data-story-svg]");
+        const detWrap = el.querySelector("[data-story-detail]");
+        if (svgWrap) {
+          svgWrap.innerHTML = D.ch1StudentContrastSvg(vc.story.examples, ch1StoryPick);
+          bindInteractiveSvg(svgWrap, "data-story-pick", pickStory);
+          if (viaKeyboard) refocusSvgNode(svgWrap, "data-story-pick", ch1StoryPick);
+        }
+        if (detWrap) detWrap.innerHTML = storyDetailHtml(ch1StoryPick);
+        el.querySelectorAll("[data-story-btn]").forEach((b) => {
+          b.classList.toggle("active-tab", b.getAttribute("data-story-btn") === ch1StoryPick);
+        });
+      }
+      bindInteractiveSvg(el.querySelector("[data-story-svg]"), "data-story-pick", pickStory);
+      el.querySelectorAll("[data-story-btn]").forEach((b) => {
+        b.addEventListener("click", () => pickStory(b.getAttribute("data-story-btn"), false));
+      });
+
+      // Title anatomy interactive picker
+      function pickTitle(nextId, viaKeyboard) {
+        ch1TitlePick = nextId;
+        const svgWrap = el.querySelector("[data-title-svg]");
+        const detWrap = el.querySelector("[data-title-detail]");
+        if (svgWrap) {
+          svgWrap.innerHTML = D.ch1TitleAnatomySvg(vc.title_check.segments, ch1TitlePick);
+          bindInteractiveSvg(svgWrap, "data-title-pick", pickTitle);
+          if (viaKeyboard) refocusSvgNode(svgWrap, "data-title-pick", ch1TitlePick);
+        }
+        if (detWrap) detWrap.innerHTML = titleDetailHtml(ch1TitlePick);
+      }
+      bindInteractiveSvg(el.querySelector("[data-title-svg]"), "data-title-pick", pickTitle);
+
+      // Research gaps interactive picker
+      function pickGap(nextId, viaKeyboard) {
+        ch1GapPick = nextId;
+        const svgWrap = el.querySelector("[data-gap-svg]");
+        const detWrap = el.querySelector("[data-gap-detail]");
+        if (svgWrap) {
+          svgWrap.innerHTML = D.ch1ResearchGapsSvg(vc.gaps, ch1GapPick);
+          bindInteractiveSvg(svgWrap, "data-gap-pick", pickGap);
+          if (viaKeyboard) refocusSvgNode(svgWrap, "data-gap-pick", ch1GapPick);
+        }
+        if (detWrap) {
+          detWrap.innerHTML = gapDetailHtml(ch1GapPick);
+          bindSourceJumps(detWrap);
+        }
+      }
+      bindInteractiveSvg(el.querySelector("[data-gap-svg]"), "data-gap-pick", pickGap);
+
+      // Variable map interactive picker
+      function pickVarMap(nextId, viaKeyboard) {
+        ch1VarPick = nextId;
+        const svgWrap = el.querySelector("[data-varmap-svg]");
+        const detWrap = el.querySelector("[data-varmap-detail]");
+        if (svgWrap) {
+          svgWrap.innerHTML = D.ch1VariableMapSvg(vc.model, ch1VarPick);
+          bindInteractiveSvg(svgWrap, "data-varmap-pick", pickVarMap);
+          if (viaKeyboard) refocusSvgNode(svgWrap, "data-varmap-pick", ch1VarPick);
+        }
+        if (detWrap) detWrap.innerHTML = varDetailHtml(ch1VarPick);
+      }
+      bindInteractiveSvg(el.querySelector("[data-varmap-svg]"), "data-varmap-pick", pickVarMap);
+    }
+
+    function selectOnion(nextId, srcAttr, viaKeyboard) {
       activeOnionId = nextId;
       const chosen = f.onion_layers.find((x) => x.id === activeOnionId) || f.onion_layers[0];
-      document.getElementById("onionSvgWrap").innerHTML = D.onionSvg(f.onion_layers, activeOnionId);
-      document.getElementById("onionDetailWrap").innerHTML = onionDetailHtml(chosen);
+      const bookWrap = el.querySelector("[data-book-onion-wrap]");
+      const bookDet = el.querySelector("[data-book-onion-detail]");
+      if (bookWrap) {
+        bookWrap.innerHTML = D.onionSvg(f.onion_layers, activeOnionId, { pickAttr: "data-book-onion-pick" });
+        bindInteractiveSvg(bookWrap, "data-book-onion-pick", (id, kb) => selectOnion(id, "data-book-onion-pick", kb));
+        if (viaKeyboard && srcAttr === "data-book-onion-pick") refocusSvgNode(bookWrap, "data-book-onion-pick", activeOnionId);
+      }
+      if (bookDet) bookDet.innerHTML = onionDetailHtml(chosen);
+
+      const visWrap = el.querySelector("[data-vis-onion-wrap]");
+      const visDet = el.querySelector("[data-vis-onion-detail]");
+      if (visWrap) {
+        visWrap.innerHTML = D.onionSvg(f.onion_layers, activeOnionId, { compact: true, pickAttr: "data-vis-onion-pick" });
+        bindInteractiveSvg(visWrap, "data-vis-onion-pick", (id, kb) => selectOnion(id, "data-vis-onion-pick", kb));
+        if (viaKeyboard && srcAttr === "data-vis-onion-pick") refocusSvgNode(visWrap, "data-vis-onion-pick", activeOnionId);
+      }
+      if (visDet) {
+        visDet.innerHTML = compactOnionDetailHtml(chosen);
+        visDet.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
+          btn.addEventListener("click", () => switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") }));
+        });
+      }
+
       el.querySelectorAll("[data-onion-pill]").forEach((b) => {
         b.classList.toggle("active-tab", b.getAttribute("data-onion-pill") === activeOnionId);
       });
-      bindOnion();
     }
 
-    function bindOnion() {
-      el.querySelectorAll("[data-onion-pick]").forEach((g) => {
-        const pick = () => selectOnion(g.getAttribute("data-onion-pick"));
-        g.addEventListener("click", pick);
-        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
-      });
-    }
     el.querySelectorAll("[data-onion-pill]").forEach((btn) => {
-      btn.addEventListener("click", () => selectOnion(btn.getAttribute("data-onion-pill")));
+      btn.addEventListener("click", () => selectOnion(btn.getAttribute("data-onion-pill"), "pill", false));
     });
-    bindOnion();
+    bindInteractiveSvg(el.querySelector("[data-book-onion-wrap]"), "data-book-onion-pick", (id, kb) => selectOnion(id, "data-book-onion-pick", kb));
+    bindInteractiveSvg(el.querySelector("[data-vis-onion-wrap]"), "data-vis-onion-pick", (id, kb) => selectOnion(id, "data-vis-onion-pick", kb));
 
-    document.getElementById("retellStart").addEventListener("click", () => {
-      if (retellTimer) return;
-      retellTimer = setInterval(() => {
-        retellSec = Math.max(0, retellSec - 1);
-        const c = document.getElementById("retellClock");
-        if (c) { c.textContent = fmtMMSS(retellSec); c.classList.toggle("warn", retellSec <= 10); }
-        if (retellSec === 0) { clearInterval(retellTimer); retellTimer = null; }
-      }, 1000);
+    function syncRetellUI(statusMsg) {
+      el.querySelectorAll("[data-retell-clock]").forEach((c) => {
+        c.textContent = fmtMMSS(retellSec);
+        c.classList.toggle("warn", retellSec <= 10);
+      });
+      el.querySelectorAll("[data-retell-start]").forEach((b) => {
+        b.textContent = retellTimer ? "Đang chạy…" : "Bắt đầu 45s";
+      });
+      if (statusMsg) {
+        el.querySelectorAll("[data-retell-status]").forEach((s) => { s.textContent = statusMsg; });
+      }
+    }
+
+    el.querySelectorAll("[data-retell-start]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (retellTimer) return;
+        syncRetellUI("Đã bắt đầu đếm ngược 45 giây.");
+        retellTimer = setInterval(() => {
+          retellSec = Math.max(0, retellSec - 1);
+          if (retellSec === 0) {
+            clearInterval(retellTimer);
+            retellTimer = null;
+            syncRetellUI("Đã hết 45 giây tự kể đề tài.");
+          } else {
+            syncRetellUI("");
+          }
+        }, 1000);
+      });
     });
-    document.getElementById("retellReset").addEventListener("click", () => {
-      if (retellTimer) { clearInterval(retellTimer); retellTimer = null; }
-      retellSec = 45;
-      const c = document.getElementById("retellClock");
-      if (c) { c.textContent = fmtMMSS(retellSec); c.classList.remove("warn"); }
+
+    el.querySelectorAll("[data-retell-reset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (retellTimer) { clearInterval(retellTimer); retellTimer = null; }
+        retellSec = 45;
+        syncRetellUI("Đã đặt lại đồng hồ về 0:45.");
+      });
     });
+
     el.querySelectorAll("[data-retell]").forEach((cb) => cb.addEventListener("change", () => {
-      S.toggleRetell(cb.getAttribute("data-retell"), cb.checked);
-      cb.closest("label").classList.toggle("done", cb.checked);
+      const idx = cb.getAttribute("data-retell");
+      S.toggleRetell(idx, cb.checked);
+      el.querySelectorAll(`[data-retell="${idx}"]`).forEach((peer) => {
+        peer.checked = cb.checked;
+        const lbl = peer.closest("label");
+        if (lbl) lbl.classList.toggle("done", cb.checked);
+      });
     }));
   }
 

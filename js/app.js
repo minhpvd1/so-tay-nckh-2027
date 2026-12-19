@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v6.0 — 2-Tab Visual-First & Bài 1 (CS8b 19/12 Synced) */
+/* Khóa học NCKH 2027 · v6.1 — Hồ sơ bảo vệ & tra cứu (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -496,7 +496,7 @@
           ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : (!backTarget ? `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Khóa học trọn bộ 5 chặng · 10 bài</span>` : "")}
         </div>
         <div class="utility-group">
-          <button type="button" class="btn btn-sm btn-primary" id="openCheatBtn">Tờ ôn tập A4</button>
+          <button type="button" class="btn btn-sm btn-primary" id="openDossierBtn">Hồ sơ bảo vệ</button>
           <button type="button" class="btn btn-sm" id="openSettingsBtn" aria-label="Mở cài đặt hiển thị và tiện ích" title="Cài đặt hiển thị &amp; tiện ích">⚙ Cài đặt</button>
         </div>
       </div>`;
@@ -593,8 +593,8 @@
     bindPager(container);
     const backBtn = container.querySelector("#utilBackBtn");
     if (backBtn) backBtn.addEventListener("click", goBack);
-    const oc = container.querySelector("#openCheatBtn");
-    if (oc) oc.addEventListener("click", openCheatSheet);
+    const oc = container.querySelector("#openDossierBtn");
+    if (oc) oc.addEventListener("click", openDossier);
     const os = container.querySelector("#openSettingsBtn");
     if (os) os.addEventListener("click", openSettings);
   }
@@ -662,7 +662,7 @@
       <div class="set-group">
         <div class="set-group-title">Tiện ích nhanh</div>
         <div class="set-action-list">
-          <button type="button" class="btn btn-sm" id="setOpenCheat">📄 Mở Tờ ôn tập 1 trang A4</button>
+          <button type="button" class="btn btn-sm" id="setOpenDossier">📂 Mở hồ sơ bảo vệ &amp; tra cứu</button>
           <button type="button" class="btn btn-sm" id="setOpenSearch">🔍 Tìm nhanh toàn khóa (Ctrl+K)</button>
           <button type="button" class="btn btn-sm" id="setOpenBackup">💾 Sao lưu / Khôi phục tiến độ (.json)</button>
         </div>
@@ -697,7 +697,7 @@
         syncSettingsDrawerDom();
       });
     });
-    document.getElementById("setOpenCheat").addEventListener("click", () => { closeSettings(); openCheatSheet(); });
+    document.getElementById("setOpenDossier").addEventListener("click", () => { closeSettings(); openDossier(); });
     document.getElementById("setOpenSearch").addEventListener("click", () => { closeSettings(); openSearch(); });
     document.getElementById("setOpenBackup").addEventListener("click", () => { closeSettings(); openBackupModal(); });
   }
@@ -853,67 +853,667 @@
     }
   });
 
-  /* ---------- Printable A4 Cheat Sheet ---------- */
-  let cheatReturnFocus = null;
-  function openCheatSheet() {
-    cheatReturnFocus = document.activeElement;
-    const el = document.getElementById("cheatSheetContent");
-    el.innerHTML = `
-      <div style="text-align:center;margin-bottom:10px;border-bottom:2px solid var(--forest);padding-bottom:6px;">
-        <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;">TỜ ÔN TẬP 1 TRANG A4 — NCKH SV 2027 · KHOA KINH TẾ ĐHTN</div>
-        <div style="font-size:11.5px;color:var(--ink-muted);">Chủ nhiệm: Hồ Sỹ Hoàng Minh (24402080) · GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích · Hạn xét duyệt: Trước 28/12/2026</div>
-      </div>
-      <div class="cheat-grid">
-        <div class="cheat-card"><h4>1. Mô hình &amp; 4 Biến GenAI-LLs</h4>
-          <strong>NA:</strong> Phân tích nhu cầu (H1+)<br/>
-          <strong>PLS:</strong> Kỹ năng câu lệnh &amp; ngôn ngữ (H2+)<br/>
-          <strong>AL:</strong> Tự chủ học tập với GenAI (H3+)<br/>
-          <strong>CT:</strong> Tư duy phản biện với GenAI (H4+)<br/>
-          <strong>CA:</strong> Khả năng thích ứng nghề nghiệp (12 mục CAAS-SF)<br/>
-          <strong>Khối 1 OLS:</strong> Khóa · Ngành · Giới tính · GPA hệ 4
-        </div>
-        <div class="cheat-card"><h4>2. Mẫu &amp; Quy trình SPSS</h4>
-          <strong>Khung chọn mẫu:</strong> 1.639 SV K23–K25 (trước sàng lọc)<br/>
-          <strong>Phân tầng Hamilton:</strong> 8 ngành (9 chính + 7 dự phòng)<br/>
-          <strong>Chỉ tiêu:</strong> 160 suất · Mục tiêu: ≥160 phiếu hợp lệ<br/>
-          <strong>Thử nghiệm:</strong> n = 30 SV (KHÔNG chạy EFA, KHÔNG gộp)<br/>
-          <strong>SPSS 3 chặng:</strong> α ≥ 0,70 → EFA (PAF + Promax tách thang) → OLS 2 khối (không suy diễn nhân quả)
-        </div>
-        <div class="cheat-card"><h4>3. Dự toán 15.000.000 đ (Mẫu 3b / CS10)</h4>
-          <strong>K01 Thù lao:</strong> 11.840.000 đ (78,9%)<br/>
-          <strong>K08 Nghiệm thu:</strong> 1.200.000 đ<br/>
-          <strong>K04 Hội thảo T9:</strong> 985.000 đ (1+1+1+15)<br/>
-          <strong>K09 Quản lý chung (=5%):</strong> 750.000 đ (bản nộp 725k → +25k)<br/>
-          <strong>K07 VPP (1,5% ≤ 2%):</strong> 225.000 đ (bản nộp 250k → -25k)<br/>
-          <strong>File 4:</strong> Tách riêng, mở sau ký Hợp đồng CS12
-        </div>
-        <div class="cheat-card"><h4>4. Chốt QĐ 2835 &amp; Phân biệt HĐ 2/3</h4>
-          <strong>HĐ 1 (Mình):</strong> NĂNG LỰC GenAI (4 thành phần)<br/>
-          <strong>HĐ 2 (Yến Nhi):</strong> PHÁP LUẬT / quyền tác giả<br/>
-          <strong>HĐ 3 (Minh Châu):</strong> Ý ĐỊNH dùng AI<br/>
-          <strong>Lệch tên QĐ:</strong> 'và / sẵn sàng / toàn Trường' → xin ghi nhận tên mới Khoa Kinh tế vào <strong>CS10</strong><br/>
-          <strong>Điều 2:</strong> Gửi đủ 7 Thầy Cô trước ≥ 3 ngày · Không hỏi lịch Zalo
-        </div>
-      </div>
-      <div class="cheat-card" style="margin-top:10px;"><h4>5. Hội đồng 1 (07 Thầy Cô theo QĐ 2835 · 18/12/2026)</h4>
-        TS. Nguyễn Văn Hoá (Chủ tịch) · ThS. Phạm Thanh Hùng · ThS. Từ Thị Thanh Hiệp · TS. Phan Thị Thuý · TS. Nguyễn Trịnh Thanh Nguyên (KHHT&amp;ĐMST) · ThS. Nguyễn Anh Tuấn (P.KHTC) · TS. Nguyễn Thanh Phương (Thư ký)
-      </div>
-      <div class="cheat-card" style="margin-top:10px;"><h4>6. Mốc giờ 8 phút &amp; 2027</h4>
-        <strong>Thuyết trình:</strong> 14 slide · 7:40 nói + 0:20 đệm · <strong>Lộ trình 2027:</strong> T1–T2 thử n=30 · T3–T4 khảo sát · T6–T8 SPSS · T9 Hội thảo · T9–T10 báo cáo · T11–T12 nghiệm thu cơ sở.
-      </div>
-    `;
-    const bd = document.getElementById("cheatBackdrop");
-    bd.classList.add("open");
-    bd.setAttribute("aria-hidden", "false");
-    document.getElementById("printCheatBtn").focus();
+  /* ---------- Defense Dossier & Reference (Single Source of Truth from B & C) ---------- */
+  let dossierReturnFocus = null;
+  let dossierSearchTerm = "";
+  let dossierPrintBound = false;
+
+  function stripAccents(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase();
   }
 
-  function closeCheatSheet() {
-    const bd = document.getElementById("cheatBackdrop");
-    if (!bd.classList.contains("open")) return;
+  function formatInt(n) {
+    return Math.round(Number(n || 0)).toLocaleString("vi-VN");
+  }
+
+  function formatVnd(n) {
+    return formatInt(n) + " đ";
+  }
+
+  function fallbackCopyBox(container, text) {
+    let box = container.querySelector(".dossier-copy-fallback");
+    if (!box) {
+      box = document.createElement("textarea");
+      box.className = "dossier-copy-fallback";
+      box.readOnly = true;
+      box.rows = 5;
+      container.appendChild(box);
+    }
+    box.value = text;
+    box.hidden = false;
+    box.focus();
+    box.select();
+  }
+
+  function copyDossierText(text, btn, sectionEl) {
+    const markOk = () => {
+      const old = btn.textContent;
+      btn.textContent = "Đã sao chép ✓";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.disabled = false;
+      }, 1500);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(markOk).catch(() => {
+        if (sectionEl) fallbackCopyBox(sectionEl, text);
+      });
+    } else if (sectionEl) {
+      fallbackCopyBox(sectionEl, text);
+    }
+  }
+
+  function buildDossierModel() {
+    const c = B.council || {};
+    const sampling = B.sampling || [];
+    const totalClasses = sampling.reduce((a, m) => a + Number(m.classes_total || 0), 0);
+    const totalPop = sampling.reduce((a, m) => a + Number(m.population || 0), 0);
+    const totalMain = sampling.reduce((a, m) => a + Number(m.classes_main || 0), 0);
+    const totalBackup = sampling.reduce((a, m) => a + Number(m.classes_backup || 0), 0);
+    const totalQuota = sampling.reduce((a, m) => a + Number(m.quota || 0), 0);
+
+    const budget = B.budget || { items: [], total: 15000000 };
+    const slides = B.slides || [];
+    const members = c.members || [];
+    const compares = c.compare_councils || [];
+    const chkItems = B.checklist_default || [];
+    const chkState = (S.get && S.get().checklist) || {};
+
+    const lastSlideEnd = slides.length ? slides[slides.length - 1].end_sec : 460;
+    const speakMMSS = fmtMMSS(lastSlideEnd);
+    const bufMMSS = fmtMMSS(Math.max(0, 480 - lastSlideEnd));
+
+    const chkGroups = [];
+    chkItems.forEach((it) => {
+      const gName = it.group || "Chuẩn bị";
+      let g = chkGroups.find((x) => x.group === gName);
+      if (!g) {
+        g = { group: gName, items: [] };
+        chkGroups.push(g);
+      }
+      g.items.push(it);
+    });
+
+    const sections = [
+      {
+        id: "dos-1",
+        num: "01",
+        nav: "Trước giờ G",
+        title: "01 · Trước giờ G",
+        html: () => `
+          <div class="dossier-banner">
+            <div class="dossier-banner-main">
+              <strong>09:00 · 22/12/2026 · Hội đồng 1</strong>
+              <span>QĐ ${esc(c.qd_number || "2835/QĐ-ĐHTN")} (${esc(c.qd_date || "18/12/2026")}) · Hạn hoàn thành xét duyệt: ${esc(c.deadline_complete || "Trước ngày 28/12/2026")}</span>
+            </div>
+            <span class="mono-anchor">${esc(c.our_position || "Hội đồng 1 · STT 9")}</span>
+          </div>
+          <div class="dossier-kpi-grid tabular">
+            <div class="dossier-kpi">
+              <div class="dossier-kpi-val">${formatInt(totalPop)} SV</div>
+              <div class="dossier-kpi-lbl">${totalClasses} lớp · ${sampling.length} ngành K23–K25 (trước sàng lọc)</div>
+            </div>
+            <div class="dossier-kpi">
+              <div class="dossier-kpi-val">${totalQuota} suất</div>
+              <div class="dossier-kpi-lbl">Phân tầng Hamilton · Mục tiêu ≥ ${totalQuota} phiếu hợp lệ</div>
+            </div>
+            <div class="dossier-kpi">
+              <div class="dossier-kpi-val">${formatVnd(budget.total)}</div>
+              <div class="dossier-kpi-lbl">Dự toán Mẫu 3b · 100% nguồn Trường</div>
+            </div>
+            <div class="dossier-kpi">
+              <div class="dossier-kpi-val">${slides.length} slide</div>
+              <div class="dossier-kpi-lbl">${speakMMSS} trình bày + ${bufMMSS} đệm (tối đa 8:00)</div>
+            </div>
+          </div>
+          <h4 class="dossier-subh">Checklist chuẩn bị (đồng bộ trực tiếp với Bài 7)</h4>
+          <div class="dossier-chk-groups">
+            ${chkGroups.map((g) => `
+              <div class="dossier-chk-group">
+                <div class="dossier-chk-title">${esc(g.group)}</div>
+                ${g.items.map((it) => {
+                  const done = Boolean(chkState[it.id]);
+                  return `<label class="dossier-chk-row ${done ? "done" : ""}">
+                    <input type="checkbox" data-dos-chk="${esc(it.id)}" ${done ? "checked" : ""}/>
+                    <span>${esc(it.text)}</span>
+                  </label>`;
+                }).join("")}
+              </div>
+            `).join("")}
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch12">Mở Bài 7 · Dự toán &amp; Lịch 22/12</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch8">Mở Bài 8 · Tập nói 8 phút</button>
+          </div>
+        `,
+        plainText: [
+          "01 · TRƯỚC GIỜ G",
+          `09:00 · 22/12/2026 · Hội đồng 1 (QĐ ${c.qd_number || "2835/QĐ-ĐHTN"} · ${c.deadline_complete || "Trước 28/12/2026"})`,
+          `KPI: ${formatInt(totalPop)} SV / ${totalClasses} lớp / ${sampling.length} ngành | ${totalQuota} suất (mục tiêu ≥ ${totalQuota} phiếu hợp lệ) | ${formatVnd(budget.total)} | ${slides.length} slide (${speakMMSS} + ${bufMMSS} đệm)`,
+          ...chkGroups.flatMap((g) => [`[${g.group}]`, ...g.items.map((it) => `- ${chkState[it.id] ? "[x]" : "[ ]"} ${it.text}`)]),
+        ].join("\n"),
+      },
+      {
+        id: "dos-2",
+        num: "02",
+        nav: "Đề tài & mẫu",
+        title: "02 · Đề tài, thang đo & mẫu",
+        html: () => `
+          <div class="dossier-flow" aria-label="Sơ đồ mô hình nghiên cứu">
+            <div class="dossier-flow-box">
+              <strong>GenAI-LLs (16 mục)</strong>
+              <span>NA · PLS · AL · CT (4 biến độc lập, mỗi biến 4 mục)</span>
+            </div>
+            <div class="dossier-flow-arrow" aria-hidden="true">→</div>
+            <div class="dossier-flow-box accent">
+              <strong>CAAS-SF (12 mục)</strong>
+              <span>CA · Khả năng thích ứng nghề nghiệp</span>
+            </div>
+          </div>
+          <p class="dossier-note"><strong>Giới hạn diễn giải:</strong> Khảo sát cắt ngang tại 1 thời điểm và tự báo cáo; mô hình kiểm tra mối liên hệ thống kê, không kết luận quan hệ nhân quả tuyệt đối.</p>
+          <h4 class="dossier-subh">Bảng phân tầng Hamilton ${sampling.length} ngành (tách biệt với mục tiêu ≥ ${totalQuota} phiếu hợp lệ)</h4>
+          <div class="table-wrap">
+            <table class="ed-table dossier-table tabular">
+              <thead>
+                <tr>
+                  <th>Ngành</th>
+                  <th class="num">Số lớp</th>
+                  <th class="num">Khung SV</th>
+                  <th class="num">Chính / Dự phòng</th>
+                  <th class="num">Suất phân bổ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sampling.map((m) => `
+                  <tr>
+                    <td data-label="Ngành"><strong>${esc(m.major)}</strong> <span class="dossier-code">${esc(m.code)}</span></td>
+                    <td class="num" data-label="Số lớp">${m.classes_total}</td>
+                    <td class="num" data-label="Khung SV">${formatInt(m.population)}</td>
+                    <td class="num" data-label="Chính / Dự phòng">${m.classes_main} / ${m.classes_backup}</td>
+                    <td class="num" data-label="Suất phân bổ"><strong>${m.quota}</strong></td>
+                  </tr>
+                `).join("")}
+                <tr class="dossier-total-row">
+                  <td data-label="Tổng cộng"><strong>Tổng ${sampling.length} ngành</strong></td>
+                  <td class="num" data-label="Số lớp"><strong>${totalClasses}</strong></td>
+                  <td class="num" data-label="Khung SV"><strong>${formatInt(totalPop)}</strong></td>
+                  <td class="num" data-label="Chính / Dự phòng"><strong>${totalMain} / ${totalBackup}</strong></td>
+                  <td class="num" data-label="Suất phân bổ"><strong>${totalQuota} suất</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dossier-callout">
+            <span class="dossier-callout-tag">Thử nghiệm riêng</span>
+            <p><strong>Khảo sát thử nghiệm n = 30 sinh viên</strong> (phỏng vấn nhận thức trước 01/03/2027) để rà độ rõ nghĩa câu chữ. <strong>Không gộp vào mẫu chính, không chạy EFA.</strong></p>
+          </div>
+          <div class="dossier-callout warn">
+            <span class="dossier-callout-tag">Ranh giới bắt buộc</span>
+            <p><strong>Không có câu lọc đầu phiếu.</strong> Câu 30 chỉ hỏi tần suất sử dụng trong 30 ngày gần nhất, <strong>không thay tiêu chí chọn người "đã từng dùng GenAI trong học tập"</strong>.</p>
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch2">Bài 2 · 28 câu hỏi</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch4">Bài 3 · Mô hình H1–H4</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch3">Bài 4 · Chọn mẫu 8 ngành</button>
+          </div>
+        `,
+        plainText: [
+          "02 · ĐỀ TÀI, THANG ĐO & MẪU",
+          "Mô hình: NA · PLS · AL · CT (16 mục GenAI-LLs) → CA (12 mục CAAS-SF). Kiểm tra mối liên hệ thống kê, không suy diễn nhân quả.",
+          `Khung chọn mẫu: ${formatInt(totalPop)} SV / ${totalClasses} lớp / ${sampling.length} ngành (${totalMain} lớp chính + ${totalBackup} lớp dự phòng). Phân bổ Hamilton: ${totalQuota} suất (mục tiêu ≥ ${totalQuota} phiếu hợp lệ).`,
+          ...sampling.map((m) => `- ${m.major} (${m.code}): ${m.classes_total} lớp, ${formatInt(m.population)} SV, ${m.classes_main}/${m.classes_backup} lớp chính/dự phòng, ${m.quota} suất`),
+          "Thử nghiệm n = 30: phỏng vấn nhận thức trước 01/03/2027 — không gộp vào mẫu chính, không chạy EFA.",
+          "Ranh giới bắt buộc: Không có câu lọc đầu phiếu; Câu 30 chỉ hỏi tần suất 30 ngày, không thay tiêu chí đã từng dùng GenAI trong học tập.",
+        ].join("\n"),
+      },
+      {
+        id: "dos-3",
+        num: "03",
+        nav: "SPSS 26.0",
+        title: "03 · Quy trình SPSS 26.0",
+        html: () => `
+          <ol class="dossier-steps">
+            <li>
+              <div class="dossier-step-num">1</div>
+              <div class="dossier-step-body">
+                <strong>Cronbach's Alpha (kiểm tra độ tin cậy)</strong>
+                <p>Mốc tham chiếu <strong>α ≥ 0,70</strong> cho từng nhân tố. Rà hệ số tương quan biến – tổng để cân nhắc loại mục làm giảm độ tin cậy (nếu có căn cứ nội dung).</p>
+              </div>
+            </li>
+            <li>
+              <div class="dossier-step-num">2</div>
+              <div class="dossier-step-body">
+                <strong>EFA · Phép trích PAF + phép xoay Promax</strong>
+                <p>Chạy <strong>tách riêng 2 thang đo</strong>: <code>GenAI-LLs (16 mục)</code> riêng và <code>CAAS-SF (12 mục)</code> riêng để giữ đúng cấu trúc lý thuyết.</p>
+              </div>
+            </li>
+            <li>
+              <div class="dossier-step-num">3</div>
+              <div class="dossier-step-body">
+                <strong>Hồi quy OLS 2 khối &amp; kiểm tra phần dư</strong>
+                <p><strong>Khối 1 (biến kiểm soát):</strong> Giới tính · Khóa · Biến giả ngành · GPA hệ 4.<br/><strong>Khối 2 (thêm 4 biến chính):</strong> NA · PLS · AL · CT.<br/>Kiểm tra phần dư bằng biểu đồ <code>SCATTERPLOT(*ZRESID,*ZPRED)</code>.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="dossier-callout warn">
+            <span class="dossier-callout-tag">Lưu ý thống kê</span>
+            <p><strong>Không dùng Durbin-Watson (DW) làm kiểm định chính; không báo p-value mặc định</strong> do chọn mẫu thuận tiện trong từng lớp. Khi giải trình tập trung vào hệ số <strong>B</strong>, <strong>Beta (β)</strong>, <strong>ΔR²</strong> và giới hạn diễn giải của khảo sát cắt ngang.</p>
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch6">Mở Bài 5 · Hiểu SPSS từng bước</button>
+          </div>
+        `,
+        plainText: [
+          "03 · QUY TRÌNH SPSS 26.0",
+          "Bước 1: Cronbach's Alpha (α ≥ 0,70).",
+          "Bước 2: EFA (PAF + Promax) chạy tách riêng 2 thang: GenAI-LLs (16 mục) và CAAS-SF (12 mục).",
+          "Bước 3: Hồi quy OLS 2 khối — Khối 1 (Giới tính, Khóa, Biến giả ngành, GPA hệ 4); Khối 2 (thêm NA, PLS, AL, CT). Kiểm tra phần dư bằng SCATTERPLOT(*ZRESID,*ZPRED).",
+          "Lưu ý thống kê: Không dùng DW làm kiểm định chính; không báo p-value mặc định do mẫu thuận tiện. Tập trung vào B, Beta (β), ΔR² và giới hạn diễn giải.",
+        ].join("\n"),
+      },
+      {
+        id: "dos-4",
+        num: "04",
+        nav: "Hội đồng 1",
+        title: "04 · Hội đồng & phản biện",
+        html: () => `
+          <h4 class="dossier-subh">07 Thầy Cô Hội đồng 1 (QĐ ${esc(c.qd_number || "2835/QĐ-ĐHTN")} · ${esc(c.qd_date || "18/12/2026")})</h4>
+          <div class="dossier-member-grid">
+            ${members.map((m) => `
+              <div class="dossier-member-card">
+                <div class="dossier-member-top">
+                  <span class="mono-anchor">Ghế ${m.seat} · ${esc(m.role)}</span>
+                  <button type="button" class="btn btn-sm no-print" data-dos-seat="${m.seat}">Luyện ghế ${m.seat}</button>
+                </div>
+                <div class="dossier-member-name">${esc(m.name)}</div>
+                <div class="dossier-member-unit">${esc(m.unit)}</div>
+                <p class="dossier-member-focus"><strong>Trọng tâm luyện:</strong> ${esc(m.focus_topic)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <h4 class="dossier-subh">Ma trận phân biệt 3 Hội đồng (QĐ 2835)</h4>
+          <div class="table-wrap">
+            <table class="ed-table dossier-table">
+              <thead>
+                <tr>
+                  <th>Hội đồng</th>
+                  <th>Chủ nhiệm / GVHD</th>
+                  <th>Đề tài trên QĐ</th>
+                  <th>Điểm khác biệt chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${compares.map((row) => `
+                  <tr>
+                    <td data-label="Hội đồng"><strong>${esc(row.council)}</strong></td>
+                    <td data-label="Chủ nhiệm / GVHD">${esc(String(row.lead || "").replace(/^sv\./i, "SV.")).replace(/\n/g, "<br/>")}</td>
+                    <td data-label="Đề tài trên QĐ">${esc(row.topic_qd)}</td>
+                    <td data-label="Khác biệt chính">${esc(row.difference)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="dossier-callout">
+            <span class="dossier-callout-tag">Đối chiếu tên đề tài</span>
+            <p><strong>Tên trên QĐ 2835:</strong> ${esc(c.name_qd || "")}</p>
+            <p><strong>Tên trong CS8b:</strong> ${esc(c.name_cs8b || "")}</p>
+            <ul class="dossier-list">
+              ${(c.name_diffs || []).map((d) => `<li>${esc(d)}</li>`).join("")}
+            </ul>
+            <p style="margin-top:8px;"><strong>Câu phát biểu xin ghi nhận vào Biên bản CS10:</strong> “${esc(c.say_at_meeting || "")}”</p>
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch9">Mở Bài 9 · Luyện hỏi đáp (35 câu)</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch12">Mở Bài 7 · Lịch 22/12</button>
+          </div>
+        `,
+        plainText: [
+          "04 · HỘI ĐỒNG & PHẢN BIỆN",
+          `07 Thầy Cô Hội đồng 1 (QĐ ${c.qd_number || "2835/QĐ-ĐHTN"}):`,
+          ...members.map((m) => `- Ghế ${m.seat} (${m.role}): ${m.name} — ${m.unit}. Trọng tâm luyện: ${m.focus_topic}`),
+          "Phân biệt 3 Hội đồng:",
+          ...compares.map((r) => `- ${r.council} (${r.lead.replace(/\n/g, "; ")}): ${r.difference}`),
+          `Tên QĐ: ${c.name_qd || ""}`,
+          `Tên CS8b: ${c.name_cs8b || ""}`,
+          `Câu xin ghi nhận vào CS10: ${c.say_at_meeting || ""}`,
+        ].join("\n"),
+      },
+      {
+        id: "dos-5",
+        num: "05",
+        nav: "Dự toán & nộp",
+        title: "05 · Dự toán & bàn giao",
+        html: () => `
+          <div class="table-wrap">
+            <table class="ed-table dossier-table tabular">
+              <thead>
+                <tr>
+                  <th>Khoản</th>
+                  <th>Nội dung chi</th>
+                  <th class="num">Số chốt Mẫu 3b</th>
+                  <th class="num">Bản nộp trước điều chỉnh</th>
+                  <th>Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(budget.items || []).map((it) => `
+                  <tr>
+                    <td data-label="Khoản"><strong>${esc(it.code)}</strong></td>
+                    <td data-label="Nội dung chi">${esc(it.name)}</td>
+                    <td class="num" data-label="Số chốt Mẫu 3b"><strong>${formatVnd(it.mau3b)}</strong></td>
+                    <td class="num" data-label="Bản nộp cũ">${it.submitted !== it.mau3b ? esc(formatVnd(it.submitted)) : "—"}</td>
+                    <td data-label="Ghi chú">${esc(it.note)}</td>
+                  </tr>
+                `).join("")}
+                <tr class="dossier-total-row">
+                  <td data-label="Tổng"><strong>TỔNG</strong></td>
+                  <td data-label="Nguồn">${esc(budget.source || "100% nguồn Trường ĐHTN")}</td>
+                  <td class="num" data-label="Số chốt Mẫu 3b"><strong>${formatVnd(budget.total)}</strong></td>
+                  <td class="num" data-label="Bản nộp cũ">${formatVnd(budget.total)}</td>
+                  <td data-label="Ghi chú">K09 = 5% (750.000 đ) · K07 = 1,5% ≤ 2% (225.000 đ)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dossier-note"><strong>Hồ sơ File 4:</strong> ${esc(budget.file4_note || "")}</p>
+          <h4 class="dossier-subh">02 báo cáo &amp; đầu mối bàn giao</h4>
+          <div class="dossier-deliver-grid">
+            <div class="dossier-deliver-card">
+              <span class="mono-anchor">Báo cáo 01</span>
+              <strong>Báo cáo tổng kết</strong>
+              <p>Nộp <strong>Nhà trường</strong> (không bàn giao thông tin định danh người trả lời).</p>
+            </div>
+            <div class="dossier-deliver-card">
+              <span class="mono-anchor">Báo cáo 02</span>
+              <strong>Báo cáo khuyến nghị</strong>
+              <p>Bàn giao <strong>Khoa Kinh tế</strong>, gửi <strong>Phòng CTSV và Nhà trường</strong> tham khảo; <strong>Bộ môn QTKD</strong> tham khảo kết quả tổng hợp phục vụ giảng dạy.</p>
+            </div>
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch12">Mở Bài 7 · Dự toán 15tr</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch5">Mở Toàn văn thuyết minh 26 trang</button>
+          </div>
+        `,
+        plainText: [
+          "05 · DỰ TOÁN & BÀN GIAO",
+          ...(budget.items || []).map((it) => `- ${it.code} ${it.name}: chốt Mẫu 3b ${formatVnd(it.mau3b)}${it.submitted !== it.mau3b ? ` (bản nộp cũ: ${formatVnd(it.submitted)})` : ""}`),
+          `Tổng: ${formatVnd(budget.total)} (${budget.source || "100% nguồn Trường ĐHTN"})`,
+          `File 4: ${budget.file4_note || ""}`,
+          "Báo cáo tổng kết → Nhà trường (không bàn giao định danh người trả lời).",
+          "Báo cáo khuyến nghị → Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp phục vụ giảng dạy.",
+        ].join("\n"),
+      },
+      {
+        id: "dos-6",
+        num: "06",
+        nav: "Slide & lộ trình",
+        title: "06 · Diễn tập & lộ trình",
+        html: () => `
+          <h4 class="dossier-subh">Timeline ${slides.length} slide (${speakMMSS} trình bày + ${bufMMSS} đệm)</h4>
+          <div class="dossier-slide-list">
+            ${slides.map((s, idx) => `
+              <button type="button" class="dossier-slide-row" data-dos-slide="${idx}">
+                <span class="dossier-slide-time tabular">${esc(s.time_label)}</span>
+                <span class="dossier-slide-code">${esc(s.code)}</span>
+                <span class="dossier-slide-title">${esc(s.title)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="dossier-callout" style="margin-top:14px;">
+            <span class="dossier-callout-tag">Tách bạch 2 mốc năm</span>
+            <p><strong>22/12/2026:</strong> Bảo vệ đề cương trước Hội đồng 1 xét duyệt (chưa phải nghiệm thu kết quả).</p>
+            <p style="margin-top:6px;"><strong>Năm 2027 (sau ký Hợp đồng CS12):</strong> T1–T2 thử nghiệm n = 30 và khóa phiếu → T3–T4 khảo sát chính thức 8 ngành → T6–T8 xử lý SPSS → T9 Hội thảo khoa học (K04) → T9–T10 hoàn thiện 2 báo cáo → T11–T12 nghiệm thu cơ sở (K08).</p>
+          </div>
+          <div class="dossier-jump-row no-print">
+            <button type="button" class="btn btn-sm" data-dos-go="ch8">Mở Bài 8 · Tập nói 8 phút</button>
+            <button type="button" class="btn btn-sm" data-dos-go="ch11">Mở Bài 6 · Lộ trình 12 tháng</button>
+          </div>
+        `,
+        plainText: [
+          "06 · DIỄN TẬP & LỘ TRÌNH",
+          `Timeline ${slides.length} slide (${speakMMSS} trình bày + ${bufMMSS} đệm):`,
+          ...slides.map((s) => `- ${s.time_label} · ${s.code}: ${s.title}`),
+          "22/12/2026: Bảo vệ đề cương (Hội đồng 1).",
+          "2027: T1–T2 thử n=30 → T3–T4 khảo sát 8 ngành → T6–T8 SPSS → T9 Hội thảo (K04) → T9–T10 viết 2 báo cáo → T11–T12 nghiệm thu cơ sở (K08).",
+        ].join("\n"),
+      },
+    ];
+
+    return { sections, meta: { totalPop, totalClasses, totalQuota, speakMMSS, bufMMSS } };
+  }
+
+  function renderDossierContent(mount, model, interactive) {
+    if (!interactive) {
+      mount.innerHTML = `
+        <div class="dossier-print-head">
+          <h1>Hồ sơ bảo vệ &amp; tra cứu · NCKH SV 2027</h1>
+          <p>Khoa Kinh tế, Trường Đại học Tây Nguyên · CS8b chốt 19/12/2026 · Hội đồng 1 (09:00 · 22/12/2026)</p>
+        </div>
+        ${model.sections.map((sec) => `
+          <section class="dossier-sec" id="print-${sec.id}">
+            <div class="dossier-sec-head">
+              <h3>${esc(sec.title)}</h3>
+            </div>
+            ${sec.html()}
+          </section>
+        `).join("")}
+      `;
+      return;
+    }
+
+    mount.innerHTML = `
+      <div class="dossier-shell">
+        <aside class="dossier-sidebar no-print" aria-label="Mục lục hồ sơ">
+          <div class="dossier-search-wrap">
+            <label for="dossierSearchInput" class="sr-only">Tìm trong hồ sơ</label>
+            <input type="search" class="search-input" id="dossierSearchInput" placeholder="Tìm: Câu 30, K09, PAF…" value="${esc(dossierSearchTerm)}" autocomplete="off"/>
+          </div>
+          <nav class="dossier-toc" id="dossierToc">
+            ${model.sections.map((sec, idx) => `
+              <button type="button" class="dossier-toc-btn ${idx === 0 ? "active" : ""}" data-dos-jump="${sec.id}">
+                <span class="dossier-toc-num">${sec.num}</span>
+                <span>${esc(sec.nav)}</span>
+              </button>
+            `).join("")}
+          </nav>
+        </aside>
+        <div class="dossier-main" id="dossierMain">
+          <div class="dossier-mobile-bar no-print">
+            <label for="dossierJumpSelect" class="sr-only">Chuyển đến mục</label>
+            <select id="dossierJumpSelect" class="dossier-jump-select">
+              <option value="">Đến mục…</option>
+              ${model.sections.map((sec) => `<option value="${sec.id}">${esc(sec.title)}</option>`).join("")}
+            </select>
+            <input type="search" class="search-input" id="dossierSearchMobile" placeholder="Tìm (Câu 30, K09, PAF…)" value="${esc(dossierSearchTerm)}" autocomplete="off"/>
+          </div>
+          <div class="dossier-search-hits no-print" id="dossierSearchHits" hidden></div>
+          ${model.sections.map((sec) => `
+            <section class="dossier-sec" id="${sec.id}" tabindex="-1">
+              <div class="dossier-sec-head">
+                <h3>${esc(sec.title)}</h3>
+                <button type="button" class="btn btn-sm no-print" data-dos-copy="${sec.id}">Sao chép mục này</button>
+              </div>
+              ${sec.html()}
+            </section>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    const mainEl = mount.querySelector("#dossierMain");
+    const hitsEl = mount.querySelector("#dossierSearchHits");
+    const tocBtns = Array.from(mount.querySelectorAll("[data-dos-jump]"));
+    const jumpSel = mount.querySelector("#dossierJumpSelect");
+    const deskSearch = mount.querySelector("#dossierSearchInput");
+    const mobSearch = mount.querySelector("#dossierSearchMobile");
+
+    function setActiveToc(secId) {
+      tocBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-dos-jump") === secId));
+    }
+
+    function jumpToSection(secId, highlight) {
+      const target = mount.querySelector(`#${secId}`);
+      if (!target) return;
+      setActiveToc(secId);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (highlight) {
+        target.classList.remove("flash");
+        void target.offsetWidth;
+        target.classList.add("flash");
+        setTimeout(() => target.classList.remove("flash"), 1600);
+      }
+    }
+
+    function updateSearch(raw) {
+      dossierSearchTerm = raw;
+      if (deskSearch && deskSearch.value !== raw) deskSearch.value = raw;
+      if (mobSearch && mobSearch.value !== raw) mobSearch.value = raw;
+      const q = stripAccents(raw.trim());
+      if (!q) {
+        hitsEl.hidden = true;
+        hitsEl.innerHTML = "";
+        return;
+      }
+      const matches = [];
+      model.sections.forEach((sec) => {
+        const lines = sec.plainText.split("\n");
+        lines.forEach((line) => {
+          if (stripAccents(line).includes(q)) {
+            matches.push({ id: sec.id, title: sec.title, snippet: line });
+          }
+        });
+      });
+      hitsEl.hidden = false;
+      hitsEl.innerHTML = matches.length
+        ? `<div class="dossier-hits-head">Tìm thấy <strong>${matches.length}</strong> dòng khớp — bấm để nhảy tới mục</div>` +
+          matches.slice(0, 14).map((m) => `
+            <button type="button" class="dossier-hit-btn" data-dos-hit="${m.id}">
+              <strong>${esc(m.title)}</strong>
+              <span>${esc(m.snippet)}</span>
+            </button>
+          `).join("")
+        : `<div class="dossier-hits-head">Không thấy dòng nào khớp “${esc(raw)}”.</div>`;
+      hitsEl.querySelectorAll("[data-dos-hit]").forEach((btn) => {
+        btn.addEventListener("click", () => jumpToSection(btn.getAttribute("data-dos-hit"), true));
+      });
+    }
+
+    tocBtns.forEach((b) => b.addEventListener("click", () => jumpToSection(b.getAttribute("data-dos-jump"), false)));
+    if (jumpSel) {
+      jumpSel.addEventListener("change", () => {
+        if (jumpSel.value) {
+          jumpToSection(jumpSel.value, true);
+          jumpSel.value = "";
+        }
+      });
+    }
+    if (deskSearch) deskSearch.addEventListener("input", (e) => updateSearch(e.target.value));
+    if (mobSearch) mobSearch.addEventListener("input", (e) => updateSearch(e.target.value));
+    if (dossierSearchTerm) updateSearch(dossierSearchTerm);
+
+    mount.querySelectorAll("[data-dos-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-dos-copy");
+        const sec = model.sections.find((s) => s.id === sid);
+        const secEl = mount.querySelector(`#${sid}`);
+        if (sec) copyDossierText(sec.plainText, btn, secEl);
+      });
+    });
+
+    mount.querySelectorAll("[data-dos-chk]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        S.toggleChecklist(cb.getAttribute("data-dos-chk"), cb.checked);
+        const row = cb.closest(".dossier-chk-row");
+        if (row) row.classList.toggle("done", cb.checked);
+        renderRail();
+      });
+    });
+
+    mount.querySelectorAll("[data-dos-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = btn.getAttribute("data-dos-go");
+        closeDossier();
+        goChapter(ch);
+      });
+    });
+
+    mount.querySelectorAll("[data-dos-seat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSeat = Number(btn.getAttribute("data-dos-seat")) || 1;
+        closeDossier();
+        goChapter("ch9");
+      });
+    });
+
+    mount.querySelectorAll("[data-dos-slide]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-dos-slide")) || 0;
+        S.setSlideIndex(idx);
+        closeDossier();
+        goChapter("ch8");
+      });
+    });
+
+    if (mainEl) {
+      mainEl.addEventListener("scroll", () => {
+        const topEdge = mainEl.getBoundingClientRect().top + 80;
+        let current = model.sections[0].id;
+        model.sections.forEach((sec) => {
+          const el = mount.querySelector(`#${sec.id}`);
+          if (el && el.getBoundingClientRect().top <= topEdge) current = sec.id;
+        });
+        setActiveToc(current);
+      }, { passive: true });
+    }
+  }
+
+  function openDossier() {
+    dossierReturnFocus = document.activeElement;
+    const mount = document.getElementById("dossierMount");
+    if (mount) {
+      const model = buildDossierModel();
+      renderDossierContent(mount, model, true);
+    }
+    const bd = document.getElementById("dossierBackdrop");
+    if (!bd) return;
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+    const pb = document.getElementById("printDossierBtn");
+    if (pb) pb.focus();
+  }
+
+  function closeDossier() {
+    const bd = document.getElementById("dossierBackdrop");
+    if (!bd || !bd.classList.contains("open")) return;
     bd.classList.remove("open");
     bd.setAttribute("aria-hidden", "true");
-    if (cheatReturnFocus && document.body.contains(cheatReturnFocus)) cheatReturnFocus.focus();
+    if (dossierReturnFocus && document.body.contains(dossierReturnFocus)) {
+      dossierReturnFocus.focus();
+    }
+  }
+
+  function printDossier() {
+    const printEl = document.getElementById("dossierPrint");
+    if (!printEl) return;
+    const model = buildDossierModel();
+    renderDossierContent(printEl, model, false);
+    document.body.classList.add("printing-dossier");
+    if (!dossierPrintBound) {
+      dossierPrintBound = true;
+      window.addEventListener("afterprint", () => {
+        document.body.classList.remove("printing-dossier");
+        const p = document.getElementById("dossierPrint");
+        if (p) p.innerHTML = "";
+      });
+    }
+    window.print();
   }
 
   /* ---------- Chapter Router (mounts stable shell ONCE per chapter transition) ---------- */
@@ -997,7 +1597,7 @@
         <div class="kpi-item"><div class="kpi-val">${stats.defenseCount}/${ALL_QA.length}</div><div class="kpi-lbl">Câu phản biện đã tự nói</div></div>
       </div>
 
-      <h2 class="section-h">Lộ trình học 5 chặng (bấm từng bài theo thứ tự)</h2>
+      <h2 class="section-h">Lộ trình học 5 chặng</h2>
       ${STAGES.map((st) => {
         const doneCount = st.lessons.filter((id) => S.isLessonComplete(id)).length;
         return `
@@ -1026,12 +1626,12 @@
       <div class="seg-bar">
         <button type="button" class="btn" data-ch="ch5">Toàn văn thuyết minh 26 trang</button>
         <button type="button" class="btn" data-ch="ch7">34 Nguồn &amp; Từ điển ${C.glossary.length} từ</button>
-        <button type="button" class="btn" id="homeCheatBtn">Tờ ôn tập 1 trang A4</button>
+        <button type="button" class="btn" id="homeDossierBtn">Mở hồ sơ bảo vệ</button>
       </div>
     `;
     bindPager(el);
-    const hcb = document.getElementById("homeCheatBtn");
-    if (hcb) hcb.addEventListener("click", openCheatSheet);
+    const hdb = document.getElementById("homeDossierBtn");
+    if (hdb) hdb.addEventListener("click", openDossier);
   }
 
   function updateReadBar() {
@@ -3586,15 +4186,11 @@
   });
   document.getElementById("mobileBackdrop").addEventListener("click", closeMobileNav);
 
-  document.getElementById("closeCheatBtn").addEventListener("click", closeCheatSheet);
-  document.getElementById("cheatBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "cheatBackdrop") closeCheatSheet();
+  document.getElementById("closeDossierBtn").addEventListener("click", closeDossier);
+  document.getElementById("dossierBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "dossierBackdrop") closeDossier();
   });
-  document.getElementById("printCheatBtn").addEventListener("click", () => {
-    document.body.classList.add("printing-cheatsheet");
-    window.print();
-    setTimeout(() => document.body.classList.remove("printing-cheatsheet"), 400);
-  });
+  document.getElementById("printDossierBtn").addEventListener("click", printDossier);
 
   document.getElementById("closeBackupBtn").addEventListener("click", closeBackupModal);
   document.getElementById("backupBackdrop").addEventListener("click", (e) => {
@@ -3663,15 +4259,15 @@
       if (dr && dr.classList.contains("open")) { trapFocusInModal(dr, e); return; }
       const sb = document.getElementById("searchBackdrop");
       if (sb && sb.classList.contains("open")) { trapFocusInModal(sb, e); return; }
-      const cb = document.getElementById("cheatBackdrop");
-      if (cb && cb.classList.contains("open")) { trapFocusInModal(cb, e); return; }
+      const db = document.getElementById("dossierBackdrop");
+      if (db && db.classList.contains("open")) { trapFocusInModal(db, e); return; }
       const bb = document.getElementById("backupBackdrop");
       if (bb && bb.classList.contains("open")) { trapFocusInModal(bb, e); return; }
     }
     if (e.key === "Escape") {
       closeGloss(true);
       closeSearch();
-      closeCheatSheet();
+      closeDossier();
       closeBackupModal();
       closeSettings();
       closeMobileNav();

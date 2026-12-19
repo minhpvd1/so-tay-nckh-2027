@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Khóa học NCKH 2027 — Học trọn bộ từ đầu đến bảo vệ</title>
   <link rel="icon" type="image/png" href="assets/img/logo_dhtn_circle.png">
-  <link rel="stylesheet" href="css/tokens.css?v=6.0">
-  <link rel="stylesheet" href="css/layout.css?v=6.0">
-  <link rel="stylesheet" href="css/components.css?v=6.0">
+  <link rel="stylesheet" href="css/tokens.css?v=6.1">
+  <link rel="stylesheet" href="css/layout.css?v=6.1">
+  <link rel="stylesheet" href="css/components.css?v=6.1">
 </head>
 <body>
   <div class="read-progress no-print" id="readProgress"></div>
@@ -60,15 +60,23 @@
   <!-- Anchored Inline Glossary Popover -->
   <div class="gloss-popover no-print" id="glossPopover" role="dialog" aria-hidden="true" aria-label="Giải thích thuật ngữ"></div>
 
-  <!-- Printable A4 Study Sheet Modal -->
-  <div class="search-backdrop" id="cheatBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tờ ôn tập 1 trang A4">
-    <div class="search-modal" style="max-width:860px;">
-      <div class="search-modal-head no-print">
-        <strong style="font-family:var(--font-serif);font-size:1rem;flex:1;">Tờ ôn tập 1 trang A4 · NCKH SV 2027 (ĐHTN)</strong>
-        <button class="btn btn-primary btn-sm" id="printCheatBtn" type="button">In / Lưu PDF A4</button>
-        <button class="btn btn-sm" id="closeCheatBtn" type="button">Đóng (Esc)</button>
+  <!-- Defense Dossier & Reference Modal -->
+  <div class="search-backdrop dossier-backdrop" id="dossierBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dossierTitle">
+    <div class="search-modal dossier-modal">
+      <div class="search-modal-head dossier-head no-print">
+        <div class="dossier-head-info">
+          <div class="dossier-head-meta">
+            <span class="mono-anchor">CS8b · Chốt 19/12/2026</span>
+            <span class="dossier-head-sub">NCKH SV 2027 · Khoa Kinh tế, ĐHTN</span>
+          </div>
+          <h2 id="dossierTitle" class="dossier-title">Hồ sơ bảo vệ &amp; tra cứu</h2>
+        </div>
+        <div class="dossier-head-actions">
+          <button class="btn btn-primary btn-sm" id="printDossierBtn" type="button">In / Lưu PDF toàn hồ sơ</button>
+          <button class="btn btn-sm" id="closeDossierBtn" type="button">Đóng (Esc)</button>
+        </div>
       </div>
-      <div class="cheat-sheet-content" id="cheatSheetContent"></div>
+      <div class="dossier-body" id="dossierMount"></div>
     </div>
   </div>
 
@@ -106,12 +114,14 @@
 
   <div class="ux-return-dock no-print" id="uxReturnDock" aria-label="Điều hướng nhanh"></div>
 
-  <script src="data/nckh_bundle.js?v=6.0"></script>
-  <script src="data/academy_curriculum.js?v=6.0"></script>
-  <script src="js/fsrs.js?v=6.0"></script>
-  <script src="js/store.js?v=6.0"></script>
-  <script src="js/svg-diagrams.js?v=6.0"></script>
-  <script src="js/labs.js?v=6.0"></script>
-  <script src="js/app.js?v=6.0"></script>
+  <div id="dossierPrint" class="dossier-print-only" aria-hidden="true"></div>
+
+  <script src="data/nckh_bundle.js?v=6.1"></script>
+  <script src="data/academy_curriculum.js?v=6.1"></script>
+  <script src="js/fsrs.js?v=6.1"></script>
+  <script src="js/store.js?v=6.1"></script>
+  <script src="js/svg-diagrams.js?v=6.1"></script>
+  <script src="js/labs.js?v=6.1"></script>
+  <script src="js/app.js?v=6.1"></script>
 </body>
 </html>

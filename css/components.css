@@ -654,6 +654,7 @@ table.ed-table tr.highlight-row td {
   background: var(--paper-card);
   padding: 18px 20px;
   margin-bottom: 16px;
+  scroll-margin-top: 76px;
 }
 .reader-section h3 {
   font-family: var(--font-serif);

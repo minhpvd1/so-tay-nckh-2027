@@ -1220,7 +1220,7 @@
                   <div class="ch1-kpi-meta">
                     <div class="ch1-kpi-label">${esc(kp.label)}</div>
                     <div class="ch1-kpi-val">${esc(kp.value)}</div>
-                    <div class="ch1-kpi-qual">${proseText(kp.qualifier)}</div>
+                    <div class="ch1-kpi-qual">${esc(kp.qualifier)}</div>
                     <div class="ch1-tap-hint">${ch1KpiOpen === kp.id ? "Đang mở chi tiết ▴" : "Bấm xem chi tiết ▾"}</div>
                   </div>
                 </button>
@@ -1323,7 +1323,7 @@
                 <button type="button" class="ch1-timeline-card ch1-clickable ${ch1TimeOpen === tm.id ? "is-open" : ""}" data-time-pick="${esc(tm.id)}" aria-expanded="${ch1TimeOpen === tm.id}">
                   <span class="mono-anchor">Mốc ${idx + 1} · ${esc(tm.when)}</span>
                   <div style="font-weight:700;margin:5px 0 4px;color:var(--forest);">${esc(tm.label)}</div>
-                  <div style="font-size:0.86rem;color:var(--ink-muted);">${proseText(tm.detail)}</div>
+                  <div style="font-size:0.86rem;color:var(--ink-muted);">${esc(tm.detail)}</div>
                   <div class="ch1-tap-hint">${ch1TimeOpen === tm.id ? "Đang mở chi tiết ▴" : "Chi tiết mốc ▾"}</div>
                 </button>
               `).join("")}

@@ -12,61 +12,17 @@ Exhaustive Zero-to-Grandmaster curriculum grounded in:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ch01_content import build_ch01_fundamentals
 
 APP = Path("/home/minh/Downloads/luna-gui/nckh-v9-lan-3/10-so-tay-hoi-dong-nckh-2027")
 
 
 def build_curriculum() -> dict:
-    ch01_fundamentals = {
-        "intro": "Học phần này dạy từ con số 0 tuyệt đối: một người chưa từng nghe hai chữ NCKH bao giờ đọc xong vẫn hiểu trọn bản chất khoa học, vì sao phải làm đúng quy trình và mọi thuật ngữ Hội đồng sẽ dùng.",
-        "onion_layers": [
-            {"id": "philosophy", "ring": 1, "name": "Triết lý nghiên cứu", "options": "Thực chứng (Positivism) · Diễn giải · Thực dụng", "ours": "Thực chứng (Positivism): đo lường các biến bằng con số khách quan qua bảng hỏi chuẩn hóa và kiểm định giả thuyết thống kê.", "plain": "Tin rằng câu trả lời nên dựa vào dữ liệu đo được thay vì chỉ cảm nhận cá nhân."},
-            {"id": "approach", "ring": 2, "name": "Cách tiếp cận lý thuyết", "options": "Diễn dịch (Deductive) · Quy nạp (Inductive)", "ours": "Diễn dịch (Deductive): đi từ lý thuyết sẵn có (CCT, SCCT) → đặt giả thuyết H1–H4 → thu số liệu để kiểm định.", "plain": "Giống như có sẵn giả thuyết trước rồi mới đi tìm bằng chứng kiểm tra xem đúng hay sai."},
-            {"id": "choice", "ring": 3, "name": "Lựa chọn phương pháp", "options": "Định lượng · Định tính · Hỗn hợp", "ours": "Định lượng là chủ đạo (khảo sát Likert ≥ 160 phiếu), có rà định tính nhận thức ở bước thử n = 30 để chỉnh câu chữ dễ hiểu.", "plain": "Dùng con số để kiểm định lớn, nhưng vẫn hỏi trực tiếp 30 bạn trước để chắc chắn không ai hiểu sai đề."},
-            {"id": "strategy", "ring": 4, "name": "Chiến lược nghiên cứu", "options": "Khảo sát · Thực nghiệm · Tình huống · Lưu trữ", "ours": "Khảo sát bằng bảng hỏi (Survey) trên 08 ngành Khoa Kinh tế.", "plain": "Phát phiếu hỏi đồng loạt nhiều sinh viên thay vì chỉ phỏng vấn 1–2 người."},
-            {"id": "time", "ring": 5, "name": "Khung thời gian", "options": "Cắt ngang (Cross-sectional) · Dọc (Longitudinal)", "ours": "Cắt ngang (Cross-sectional): thu dữ liệu tại 1 đợt (T3–T4/2027). Vì vậy không suy diễn nhân quả tuyệt đối.", "plain": "Chụp 1 bức ảnh tại 1 thời điểm — thấy 2 thứ đi cùng nhau chứ chưa quay phim dài năm để biết cái nào sinh ra cái nào."},
-            {"id": "technique", "ring": 6, "name": "Kỹ thuật & Phân tích", "options": "SPSS · R · SmartPLS · Stata · NVivo", "ours": "Phân tích trên SPSS: Cronbach's Alpha → EFA (PAF + Promax) tách riêng từng thang → Hồi quy OLS 2 khối.", "plain": "Hộp công cụ thống kê tiêu chuẩn của đề tài kinh tế sinh viên."},
-        ],
-        "core_lessons": [
-            {
-                "title": "1. Nghiên cứu khoa học (NCKH) là gì?",
-                "plain": "NCKH đơn giản là cách trả lời một câu hỏi có thật bằng **quy trình có thể kiểm tra lại được**, không dựa vào 'nghe nói' hay 'em nghĩ vậy'.",
-                "academic": "Theo GS.TS. Nguyễn Đình Thọ, NCKH trong kinh doanh/kinh tế là quá trình thu thập, phân tích và diễn giải thông tin một cách có hệ thống để giải quyết vấn đề quản trị hoặc mở rộng tri thức.",
-                "in_ours": "Thay vì đoán 'chắc ai dùng ChatGPT giỏi thì dễ xin việc', nhóm đo lường bài bản 4 năng lực GenAI và khả năng thích ứng nghề nghiệp trên mẫu ≥ 160 sinh viên Khoa Kinh tế.",
-            },
-            {
-                "title": "2. Nghiên cứu cơ bản vs. Nghiên cứu ứng dụng",
-                "plain": "**Cơ bản** đi tìm quy luật/lý thuyết mới tinh. **Ứng dụng** dùng lý thuyết có sẵn để giải quyết bài toán thực tế ngay tại trường/doanh nghiệp.",
-                "academic": "Đề tài NCKH sinh viên ĐHTN thường là nghiên cứu ứng dụng định lượng (applied quantitative research) nhằm đo lường thực trạng và đề xuất hàm ý quản trị.",
-                "in_ours": "Bài của nhóm thuộc **nghiên cứu ứng dụng**: dùng 2 lý thuyết đã kiểm chứng (CCT + SCCT) áp dụng vào bối cảnh SV Khoa Kinh tế ĐHTN năm 2027 để đề xuất giải pháp cho Khoa và Phòng CTSV.",
-            },
-            {
-                "title": "3. Định tính, Định lượng và Hỗn hợp khác nhau ra sao?",
-                "plain": "**Định tính** hỏi 'vì sao, cảm nghĩ thế nào' (phỏng vấn ít người, kết quả là chữ/ý tưởng). **Định lượng** hỏi 'mức độ bao nhiêu, liên hệ mạnh không' (phiếu hỏi nhiều người, kết quả là con số). **Hỗn hợp** kết hợp cả hai.",
-                "academic": "Định lượng kiểm định giả thuyết trên mẫu lớn nhằm khái quát hóa; định tính giúp khám phá khái niệm mới hoặc rà soát hiệu chỉnh thang đo trước khảo sát chính thức.",
-                "in_ours": "Nhóm dùng **định lượng làm trục chính** (≥ 160 phiếu hợp lệ, chạy SPSS), kèm bước **phỏng vấn nhận thức thử nghiệm (n = 30)** để kiểm tra độ dễ hiểu của từ ngữ tiếng Việt.",
-            },
-            {
-                "title": "4. Khe hổng nghiên cứu (Research Gap) — 'Vì sao lại làm bài này?'",
-                "plain": "Nếu ai đó đã làm y hệt rồi thì mình không được làm lại. **Khe hổng nghiên cứu** là chỗ mà các bài trước chưa đo tới hoặc bối cảnh chưa có dữ liệu.",
-                "academic": "Khe hổng có thể là khoảng trống về bối cảnh (địa bàn/nhóm đối tượng mới), khoảng trống về đo lường (chưa tách thành phần năng lực), hoặc khoảng trống về thời điểm (giai đoạn sau bùng nổ GenAI).",
-                "in_ours": "Khảo sát việc làm hiện tại chỉ đo khi sinh viên **đã ra trường**; trong khi đó chưa có dữ liệu thực chứng tại **Khoa Kinh tế ĐHTN** đo 4 thành phần năng lực GenAI gắn với thích ứng nghề nghiệp **ngay khi đang học**.",
-            },
-            {
-                "title": "5. Bản đồ các loại biến số (X, Y, Kiểm soát, Trung gian, Điều tiết)",
-                "plain": "• **Biến độc lập (X):** thứ mình nghi ngờ có tác động/liên hệ (4 biến NA, PLS, AL, CT).\n• **Biến phụ thuộc (Y):** kết quả mình muốn giải thích (CA — thích ứng nghề nghiệp).\n• **Biến kiểm soát:** đặc điểm nền cần tách ra để so sánh công bằng (khóa/năm, ngành, giới tính, GPA hệ 4).\n• **Biến trung gian:** trạm trung chuyển (X → M → Y).\n• **Biến điều tiết:** cái làm tăng/giảm độ mạnh mối quan hệ.",
-                "academic": "Trong mô hình hồi quy tuyến tính bội phân cấp (hierarchical OLS), biến kiểm soát được đưa vào Khối 1 để cô lập phương sai nền; các biến giải thích chính đưa vào Khối 2 để kiểm tra ΔR².",
-                "in_ours": "Bài của nhóm **không có biến trung gian hay điều tiết** — chỉ có 4 biến độc lập (NA, PLS, AL, CT), 1 biến phụ thuộc (CA) và nhóm biến kiểm soát (Khối 1 OLS). Nói rõ điều này giúp tránh bị hỏi lan man.",
-            },
-            {
-                "title": "6. Giả thuyết nghiên cứu (H1–H4) & Vòng đời 7 bước NCKH",
-                "plain": "Giả thuyết là **dự đoán có căn cứ** (chưa phải kết quả). Một bài NCKH chuẩn đi qua 7 bước: (1) Chọn vấn đề → (2) Đọc tổng quan & tìm khe hổng → (3) Xây mô hình & giả thuyết → (4) Thiết kế thang đo & chọn mẫu → (5) Thu thập dữ liệu → (6) Phân tích SPSS → (7) Viết báo cáo & khuyến nghị.",
-                "academic": "Mọi giả thuyết H1–H4 đều suy ra từ lý thuyết nền (CCT + SCCT) và bằng chứng trước đó. Ở giai đoạn xét duyệt đề cương, ta chỉ bảo vệ bước (1) đến (4).",
-                "in_ours": "Cả 4 giả thuyết H1–H4 đều kỳ vọng dấu dương (+): năng lực GenAI cao hơn liên hệ với khả năng thích ứng nghề nghiệp cao hơn.",
-            },
-        ],
-    }
+    ch01_fundamentals = build_ch01_fundamentals()
 
     ch02_scales_survey = {
         "intro": "Không thể đo 'năng lực AI' bằng thước kẻ hay cân ký. Chương này dạy anh cách biến một khái niệm trừu tượng thành bảng câu hỏi khoa học chuẩn quốc tế.",

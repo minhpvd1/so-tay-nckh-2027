@@ -23,34 +23,60 @@
 
   const TRACKS = [
     {
-      label: "PHẦN A · Hiểu gốc từ con số 0",
+      label: "BẮT ĐẦU",
       items: [
-        { id: "ch1", num: "01", label: "NCKH dễ hiểu từ 0" },
-        { id: "ch2", num: "02", label: "Thang đo & Bảng hỏi" },
-        { id: "ch3", num: "03", label: "Chọn mẫu & Tính số phiếu" },
+        { id: "home", num: "⌂", label: "Trang chủ · Lộ trình 5 chặng" },
       ],
     },
     {
-      label: "PHẦN B · Nắm chắc bài 2027",
+      label: "LỘ TRÌNH HỌC (TỪ 0 → BẢO VỆ)",
       items: [
-        { id: "ch4", num: "04", label: "Lý thuyết & 4 Giả thuyết" },
-        { id: "ch5", num: "05", label: "Đọc toàn văn 26 trang" },
-        { id: "ch6", num: "06", label: "Thử nghiệm SPSS trực quan" },
-        { id: "ch7", num: "07", label: `34 Nguồn & Từ điển ${C.glossary.length} từ` },
+        { id: "ch1", num: "01", label: "Bài 1 · Nhóm mình nghiên cứu gì?" },
+        { id: "ch2", num: "02", label: "Bài 2 · Bảng hỏi & 28 câu hỏi" },
+        { id: "ch4", num: "03", label: "Bài 3 · Mô hình & 4 giả thuyết" },
+        { id: "ch3", num: "04", label: "Bài 4 · Chọn mẫu 8 ngành" },
+        { id: "ch6", num: "05", label: "Bài 5 · Hiểu SPSS từng bước" },
+        { id: "ch11", num: "06", label: "Bài 6 · Lộ trình 12 tháng" },
+        { id: "ch12", num: "07", label: "Bài 7 · Dự toán 15tr & Lịch 22/12" },
       ],
     },
     {
-      label: "PHẦN C · Ôn thi trước Hội đồng",
+      label: "LUYỆN TẬP & DIỄN TẬP",
       items: [
-        { id: "ch8", num: "08", label: "Tập nói 8 phút (14 Slide)" },
-        { id: "ch9", num: "09", label: "Hỏi đáp (7 Thầy Cô · 35 câu)" },
-        { id: "ch10", num: "10", label: "Luyện nhớ & Thi thử" },
-        { id: "ch11", num: "11", label: "Lộ trình 12 tháng & SPSS" },
-        { id: "ch12", num: "12", label: "Lịch họp 22/12 & 15 triệu" },
+        { id: "ch8", num: "08", label: "Bài 8 · Tập nói 8 phút (14 Slide)" },
+        { id: "ch9", num: "09", label: "Bài 9 · Luyện hỏi đáp (35 câu)" },
+        { id: "ch10", num: "10", label: "Bài 10 · Thẻ nhớ & Thi thử 15 câu" },
+      ],
+    },
+    {
+      label: "THƯ VIỆN TRA CỨU",
+      items: [
+        { id: "ch5", num: "T1", label: "Toàn văn thuyết minh 26 trang" },
+        { id: "ch7", num: "T2", label: `34 Nguồn & Từ điển ${C.glossary.length} từ` },
       ],
     },
   ];
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
+  const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
+  const LESSON_META = {
+    ch1: { stage: "Chặng 1", mins: "8 phút", goal: "Tự kể được trong 45 giây: nhóm mình muốn tìm hiểu điều gì, hỏi ai, làm cách nào — và không nói như đã có kết quả." },
+    ch2: { stage: "Chặng 2", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
+    ch4: { stage: "Chặng 2", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
+    ch3: { stage: "Chặng 3", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
+    ch6: { stage: "Chặng 3", mins: "15 phút", goal: "Đọc hiểu đúng thứ tự 3 bước SPSS: Cronbach's Alpha → EFA (PAF + Promax) → Hồi quy OLS 2 khối." },
+    ch11: { stage: "Chặng 4", mins: "10 phút", goal: "Nắm rõ 12 tháng nhóm mình làm gì theo từng quý và cách chuẩn bị chạy SPSS thật sau khi ký hợp đồng." },
+    ch12: { stage: "Chặng 4", mins: "8 phút", goal: "Nắm chắc lịch họp 09:00 sáng 22/12/2026, cách giải trình tên đề tài lệch QĐ 2835 và dự toán 15.000.000 đ (Mẫu 3b)." },
+    ch8: { stage: "Chặng 5", mins: "15 phút", goal: "Trình bày mượt đủ 14 slide theo đúng mốc 7 phút 40 giây (+ 20 giây đệm)." },
+    ch9: { stage: "Chặng 5", mins: "20 phút", goal: "Phản xạ 30 giây theo công thức: Trả lời thẳng → Dẫn căn cứ → Nêu giới hạn trung thực cho cả 7 Thầy Cô." },
+    ch10: { stage: "Chặng 5", mins: "15 phút", goal: "Kiểm tra trí nhớ dài hạn bằng 30 thẻ FSRS-5 và làm bài thi thử 15 câu tình huống." },
+  };
+  const STAGES = [
+    { num: 1, title: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", goal: "Học xong bạn tự kể được đề tài trong 45 giây mà không cần đọc giấy.", lessons: ["ch1"] },
+    { num: 2, title: "Chặng 2 · Hiểu bảng hỏi & mô hình H1–H4", goal: "Nhìn sơ đồ là giải thích được nhóm đo cái gì, vì sao hỏi như vậy.", lessons: ["ch2", "ch4"] },
+    { num: 3, title: "Chặng 3 · Hiểu cách chọn mẫu & chạy SPSS", goal: "Phân biệt đúng mẫu thử / mẫu chính và đọc được 3 bước SPSS.", lessons: ["ch3", "ch6"] },
+    { num: 4, title: "Chặng 4 · Bảo vệ tính khả thi & lịch họp", goal: "Nắm chắc tiến độ 12 tháng, dự toán 15 triệu và kịch bản sáng 22/12.", lessons: ["ch11", "ch12"] },
+    { num: 5, title: "Chặng 5 · Diễn tập thực tế trước Hội đồng", goal: "Chạy đủ 14 slide trong 7:40, luyện trả lời miệng 35 câu và thi thử 15 câu.", lessons: ["ch8", "ch9", "ch10"] },
+  ];
 
   /* ---------- Build Inline Glossary Matcher (longest-match, boundary-safe) ---------- */
   const GLOSS_LOOKUP = new Map();
@@ -185,54 +211,107 @@
     return `
       <details class="acc-item" style="margin-top:12px;">
         <summary>
-          <span><strong style="color:var(--forest);">Ca thực chiến:</strong> ${esc(wc.title)}</span>
+          <span><strong style="color:var(--forest);">Ví dụ thực tế:</strong> ${esc(wc.title)}</span>
           <span class="mono-anchor">${esc(wc.anchor)}</span>
         </summary>
         <div class="acc-body">
           <div class="paper-block accent-amber" style="margin-top:10px;">
             <strong>Tình huống:</strong> ${annotateText(wc.prompt)}
           </div>
-          <div class="dual-card">
-            <div class="lens-beginner-only">
-              <strong>Cách xử lý từng bước:</strong><br/>
-              ${annotateText(wc.worked_answer).replace(/\n/g, "<br/>")}
-            </div>
-            <div class="lens-council-only">
-              <strong>Bẫy dễ mắc:</strong> ${annotateText(wc.likely_mistake)}<br/>
-              <strong>Câu trả lời 30s trước Hội đồng:</strong> <em>"${annotateText(wc.defense_30s)}"</em>
-            </div>
+          <div class="plain-box">
+            <strong>Cách xử lý từng bước:</strong><br/>
+            ${annotateText(wc.worked_answer).replace(/\n/g, "<br/>")}
           </div>
+          <div class="apply-box">
+            <strong>Câu trả lời 30s trước Hội đồng:</strong> <em>"${annotateText(wc.defense_30s)}"</em>
+          </div>
+          <details class="academic-details">
+            <summary>Xem bẫy dễ mắc ▾</summary>
+            <p style="margin:0;">${annotateText(wc.likely_mistake)}</p>
+          </details>
         </div>
       </details>`;
   }
 
+  function renderProfileBar() {
+    const bar = document.getElementById("profileBar");
+    if (!bar) return;
+    const members = S.getMembers();
+    const active = S.getActiveMember();
+    bar.innerHTML = `
+      <label class="profile-label" for="memberSelect">Người đang học</label>
+      <select class="profile-select" id="memberSelect">
+        ${members.map((m) => `<option value="${m.id}" ${m.id === active.id ? "selected" : ""}>${esc(m.name)}</option>`).join("")}
+      </select>
+      <div class="profile-role">${esc(active.role)}</div>
+      <div class="profile-note">Tiến độ lưu riêng trên máy này</div>
+    `;
+    const sel = document.getElementById("memberSelect");
+    if (sel) sel.addEventListener("change", () => {
+      S.setActiveMember(sel.value);
+      sprintState = null;
+      goChapter(S.get().lastChapter || "home");
+    });
+  }
+
+  function lessonGoalBoxHtml(chId) {
+    const meta = LESSON_META[chId];
+    if (!meta) return "";
+    return `
+      <div class="lesson-goal-box">
+        <div><strong>Mục tiêu ${esc(meta.stage)}:</strong> ${esc(meta.goal)}</div>
+        <span class="mono-anchor">⏱ ~${esc(meta.mins)}</span>
+      </div>`;
+  }
+
+  function renderLessonCompleteBar(chId) {
+    if (!LESSON_META[chId]) return "";
+    const done = S.isLessonComplete(chId);
+    const idx = CORE_ORDER.indexOf(chId);
+    const nextId = idx >= 0 && idx < CORE_ORDER.length - 1 ? CORE_ORDER[idx + 1] : null;
+    const nextItem = nextId ? CHAPTERS.find((c) => c.id === nextId) : null;
+    return `
+      <div class="lesson-complete-bar no-print">
+        <button type="button" class="btn ${done ? "active-tab" : "btn-primary"}" id="toggleLessonDoneBtn">
+          ${done ? "Đã hiểu xong bài này ✓" : "Đánh dấu đã hiểu xong bài này"}
+        </button>
+        ${nextItem
+          ? `<button type="button" class="btn" data-ch="${nextItem.id}">Tiếp: ${esc(nextItem.label)} →</button>`
+          : `<button type="button" class="btn" data-ch="home">Về Trang chủ xem tiến độ →</button>`}
+      </div>`;
+  }
+
   /* ---------- Rail & Chrome ---------- */
   function renderRail() {
+    renderProfileBar();
     const cur = S.get().lastChapter;
     const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS);
     const list = document.getElementById("chapterList");
     list.innerHTML = TRACKS.map((tr) => `
       <li class="track-head">${esc(tr.label)}</li>
-      ${tr.items.map((c) => `
-        <li>
-          <button type="button" class="chapter-btn ${c.id === cur ? "active" : ""}" data-ch="${c.id}" aria-current="${c.id === cur ? "page" : "false"}">
-            <span class="chapter-num">${c.num}</span>
-            <span class="chapter-label">${esc(c.label)}</span>
-          </button>
-        </li>
-      `).join("")}
+      ${tr.items.map((c) => {
+        const isDone = LESSON_META[c.id] && S.isLessonComplete(c.id);
+        return `
+          <li>
+            <button type="button" class="chapter-btn ${c.id === cur ? "active" : ""}" data-ch="${c.id}" aria-current="${c.id === cur ? "page" : "false"}">
+              <span class="chapter-num">${isDone ? "✓" : c.num}</span>
+              <span class="chapter-label">${esc(c.label)}</span>
+            </button>
+          </li>`;
+      }).join("")}
     `).join("");
 
     document.getElementById("railProgress").innerHTML = `
       <div class="rail-progress-title">
-        <span>Độ làm chủ</span>
-        <span class="tabular">${stats.pct}%</span>
+        <span>Tiến độ khóa học</span>
+        <span class="tabular">${stats.lessonsDone}/${stats.lessonsTotal} bài</span>
       </div>
       <div class="meter" role="progressbar" aria-valuenow="${stats.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${stats.pct}%"></span></div>
       <div class="rail-meta tabular">
-        Thẻ FSRS vững: <strong>${stats.recallOk}/${ALL_RECALL.length}</strong>${stats.recallDue ? ` · Đến hạn: <strong style="color:var(--terra);">${stats.recallDue}</strong>` : ""}<br/>
-        Thi sát hạch cao nhất: <strong>${stats.examBest}/15</strong><br/>
-        Checklist họp: <strong>${stats.checkOk}/${B.checklist_default.length}</strong>
+        Tổng tiến độ: <strong>${stats.pct}%</strong><br/>
+        Thi thử cao nhất: <strong>${stats.examBest}/15</strong><br/>
+        Câu phản biện đã nói: <strong>${stats.defenseCount}/${ALL_QA.length}</strong><br/>
+        Thẻ nhớ vững: <strong>${stats.recallOk}/${ALL_RECALL.length}</strong>
       </div>
     `;
 
@@ -244,24 +323,28 @@
     });
   }
 
-  function setMargin(blocks) {
-    document.getElementById("marginPanel").innerHTML = blocks.map((b) => `
-      <div class="margin-box">
-        <div class="margin-label ${b.warn ? "warn" : ""}">${esc(b.label)}</div>
-        ${b.title ? `<div class="margin-title">${esc(b.title)}</div>` : ""}
-        <div>${b.html}</div>
-      </div>
-    `).join("");
+  function setMargin() {
+    // 2-column course layout removed the distracting side margin panel; keep no-op for caller safety
+    const mp = document.getElementById("marginPanel");
+    if (!mp) return;
   }
 
   function pagerHtml(chId) {
-    const i = CHAPTERS.findIndex((c) => c.id === chId);
-    const prev = i > 0 ? CHAPTERS[i - 1] : null;
-    const next = i < CHAPTERS.length - 1 ? CHAPTERS[i + 1] : null;
+    if (chId === "home") return "";
+    const i = CORE_ORDER.indexOf(chId);
+    if (i === -1) {
+      return `
+        <div class="chapter-pager no-print">
+          <button type="button" class="btn" data-ch="home">← Về Trang chủ</button>
+          <span></span>
+        </div>`;
+    }
+    const prev = i > 0 ? CHAPTERS.find((c) => c.id === CORE_ORDER[i - 1]) : null;
+    const next = i < CORE_ORDER.length - 1 ? CHAPTERS.find((c) => c.id === CORE_ORDER[i + 1]) : null;
     return `
       <div class="chapter-pager no-print">
-        ${prev ? `<button type="button" class="btn" data-ch="${prev.id}">← ${prev.num} · ${esc(prev.label)}</button>` : `<span></span>`}
-        ${next ? `<button type="button" class="btn btn-primary" data-ch="${next.id}">Tiếp: ${next.num} · ${esc(next.label)} →</button>` : `<span></span>`}
+        ${prev ? `<button type="button" class="btn" data-ch="${prev.id}">← ${esc(prev.label)}</button>` : `<button type="button" class="btn" data-ch="home">← Trang chủ</button>`}
+        ${next ? `<button type="button" class="btn btn-primary" data-ch="${next.id}">Tiếp: ${esc(next.label)} →</button>` : `<button type="button" class="btn btn-primary" data-ch="home">Hoàn tất · Về Trang chủ →</button>`}
       </div>
     `;
   }
@@ -274,15 +357,13 @@
 
   function utilityBarHtml() {
     const st = S.get();
-    const lens = st.lensMode || "beginner";
+    const cur = st.lastChapter || "home";
     const fsc = st.fontScale || 100;
-    const ig = st.inlineGlossEnabled !== false;
+    const ig = st.inlineGlossEnabled === true;
     return `
       <div class="utility-bar no-print">
         <div class="utility-group">
-          <span style="font-size:0.75rem;font-weight:700;color:var(--ink-soft);text-transform:uppercase;">Kiểu giải thích:</span>
-          <button type="button" class="btn btn-sm ${lens === "beginner" ? "active-tab" : ""}" data-lens="beginner" aria-pressed="${lens === "beginner"}" title="Ưu tiên cách nói đời thường, dễ hiểu">Dễ hiểu (Đời thường)</button>
-          <button type="button" class="btn btn-sm ${lens === "council" ? "active-tab" : ""}" data-lens="council" aria-pressed="${lens === "council"}" title="Ưu tiên câu chữ chuẩn học thuật để trình bày trước Hội đồng">Chuẩn nói Hội đồng</button>
+          ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Lộ trình tự học 5 chặng · Nhóm 4 SV</span>`}
           <button type="button" class="btn btn-sm ${ig ? "active-tab" : ""}" id="toggleInlineGloss" aria-pressed="${ig}" title="Bật/tắt gạch chân từ khó để bấm xem nghĩa ngay">Gạch chân từ khó: ${ig ? "Bật" : "Tắt"}</button>
         </div>
         <div class="utility-group">
@@ -325,10 +406,7 @@
   }
 
   function applyPrefs() {
-    const lens = S.get().lensMode || "beginner";
     const fsc = S.get().fontScale || 100;
-    document.body.classList.toggle("lens-council", lens === "council");
-    document.body.classList.toggle("lens-beginner", lens !== "council");
     document.documentElement.style.fontSize = `${(16 * fsc) / 100}px`;
   }
 
@@ -363,16 +441,11 @@
   }
 
   function bindUtilityBar(container) {
-    container.querySelectorAll("[data-lens]").forEach((b) => b.addEventListener("click", () => {
-      withAnchorPreserved(() => {
-        S.setLensMode(b.getAttribute("data-lens"));
-        refreshUtilityAndPrefs(true);
-      });
-    }));
+    bindPager(container);
     const igBtn = container.querySelector("#toggleInlineGloss");
     if (igBtn) igBtn.addEventListener("click", () => {
       withAnchorPreserved(() => {
-        S.setInlineGlossEnabled(!(S.get().inlineGlossEnabled !== false));
+        S.setInlineGlossEnabled(!(S.get().inlineGlossEnabled === true));
         refreshUtilityAndPrefs(true);
         goChapter(S.get().lastChapter, { preserveScroll: true });
       });
@@ -405,9 +478,30 @@
       const ch = b.getAttribute("data-mc-ch");
       const i = Number(b.getAttribute("data-mc-i"));
       microPicked[ch] = i;
-      if (i === C.micro_checks[ch].ans) S.markMicroCheck(ch, true);
+      if (i === C.micro_checks[ch].ans) {
+        S.markMicroCheck(ch, true);
+        renderRail();
+      }
       bindMicroCheck(ch);
+      const lcb = document.getElementById("lessonCompleteOutlet");
+      if (lcb) {
+        lcb.innerHTML = renderLessonCompleteBar(ch);
+        bindLessonComplete(ch);
+      }
     }));
+  }
+
+  function bindLessonComplete(chId) {
+    const lcb = document.getElementById("lessonCompleteOutlet");
+    if (!lcb) return;
+    bindPager(lcb);
+    const btn = document.getElementById("toggleLessonDoneBtn");
+    if (btn) btn.addEventListener("click", () => {
+      S.toggleLessonComplete(chId);
+      renderRail();
+      lcb.innerHTML = renderLessonCompleteBar(chId);
+      bindLessonComplete(chId);
+    });
   }
 
   /* ---------- Anchored Inline Glossary Popover ---------- */
@@ -440,7 +534,7 @@
       </div>
       <p style="margin:0 0 6px;"><strong>Đời thường:</strong> ${esc(g.plain)}</p>
       <p style="margin:0 0 6px;color:var(--ink-muted);font-size:0.84rem;"><strong>Học thuật:</strong> ${esc(g.academic)}</p>
-      <p style="margin:0 0 8px;color:var(--forest);font-size:0.84rem;"><strong>Trong bài anh:</strong> ${esc(g.ours)}</p>
+      <p style="margin:0 0 8px;color:var(--forest);font-size:0.84rem;"><strong>Trong bài nhóm mình:</strong> ${esc(g.ours)}</p>
       <div style="display:flex;justify-content:flex-end;">
         <button type="button" class="btn btn-sm" id="jumpGlossCh7">Mở trong Từ điển Ch.07 →</button>
       </div>
@@ -563,7 +657,7 @@
   function goChapter(chId, opts) {
     stopTimers();
     closeGloss(false);
-    if (!CHAPTERS.some((c) => c.id === chId)) chId = "ch1";
+    if (!CHAPTERS.some((c) => c.id === chId)) chId = "home";
     S.setChapter(chId);
     applyPrefs();
     renderRail();
@@ -574,24 +668,102 @@
         <div id="utilityOutlet">${utilityBarHtml()}</div>
         <div id="chapterContent"></div>
         <div id="microCheckOutlet"></div>
-        <div id="pagerOutlet">${pagerHtml(chId)}</div>
+        <div id="lessonCompleteOutlet">${chId !== "home" ? renderLessonCompleteBar(chId) : ""}</div>
+        <div id="pagerOutlet">${chId !== "home" && !LESSON_META[chId] ? pagerHtml(chId) : ""}</div>
       </div>`;
 
     bindUtilityBar(document.getElementById("utilityOutlet"));
     const contentEl = document.getElementById("chapterContent");
     const fn = {
+      home: renderHome,
       ch1: renderCh1, ch2: renderCh2, ch3: renderCh3, ch4: renderCh4,
       ch5: renderCh5, ch6: renderCh6, ch7: renderCh7, ch8: renderCh8,
       ch9: renderCh9, ch10: renderCh10, ch11: renderCh11, ch12: renderCh12,
-    }[chId] || renderCh1;
+    }[chId] || renderHome;
     fn(contentEl);
 
-    bindMicroCheck(chId);
-    bindPager(document.getElementById("pagerOutlet"));
+    if (chId !== "home") {
+      bindMicroCheck(chId);
+      bindLessonComplete(chId);
+      bindPager(document.getElementById("pagerOutlet"));
+    }
     if (!opts || !opts.preserveScroll) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     updateReadBar();
+  }
+
+  /* ================= HOME: COURSE ROADMAP (5 STAGES FOR ALL 4 TEAMMATES) ================= */
+  function renderHome(el) {
+    const active = S.getActiveMember();
+    const stats = S.getStats(ALL_RECALL.length, B.checklist_default.length, ALL_RECALL_IDS);
+    const nextLessonId = CORE_ORDER.find((id) => !S.isLessonComplete(id)) || "ch1";
+    const nextLesson = CHAPTERS.find((c) => c.id === nextLessonId) || CHAPTERS[1];
+    const ctaText = stats.lessonsDone === 0
+      ? "Bắt đầu Bài 1 ngay →"
+      : (stats.lessonsDone >= stats.lessonsTotal
+        ? "Ôn lại từ Bài 1 →"
+        : `Học tiếp: ${nextLesson.label} →`);
+
+    el.innerHTML = `
+      <div class="course-hero">
+        <span class="mono-anchor">Khóa tự học nội bộ · Nhóm 4 SV Khoa Kinh tế ĐHTN</span>
+        <h1>Chào ${esc(active.name)}</h1>
+        <p><strong>Vai trò của bạn:</strong> ${esc(active.role)}. Khóa học này đi từ con số 0 đến khi cả 4 bạn (Minh, Vy, Minh Anh, Yến Nhi) tự tin trình bày 14 slide và trả lời gọn câu hỏi của 7 Thầy Cô Hội đồng.</p>
+        <div class="course-schedule-banner">
+          <strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>
+          Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary" data-ch="${nextLesson.id}">${esc(ctaText)}</button>
+          <button type="button" class="btn" data-ch="ch5">Mở toàn văn 26 trang</button>
+          <button type="button" class="btn" data-ch="ch8">Xem nhanh 14 Slide</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip tabular">
+        <div class="kpi-item"><div class="kpi-val">${stats.lessonsDone}/${stats.lessonsTotal}</div><div class="kpi-lbl">Bài đã hiểu xong</div></div>
+        <div class="kpi-item"><div class="kpi-val">${stats.examBest}/15</div><div class="kpi-lbl">Điểm thi thử cao nhất</div></div>
+        <div class="kpi-item"><div class="kpi-val">${stats.recallOk}/${ALL_RECALL.length}</div><div class="kpi-lbl">Thẻ nhớ đã thuộc vững</div></div>
+        <div class="kpi-item"><div class="kpi-val">${stats.defenseCount}/${ALL_QA.length}</div><div class="kpi-lbl">Câu phản biện đã tự nói</div></div>
+      </div>
+
+      <h2 class="section-h">Lộ trình học 5 chặng (bấm từng bài theo thứ tự)</h2>
+      ${STAGES.map((st) => {
+        const doneCount = st.lessons.filter((id) => S.isLessonComplete(id)).length;
+        return `
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>${esc(st.title)}</h3>
+              <span class="mono-anchor">${doneCount}/${st.lessons.length} bài xong</span>
+            </div>
+            <p class="stage-goal"><strong>Học xong làm được gì:</strong> ${esc(st.goal)}</p>
+            <div class="stage-lesson-list">
+              ${st.lessons.map((id) => {
+                const item = CHAPTERS.find((c) => c.id === id);
+                const meta = LESSON_META[id];
+                const isDone = S.isLessonComplete(id);
+                return `
+                  <button type="button" class="stage-lesson-btn ${isDone ? "done" : ""}" data-ch="${id}">
+                    <span>${isDone ? "✓ " : ""}${esc(item ? item.label : id)}</span>
+                    <span class="stage-lesson-meta">~${esc(meta ? meta.mins : "10 phút")}</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("")}
+
+      <h2 class="section-h">Thư viện tra cứu nhanh (không bắt buộc học tuần tự)</h2>
+      <div class="seg-bar">
+        <button type="button" class="btn" data-ch="ch5">Toàn văn thuyết minh 26 trang</button>
+        <button type="button" class="btn" data-ch="ch7">34 Nguồn &amp; Từ điển ${C.glossary.length} từ</button>
+        <button type="button" class="btn" id="homeCheatBtn">In Phao 1 trang A4</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--ink-soft);margin-top:6px;"><em>Lưu ý: Tiến độ được lưu riêng theo tên từng thành viên ngay trên trình duyệt này (không tự đồng bộ sang điện thoại khác).</em></p>
+    `;
+    bindPager(el);
+    const hcb = document.getElementById("homeCheatBtn");
+    if (hcb) hcb.addEventListener("click", openCheatSheet);
   }
 
   function updateReadBar() {
@@ -603,7 +775,7 @@
   }
   window.addEventListener("scroll", updateReadBar, { passive: true });
 
-  /* ================= CH 01: NHẬP MÔN NCKH TỪ CON SỐ 0 ================= */
+  /* ================= CH 01: BÀI 1 · NHÓM MÌNH NGHIÊN CỨU GÌ? ================= */
   function renderCh1(el) {
     const f = C.ch01_fundamentals;
     const retell = S.get().retellDone || {};
@@ -611,33 +783,31 @@
     function onionDetailHtml(layer) {
       return `
         <span class="mono-anchor">Lớp ${layer.ring} · ${esc(layer.name)}</span>
-        <div class="dual-card" style="margin-top:8px;">
-          <div class="lens-beginner-only"><strong>Hiểu đời thường:</strong> ${annotateText(layer.plain)}</div>
-          <div class="lens-council-only">
-            <strong>Các lựa chọn học thuật:</strong> ${annotateText(layer.options)}<br/>
-            <strong>Đề tài của anh chọn:</strong> ${annotateText(layer.ours)}
-          </div>
-        </div>`;
+        <div class="plain-box"><strong>Hiểu đời thường:</strong> ${annotateText(layer.plain)}</div>
+        <div class="apply-box"><strong>Đề tài nhóm mình chọn:</strong> ${annotateText(layer.ours)}</div>
+        <details class="academic-details">
+          <summary>Xem các lựa chọn học thuật khác ▾</summary>
+          <p style="margin:0;">${annotateText(layer.options)}</p>
+        </details>`;
     }
 
     const layer = f.onion_layers.find((x) => x.id === activeOnionId) || f.onion_layers[0];
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">01</span><span>Phần A · Nền tảng từ con số 0</span></div>
-      <h1 class="chapter-title">Nhập môn NCKH từ con số 0 tuyệt đối</h1>
-      <p class="chapter-lead">${annotateText(f.intro)}</p>
-      ${glossStripHtml(["NCKH", "Deductive", "Cross-sectional", "Research Gap", "Control Var"])}
+      <div class="chapter-kicker"><span class="big-num">01</span><span>Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì</span></div>
+      <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
+      ${lessonGoalBoxHtml("ch1")}
 
       <div class="hero-editorial">
         <div>
-          <span class="mono-anchor">Sổ tay ôn bảo vệ NCKH 2027</span>
-          <h3 class="sub-h" style="margin-top:8px;">Tình huống mở đầu bài của anh</h3>
+          <span class="mono-anchor">Câu chuyện mở đầu</span>
+          <h3 class="sub-h" style="margin-top:8px;">Tình huống hai sinh viên dùng AI</h3>
           <p style="margin:6px 0 0;">${annotateText(B.story_3min.scenario)}</p>
         </div>
         <img src="assets/img/s01_hero_editorial.png" alt="Minh họa đề tài NCKH 2027"/>
       </div>
 
-      <h2 class="section-h">3 câu hỏi gốc để hiểu trọn đề tài trong 30 giây</h2>
+      <h2 class="section-h">1. Hiểu trọn đề tài qua 3 câu hỏi gốc</h2>
       <div class="q3-grid">
         ${(B.story_3min.three_questions || []).map((tq, idx) => `
           <div class="q3-row">
@@ -650,25 +820,20 @@
         `).join("")}
       </div>
 
-      <h2 class="section-h">1. “Củ hành nghiên cứu” Saunders (bấm từng lớp để hiểu)</h2>
-      <div class="svg-frame" id="onionSvgWrap">${D.onionSvg(f.onion_layers, activeOnionId)}</div>
-      <div class="paper-block accent-forest" id="onionDetailWrap" aria-live="polite">${onionDetailHtml(layer)}</div>
-
-      <h2 class="section-h">2. 6 bài học nền tảng (đổi kiểu giải thích ở thanh trên cùng)</h2>
+      <h2 class="section-h">2. 6 khái niệm nền tảng (nói dễ hiểu trước, học thuật sau)</h2>
       ${f.core_lessons.map((ls) => `
         <div class="paper-block">
           <h3 class="sub-h" style="margin-top:0;">${esc(ls.title)}</h3>
-          <div class="dual-card">
-            <div class="lens-beginner-only"><strong>Hiểu dễ nhất:</strong> ${annotateText(ls.plain).replace(/\n/g, "<br/>")}</div>
-            <div class="lens-council-only">
-              <strong>Góc nhìn giáo trình:</strong> ${annotateText(ls.academic)}<br/>
-              <span style="color:var(--forest);"><strong>Áp dụng trong bài NCKH 2027:</strong> ${annotateText(ls.in_ours)}</span>
-            </div>
-          </div>
+          <div class="plain-box"><strong>Hiểu dễ nhất:</strong> ${annotateText(ls.plain).replace(/\n/g, "<br/>")}</div>
+          <div class="apply-box"><strong>Áp dụng vào bài nhóm mình:</strong> ${annotateText(ls.in_ours)}</div>
+          <details class="academic-details">
+            <summary>Xem căn cứ giáo trình ▾</summary>
+            <p style="margin:0;">${annotateText(ls.academic)}</p>
+          </details>
         </div>
       `).join("")}
 
-      <h2 class="section-h">3. Bài tập thực hành: Tự kể lại đề tài trong 45 giây</h2>
+      <h2 class="section-h">3. Thực hành ngay: Tự kể lại đề tài trong 45 giây</h2>
       <div class="timer-box">
         <div><div style="font-size:0.72rem;font-weight:700;color:var(--ink-soft);">ĐỒNG HỒ TỰ KỂ LẠI</div><div class="timer-readout" id="retellClock" aria-live="polite">${fmtMMSS(retellSec)}</div></div>
         <div style="display:flex;gap:8px;"><button type="button" class="btn btn-primary" id="retellStart">Bắt đầu 45s</button><button type="button" class="btn" id="retellReset">Đặt lại</button></div>
@@ -677,6 +842,15 @@
         ${B.story_3min.retell_checklist.map((txt, i) => `<li><label class="${retell[i] ? "done" : ""}"><input type="checkbox" data-retell="${i}" ${retell[i] ? "checked" : ""}/><span>${esc(txt)}</span></label></li>`).join("")}
       </ul>
       <details class="acc-item"><summary><span>Xem bản nói mẫu 45 giây (chỉ mở sau khi đã tự nói)</span><span>▾</span></summary><div class="acc-body"><div class="quote-box">${annotateText(B.story_3min.sample_45s)}</div></div></details>
+
+      <details class="academic-details" style="margin-top:20px;">
+        <summary>Mở rộng nâng cao: Sơ đồ “Củ hành nghiên cứu” Saunders (6 lớp) ▾</summary>
+        <div style="margin-top:10px;">
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0 0 8px;">Khi đã hiểu 6 ý trên, bấm từng lớp bên dưới để xem đề tài nhóm mình nằm ở đâu trong khung phương pháp quốc tế:</p>
+          <div class="svg-frame" id="onionSvgWrap">${D.onionSvg(f.onion_layers, activeOnionId)}</div>
+          <div class="paper-block accent-forest" id="onionDetailWrap" aria-live="polite">${onionDetailHtml(layer)}</div>
+        </div>
+      </details>
     `;
 
     setMargin([
@@ -726,6 +900,7 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">02</span><span>Phần A · Nền tảng đo lường</span></div>
       <h1 class="chapter-title">Thang đo, Biến tiềm ẩn &amp; Thiết kế bảng hỏi</h1>
+      ${lessonGoalBoxHtml("ch2")}
       <p class="chapter-lead">${annotateText(d.intro)}</p>
       ${glossStripHtml(["Latent Var", "Item", "Likert 1–5", "CAAS-SF", "GenAI-LLs", "Cognitive Int.", "CMB"])}
 
@@ -888,10 +1063,17 @@
             <div class="icon-chip"><img src="assets/icons/ico_${node.id.toLowerCase()}.png" alt="${node.id}" onerror="this.style.display='none'"/><strong style="font-family:var(--font-serif);font-size:1.2rem;">${node.label} · ${esc(node.name)}</strong></div>
             <span class="mono-anchor">${esc(node.hyp)}</span>
           </div>
-          <div class="dual-card" style="margin-top:10px;">
-            <div class="lens-beginner-only"><strong>Hiểu đời thường:</strong> ${annotateText(node.plain)}<br/><strong>Ví dụ thực tế:</strong> ${annotateText(node.example)}</div>
-            <div class="lens-council-only"><strong>Số câu đo:</strong> ${esc(node.items)}<br/><strong style="color:var(--terra);">Dễ nói sai trước Hội đồng:</strong> ${annotateText(node.pitfall)}</div>
+          <div class="plain-box" style="margin-top:10px;">
+            <strong>Hiểu đời thường:</strong> ${annotateText(node.plain)}<br/>
+            <strong>Ví dụ thực tế:</strong> ${annotateText(node.example)}
           </div>
+          <div class="apply-box">
+            <strong>Số câu đo trong đề tài nhóm mình:</strong> ${esc(node.items)}
+          </div>
+          <details class="academic-details">
+            <summary>Xem lỗi dễ nói sai trước Hội đồng ▾</summary>
+            <p style="margin:0;color:var(--terra);">${annotateText(node.pitfall)}</p>
+          </details>
         </div>`;
       }
       if (hyp) {
@@ -906,6 +1088,7 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">04</span><span>Phần B · Giải phẫu đề tài 2027</span></div>
       <h1 class="chapter-title">Lý thuyết CCT / SCCT &amp; Mô hình H1–H4</h1>
+      ${lessonGoalBoxHtml("ch4")}
       <p class="chapter-lead">Bấm vào từng hộp <code>NA</code>, <code>PLS</code>, <code>AL</code>, <code>CT</code>, <code>CA</code>, nhãn <code>H1–H4</code> hoặc khối biến kiểm soát (<code>GPA hệ 4</code>).</p>
       ${glossStripHtml(["CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "Control Var", "H1–H4"])}
 
@@ -917,10 +1100,8 @@
         <div class="paper-block">
           <span class="mono-anchor">${t.code}</span>
           <h3 class="sub-h" style="margin-top:6px;">${esc(t.full)}</h3>
-          <div class="dual-card">
-            <div class="lens-beginner-only">${annotateText(t.plain)}</div>
-            <div class="lens-council-only"><strong>Vai trò trong đề tài:</strong> ${annotateText(t.role)}</div>
-          </div>
+          <div class="plain-box">${annotateText(t.plain)}</div>
+          <div class="apply-box"><strong>Vai trò trong đề tài nhóm mình:</strong> ${annotateText(t.role)}</div>
         </div>
       `).join("")}
 
@@ -1143,12 +1324,15 @@
     }
 
     el.innerHTML = `
-      <div class="chapter-kicker"><span class="big-num">06</span><span>Phần B · Explorable Explanations (Mô phỏng sống 60fps)</span></div>
-      <h1 class="chapter-title">Phòng thí nghiệm Cronbach's Alpha, EFA, OLS &amp; Giải mã SPSS</h1>
-      <p class="chapter-lead">Kéo thanh trượt để <strong>tự tay cảm nhận</strong> công thức thống kê hoạt động thế nào! <em>(Dữ liệu mô phỏng học tập — KHÔNG phải kết quả khảo sát thật của đề tài.)</em></p>
+      <div class="chapter-kicker"><span class="big-num">05</span><span>Chặng 3 · Hiểu SPSS từng bước</span></div>
+      <h1 class="chapter-title">Bài 5 · Hiểu 3 bước SPSS bằng mô phỏng trực quan</h1>
+      ${lessonGoalBoxHtml("ch6")}
+      <div class="paper-block accent-amber" style="margin-bottom:18px;">
+        <strong>Lưu ý quan trọng:</strong> Toàn bộ số liệu trong 3 mô phỏng bên dưới là <strong>số liệu giả lập để bạn tập hiểu cách đọc SPSS</strong> — <strong>KHÔNG phải kết quả khảo sát thật</strong> của nhóm mình.
+      </div>
       ${glossStripHtml(["α", "CITC", "EFA", "PAF", "Promax", "KMO", "OLS", "R² / ΔR²", "VIF", "DW"])}
 
-      <h2 class="section-h">Lab 1 · Kéo độ nhất quán của 4 câu hỏi (Cronbach's Alpha &amp; Alpha if Deleted)</h2>
+      <h2 class="section-h">Bước 1 · Cronbach's Alpha (Kiểm tra câu hỏi có đồng nhất không)</h2>
       <div class="paper-block accent-forest" id="alphaBox" aria-live="polite">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div>
@@ -1175,7 +1359,22 @@
       </div>
       ${workedCaseHtml(wc2)}
 
-      <h2 class="section-h">Lab 2 · Mô phỏng hồi quy OLS 2 khối (GPA hệ 4 → + GenAI &amp; Đa cộng tuyến VIF)</h2>
+      <h2 class="section-h">Bước 2 · EFA (PAF + Promax · Kiểm tra câu hỏi có gom đúng nhóm không)</h2>
+      <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0;">Chuyển 3 kịch bản thật hay gặp trên SPSS để biết khi nào <strong>đi tiếp</strong>, khi nào <strong>loại mục tải chéo</strong>, và khi nào <strong>dừng ngay</strong>.</p>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
+        <div class="seg-bar" style="margin:6px 0;" id="efaBtns">
+          ${(C.efa_scenarios || []).map((sc) => `<button type="button" class="btn btn-sm ${activeEfaId === sc.id ? "active-tab" : ""}" data-efasc="${sc.id}">${esc(sc.title.split("·")[0].trim())}</button>`).join("")}
+        </div>
+        <div class="seg-bar" style="margin:6px 0;">
+          <span style="font-size:0.8rem;color:var(--ink-soft);">Ngưỡng tải:</span>
+          <button type="button" class="btn btn-sm ${efaThreshold === 0.5 ? "active-tab" : ""}" data-efath="0.5">0,50 (chuẩn)</button>
+          <button type="button" class="btn btn-sm ${efaThreshold === 0.4 ? "active-tab" : ""}" data-efath="0.4">0,40 (nới nhẹ)</button>
+        </div>
+      </div>
+      <div id="efaBody" aria-live="polite"></div>
+      ${workedCaseHtml(wc3)}
+
+      <h2 class="section-h">Bước 3 · Hồi quy OLS 2 khối (GPA hệ 4 → thêm GenAI &amp; kiểm tra VIF)</h2>
       <div class="seg-bar no-print" id="olsModeBar">
         <button type="button" class="btn btn-sm ${!olsShowBlock2 ? "active-tab" : ""}" data-olsmode="b1">Xem Khối 1 (chỉ GPA hệ 4)</button>
         <button type="button" class="btn btn-sm ${olsShowBlock2 ? "active-tab" : ""}" data-olsmode="b2">Xem Khối 2 (thêm GenAI · giữ GPA TB)</button>
@@ -1198,22 +1397,7 @@
       <div id="olsStatsWrap" aria-live="polite"></div>
       ${workedCaseHtml(wc4)}
 
-      <h2 class="section-h">Lab 3 · Mô phỏng ma trận nhân tố EFA (PAF + Promax)</h2>
-      <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0;">Chuyển 3 kịch bản thật hay gặp trên SPSS để biết khi nào <strong>đi tiếp</strong>, khi nào <strong>loại mục tải chéo</strong>, và khi nào <strong>dừng ngay</strong>.</p>
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
-        <div class="seg-bar" style="margin:6px 0;" id="efaBtns">
-          ${(C.efa_scenarios || []).map((sc) => `<button type="button" class="btn btn-sm ${activeEfaId === sc.id ? "active-tab" : ""}" data-efasc="${sc.id}">${esc(sc.title.split("·")[0].trim())}</button>`).join("")}
-        </div>
-        <div class="seg-bar" style="margin:6px 0;">
-          <span style="font-size:0.8rem;color:var(--ink-soft);">Ngưỡng tải:</span>
-          <button type="button" class="btn btn-sm ${efaThreshold === 0.5 ? "active-tab" : ""}" data-efath="0.5">0,50 (chuẩn)</button>
-          <button type="button" class="btn btn-sm ${efaThreshold === 0.4 ? "active-tab" : ""}" data-efath="0.4">0,40 (nới nhẹ)</button>
-        </div>
-      </div>
-      <div id="efaBody" aria-live="polite"></div>
-      ${workedCaseHtml(wc3)}
-
-      <h2 class="section-h">Lab 4 · Bộ giải mã bảng SPSS thật (bấm từng con số để hiểu ngay)</h2>
+      <h2 class="section-h">Bước 4 · Bộ giải mã bảng SPSS thật (bấm từng con số để hiểu ngay)</h2>
       <div class="seg-bar no-print" id="decoderTabs">
         ${(C.spss_decoders || []).map((d) => `<button type="button" class="btn btn-sm ${activeDecoderId === d.id ? "active-tab" : ""}" data-decid="${d.id}">${esc(d.title.split("·")[0].trim())}</button>`).join("")}
       </div>
@@ -1530,30 +1714,53 @@
               <p style="margin:0;color:var(--terra);"><strong>3. Giới hạn trung thực:</strong> ${annotateText(pick.limit)}</p>
             </div>
           </details>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-sm ${S.get().defensePracticed?.[pick.id] ? "active-tab" : "btn-primary"}" data-mark-qa="${pick.id}">
+              ${S.get().defensePracticed?.[pick.id] ? "Đã tự trả lời trôi chảy ✓" : "Tôi đã tự trả lời trôi chảy câu này ✓"}
+            </button>
+          </div>
         </div>`;
-      S.markDefensePracticed(pick.id);
+      const markBtn = box.querySelector("[data-mark-qa]");
+      if (markBtn) markBtn.addEventListener("click", () => {
+        const next = !S.get().defensePracticed?.[pick.id];
+        S.markDefensePracticed(pick.id, next);
+        markBtn.classList.toggle("active-tab", next);
+        markBtn.classList.toggle("btn-primary", !next);
+        markBtn.textContent = next ? "Đã tự trả lời trôi chảy ✓" : "Tôi đã tự trả lời trôi chảy câu này ✓";
+        renderRail();
+        updateQaList();
+      });
     }
 
     function updateQaList() {
       const filtered = ALL_QA.filter((x) => (qaFilterTopic === "Tất cả" || x.topic === qaFilterTopic) && (qaFilterLevel === "Tất cả" || x.level === qaFilterLevel));
       const practiced = S.get().defensePracticed || {};
-      document.getElementById("qaListWrap").innerHTML = filtered.map((item) => `
+      const listWrap = document.getElementById("qaListWrap");
+      listWrap.innerHTML = filtered.map((item) => `
         <details class="acc-item" data-qaid="${item.id}">
           <summary>
             <span><strong style="color:var(--terra);margin-right:6px;">Câu ${item.id}.</strong> ${esc(item.q)}</span>
-            <span style="display:flex;gap:6px;flex-shrink:0;align-items:center;">${practiced[item.id] ? `<span class="mono-anchor">Đã tập ✓</span>` : ""}${lvlBadge(item.level)}</span>
+            <span style="display:flex;gap:6px;flex-shrink:0;align-items:center;">${practiced[item.id] ? `<span class="mono-anchor">Đã tự nói ✓</span>` : ""}${lvlBadge(item.level)}</span>
           </summary>
           <div class="acc-body">
-            <div class="dual-card" style="margin-top:10px;">
-              <div class="lens-beginner-only"><strong>1. Trả lời thẳng:</strong> ${annotateText(item.direct)}</div>
-              <div class="lens-council-only">
-                <strong>2. Dẫn căn cứ:</strong> ${annotateText(item.evidence)}<br/>
-                <span style="color:var(--terra);"><strong>3. Giới hạn trung thực:</strong> ${annotateText(item.limit)}</span>
-              </div>
+            <div class="plain-box"><strong>1. Trả lời thẳng:</strong> ${annotateText(item.direct)}</div>
+            <div class="apply-box"><strong>2. Dẫn căn cứ:</strong> ${annotateText(item.evidence)}</div>
+            <div style="font-size:0.9rem;color:var(--terra);padding:6px 10px;"><strong>3. Giới hạn trung thực:</strong> ${annotateText(item.limit)}</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-sm ${practiced[item.id] ? "active-tab" : ""}" data-qa-done="${item.id}">
+                ${practiced[item.id] ? "Đã tự trả lời trôi chảy ✓" : "Đánh dấu tôi đã tự trả lời câu này"}
+              </button>
             </div>
           </div>
         </details>
       `).join("");
+      listWrap.querySelectorAll("[data-qa-done]").forEach((btn) => btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-qa-done");
+        const next = !S.get().defensePracticed?.[qid];
+        S.markDefensePracticed(qid, next);
+        renderRail();
+        updateQaList();
+      }));
 
       setMargin([
         { label: "Đang lọc", title: `${filtered.length} / ${ALL_QA.length} câu`, html: `<p style="margin:0;">Cơ bản → Chuyên sâu → <strong>Bẫy chết người</strong>. Bấm từng ghế trên bàn để tập hỏi đáp bất ngờ theo đúng Thầy/Cô.</p>` },
@@ -1564,6 +1771,7 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">09</span><span>Phần C · Phòng phản biện Hội đồng 1</span></div>
       <h1 class="chapter-title">Bàn 7 ghế &amp; ${ALL_QA.length} câu hỏi phân tầng</h1>
+      ${lessonGoalBoxHtml("ch9")}
       <p class="chapter-lead">Phân 3 cấp độ: <strong>Cơ bản</strong> · <strong>Chuyên sâu</strong> · <strong>Bẫy chết người</strong>. Chọn ghế Thầy/Cô để tập phản xạ 30s như ra họp thật.</p>
 
       <div class="svg-frame" id="councilSvgWrap"></div>
@@ -1736,7 +1944,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
               <div>
                 <strong style="font-family:var(--font-serif);font-size:1.3rem;">Kết quả sát hạch: ${score} / 15 câu đúng</strong>
-                <div style="font-size:0.86rem;color:var(--ink-muted);">Cao nhất từng đạt: ${stats.examBest}/15 · ${score >= 13 ? "SẴN SÀNG RA HỘI ĐỒNG!" : "Xem lại các câu sai và bấm học lại chương gợi ý."}</div>
+                <div style="font-size:0.86rem;color:var(--ink-muted);">Cao nhất từng đạt: ${stats.examBest}/15 · ${score >= 13 ? "Đạt mốc kiến thức lý thuyết (13/15+)! Hãy kết hợp luyện nói 8 phút ở Bài 8 và trả lời miệng ở Bài 9 để sẵn sàng ra Hội đồng." : "Xem lại các câu sai và bấm học lại bài liên quan."}</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${score < 15 ? `<button type="button" class="btn btn-sm ${examFilterWrongOnly ? "active-tab" : ""}" id="btnToggleWrong">${examFilterWrongOnly ? "Hiện đủ 15 câu" : `Chỉ xem ${15 - score} câu sai`}</button>` : ""}
@@ -1807,6 +2015,7 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">10</span><span>Phần C · Thuật toán FSRS-5 &amp; Kiểm định năng lực</span></div>
       <h1 class="chapter-title">Active Recall FSRS-5 (${ALL_RECALL.length} thẻ) &amp; Thi sát hạch 15 câu</h1>
+      ${lessonGoalBoxHtml("ch10")}
       <div class="seg-bar no-print">
         <button type="button" class="btn ${ch10Tab === "recall" ? "active-tab" : ""}" data-c10="recall">Luyện thẻ FSRS-5 (${ALL_RECALL.length} thẻ)</button>
         <button type="button" class="btn ${ch10Tab === "exam" ? "active-tab" : ""}" data-c10="exam">Thi sát hạch 15 câu</button>
@@ -1855,7 +2064,8 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">11</span><span>Phần C · Thực chiến sau khi đậu xét duyệt</span></div>
       <h1 class="chapter-title">Lộ trình 12 tháng &amp; Cẩm nang SPSS 27 (A–Z)</h1>
-      <p class="chapter-lead">Học trước để sau khi ký Hợp đồng <code>CS12</code>, anh mở SPSS là làm đúng chuẩn từ bước khai báo biến đến xuất bảng hồi quy OLS 2 khối.</p>
+      ${lessonGoalBoxHtml("ch11")}
+      <p class="chapter-lead">Học trước để sau khi ký Hợp đồng <code>CS12</code>, bạn mở SPSS là làm đúng chuẩn từ bước khai báo biến đến xuất bảng hồi quy OLS 2 khối.</p>
 
       <h2 class="section-h">1. Tiến độ thực hiện 12 tháng (Mục 15.2 nguyên bản)</h2>
       <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>STT</th><th>Nội dung công việc</th><th>Thời gian</th><th>Sản phẩm</th><th>Người thực hiện</th></tr></thead><tbody>
@@ -1911,6 +2121,7 @@
     el.innerHTML = `
       <div class="chapter-kicker"><span class="big-num">12</span><span>Phần C · Hồ sơ, QĐ 2835 &amp; Dự toán 15 triệu</span></div>
       <h1 class="chapter-title">Ngày ra Hội đồng &amp; Dự toán Mẫu 3b</h1>
+      ${lessonGoalBoxHtml("ch12")}
       <p class="chapter-lead">Toàn bộ tin nhắn Zalo, lời giải trình tên lệch QĐ 2835, biểu đồ dự toán SVG sống, ghi chú CS10 và checklist chuẩn bị.</p>
 
       <div class="paper-block accent-forest"><strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu. GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.</div>
@@ -2112,6 +2323,6 @@
     }
   });
 
-  // Boot at last chapter
-  goChapter(S.get().lastChapter || "ch1");
+  // Boot at Course Home (or last active view)
+  goChapter(S.get().lastChapter || "home");
 })();

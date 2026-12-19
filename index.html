@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sổ tay NCKH 2027 — Hồ Sỹ Hoàng Minh</title>
+  <title>Khóa học NCKH 2027 — Nhóm 4 SV Khoa Kinh tế ĐHTN</title>
   <link rel="icon" type="image/png" href="assets/img/logo_dhtn_circle.png">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -12,25 +12,27 @@
 <body>
   <div class="read-progress no-print" id="readProgress"></div>
   <header class="mobile-topbar no-print">
-    <button class="btn btn-sm" id="mobileMenuBtn" type="button" aria-label="Mở mục lục 12 phần" aria-expanded="false">☰ 12 phần ôn</button>
-    <strong style="font-family:var(--font-serif);font-size:0.95rem">Sổ tay NCKH 2027</strong>
-    <button class="btn btn-sm" id="mobileSearchBtn" type="button" aria-label="Tìm kiếm trong sổ tay">🔍</button>
+    <button class="btn btn-sm" id="mobileMenuBtn" type="button" aria-label="Mở lộ trình khóa học" aria-expanded="false">☰ Lộ trình</button>
+    <strong style="font-family:var(--font-serif);font-size:0.95rem">Khóa học NCKH 2027</strong>
+    <button class="btn btn-sm" id="mobileSearchBtn" type="button" aria-label="Tìm kiếm bài học">🔍</button>
   </header>
 
   <div class="mobile-backdrop no-print" id="mobileBackdrop" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <nav class="nav-rail no-print" id="navRail" aria-label="Mục lục 12 phần">
+    <nav class="nav-rail no-print" id="navRail" aria-label="Lộ trình khóa học">
       <div class="brand-lockup">
         <img class="brand-logo" src="assets/img/logo_dhtn_circle.png" alt="Logo Trường Đại học Tây Nguyên">
         <div>
-          <div class="brand-title">Sổ tay NCKH 2027</div>
-          <div class="brand-sub">Ôn bảo vệ · ĐHTN</div>
+          <div class="brand-title">Khóa học NCKH 2027</div>
+          <div class="brand-sub">Nhóm 4 SV · Khoa Kinh tế ĐHTN</div>
         </div>
       </div>
 
+      <div class="profile-bar" id="profileBar" aria-label="Chọn thành viên đang học"></div>
+
       <button class="search-trigger" id="openSearchBtn" type="button">
-        <span>Tìm nhanh trong 12 phần…</span>
+        <span>Tìm bài học, thuật ngữ, câu hỏi…</span>
         <kbd>Ctrl+K</kbd>
       </button>
 
@@ -40,8 +42,6 @@
     </nav>
 
     <main class="main-stage" id="mainStage"></main>
-
-    <aside class="margin-panel no-print" id="marginPanel" aria-label="Nguồn gốc và điểm dễ nhầm"></aside>
   </div>
 
   <!-- Global Search Modal (Ctrl+K) -->

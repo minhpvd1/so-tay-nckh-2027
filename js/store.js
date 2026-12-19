@@ -8,8 +8,18 @@
 })(typeof globalThis !== "undefined" ? globalThis : window, function (FSRS, root) {
   "use strict";
 
-  const KEY = "nckh2027_sotay_v1";
+  const TEAM_MEMBERS = [
+    { id: "minh", name: "Hồ Sỹ Hoàng Minh", role: "Chủ nhiệm · ND1, ND3, ND4" },
+    { id: "vy", name: "Nguyễn Thị Thảo Vy", role: "Thành viên chính · Chủ trì ND2" },
+    { id: "minhanh", name: "Nguyễn Ngọc Minh Anh", role: "Thành viên chính · ND2, ND3, ND4" },
+    { id: "yennhi", name: "Dương Mai Yến Nhi", role: "Thành viên chính · ND1, ND2" },
+  ];
+  const VALID_MEMBER_IDS = new Set(TEAM_MEMBERS.map((m) => m.id));
+  const ACTIVE_MEMBER_KEY = "nckh2027_active_member";
+  const KEY_PREFIX = "nckh2027_course_v5_";
+  const CORE_LESSONS = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const VALID_CHAPTERS = new Set([
+    "home",
     "ch1", "ch2", "ch3", "ch4", "ch5", "ch6",
     "ch7", "ch8", "ch9", "ch10", "ch11", "ch12",
   ]);
@@ -17,8 +27,8 @@
 
   function defaultState() {
     return {
-      schemaVersion: 4,
-      lastChapter: "ch1",
+      schemaVersion: 5,
+      lastChapter: "home",
       retellDone: {},
       recallRatings: {}, // legacy { R01: 'chua_nho' | 'con_vap' | 'noi_duoc' }
       fsrsCards: {},     // { R01: FSRS-5 card }
@@ -26,16 +36,17 @@
       checklist: {},     // { c1: true, ... }
       stageMode: "script",
       slideIndex: 0,
-      visited: { ch1: true },
+      visited: {},
+      completedLessons: {}, // ONLY explicit completion or passed micro-check
       examAnswers: {},   // { E01: 1, ... }
       examBestScore: 0,
       examSubmitted: false,
-      lensMode: "beginner", // 'beginner' | 'council'
+      lensMode: "beginner", // kept for legacy migration compatibility
       fontScale: 100,       // 100 | 110 | 118
       microChecksDone: {},  // { ch1: true, ... }
       defensePracticed: {}, // { 1: true, ... }
       cs10Notes: "",        // Live meeting minutes draft in Ch.12
-      inlineGlossEnabled: true,
+      inlineGlossEnabled: false,
     };
   }
 
@@ -92,7 +103,7 @@
       return { ok: false, error: "Tệp JSON không đúng định dạng đối tượng.", state: defaultState() };
     }
     const base = defaultState();
-    base.lastChapter = VALID_CHAPTERS.has(raw.lastChapter) ? raw.lastChapter : "ch1";
+    base.lastChapter = VALID_CHAPTERS.has(raw.lastChapter) ? raw.lastChapter : "home";
     base.retellDone = sanitizeBoolMap(raw.retellDone);
     if (isPlainObject(raw.recallRatings)) {
       for (const [k, v] of Object.entries(raw.recallRatings)) {
@@ -115,7 +126,7 @@
     const sIdx = Number(raw.slideIndex);
     base.slideIndex = Number.isInteger(sIdx) && sIdx >= 0 && sIdx < 20 ? sIdx : 0;
     base.visited = sanitizeBoolMap(raw.visited);
-    if (!base.visited[base.lastChapter]) base.visited[base.lastChapter] = true;
+    base.completedLessons = sanitizeBoolMap(raw.completedLessons);
     base.examAnswers = sanitizeNumMap(raw.examAnswers, 0, 10);
     const best = Number(raw.examBestScore);
     base.examBestScore = Number.isFinite(best) && best >= 0 && best <= 15 ? Math.round(best) : 0;
@@ -126,7 +137,7 @@
     base.microChecksDone = sanitizeBoolMap(raw.microChecksDone);
     base.defensePracticed = sanitizeBoolMap(raw.defensePracticed);
     base.cs10Notes = typeof raw.cs10Notes === "string" ? raw.cs10Notes.slice(0, 8000) : "";
-    base.inlineGlossEnabled = raw.inlineGlossEnabled === undefined ? true : Boolean(raw.inlineGlossEnabled);
+    base.inlineGlossEnabled = raw.inlineGlossEnabled === undefined ? false : Boolean(raw.inlineGlossEnabled);
 
     return { ok: true, error: null, state: base };
   }
@@ -139,11 +150,28 @@
     }
   }
 
-  function load() {
+  function loadActiveMemberId() {
+    const ls = getStorage();
+    if (!ls) return "minh";
+    try {
+      const id = ls.getItem(ACTIVE_MEMBER_KEY);
+      return VALID_MEMBER_IDS.has(id) ? id : "minh";
+    } catch (e) {
+      return "minh";
+    }
+  }
+
+  let activeMemberId = loadActiveMemberId();
+
+  function storageKeyFor(memberId) {
+    return KEY_PREFIX + (VALID_MEMBER_IDS.has(memberId) ? memberId : "minh");
+  }
+
+  function load(memberId) {
     const ls = getStorage();
     if (!ls) return defaultState();
     try {
-      const raw = ls.getItem(KEY);
+      const raw = ls.getItem(storageKeyFor(memberId || activeMemberId));
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const res = validateAndMigrate(parsed);
@@ -153,13 +181,13 @@
     }
   }
 
-  let state = load();
+  let state = load(activeMemberId);
 
   function save() {
     const ls = getStorage();
     if (!ls) return { ok: true };
     try {
-      ls.setItem(KEY, JSON.stringify(state));
+      ls.setItem(storageKeyFor(activeMemberId), JSON.stringify(state));
       return { ok: true, error: null };
     } catch (e) {
       return { ok: false, error: "Không thể lưu vào bộ nhớ trình duyệt (localStorage đầy hoặc bị khóa)." };
@@ -189,9 +217,35 @@
 
   return {
     get() { return state; },
+    getMembers() { return TEAM_MEMBERS.slice(); },
+    getActiveMember() {
+      return TEAM_MEMBERS.find((m) => m.id === activeMemberId) || TEAM_MEMBERS[0];
+    },
+    setActiveMember(memberId) {
+      const id = VALID_MEMBER_IDS.has(memberId) ? memberId : "minh";
+      activeMemberId = id;
+      const ls = getStorage();
+      if (ls) {
+        try { ls.setItem(ACTIVE_MEMBER_KEY, id); } catch (e) {}
+      }
+      state = load(id);
+      return state;
+    },
+    toggleLessonComplete(chId, forceVal) {
+      if (!VALID_CHAPTERS.has(chId) || chId === "home") return { ok: false };
+      const next = forceVal === undefined ? !state.completedLessons[chId] : Boolean(forceVal);
+      state.completedLessons[chId] = next;
+      return save();
+    },
+    isLessonComplete(chId) {
+      return Boolean(state.completedLessons && state.completedLessons[chId]);
+    },
+    getCoreLessons() {
+      return CORE_LESSONS.slice();
+    },
     validateAndMigrate,
     setChapter(ch) {
-      state.lastChapter = VALID_CHAPTERS.has(ch) ? ch : "ch1";
+      state.lastChapter = VALID_CHAPTERS.has(ch) ? ch : "home";
       state.visited[state.lastChapter] = true;
       return save();
     },
@@ -299,10 +353,13 @@
     },
     markMicroCheck(chId, ok) {
       state.microChecksDone[chId] = !!ok;
+      if (ok && VALID_CHAPTERS.has(chId) && chId !== "home") {
+        state.completedLessons[chId] = true;
+      }
       return save();
     },
-    markDefensePracticed(qaId) {
-      state.defensePracticed[String(qaId)] = true;
+    markDefensePracticed(qaId, val) {
+      state.defensePracticed[String(qaId)] = val === undefined ? true : Boolean(val);
       return save();
     },
     setCs10Notes(txt) {
@@ -329,15 +386,26 @@
         else if (!fc && (state.recallRatings[id] === "chua_nho" || state.recallRatings[id] === "con_vap")) recallDue++;
       });
       const checkOk = Object.values(state.checklist).filter(Boolean).length;
-      const chaptersDone = Object.values(state.visited).filter(Boolean).length;
+      const lessonsDone = CORE_LESSONS.filter((id) => Boolean(state.completedLessons[id])).length;
+      const defenseCount = Object.values(state.defensePracticed || {}).filter(Boolean).length;
       const examPart = Math.min(1, (state.examBestScore || 0) / 15);
       const pct = Math.round(
-        ((recallOk / Math.max(1, totalRecall)) * 0.45 +
-         (checkOk / Math.max(1, totalChecklist)) * 0.15 +
-         (Math.min(12, chaptersDone) / 12) * 0.2 +
-         examPart * 0.2) * 100
+        ((lessonsDone / CORE_LESSONS.length) * 0.5 +
+         (recallOk / Math.max(1, totalRecall)) * 0.25 +
+         examPart * 0.25) * 100
       );
-      return { recallOk, recallWeak, recallDue, checkOk, chaptersDone, pct, examBest: state.examBestScore || 0 };
+      return {
+        recallOk,
+        recallWeak,
+        recallDue,
+        checkOk,
+        chaptersDone: lessonsDone,
+        lessonsDone,
+        lessonsTotal: CORE_LESSONS.length,
+        defenseCount,
+        pct,
+        examBest: state.examBestScore || 0,
+      };
     },
     exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });

@@ -1,4 +1,4 @@
-/* Khóa học NCKH 2027 · v5.2 — Unified Full-Mastery Course Edition */
+/* Khóa học NCKH 2027 · v5.3 — Unified Full-Mastery Course (CS8b 19/12 Synced) */
 (function () {
   "use strict";
 
@@ -1317,7 +1317,7 @@
       <div class="paper-block accent-amber" style="margin-bottom:18px;">
         <strong>Lưu ý quan trọng:</strong> Toàn bộ số liệu trong 3 mô phỏng bên dưới là <strong>số liệu giả lập để bạn tập hiểu cách đọc SPSS</strong> — <strong>KHÔNG phải kết quả khảo sát thật</strong> của nhóm mình.
       </div>
-      ${glossStripHtml(["α", "CITC", "EFA", "PAF", "Promax", "KMO", "OLS", "R² / ΔR²", "VIF", "DW"])}
+      ${glossStripHtml(["α", "CITC", "EFA", "PAF", "Promax", "KMO", "OLS", "R² / ΔR²", "VIF"])}
 
       <h2 class="section-h">Bước 1 · Cronbach's Alpha (Kiểm tra câu hỏi có đồng nhất không)</h2>
       <div class="paper-block accent-forest" id="alphaBox" aria-live="polite">
@@ -1574,7 +1574,7 @@
       document.getElementById("stageBody").innerHTML = `
         <div class="stage-grid">
           <div>
-            <div class="slide-canvas"><img src="${slide.image}?v=5.2" alt="${esc(slide.title)}"/></div>
+            <div class="slide-canvas"><img src="${slide.image}?v=5.3" alt="${esc(slide.title)}"/></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;" class="no-print">
               <button type="button" class="btn btn-sm" id="prevSlide" ${idx === 0 ? "disabled" : ""}>← Trước</button>
               <span class="tabular" style="font-size:0.88rem;font-weight:700;">Slide ${idx + 1}/${B.slides.length} · ${esc(slide.time_label)}</span>
@@ -2021,11 +2021,11 @@
     }));
   }
 
-  /* ================= CH 11: 12-MONTH TIMELINE & SPSS 27 MANUAL ================= */
+  /* ================= CH 11: 12-MONTH TIMELINE & SPSS 26 MANUAL ================= */
   function renderCh11(el) {
     el.innerHTML = `
       ${lessonKickerHtml("ch11")}
-      <h1 class="chapter-title">Lộ trình 12 tháng &amp; Cẩm nang SPSS 27 (A–Z)</h1>
+      <h1 class="chapter-title">Lộ trình 12 tháng &amp; Cẩm nang SPSS 26 (A–Z)</h1>
       ${lessonGoalBoxHtml("ch11")}
       <p class="chapter-lead">Học trước để sau khi ký Hợp đồng <code>CS12</code>, bạn mở SPSS là làm đúng chuẩn từ bước khai báo biến đến xuất bảng hồi quy OLS 2 khối.</p>
 
@@ -2034,7 +2034,7 @@
         ${B.schedule.map((sc) => `<tr><td class="num">${esc(sc.stt)}</td><td>${annotateText(sc.task)}</td><td style="white-space:nowrap;">${esc(sc.period)}</td><td style="font-size:0.84rem;">${annotateText(sc.product)}</td><td style="font-size:0.8rem;color:var(--ink-muted);">${esc(sc.owners)}</td></tr>`).join("")}
       </tbody></table></div>
 
-      <h2 class="section-h">2. Cẩm nang thao tác SPSS 27 (7 bước chi tiết)</h2>
+      <h2 class="section-h">2. Cẩm nang thao tác SPSS 26 (7 bước chi tiết)</h2>
       ${C.spss_manual.map((st) => `
         <div class="paper-block">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -2086,7 +2086,7 @@
       ${lessonGoalBoxHtml("ch12")}
       <p class="chapter-lead">Cách giải trình tên đề tài lệch QĐ 2835, biểu đồ dự toán 15 triệu (Mẫu 3b), kịch bản xử lý tình huống bất ngờ và checklist chuẩn bị.</p>
 
-      <div class="paper-block accent-forest"><strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong>.<br/>Thứ tự trình bày: <strong>1. Hồ Sỹ Hoàng Minh (đầu tiên)</strong> → 2. Nguyễn Yến Nhi → 3. Nguyễn Ngọc Minh Châu. GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.</div>
+      <div class="paper-block accent-forest"><strong>Lịch họp Hội đồng chính thức (CS10):</strong> <strong>09:00 sáng Thứ 3, ngày 22/12/2026</strong> tại <strong>Văn phòng Bộ môn TTKT – Luật</strong> · GVHD: ThS. Phạm Nghiêm Hồng Ngọc Bích.</div>
 
       <h2 class="section-h">1. Tên đề tài lệch QĐ 2835 ↔ CS8b</h2>
       <div class="paper-block accent-terra">

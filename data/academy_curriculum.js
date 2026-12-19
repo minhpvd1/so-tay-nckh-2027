@@ -138,9 +138,9 @@ window.NCKH_CURRICULUM = {
         "fix": "Dùng giọng trung lập Likert 1–5 từ 'Hoàn toàn không đồng ý' đến 'Hoàn toàn đồng ý'."
       },
       {
-        "trap": "Không có câu lọc đối tượng",
+        "trap": "Không xác định rõ điều kiện đối tượng khi phát phiếu và làm sạch",
         "why": "Người chưa từng dùng AI vẫn đánh bừa vào thang năng lực GenAI.",
-        "fix": "Có câu lọc 'đã từng sử dụng GenAI' ngay đầu phiếu (tr. 21)."
+        "fix": "Thông báo rõ tiêu chí đối tượng (SV K23–K25 đã từng sử dụng AI tạo sinh trong học tập) khi gửi phiếu qua kênh lớp và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch để chỉ đưa phiếu đủ điều kiện Mục 13 vào phân tích (CS8b §14.2b)."
       },
       {
         "trap": "Phiếu quá dài gây mệt",
@@ -170,7 +170,7 @@ window.NCKH_CURRICULUM = {
       {
         "term": "Đối tượng đủ điều kiện",
         "val": "SV đã từng sử dụng GenAI",
-        "desc": "Được lọc qua câu sàng lọc ở đầu bảng hỏi trước khi trả lời 28 mục chính."
+        "desc": "Thông báo rõ tiêu chí đối tượng khi phát phiếu qua kênh lớp và đối chiếu thông tin Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch (CS8b §14.2b)."
       },
       {
         "term": "Chỉ tiêu phân bổ kế hoạch",
@@ -243,10 +243,10 @@ window.NCKH_CURRICULUM = {
     },
     {
       "step": 7,
-      "name": "Hồi quy OLS 2 khối & Kiểm định giả định",
+      "name": "Hồi quy OLS 2 khối & Kiểm tra chẩn đoán",
       "menu": "Analyze → Regression → Linear",
-      "action": "Dependent: `CA`. **Block 1 (Enter):** Biến kiểm soát (khóa/năm, ngành giả, giới tính, `GPA hệ 4`). Bấm `Next` → **Block 2 (Enter):** `NA`, `PLS`, `AL`, `CT`. Bật `R squared change`, `Collinearity diagnostics` (VIF), `Durbin-Watson` và lưu phần dư chuẩn hóa.",
-      "check": "Đọc `ΔR²` để xem 4 năng lực GenAI giải thích thêm bao nhiêu; kiểm tra `VIF`, biểu đồ phần dư; diễn giải đúng kỷ luật *không suy diễn nhân quả*."
+      "action": "Dependent: `CA`. **Block 1 (Enter):** Biến kiểm soát (khóa/năm, ngành giả, giới tính, `GPA hệ 4`). Bấm `Next` → **Block 2 (Enter):** `NA`, `PLS`, `AL`, `CT`. Bật `R squared change`, `Collinearity diagnostics` (VIF), biểu đồ phần dư theo giá trị dự báo (`ZRESID × ZPRED`), lưu phần dư chuẩn hóa và khoảng cách Cook (IBM SPSS Statistics 26.0).",
+      "check": "Đọc `R²` và `ΔR²` để xem 4 năng lực GenAI giải thích thêm bao nhiêu; kiểm tra `VIF < 5`, biểu đồ phần dư, phần dư chuẩn hóa và Cook; khi mẫu rút theo cụm lớp chưa đủ điều kiện suy luận thì không báo cáo p-value/KTC 95% mặc định và *không suy diễn nhân quả* (CS8b §14.2d)."
     }
   ],
   "glossary": [
@@ -575,8 +575,8 @@ window.NCKH_CURRICULUM = {
       "abbr": "DW",
       "cat": "Thống kê & SPSS",
       "plain": "Kiểm tra xem sai số giữa các phiếu có bị dính/tự tương quan nhau không.",
-      "academic": "Mốc tham khảo an toàn quanh 1,5 – 2,5.",
-      "ours": "Kiểm tra giả định hồi quy OLS."
+      "academic": "Thường dùng cho dữ liệu chuỗi thời gian; mốc tham khảo quanh 1,5 – 2,5.",
+      "ours": "Mẫu cắt ngang rút theo cụm lớp nên CS8b §14.2d không dùng Durbin-Watson làm kiểm định chính; thay vào đó kiểm tra đồ thị phần dư, VIF < 5, phần dư chuẩn hóa và khoảng cách Cook."
     },
     {
       "term": "Nhân quả vs. Tương quan",
@@ -1369,7 +1369,7 @@ window.NCKH_CURRICULUM = {
       "anchor": "CS8b §14.2d · Mô phỏng học tập",
       "prompt": "Trong bảng Model Summary (Mô phỏng học tập), Khối 1 (Giới tính, Khóa, Ngành giả, GPA hệ 4) giải thích R² = 12,5%. Khối 2 thêm NA, PLS, AL, CT nâng R² = 30,9% (ΔR² = +18,4%), nhưng trong bảng Coefficients thấy AL có Sig. = 0,218 và tất cả VIF đều từ 1,45 đến 2,38. Đọc kết quả này thế nào cho chuẩn Hội đồng?",
       "worked_answer": "1) **Model Summary:** Khối 2 đóng góp thêm ΔR² = 18,4% phương sai của CA sau khi đã kiểm soát 4 biến nền (trong đó có GPA hệ 4). Tuy nhiên phải lưu ý nhóm có thiết kế cụm lớp nên khi chưa đủ điều kiện độc lập sai số chuẩn cụm thì tập trung báo cáo R², ΔR² và độ lớn hệ số B/β một cách thận trọng.\n2) **Coefficients & VIF:** Mọi VIF < 5 (1,45–2,38) → không có dấu hiệu đa cộng tuyến nghiêm trọng. Các biến có hệ số dương hỗ trợ xu hướng cùng chiều; riêng AL có Sig. = 0,218 (> 0,05) → chưa đủ bằng chứng ủng hộ H3 trong mẫu mô phỏng này (không được phép tự sửa số!).\n3) **Kiểm tra chéo giả định:** Rà biểu đồ phần dư chuẩn hóa và khoảng cách Cook để phát hiện quan sát ảnh hưởng bất thường.\n4) **Kỷ luật phát ngôn:** Nói 'liên hệ cùng chiều / giải thích thống kê thêm 18,4% biến thiên điểm CA' — TUYỆT ĐỐI không nói 'dùng GenAI làm tăng CA'.",
-      "likely_mistake": "Quên đưa GPA hệ 4 vào Khối 1, nhầm R² với ΔR², khẳng định 'GenAI gây ra tăng thích ứng nghề nghiệp', hoặc hoảng loạn xóa biến khi AL chưa đạt p < 0,05.",
+      "likely_mistake": "Quên đưa GPA hệ 4 vào Khối 1, nhầm R² với ΔR², khẳng định 'GenAI gây ra tăng thích ứng nghề nghiệp', hoặc báo cáo p-value / khoảng tin cậy 95% theo mặc định và kết luận ý nghĩa thống kê khi mẫu rút theo cụm lớp chưa đủ điều kiện suy luận (CS8b §14.2d).",
       "defense_30s": "Dạ nhóm đưa giới tính, khóa, ngành (nhóm tham chiếu Kế toán) và GPA hệ 4 vào Khối 1 trước để cô lập học lực nền, sau đó mới đưa NA, PLS, AL, CT vào Khối 2 để đọc phần đóng góp thêm ΔR² và kiểm tra VIF < 5, Cook. Vì thu phiếu cắt ngang theo cụm lớp, nhóm luôn báo cáo thận trọng và không suy diễn nhân quả ạ."
     },
     {
@@ -1737,8 +1737,8 @@ window.NCKH_CURRICULUM = {
     },
     {
       "bad": "Không hỏi xem sinh viên đã từng dùng AI tạo sinh hay chưa mà phát thẳng 28 câu.",
-      "good": "Có câu lọc 'đã từng sử dụng GenAI trong học tập' ở đầu phiếu theo CS8b §13.",
-      "rule": "Bắt buộc có điều kiện lọc đối tượng"
+      "good": "Thông báo rõ tiêu chí 'SV K23–K25 đã từng sử dụng AI tạo sinh trong học tập' khi phát phiếu qua kênh lớp và đối chiếu Phần I–III ở bước làm sạch theo CS8b §13 & §14.2b.",
+      "rule": "Bắt buộc kiểm soát điều kiện đối tượng"
     },
     {
       "bad": "Gộp chung hướng dẫn 28 câu liền một khối không tách phần.",

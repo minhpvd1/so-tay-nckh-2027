@@ -1504,8 +1504,8 @@ window.NCKH_BUNDLE = {
       "topic": "Tên đề tài & Phạm vi",
       "q": "Vì sao yêu cầu điều kiện lọc 'đã từng sử dụng GenAI'?",
       "direct": "Thang GenAI-LLs đo trải nghiệm và năng lực thực tế khi tương tác với AI; người chưa từng dùng không thể tự đánh giá các hành vi viết lệnh hay kiểm chứng.",
-      "evidence": "Câu lọc ở đầu Bảng câu hỏi khảo sát (tr. 21).",
-      "limit": "Nhóm có ghi nhận tỷ lệ bị lọc để phản ánh trung thực độ phủ."
+      "evidence": "CS8b §13.1b & §14.2b: thông báo rõ tiêu chí đối tượng khi gửi phiếu qua kênh lớp và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch.",
+      "limit": "Nhóm có ghi nhận số sinh viên được mời, phản hồi, đủ điều kiện và bị loại theo mã lớp để phản ánh trung thực độ phủ."
     },
     {
       "id": 5,

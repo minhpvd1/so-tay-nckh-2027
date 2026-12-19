@@ -44,6 +44,8 @@
       defensePracticed: {}, // { 1: true, ... }
       cs10Notes: "",        // Live meeting minutes draft in Ch.12
       inlineGlossEnabled: false,
+      stickyTabsEnabled: false,
+      floatingDockEnabled: true,
     };
   }
 
@@ -138,6 +140,8 @@
     base.defensePracticed = sanitizeBoolMap(raw.defensePracticed);
     base.cs10Notes = typeof raw.cs10Notes === "string" ? raw.cs10Notes.slice(0, 8000) : "";
     base.inlineGlossEnabled = raw.inlineGlossEnabled === undefined ? false : Boolean(raw.inlineGlossEnabled);
+    base.stickyTabsEnabled = raw.stickyTabsEnabled === undefined ? false : Boolean(raw.stickyTabsEnabled);
+    base.floatingDockEnabled = raw.floatingDockEnabled === undefined ? true : Boolean(raw.floatingDockEnabled);
 
     return { ok: true, error: null, state: base };
   }
@@ -360,6 +364,14 @@
     },
     setInlineGlossEnabled(val) {
       state.inlineGlossEnabled = Boolean(val);
+      return save();
+    },
+    setStickyTabsEnabled(val) {
+      state.stickyTabsEnabled = Boolean(val);
+      return save();
+    },
+    setFloatingDockEnabled(val) {
+      state.floatingDockEnabled = Boolean(val);
       return save();
     },
     getStats(totalRecall, totalChecklist, allRecallIds, nowMs) {

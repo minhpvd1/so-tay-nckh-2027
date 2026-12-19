@@ -349,6 +349,11 @@
   function renderReturnDock() {
     const dock = document.getElementById("uxReturnDock");
     if (!dock) return;
+    if (S.get().floatingDockEnabled === false) {
+      dock.innerHTML = "";
+      dock.classList.remove("visible");
+      return;
+    }
     const top = navStack.length ? navStack[navStack.length - 1] : null;
     const showTop = (window.scrollY || 0) > 380;
     if (!top && !showTop) {
@@ -486,21 +491,16 @@
   function utilityBarHtml() {
     const st = S.get();
     const cur = st.lastChapter || "home";
-    const fsc = st.fontScale || 100;
-    const ig = st.inlineGlossEnabled === true;
     const backTarget = navStack.length ? navStack[navStack.length - 1] : null;
     return `
       <div class="utility-bar no-print">
         <div class="utility-group">
           ${backTarget ? `<button type="button" class="btn btn-sm btn-back-top" id="utilBackBtn" title="Quay lại vị trí vừa xem (Alt+←)">← Quay lại: ${esc(backTarget.label)}</button>` : ""}
           ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : (!backTarget ? `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Khóa học trọn bộ 5 chặng · 10 bài</span>` : "")}
-          <button type="button" class="btn btn-sm ${ig ? "active-tab" : ""}" id="toggleInlineGloss" aria-pressed="${ig}" title="Bật/tắt gạch chân từ khó để bấm xem nghĩa ngay">Gạch chân từ khó: ${ig ? "Bật" : "Tắt"}</button>
         </div>
         <div class="utility-group">
-          <button type="button" class="btn btn-sm" id="fontDownBtn" title="Giảm cỡ chữ" ${fsc <= 100 ? "disabled" : ""}>A-</button>
-          <span class="tabular" style="font-size:0.8rem;color:var(--ink-muted);min-width:38px;text-align:center;">${fsc}%</span>
-          <button type="button" class="btn btn-sm" id="fontUpBtn" title="Tăng cỡ chữ" ${fsc >= 118 ? "disabled" : ""}>A+</button>
           <button type="button" class="btn btn-sm btn-primary" id="openCheatBtn">Tờ ôn tập A4</button>
+          <button type="button" class="btn btn-sm" id="openSettingsBtn" aria-label="Mở cài đặt hiển thị và tiện ích" title="Cài đặt hiển thị &amp; tiện ích">⚙ Cài đặt</button>
         </div>
       </div>`;
   }
@@ -536,8 +536,11 @@
   }
 
   function applyPrefs() {
-    const fsc = S.get().fontScale || 100;
+    const st = S.get();
+    const fsc = st.fontScale || 100;
     document.documentElement.style.fontSize = `${(16 * fsc) / 100}px`;
+    document.body.classList.toggle("sticky-tabs-on", Boolean(st.stickyTabsEnabled));
+    document.body.classList.toggle("dock-hidden", st.floatingDockEnabled === false);
   }
 
   /* Preserves nearest visible heading/card anchor when fontScale or lensMode changes */
@@ -574,32 +577,115 @@
     bindPager(container);
     const backBtn = container.querySelector("#utilBackBtn");
     if (backBtn) backBtn.addEventListener("click", goBack);
-    const igBtn = container.querySelector("#toggleInlineGloss");
-    if (igBtn) igBtn.addEventListener("click", () => {
-      withAnchorPreserved(() => {
-        S.setInlineGlossEnabled(!(S.get().inlineGlossEnabled === true));
-        refreshUtilityAndPrefs(true);
-        goChapter(S.get().lastChapter, { preserveScroll: true });
-      });
-    });
-    const fd = container.querySelector("#fontDownBtn");
-    const fu = container.querySelector("#fontUpBtn");
-    if (fd) fd.addEventListener("click", () => {
-      withAnchorPreserved(() => {
-        const cur = S.get().fontScale || 100;
-        S.setFontScale(cur === 118 ? 110 : 100);
-        refreshUtilityAndPrefs(true);
-      });
-    });
-    if (fu) fu.addEventListener("click", () => {
-      withAnchorPreserved(() => {
-        const cur = S.get().fontScale || 100;
-        S.setFontScale(cur === 100 ? 110 : 118);
-        refreshUtilityAndPrefs(true);
-      });
-    });
     const oc = container.querySelector("#openCheatBtn");
     if (oc) oc.addEventListener("click", openCheatSheet);
+    const os = container.querySelector("#openSettingsBtn");
+    if (os) os.addEventListener("click", openSettings);
+  }
+
+  let settingsReturnFocus = null;
+  function renderSettingsDrawer() {
+    const body = document.getElementById("settingsBody");
+    if (!body) return;
+    const st = S.get();
+    const stickyOn = Boolean(st.stickyTabsEnabled);
+    const dockOn = st.floatingDockEnabled !== false;
+    const glossOn = st.inlineGlossEnabled === true;
+    const fsc = st.fontScale || 100;
+    body.innerHTML = `
+      <div class="set-group">
+        <div class="set-group-title">Hiển thị khi đọc</div>
+        <button type="button" class="set-toggle-row" id="setToggleSticky" role="switch" aria-checked="${stickyOn}">
+          <span class="set-toggle-label">
+            <strong>Ghim thanh chuyển Tab Bài 1</strong>
+            <span>Mặc định tắt để tránh chồng 2 thanh khi cuộn trên màn hình nhỏ.</span>
+          </span>
+          <span class="set-switch" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="set-toggle-row" id="setToggleDock" role="switch" aria-checked="${dockOn}">
+          <span class="set-toggle-label">
+            <strong>Thanh quay lại nổi góc dưới</strong>
+            <span>Hiện nút ← Quay lại &amp; ↑ Đầu trang ở góc dưới bên phải.</span>
+          </span>
+          <span class="set-switch" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="set-toggle-row" id="setToggleGloss" role="switch" aria-checked="${glossOn}">
+          <span class="set-toggle-label">
+            <strong>Gạch chân tra nghĩa từ khó</strong>
+            <span>Bấm trực tiếp vào thuật ngữ để xem giải thích ngắn tại chỗ.</span>
+          </span>
+          <span class="set-switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="set-group">
+        <div class="set-group-title">Cỡ chữ đọc bài</div>
+        <div class="set-font-row">
+          ${[100, 110, 118].map((sz) => `<button type="button" class="btn btn-sm ${fsc === sz ? "active-tab" : ""}" data-set-font="${sz}">${sz}%</button>`).join("")}
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-group-title">Tiện ích nhanh</div>
+        <div class="set-action-list">
+          <button type="button" class="btn btn-sm" id="setOpenCheat">📄 Mở Tờ ôn tập 1 trang A4</button>
+          <button type="button" class="btn btn-sm" id="setOpenSearch">🔍 Tìm nhanh toàn khóa (Ctrl+K)</button>
+          <button type="button" class="btn btn-sm" id="setOpenBackup">💾 Sao lưu / Khôi phục tiến độ (.json)</button>
+        </div>
+      </div>`;
+
+    document.getElementById("setToggleSticky").addEventListener("click", () => {
+      S.setStickyTabsEnabled(!stickyOn);
+      applyPrefs();
+      renderSettingsDrawer();
+    });
+    document.getElementById("setToggleDock").addEventListener("click", () => {
+      S.setFloatingDockEnabled(!dockOn);
+      applyPrefs();
+      renderReturnDock();
+      renderSettingsDrawer();
+    });
+    document.getElementById("setToggleGloss").addEventListener("click", () => {
+      withAnchorPreserved(() => {
+        S.setInlineGlossEnabled(!glossOn);
+        applyPrefs();
+        goChapter(S.get().lastChapter || "home", { preserveScroll: true, skipHistory: true });
+        renderSettingsDrawer();
+      });
+    });
+    body.querySelectorAll("[data-set-font]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sc = Number(btn.getAttribute("data-set-font"));
+        withAnchorPreserved(() => {
+          S.setFontScale(sc);
+          applyPrefs();
+          renderSettingsDrawer();
+        });
+      });
+    });
+    document.getElementById("setOpenCheat").addEventListener("click", () => { closeSettings(); openCheatSheet(); });
+    document.getElementById("setOpenSearch").addEventListener("click", () => { closeSettings(); openSearch(); });
+    document.getElementById("setOpenBackup").addEventListener("click", () => { closeSettings(); openBackupModal(); });
+  }
+
+  function openSettings() {
+    settingsReturnFocus = document.activeElement;
+    closeMobileNav();
+    renderSettingsDrawer();
+    const bd = document.getElementById("settingsBackdrop");
+    const dr = document.getElementById("settingsDrawer");
+    if (bd) { bd.classList.add("open"); bd.setAttribute("aria-hidden", "false"); }
+    if (dr) { dr.classList.add("open"); dr.setAttribute("aria-hidden", "false"); }
+    const cb = document.getElementById("closeSettingsBtn");
+    if (cb) cb.focus();
+  }
+
+  function closeSettings() {
+    const bd = document.getElementById("settingsBackdrop");
+    const dr = document.getElementById("settingsDrawer");
+    if (!dr || !dr.classList.contains("open")) return;
+    dr.classList.remove("open");
+    dr.setAttribute("aria-hidden", "true");
+    if (bd) { bd.classList.remove("open"); bd.setAttribute("aria-hidden", "true"); }
+    if (settingsReturnFocus && document.body.contains(settingsReturnFocus)) settingsReturnFocus.focus();
   }
 
   function bindMicroCheck(chId) {
@@ -3468,6 +3554,9 @@
 
   document.getElementById("openSearchBtn").addEventListener("click", openSearch);
   document.getElementById("mobileSearchBtn").addEventListener("click", openSearch);
+  document.getElementById("mobileSettingsBtn").addEventListener("click", openSettings);
+  document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+  document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
   document.getElementById("closeSearchBtn").addEventListener("click", closeSearch);
   document.getElementById("searchBackdrop").addEventListener("click", (e) => { if (e.target.id === "searchBackdrop") closeSearch(); });
   document.getElementById("globalSearchInput").addEventListener("input", (e) => renderSearchHits(e.target.value));
@@ -3536,6 +3625,7 @@
       closeSearch();
       closeCheatSheet();
       closeBackupModal();
+      closeSettings();
       closeMobileNav();
       return;
     }

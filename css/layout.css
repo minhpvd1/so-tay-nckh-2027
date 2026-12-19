@@ -144,7 +144,7 @@
 
 /* Central editorial reading column */
 .main-stage {
-  padding: 36px clamp(24px, 4vw, 56px) 72px;
+  padding: 36px clamp(24px, 4vw, 56px) 88px;
   min-width: 0;
 }
 

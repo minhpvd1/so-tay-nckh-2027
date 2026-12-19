@@ -165,14 +165,24 @@
         const secId = btn.getAttribute("data-open-cs8b");
         ch5Tab = "reader";
         ch5Search = "";
-        goChapter("ch5");
+        goChapter("ch5", { preserveScroll: true });
         const target = document.getElementById(`reader_${secId}`);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (target) {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+          updateReadBar();
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+          updateReadBar();
+        }
       });
     });
   }
 
   /* ---------- Ephemeral UI State ---------- */
+  const navStack = [];
+  const scrollMemo = {};
+  let currentRouteId = null;
+  let suppressHistoryPush = false;
   let ch1Tab = "visual";
   let ch1KpiOpen = null;
   let ch1TimeOpen = null;
@@ -282,17 +292,116 @@
       </div>`;
   }
 
+  function locationLabel(chId, snap) {
+    if (!chId || chId === "home") return "Trang chủ";
+    if (chId === "ch1") {
+      const t = (snap && snap.ch1Tab) || ch1Tab;
+      return t === "book" ? "Bài 1 · Chuẩn sách" : "Bài 1 · Tinh gọn";
+    }
+    if (chId === "ch5") return "Toàn văn 26 trang";
+    if (chId === "ch7") return "34 Nguồn & Từ điển";
+    const meta = LESSON_META[chId];
+    if (meta) {
+      const item = CHAPTERS.find((c) => c.id === chId);
+      const raw = item ? item.label : chId;
+      return raw.split("·")[0].trim();
+    }
+    const found = CHAPTERS.find((c) => c.id === chId);
+    return found ? found.label : chId;
+  }
+
+  function memoKeyFor(chId, snap) {
+    if (chId === "ch1") return `ch1:${(snap && snap.ch1Tab) || ch1Tab}`;
+    if (chId === "ch5") return `ch5:${(snap && snap.ch5Tab) || ch5Tab}`;
+    return chId || "home";
+  }
+
+  function captureSnapshot() {
+    const chId = currentRouteId || S.get().lastChapter || "home";
+    const y = Math.round(window.scrollY || 0);
+    const snap = { chId, ch1Tab, ch5Tab, ch7Tab, ch10Tab, scrollY: y, label: "" };
+    snap.label = locationLabel(chId, snap);
+    return snap;
+  }
+
+  function pushNavSnapshot() {
+    if (!currentRouteId) return;
+    const snap = captureSnapshot();
+    scrollMemo[memoKeyFor(snap.chId, snap)] = snap.scrollY;
+    const top = navStack[navStack.length - 1];
+    if (top && top.chId === snap.chId && top.ch1Tab === snap.ch1Tab && top.ch5Tab === snap.ch5Tab && Math.abs(top.scrollY - snap.scrollY) <= 120) {
+      top.scrollY = snap.scrollY;
+      return;
+    }
+    navStack.push(snap);
+    if (navStack.length > 25) navStack.shift();
+  }
+
+  function refreshUtilityAndDock() {
+    const uo = document.getElementById("utilityOutlet");
+    if (uo) {
+      uo.innerHTML = utilityBarHtml();
+      bindUtilityBar(uo);
+    }
+    renderReturnDock();
+  }
+
+  function renderReturnDock() {
+    const dock = document.getElementById("uxReturnDock");
+    if (!dock) return;
+    const top = navStack.length ? navStack[navStack.length - 1] : null;
+    const showTop = (window.scrollY || 0) > 380;
+    if (!top && !showTop) {
+      dock.innerHTML = "";
+      dock.classList.remove("visible");
+      return;
+    }
+    dock.innerHTML = `
+      ${top ? `<button type="button" class="dock-btn dock-back" id="dockBackBtn" title="Quay lại vị trí trước (Alt+←)">← Quay lại: ${esc(top.label)}</button>` : ""}
+      ${showTop ? `<button type="button" class="dock-btn dock-top" id="dockTopBtn" title="Lên đầu trang" aria-label="Lên đầu trang">↑ Đầu trang</button>` : ""}
+    `;
+    dock.classList.add("visible");
+    const backBtn = document.getElementById("dockBackBtn");
+    if (backBtn) backBtn.addEventListener("click", goBack);
+    const topBtn = document.getElementById("dockTopBtn");
+    if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  function goBack() {
+    if (!navStack.length) {
+      goChapter("home");
+      return;
+    }
+    const prev = navStack.pop();
+    ch1Tab = prev.ch1Tab || ch1Tab;
+    ch5Tab = prev.ch5Tab || ch5Tab;
+    ch7Tab = prev.ch7Tab || ch7Tab;
+    ch10Tab = prev.ch10Tab || ch10Tab;
+    suppressHistoryPush = true;
+    goChapter(prev.chId, { preserveScroll: true, skipHistory: true });
+    suppressHistoryPush = false;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: prev.scrollY || 0, behavior: "instant" });
+      updateReadBar();
+    });
+  }
+
   function renderLessonCompleteBar(chId) {
     if (!LESSON_META[chId]) return "";
     const done = S.isLessonComplete(chId);
     const idx = CORE_ORDER.indexOf(chId);
+    const prevId = idx > 0 ? CORE_ORDER[idx - 1] : null;
+    const prevItem = prevId ? CHAPTERS.find((c) => c.id === prevId) : null;
     const nextId = idx >= 0 && idx < CORE_ORDER.length - 1 ? CORE_ORDER[idx + 1] : null;
     const nextItem = nextId ? CHAPTERS.find((c) => c.id === nextId) : null;
     return `
       <div class="lesson-complete-bar no-print">
-        <button type="button" class="btn ${done ? "active-tab" : "btn-primary"}" id="toggleLessonDoneBtn">
-          ${done ? "Đã hoàn thành bài này ✓" : "Đánh dấu đã hoàn thành bài này"}
-        </button>
+        <div class="lesson-complete-nav">
+          ${prevItem ? `<button type="button" class="btn" data-ch="${prevItem.id}">← Bài trước</button>` : ""}
+          <button type="button" class="btn ${done ? "active-tab" : "btn-primary"}" id="toggleLessonDoneBtn">
+            ${done ? "Đã hoàn thành bài này ✓" : "Đánh dấu đã hoàn thành bài này"}
+          </button>
+        </div>
         ${nextItem
           ? `<button type="button" class="btn" data-ch="${nextItem.id}">Tiếp: ${esc(nextItem.label)} →</button>`
           : `<button type="button" class="btn" data-ch="home">Về Trang chủ xem tiến độ →</button>`}
@@ -379,10 +488,12 @@
     const cur = st.lastChapter || "home";
     const fsc = st.fontScale || 100;
     const ig = st.inlineGlossEnabled === true;
+    const backTarget = navStack.length ? navStack[navStack.length - 1] : null;
     return `
       <div class="utility-bar no-print">
         <div class="utility-group">
-          ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Khóa học trọn bộ 5 chặng · 10 bài</span>`}
+          ${backTarget ? `<button type="button" class="btn btn-sm btn-back-top" id="utilBackBtn" title="Quay lại vị trí vừa xem (Alt+←)">← Quay lại: ${esc(backTarget.label)}</button>` : ""}
+          ${cur !== "home" ? `<button type="button" class="btn btn-sm" data-ch="home">⌂ Trang chủ</button>` : (!backTarget ? `<span style="font-size:0.8rem;font-weight:700;color:var(--forest);">Khóa học trọn bộ 5 chặng · 10 bài</span>` : "")}
           <button type="button" class="btn btn-sm ${ig ? "active-tab" : ""}" id="toggleInlineGloss" aria-pressed="${ig}" title="Bật/tắt gạch chân từ khó để bấm xem nghĩa ngay">Gạch chân từ khó: ${ig ? "Bật" : "Tắt"}</button>
         </div>
         <div class="utility-group">
@@ -461,6 +572,8 @@
 
   function bindUtilityBar(container) {
     bindPager(container);
+    const backBtn = container.querySelector("#utilBackBtn");
+    if (backBtn) backBtn.addEventListener("click", goBack);
     const igBtn = container.querySelector("#toggleInlineGloss");
     if (igBtn) igBtn.addEventListener("click", () => {
       withAnchorPreserved(() => {
@@ -677,6 +790,14 @@
     stopTimers();
     closeGloss(false);
     if (!CHAPTERS.some((c) => c.id === chId)) chId = "home";
+    const skipHist = Boolean(opts && opts.skipHistory) || suppressHistoryPush;
+    if (!skipHist && currentRouteId && (currentRouteId !== chId || (opts && opts.forcePush))) {
+      pushNavSnapshot();
+      try {
+        window.history.pushState({ nckhNav: true, chId }, "", `#${chId}`);
+      } catch (_) {}
+    }
+    currentRouteId = chId;
     S.setChapter(chId);
     applyPrefs();
     renderRail();
@@ -710,6 +831,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     updateReadBar();
+    renderReturnDock();
   }
 
   /* ================= HOME: UNIFIED FULL-MASTERY COURSE ROADMAP ================= */
@@ -787,10 +909,12 @@
 
   function updateReadBar() {
     const bar = document.getElementById("readProgress");
-    if (!bar) return;
-    const h = document.documentElement;
-    const max = Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+    if (bar) {
+      const h = document.documentElement;
+      const max = Math.max(1, h.scrollHeight - h.clientHeight);
+      bar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+    }
+    renderReturnDock();
   }
   window.addEventListener("scroll", updateReadBar, { passive: true });
 
@@ -1654,7 +1778,18 @@
 
     function switchCh1Tab(nextTab, opts) {
       if (!hasVisual) return;
-      ch1Tab = nextTab === "book" ? "book" : "visual";
+      const targetTab = nextTab === "book" ? "book" : "visual";
+      const changed = targetTab !== ch1Tab;
+      if (changed) {
+        scrollMemo[`ch1:${ch1Tab}`] = Math.round(window.scrollY || 0);
+        if (opts && opts.scrollToId) {
+          pushNavSnapshot();
+          try {
+            window.history.pushState({ nckhNav: true, chId: "ch1", ch1Tab: targetTab }, "", "#ch1");
+          } catch (_) {}
+        }
+      }
+      ch1Tab = targetTab;
       const tabs = el.querySelectorAll("[data-ch1-tab]");
       tabs.forEach((t) => {
         const isAct = t.getAttribute("data-ch1-tab") === ch1Tab;
@@ -1673,14 +1808,18 @@
       if (opts && opts.scrollToId) {
         const target = document.getElementById(opts.scrollToId);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: "instant", block: "start" });
           const heading = target.querySelector("h2, h3");
           if (heading) {
             heading.setAttribute("tabindex", "-1");
             heading.focus({ preventScroll: true });
           }
         }
+      } else if (changed && !opts?.keepScroll) {
+        const savedY = scrollMemo[`ch1:${ch1Tab}`];
+        window.scrollTo({ top: Number.isFinite(savedY) ? savedY : 0, behavior: "instant" });
       }
+      refreshUtilityAndDock();
       updateReadBar();
     }
 
@@ -3377,7 +3516,18 @@
     goChapter("home");
   });
 
+  window.addEventListener("popstate", () => {
+    if (navStack.length > 0) {
+      goBack();
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
+    if (e.altKey && e.key === "ArrowLeft" && navStack.length > 0) {
+      e.preventDefault();
+      goBack();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault(); openSearch(); return;
     }

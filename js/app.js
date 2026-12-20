@@ -59,7 +59,7 @@
   const CHAPTERS = TRACKS.flatMap((t) => t.items);
   const CORE_ORDER = ["ch1", "ch2", "ch4", "ch3", "ch6", "ch11", "ch12", "ch8", "ch9", "ch10"];
   const LESSON_META = {
-    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Hiểu nhóm mình đang nghiên cứu gì", mins: "", goal: "Nắm toàn bộ khung đề tài ở Tab Tổng quan trực quan (hoặc đọc 8 mục ở Tab Nội dung chi tiết) và tự kể mạch lạc trong 45 giây." },
+    ch1: { num: "01", stage: "Chặng 1", kicker: "Chặng 1 · Đề tài và cách nghiên cứu", mins: "", goal: "Sau bài này, bạn có thể trình bày đề tài trong 45 giây: nghiên cứu gì, khảo sát ai, phân tích thế nào và bàn giao gì." },
     ch2: { num: "02", stage: "Chặng 2", kicker: "Chặng 2 · Bảng hỏi & 28 câu hỏi đo lường", mins: "10 phút", goal: "Hiểu vì sao cần 28 câu hỏi (16 GenAI-LLs + 12 CAAS-SF) và cách tránh hỏi lan man hay sai đối tượng." },
     ch4: { num: "03", stage: "Chặng 2", kicker: "Chặng 2 · Mô hình & 4 giả thuyết H1–H4", mins: "10 phút", goal: "Nhìn sơ đồ mô hình và giải thích được 4 giả thuyết H1–H4 cùng biến kiểm soát GPA hệ 4." },
     ch3: { num: "04", stage: "Chặng 3", kicker: "Chặng 3 · Chọn mẫu phân tầng 8 ngành", mins: "12 phút", goal: "Phân biệt khung mẫu 1.639 SV, mẫu thử n = 30 và chỉ tiêu ≥ 160 phiếu hợp lệ theo phân tầng Hamilton." },
@@ -185,12 +185,14 @@
   let suppressHistoryPush = false;
   let ch1Tab = "visual";
   let ch1KpiOpen = null;
-  let ch1TimeOpen = null;
-  let ch1SpssOpen = null;
+  let ch1TimeOpen = "t1";
+  let ch1SpssOpen = "s1";
   let ch1StoryPick = "NA";
   let ch1TitlePick = "rel";
+  let ch1TitleDiffOpen = false;
   let ch1GapPick = "g1";
   let ch1VarPick = "NA";
+  let ch1SpeakSelfTest = false;
   let activeOnionId = "philosophy";
   let activeModelId = "NA";
   let customHamiltonN = 160;
@@ -266,7 +268,7 @@
             ${annotateText(wc.worked_answer).replace(/\n/g, "<br/>")}
           </div>
           <div class="apply-box">
-            <strong>Câu trả lời 30s trước Hội đồng:</strong> <em>"${annotateText(wc.defense_30s)}"</em>
+            <strong>Trả lời mẫu (30 giây):</strong> <em>"${annotateText(wc.defense_30s)}"</em>
           </div>
           <details class="academic-details">
             <summary>Xem bẫy dễ mắc ▾</summary>
@@ -768,6 +770,44 @@
     });
   }
 
+  /* ---------- Floating KPI Detail Modal ---------- */
+  let lastKpiTriggerEl = null;
+  function closeKpiPopover(restoreFocus) {
+    const bd = document.getElementById("kpiBackdrop");
+    const pop = document.getElementById("kpiPopover");
+    if (!pop) return;
+    const wasOpen = pop.classList.contains("open") || (bd && bd.classList.contains("open"));
+    if (bd) {
+      bd.classList.remove("open");
+      bd.setAttribute("aria-hidden", "true");
+    }
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    ch1KpiOpen = null;
+    document.querySelectorAll("[data-kpi-pick]").forEach((el) => {
+      el.classList.remove("is-open");
+      el.setAttribute("aria-expanded", "false");
+    });
+    if (wasOpen && restoreFocus && lastKpiTriggerEl && document.body.contains(lastKpiTriggerEl)) {
+      lastKpiTriggerEl.focus();
+    }
+    lastKpiTriggerEl = null;
+  }
+
+  (function bindKpiBackdropGuard() {
+    const bd = document.getElementById("kpiBackdrop");
+    const pop = document.getElementById("kpiPopover");
+    if (bd) {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) closeKpiPopover(true);
+      });
+    }
+    if (pop) {
+      pop.addEventListener("click", (e) => e.stopPropagation());
+    }
+  })();
+
   /* ---------- Anchored Inline Glossary Popover ---------- */
   function closeGloss(restoreFocus) {
     const pop = document.getElementById("glossPopover");
@@ -814,7 +854,7 @@
       </div>
       ${g.watch ? `
       <div class="gloss-watch-box">
-        <div class="gloss-label">Tránh nhầm trước Hội đồng</div>
+        <div class="gloss-label">Tránh nhầm</div>
         <p>${esc(g.watch)}</p>
       </div>` : ""}
       <div class="gloss-foot">
@@ -1542,6 +1582,7 @@
   function goChapter(chId, opts) {
     stopTimers();
     closeGloss(false);
+    closeKpiPopover(false);
     if (!CHAPTERS.some((c) => c.id === chId)) chId = "home";
     const skipHist = Boolean(opts && opts.skipHistory) || suppressHistoryPush;
     if (!skipHist && currentRouteId && (currentRouteId !== chId || (opts && opts.forcePush))) {
@@ -1712,133 +1753,6 @@
     const so = f.scope_and_objectives;
     const cInfo = B.council || {};
 
-    function storyDetailHtml(pickId) {
-      const st = vc.story;
-      if (pickId === "CA") {
-        return `
-          <div class="ch1-detail-head">
-            <img src="${esc(vc.model.y.icon)}" alt="CA" class="ch1-mini-ico" onerror="this.style.display='none'"/>
-            <div>
-              <span class="mono-anchor">Biến phụ thuộc (Y) · Cần kiểm chứng</span>
-              <h3 class="sub-h" style="margin:2px 0 0;">CA · Khả năng thích ứng nghề nghiệp (12 mục CAAS-SF)</h3>
-            </div>
-          </div>
-          <div class="book-callout amber" style="margin:10px 0 6px;">
-            <span class="book-callout-tag">Giới hạn không được đoán mò</span>
-            <div>${proseText(st.ca_guardrail)}</div>
-          </div>
-          <div class="ch1-fourc-row">
-            ${vc.model.y.four_c.map((c4) => `<span class="ch1-fourc-pill"><strong>${esc(c4.en)}</strong> · ${esc(c4.vi)}</span>`).join("")}
-          </div>`;
-      }
-      const ex = st.examples.find((x) => x.id === pickId) || st.examples[0];
-      return `
-        <div class="ch1-detail-head">
-          <img src="${esc(ex.icon)}" alt="${esc(ex.id)}" class="ch1-mini-ico" onerror="this.style.display='none'"/>
-          <div>
-            <span class="mono-anchor">${esc(ex.id)} · ${esc(ex.items)}</span>
-            <h3 class="sub-h" style="margin:2px 0 0;">${esc(ex.name)}</h3>
-          </div>
-        </div>
-        <div class="distinction-grid" style="margin:10px 0 4px;">
-          <div class="speak-avoid">
-            <span class="speak-badge">SV 1 · Copy–paste</span>
-            <div style="font-size:0.9rem;">${proseText(ex.sv1)}</div>
-          </div>
-          <div class="speak-say">
-            <span class="speak-badge">SV 2 · Có năng lực</span>
-            <div style="font-size:0.9rem;">${proseText(ex.sv2)}</div>
-          </div>
-        </div>`;
-    }
-
-    function titleDetailHtml(pickId) {
-      const tc = vc.title_check;
-      const seg = tc.segments.find((x) => x.id === pickId) || tc.segments[0];
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <span class="mono-anchor">${esc(seg.label)}</span>
-          <span class="ch1-status-tag ${seg.changed ? "changed" : "kept"}">${seg.changed ? "Đã chỉnh so với QĐ 2835" : "Giữ nguyên khái niệm"}</span>
-        </div>
-        <div class="distinction-grid" style="margin:0 0 8px;">
-          <div class="distinction-card">
-            <div class="book-callout-tag" style="color:var(--terra);">Trên QĐ 2835 (18/12/2026)</div>
-            <div style="font-size:0.9rem;">${proseText(seg.qd2835)}</div>
-          </div>
-          <div class="distinction-card right">
-            <div class="book-callout-tag">Trên Thuyết minh CS8b</div>
-            <div style="font-size:0.9rem;font-weight:600;">${proseText(seg.cs8b)}</div>
-          </div>
-        </div>
-        <div style="font-size:0.88rem;color:var(--ink-muted);"><strong>Lý do học thuật:</strong> ${proseText(seg.why)}</div>`;
-    }
-
-    function gapDetailHtml(pickId) {
-      const gp = vc.gaps.find((x) => x.id === pickId) || vc.gaps[0];
-      return `
-        <span class="mono-anchor">${esc(gp.label)}</span>
-        <div class="distinction-grid" style="margin:8px 0 6px;">
-          <div class="distinction-card">
-            <div class="book-callout-tag" style="color:var(--terra);">Phần còn thiếu</div>
-            <div style="font-size:0.9rem;">${proseText(gp.gap)}</div>
-          </div>
-          <div class="distinction-card right">
-            <div class="book-callout-tag">Đề tài 2027 đáp ứng</div>
-            <div style="font-size:0.9rem;">${proseText(gp.response)}</div>
-          </div>
-        </div>
-        ${sourceJumpButtonsHtml(gp.source_refs)}`;
-    }
-
-    function varDetailHtml(pickId) {
-      const m = vc.model;
-      if (pickId === "CA") {
-        return `
-          <div class="ch1-detail-head">
-            <img src="${esc(m.y.icon)}" alt="CA" class="ch1-mini-ico" onerror="this.style.display='none'"/>
-            <div>
-              <span class="mono-anchor">Biến phụ thuộc (Y) · ${esc(m.y.items)}</span>
-              <h3 class="sub-h" style="margin:2px 0 0;">${esc(m.y.label)}</h3>
-            </div>
-          </div>
-          <p style="margin:8px 0 6px;font-size:0.9rem;">Đo 4 nguồn lực tâm lý tự điều chỉnh (Savickas &amp; Porfeli, 2012; Maggiori và cs., 2017) ngay khi sinh viên còn đang học:</p>
-          <div class="ch1-fourc-row">
-            ${m.y.four_c.map((c4) => `<span class="ch1-fourc-pill"><strong>${esc(c4.en)}</strong> · ${esc(c4.vi)}</span>`).join("")}
-          </div>`;
-      }
-      if (pickId === "CTRL") {
-        return `
-          <span class="mono-anchor">Khối 1 OLS · Kiểm soát đặc điểm nền</span>
-          <h3 class="sub-h" style="margin:6px 0;">Tách phần nền cá nhân trước khi đánh giá 4 năng lực GenAI</h3>
-          <div class="ch1-fourc-row">
-            ${m.controls.map((ct) => `<span class="ch1-fourc-pill">${esc(ct.label)}</span>`).join("")}
-          </div>
-          <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:8px;">${proseText(m.control_note)}</div>`;
-      }
-      const xNode = m.x.find((item) => item.id === pickId) || m.x[0];
-      const storyEx = vc.story.examples.find((ex) => ex.id === xNode.id);
-      return `
-        <div class="ch1-detail-head">
-          <img src="${esc(xNode.icon)}" alt="${esc(xNode.id)}" class="ch1-mini-ico" onerror="this.style.display='none'"/>
-          <div>
-            <span class="mono-anchor">Biến độc lập (X) · 4 mục GenAI-LLs</span>
-            <h3 class="sub-h" style="margin:2px 0 0;">${esc(xNode.id)} · ${esc(xNode.label)}</h3>
-          </div>
-        </div>
-        ${storyEx ? `<div class="apply-box" style="margin:10px 0 0;"><strong>Biểu hiện đo lường:</strong> ${proseText(storyEx.sv2)}</div>` : ""}`;
-    }
-
-    function compactOnionDetailHtml(layerObj) {
-      const ov = (vc.onion || []).find((o) => o.layer_id === layerObj.id);
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <span class="mono-anchor">Lớp ${Number(layerObj.ring)} · ${esc(layerObj.name)}</span>
-          <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-onion">Xem bản đầy đủ lớp này →</button>
-        </div>
-        <div class="apply-box" style="margin-bottom:8px;"><strong>Nhóm chọn:</strong> ${proseText(ov ? ov.choice : layerObj.ours)}</div>
-        <div class="book-callout warn" style="margin:0;"><span class="book-callout-tag">Giới hạn cốt lõi</span><div>${proseText(ov ? ov.caveat : layerObj.limit)}</div></div>`;
-    }
-
     function retellWidgetHtml(prefix) {
       return `
         <div class="timer-box">
@@ -1861,17 +1775,192 @@
         </details>`;
     }
 
-    function kpiDrawerHtml(pickId) {
-      const kp = vc.kpis.find((x) => x.id === pickId);
+    function kpiVisualBlockHtml(kp) {
+      if (!kp) return "";
+      if (kp.id === "frame") {
+        const rows = (B.sampling || []).slice().sort((a, b) => Number(b.population) - Number(a.population));
+        const maxPop = Math.max(...rows.map((r) => Number(r.population) || 0), 1);
+        const totalPop = rows.reduce((s, r) => s + (Number(r.population) || 0), 0) || 1639;
+        const totalQuota = rows.reduce((s, r) => s + (Number(r.quota) || 0), 0) || 160;
+        return `
+          <div class="kv-wrap kv-frame" aria-label="Phân bổ quy mô 8 ngành Khoa Kinh tế">
+            <div class="kv-bar-list">
+              ${rows.map((r, i) => {
+                const pop = Number(r.population) || 0;
+                const pct = ((pop / maxPop) * 100).toFixed(2);
+                const share = ((pop / totalPop) * 100).toFixed(1).replace(".", ",");
+                return `
+                  <button type="button" class="kv-bar-row ${i === 0 ? "is-lead" : ""}" data-kpi-link="${esc(r.major)}">
+                    <span class="kv-bar-name">${esc(r.major)}</span>
+                    <span class="kv-bar-lane" aria-hidden="true">
+                      <span class="kv-bar-fill" style="width:${pct}%;"></span>
+                    </span>
+                    <span class="kv-bar-sv tabular">${pop} <small>(${share}%)</small></span>
+                    <span class="kv-bar-q tabular"><strong>${Number(r.quota)}</strong> suất</span>
+                  </button>`;
+              }).join("")}
+            </div>
+            <div class="kv-caption tabular"><strong>${totalPop.toLocaleString("vi-VN")} SV</strong> · 31 lớp · 8 ngành → <strong>${totalQuota} suất Hamilton</strong></div>
+          </div>`;
+      }
+      if (kp.id === "sample") {
+        return `
+          <div class="kv-wrap kv-sample" aria-label="Tách 2 nhánh lấy mẫu và chuẩn tỷ lệ EFA">
+            <div class="kv-split">
+              <button type="button" class="kv-src" data-kpi-link="frame">
+                <span class="kv-src-kicker">Khung chọn mẫu</span>
+                <span class="kv-src-num tabular">1.639 SV</span>
+                <span class="kv-src-sub">31 lớp · 8 ngành · trước sàng lọc</span>
+              </button>
+              <svg class="kv-bezier" viewBox="0 0 64 112" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 56 C 28 56, 32 24, 64 24" fill="none" stroke="var(--amber)" stroke-width="2"/>
+                <path d="M 0 56 C 28 56, 32 88, 64 88" fill="none" stroke="var(--forest)" stroke-width="2"/>
+                <circle cx="2" cy="56" r="2.8" fill="var(--ink)"/>
+              </svg>
+              <div class="kv-branches">
+                <button type="button" class="kv-branch is-pilot" data-kpi-link="pilot">
+                  <span class="kv-branch-head"><strong class="tabular">n = 30 · Thử nghiệm</strong><span class="kv-branch-time">Trước 01/03</span></span>
+                  <span class="kv-branch-desc">Phỏng vấn nhận thức rà câu chữ · tách riêng mẫu chính</span>
+                </button>
+                <div class="kv-wall" role="note">✕ KHÔNG GỘP THÀNH 190</div>
+                <button type="button" class="kv-branch is-main" data-kpi-link="main">
+                  <span class="kv-branch-head"><strong class="tabular">≥ 160 · Mẫu chính thức</strong><span class="kv-branch-time">01/03 – 01/04</span></span>
+                  <span class="kv-branch-desc">Phân tầng 8 ngành · Alpha → EFA → OLS 2 khối</span>
+                </button>
+              </div>
+            </div>
+            <div class="kv-dotplot" data-kpi-link="main">
+              <div class="kv-dotplot-head">
+                <span>Số phiếu / mục hỏi</span>
+                <span class="tabular">Tính tại n = 160 · vạch đứt = mốc tham chiếu 5:1</span>
+              </div>
+              <svg class="kv-dot-svg" viewBox="0 0 680 56" role="img" aria-label="GenAI-LLs 10,0:1 và CAAS-SF 13,3:1 so với ngưỡng tối thiểu 5:1">
+                <line x1="120" y1="28" x2="650" y2="28" stroke="var(--line)" stroke-width="1.2"/>
+                <line x1="296.7" y1="6" x2="296.7" y2="48" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="296.7" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--terra)">5:1</text>
+                <text x="120" y="55" text-anchor="middle" font-size="10" fill="var(--ink-muted)">0</text>
+                <text x="473.3" y="55" text-anchor="middle" font-size="10" fill="var(--ink-muted)">10:1</text>
+                <text x="650" y="55" text-anchor="middle" font-size="10" fill="var(--ink-muted)">15:1</text>
+                <line x1="296.7" y1="18" x2="473.3" y2="18" stroke="var(--forest)" stroke-width="2" opacity="0.55"/>
+                <circle cx="473.3" cy="18" r="5" fill="var(--forest)"/>
+                <text x="112" y="21.5" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">GenAI-LLs (16)</text>
+                <text x="484" y="21.5" font-size="11" font-weight="700" fill="var(--forest)">10,0 : 1</text>
+                <line x1="296.7" y1="38" x2="591.1" y2="38" stroke="var(--amber)" stroke-width="2" opacity="0.55"/>
+                <circle cx="591.1" cy="38" r="5" fill="var(--amber)"/>
+                <text x="112" y="41.5" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)">CAAS-SF (12)</text>
+                <text x="602" y="41.5" font-size="11" font-weight="700" fill="var(--amber)">13,3 : 1</text>
+              </svg>
+            </div>
+          </div>`;
+      }
+      if (kp.id === "scale") {
+        const ticks = (n, cls) => Array.from({ length: n }, () => `<i class="kv-tick ${cls}"></i>`).join("");
+        return `
+          <div class="kv-wrap kv-scale" aria-label="Giải phẫu 34 câu trong bảng hỏi">
+            <div class="kv-tick-labels">
+              <button type="button" class="kv-tlbl is-y" style="flex:12;" data-kpi-link="ca">
+                <strong>Câu 1–12 · CAAS-SF</strong>
+                <span>Biến Y · 4 chữ C · đặt trước</span>
+              </button>
+              <button type="button" class="kv-tlbl is-x" style="flex:16;" data-kpi-link="genai">
+                <strong>Câu 13–28 · GenAI-LLs</strong>
+                <span>NA · PLS · AL · CT (4 câu/nhóm) · đặt sau</span>
+              </button>
+              <button type="button" class="kv-tlbl is-ex" style="flex:6;" data-kpi-link="extra">
+                <strong>Câu 29–34</strong>
+                <span>Bổ sung</span>
+              </button>
+            </div>
+            <div class="kv-tick-strip" aria-hidden="true">
+              <button type="button" class="kv-tick-group is-y" style="flex:12;" data-kpi-link="ca">${ticks(12, "is-y")}</button>
+              <span class="kv-tick-gap"></span>
+              <button type="button" class="kv-tick-group is-x" style="flex:16;" data-kpi-link="genai">
+                <span class="kv-tick-sub">${ticks(4, "is-x")}</span>
+                <span class="kv-tick-sub">${ticks(4, "is-x")}</span>
+                <span class="kv-tick-sub">${ticks(4, "is-x")}</span>
+                <span class="kv-tick-sub">${ticks(4, "is-x")}</span>
+              </button>
+              <span class="kv-tick-gap is-cut"></span>
+              <button type="button" class="kv-tick-group is-ex" style="flex:6;" data-kpi-link="extra">${ticks(6, "is-ex")}</button>
+            </div>
+            <div class="kv-braces">
+              <div class="kv-brace is-model" style="flex:28;">
+                <span><strong>28 mục (Phần II)</strong> đánh giá Alpha → EFA riêng từng thang khi dữ liệu phù hợp → OLS 2 khối khi đủ điều kiện</span>
+              </div>
+              <div class="kv-brace is-desc" style="flex:6;">
+                <span><strong>6 câu</strong> mô tả bối cảnh</span>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (kp.id === "budget") {
+        const phases = [
+          { span: 2, cls: "p1", label: "T1–T2", desc: "Chuẩn hóa & Pilot n=30" },
+          { span: 2, cls: "p2", label: "T3–T4", desc: "Thu phiếu 01/03–01/04" },
+          { span: 4, cls: "p3", label: "T5–T8", desc: "Làm sạch & SPSS 26.0" },
+          { span: 2, cls: "p4", label: "T9–T10", desc: "Hội thảo & Báo cáo" },
+          { span: 2, cls: "p5", label: "T11–T12", desc: "Nghiệm thu cơ sở" },
+        ];
+        const items = [
+          { code: "K01", name: "Thù lao", pct: 78.93, disp: "78,9%", cls: "k01", amt: "11.840k" },
+          { code: "K08", name: "Nghiệm thu", pct: 8.00, disp: "8,0%", cls: "k08", amt: "1.200k" },
+          { code: "K04", name: "Hội thảo", pct: 6.57, disp: "6,6%", cls: "k04", amt: "985k" },
+          { code: "K09", name: "Quản lý", pct: 5.00, disp: "5,0%", cls: "k09", amt: "750k" },
+          { code: "K07", name: "VPP", pct: 1.50, disp: "1,5%", cls: "k07", amt: "225k" },
+        ];
+        return `
+          <div class="kv-wrap kv-budget" aria-label="Tiến độ 12 tháng, cơ cấu 15 triệu và 2 đầu mối báo cáo">
+            <div class="kv-tier">
+              <div class="kv-tl-months" aria-hidden="true">
+                ${Array.from({ length: 12 }, (_, i) => `<span>T${i + 1}</span>`).join("")}
+              </div>
+              <div class="kv-tl-track">
+                ${phases.map((ph) => `
+                  <div class="kv-tl-seg ${ph.cls}" style="grid-column: span ${ph.span};">
+                    <strong>${ph.label}</strong>
+                    <span>${ph.desc}</span>
+                  </div>`).join("")}
+              </div>
+            </div>
+            <div class="kv-tier">
+              <div class="kv-tier-head">
+                <span>Cơ cấu dự toán <strong>15.000.000 đ</strong> (Mẫu 3b)</span>
+                <span>100% nguồn Trường ĐHTN</span>
+              </div>
+              <div class="kv-money-strip" role="group" aria-label="5 khoản chi Mẫu 3b">
+                ${items.map((it) => `
+                  <button type="button" class="kv-mseg ${it.cls}" style="width:${it.pct}%;" data-kpi-link="${it.code}" title="${it.code} ${it.name}: ${it.amt} (${it.disp})">
+                    ${it.code === "K01" ? `<span>K01 · ${it.disp}</span>` : ""}
+                  </button>`).join("")}
+              </div>
+              <div class="kv-money-chips tabular">
+                ${items.slice(1).map((it) => `
+                  <button type="button" class="kv-mchip" data-kpi-link="${it.code}">
+                    <i class="dot ${it.cls}"></i>${it.code} ${it.name} <strong>${it.disp}</strong>
+                  </button>`).join("")}
+              </div>
+            </div>
+            <div class="kv-deliv">
+              <div class="kv-deliv-row"><span class="kv-deliv-lbl">Báo cáo tổng kết</span><span><strong>Nhà trường</strong> (kèm hồ sơ lưu trữ, không định danh)</span></div>
+              <div class="kv-deliv-row"><span class="kv-deliv-lbl">Báo cáo khuyến nghị</span><span><strong>Khoa Kinh tế</strong>, gửi Phòng CTSV tham khảo (tài liệu tham khảo cho Nhà trường)</span></div>
+            </div>
+          </div>`;
+      }
+      return "";
+    }
+
+    function kpiPopoverBodyHtml(kp, idx, total) {
       if (!kp || !kp.deep) return "";
       const dp = kp.deep;
+      const cs8bMatch = String(dp.title || "").match(/\((CS8b[^)]+)\)/i);
+      const cs8bTag = cs8bMatch ? cs8bMatch[1] : "";
       const samplingTbl = dp.show_sampling_table ? `
-        <div class="tbl-wrap" style="margin:10px 0 8px;">
-          <table class="ed-table ch1-mini-table">
+        <div class="tbl-wrap kpi-pop-tbl-wrap">
+          <table class="ed-table ch1-mini-table kpi-pop-table">
             <thead><tr><th>Ngành</th><th class="num">Nₕ</th><th class="num">Lớp (C/DP)</th><th class="num">nₕ</th></tr></thead>
             <tbody>
               ${(B.sampling || []).map((r) => `
-                <tr>
+                <tr data-kpi-link="${esc(r.major)}">
                   <td><strong>${esc(r.major)}</strong></td>
                   <td class="num tabular">${Number(r.population)}</td>
                   <td class="num tabular">${Number(r.classes_main)}/${Number(r.classes_backup)}</td>
@@ -1887,66 +1976,152 @@
             </tbody>
           </table>
         </div>` : "";
+      const isMoneyCol = (hdr, ci) => /số tiền|kinh phí|đ\b/i.test(String(hdr || "")) || (dp.mini_table && dp.mini_table.rows.some((row) => /đ$/.test(String(row[ci] || ""))));
+      const miniRowKeys = {
+        sample: ["frame", "pilot", "main"],
+        scale: ["ca", "genai", "extra"],
+        budget: ["K01", "K08", "K04", "K09", "K07"],
+      }[kp.id] || [];
+      const miniTbl = (!dp.show_sampling_table && dp.mini_table) ? `
+        <div class="tbl-wrap kpi-pop-tbl-wrap">
+          <table class="ed-table ch1-mini-table kpi-pop-table">
+            <thead><tr>${dp.mini_table.headers.map((h, ci) => `<th class="${isMoneyCol(h, ci) ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${dp.mini_table.rows.map((r, ri) => `<tr ${miniRowKeys[ri] ? `data-kpi-link="${esc(miniRowKeys[ri])}"` : ""}>${r.map((cell, ci) => `<td class="${isMoneyCol(dp.mini_table.headers[ci], ci) ? "num tabular" : ""}">${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`).join("")}</tr>`).join("")}
+              ${dp.mini_table.total ? `<tr class="highlight-row">${dp.mini_table.total.map((cell, ci) => `<td class="${isMoneyCol(dp.mini_table.headers[ci], ci) ? "num tabular" : ""}"><strong>${esc(cell)}</strong></td>`).join("")}</tr>` : ""}
+            </tbody>
+          </table>
+        </div>` : "";
+      const prevIdx = (idx - 1 + total) % total;
+      const nextIdx = (idx + 1) % total;
+      const prevId = vc.kpis[prevIdx].id;
+      const nextId = vc.kpis[nextIdx].id;
       return `
-        <div class="ch1-drill-head">
-          <div>
-            <span class="mono-anchor">Chi tiết sâu · ${esc(kp.label)}</span>
-            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
-          </div>
-          <button type="button" class="btn btn-sm no-print" data-close-drawer="kpi">✕ Thu gọn</button>
+        <div class="kpi-pop-head">
+          <div class="kpi-pop-eyebrow">Thẻ ${idx + 1}/${total}${cs8bTag ? ` · ${esc(cs8bTag)}` : ""}</div>
+          <h3 class="kpi-pop-val">${esc(kp.value)}</h3>
         </div>
-        <ul class="ch1-drill-list">
-          ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
-        </ul>
-        ${samplingTbl}
-        ${dp.trap ? `<div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Bẫy cần tránh trước Hội đồng</span><div>${proseText(dp.trap)}</div></div>` : ""}
-        <div class="ch1-drill-foot no-print">
-          ${sourceJumpButtonsHtml(dp.source_refs)}
-          ${dp.book_sec ? `<button type="button" class="source-jump-btn" data-open-book-sec="${esc(dp.book_sec)}">Xem chi tiết ở Tab 2 →</button>` : ""}
+        <div class="kpi-pop-body">
+          ${dp.summary_one_line ? `<div class="kpi-pop-summary"><strong>Chốt nhanh:</strong> ${proseText(dp.summary_one_line)}</div>` : ""}
+          ${kpiVisualBlockHtml(kp)}
+          <ul class="ch1-drill-list kpi-pop-list">
+            ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
+          </ul>
+          ${samplingTbl}
+          ${miniTbl}
+          ${dp.say_15s ? `<div class="kpi-pop-say"><strong>Lời dẫn:</strong> <em>“${esc(dp.say_15s)}”</em></div>` : ""}
+          ${dp.trap ? `<div class="book-callout warn kpi-pop-trap"><span class="book-callout-tag">Bẫy cần tránh</span><div>${proseText(dp.trap)}</div></div>` : ""}
+        </div>
+        <div class="kpi-pop-foot">
+          <div class="kpi-pop-refs">
+            ${sourceJumpButtonsHtml(dp.source_refs)}
+            ${dp.book_sec ? `<button type="button" class="source-jump-btn" data-open-book-sec="${esc(dp.book_sec)}">Xem ở Tab 2 →</button>` : ""}
+          </div>
+          <div class="kpi-pop-nav">
+            <button type="button" class="btn btn-sm" data-kpi-step="${esc(prevId)}">← Trước</button>
+            <button type="button" class="btn btn-sm btn-primary" data-kpi-step="${esc(nextId)}">Sau →</button>
+          </div>
         </div>`;
     }
 
-    function timeDrawerHtml(pickId) {
-      const tm = vc.timeline.find((x) => x.id === pickId);
-      if (!tm || !tm.deep) return "";
-      const dp = tm.deep;
-      return `
-        <div class="ch1-drill-head">
-          <div>
-            <span class="mono-anchor">Chi tiết mốc · ${esc(tm.when)}</span>
-            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
+    function openKpiPopover(pickId, triggerEl) {
+      const bd = document.getElementById("kpiBackdrop");
+      const pop = document.getElementById("kpiPopover");
+      const idx = vc.kpis.findIndex((x) => x.id === pickId);
+      const kp = idx >= 0 ? vc.kpis[idx] : null;
+      if (!pop || !kp) return;
+      const shortLabels = {
+        frame: "1. Khung mẫu",
+        sample: "2. Cỡ mẫu",
+        scale: "3. Công cụ đo",
+        budget: "4. Quy mô & SP",
+      };
+      closeGloss(false);
+      ch1KpiOpen = pickId;
+      lastKpiTriggerEl = triggerEl || el.querySelector(`[data-kpi-pick="${pickId}"]`) || lastKpiTriggerEl;
+      el.querySelectorAll("[data-kpi-pick]").forEach((btn) => {
+        const isOpen = btn.getAttribute("data-kpi-pick") === pickId;
+        btn.classList.toggle("is-open", isOpen);
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+      pop.innerHTML = `
+        <div class="kpi-pop-bar">
+          <div class="kpi-pop-switcher" role="tablist" aria-label="Chuyển nhanh 4 thẻ số">
+            ${vc.kpis.map((item) => `
+              <button type="button" role="tab" class="kpi-pop-tab ${item.id === pickId ? "active" : ""}" data-kpi-switch="${esc(item.id)}" aria-selected="${item.id === pickId}">${esc(shortLabels[item.id] || item.label)}</button>
+            `).join("")}
           </div>
-          <button type="button" class="btn btn-sm no-print" data-close-drawer="time">✕ Thu gọn</button>
+          <button type="button" class="kpi-pop-close" id="closeKpiPopBtn" aria-label="Đóng (Esc)" title="Đóng (Esc)">✕</button>
         </div>
-        <ul class="ch1-drill-list">
-          ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
-        </ul>
-        ${dp.say_tip ? `<div class="apply-box" style="margin:8px 0;"><strong>Câu nói 15 giây gợi ý:</strong> <em>${proseText(dp.say_tip)}</em></div>` : ""}
-        <div class="ch1-drill-foot no-print">
-          ${sourceJumpButtonsHtml(dp.source_refs)}
-          <button type="button" class="source-jump-btn" data-open-book-sec="sec-scope">Xem chi tiết ở Tab 2 →</button>
-        </div>`;
-    }
+        ${kpiPopoverBodyHtml(kp, idx, vc.kpis.length)}
+      `;
+      if (bd) {
+        bd.classList.add("open");
+        bd.setAttribute("aria-hidden", "false");
+      }
+      pop.classList.add("open");
+      pop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      const bodyEl = pop.querySelector(".kpi-pop-body");
+      if (bodyEl) bodyEl.scrollTop = 0;
 
-    function spssDrawerHtml(pickId) {
-      const sp = vc.spss_steps.find((x) => x.id === pickId);
-      if (!sp || !sp.deep) return "";
-      const dp = sp.deep;
-      return `
-        <div class="ch1-drill-head">
-          <div>
-            <span class="mono-anchor">Chi tiết kỹ thuật · ${esc(sp.label)}</span>
-            <h3 class="sub-h" style="margin:3px 0 0;">${esc(dp.title)}</h3>
-          </div>
-          <button type="button" class="btn btn-sm no-print" data-close-drawer="spss">✕ Thu gọn</button>
-        </div>
-        <div class="plain-box" style="margin:8px 0;"><strong>Hiểu đời thường:</strong> ${proseText(dp.meaning)}</div>
-        <div class="apply-box" style="margin:8px 0;"><strong>Ngưỡng chuẩn CS8b §14.2d:</strong> ${proseText(dp.thresholds)}</div>
-        <div class="book-callout warn" style="margin:8px 0;"><span class="book-callout-tag">Nhánh dừng / Kỷ luật trung thực</span><div>${proseText(dp.stop_rule)}</div></div>
-        <div class="ch1-drill-foot no-print">
-          ${sourceJumpButtonsHtml(dp.source_refs)}
-          <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Xem chi tiết ở Tab 2 →</button>
-        </div>`;
+      const closeBtn = pop.querySelector("#closeKpiPopBtn");
+      if (closeBtn) closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closeKpiPopover(true); });
+      pop.querySelectorAll("[data-kpi-switch], [data-kpi-step]").forEach((sw) => {
+        sw.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const nextId = sw.getAttribute("data-kpi-switch") || sw.getAttribute("data-kpi-step");
+          const nextTrigger = el.querySelector(`[data-kpi-pick="${nextId}"]`);
+          openKpiPopover(nextId, nextTrigger || lastKpiTriggerEl);
+        });
+      });
+      pop.querySelectorAll("[data-open-cs8b]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeKpiPopover(false);
+          jumpToCs8b(btn.getAttribute("data-open-cs8b"));
+        });
+      });
+      pop.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeKpiPopover(false);
+          openBookFromSource(btn.getAttribute("data-open-book-sec"), null, { fromId: "vis-kpi", fromLabel: "Mục 1 · 4 con số cốt lõi" });
+        });
+      });
+      // Bidirectional hover/pin linking between graphic and table rows
+      let pinnedKey = null;
+      const syncLinkClass = (key, cls, active) => {
+        pop.querySelectorAll("[data-kpi-link]").forEach((node) => {
+          if (node.getAttribute("data-kpi-link") === key) {
+            node.classList.toggle(cls, active);
+          } else if (active && cls === "is-linked-pin") {
+            node.classList.remove(cls);
+          }
+        });
+      };
+      pop.querySelectorAll("[data-kpi-link]").forEach((node) => {
+        const key = node.getAttribute("data-kpi-link");
+        node.addEventListener("mouseenter", () => syncLinkClass(key, "is-linked-hover", true));
+        node.addEventListener("mouseleave", () => syncLinkClass(key, "is-linked-hover", false));
+        node.addEventListener("focusin", () => syncLinkClass(key, "is-linked-hover", true));
+        node.addEventListener("focusout", () => syncLinkClass(key, "is-linked-hover", false));
+        if (node.tagName === "BUTTON" || node.tagName === "TR") {
+          node.addEventListener("click", () => {
+            if (pinnedKey === key) {
+              syncLinkClass(key, "is-linked-pin", false);
+              pinnedKey = null;
+            } else {
+              pinnedKey = key;
+              syncLinkClass(key, "is-linked-pin", true);
+              if (node.tagName !== "TR") {
+                const targetRow = pop.querySelector(`tr[data-kpi-link="${CSS.escape(key)}"]`);
+                if (targetRow) targetRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
+            }
+          });
+        }
+      });
     }
 
     function renderVisualPanelHtml() {
@@ -1954,204 +2129,1206 @@
       const st = vc.story;
       const rp = vc.reports;
       const m = vc.model;
+      const validGapIds = vc.gaps.map((g) => g.id);
+      const activeGapKey = validGapIds.includes(ch1GapPick) ? ch1GapPick : vc.gaps[0].id;
+      const validVarIds = m.x.map((x) => x.id).concat(["CA", "CTRL"]);
+      const activeVarKey = validVarIds.includes(ch1VarPick) ? ch1VarPick : m.x[0].id;
+      const validTimeIds = vc.timeline.map((t) => t.id);
+      const activeTimeKey = validTimeIds.includes(ch1TimeOpen) ? ch1TimeOpen : vc.timeline[0].id;
+      const validSpssIds = vc.spss_steps.map((s) => s.id);
+      const activeSpssKey = validSpssIds.includes(ch1SpssOpen) ? ch1SpssOpen : vc.spss_steps[0].id;
+      const validOnionIds = f.onion_layers.map((o) => o.id);
+      const activeOnionKey = validOnionIds.includes(activeOnionId) ? activeOnionId : f.onion_layers[0].id;
+      const hypLabels = ["H1 (+)", "H2 (+)", "H3 (+)", "H4 (+)"];
+      const reportRecipients = {
+        r1: "Đầu mối nhận: Nhà trường",
+        r2: "Đầu mối nhận: Khoa Kinh tế",
+      };
       return `
         <div class="ch1-visual">
-          <!-- 1. KPI Strip -->
-          <section class="ch1-vis-block" aria-label="4 con số xương sống của đề tài">
+          <!-- 1. KPI Strip (Floating Master Popover Style A) -->
+          <section class="ch1-vis-block" id="vis-kpi" aria-label="4 con số xương sống của đề tài">
             <div class="ch1-vis-head">
               <span class="mono-anchor">Mục 1 · 4 con số cốt lõi (CS8b 19/12)</span>
-              <span class="ch1-pace-note">Bấm vào từng thẻ để xem chi tiết</span>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-scope">Đọc giáo trình đầy đủ →</button>
             </div>
-            <div class="ch1-kpi-grid">
+            <div class="ch1-kpi-grid" aria-label="Chọn thẻ số để xem chi tiết">
               ${vc.kpis.map((kp) => `
-                <button type="button" class="ch1-kpi-card ch1-clickable ${ch1KpiOpen === kp.id ? "is-open" : ""}" data-kpi-pick="${esc(kp.id)}" aria-expanded="${ch1KpiOpen === kp.id}">
+                <button type="button" class="ch1-kpi-card ch1-clickable ${ch1KpiOpen === kp.id ? "is-open" : ""}" data-kpi-pick="${esc(kp.id)}" aria-expanded="${ch1KpiOpen === kp.id}" aria-haspopup="dialog">
                   <img src="${esc(kp.icon)}" alt="" class="ch1-kpi-ico" width="44" height="44" onerror="this.style.display='none'"/>
                   <div class="ch1-kpi-meta">
                     <div class="ch1-kpi-label">${esc(kp.label)}</div>
                     <div class="ch1-kpi-val">${esc(kp.value)}</div>
                     <div class="ch1-kpi-qual">${esc(kp.qualifier)}</div>
-                    <div class="ch1-tap-hint">${ch1KpiOpen === kp.id ? "Đang mở chi tiết ▴" : "Bấm xem chi tiết ▾"}</div>
                   </div>
                 </button>
               `).join("")}
             </div>
-            <div class="ch1-drill-drawer" data-kpi-drawer aria-live="polite" ${!ch1KpiOpen ? "hidden" : ""}>${ch1KpiOpen ? kpiDrawerHtml(ch1KpiOpen) : ""}</div>
           </section>
 
-          <!-- 2. Story + Interactive Contrast SVG -->
-          <section class="ch1-vis-block" id="vis-story">
-            <div class="ch1-vis-head">
-              <span class="mono-anchor">Mục 2 · Tình huống mở đầu &amp; 4 năng lực</span>
-              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-context">Đọc luận giải đầy đủ →</button>
-            </div>
-            <h2 class="section-h" style="margin-top:6px;">Hai sinh viên cùng mở ChatGPT mỗi ngày — khác nhau ở đâu?</h2>
-            <div class="ch1-figure">
-              <img src="${esc(st.image)}" alt="${esc(st.alt)}" class="ch1-story-img"/>
-              <div>
-                <p class="book-prose" style="margin:0 0 8px;font-size:0.96rem;">${proseText(st.setup)}</p>
-                <div class="ch1-pill-row" role="group" aria-label="Chọn 4 năng lực hoặc CA">
-                  ${st.examples.map((ex) => `
-                    <button type="button" class="btn btn-sm ${ch1StoryPick === ex.id ? "active-tab" : ""}" data-story-btn="${esc(ex.id)}">${esc(ex.id)}</button>
-                  `).join("")}
-                  <button type="button" class="btn btn-sm ${ch1StoryPick === "CA" ? "active-tab" : ""}" data-story-btn="CA">CA (?)</button>
+          <!-- 2. Story · Master Hybrid Flow + Docked Detail -->
+          ${(() => {
+            const validStoryKeys = st.examples.map((x) => x.id).concat(["CA"]);
+            const activeStoryKey = validStoryKeys.includes(ch1StoryPick) ? ch1StoryPick : st.examples[0].id;
+            const fourCText = m.y.four_c.map((c4) => `${c4.en} (${c4.vi})`).join(" · ");
+            return `
+          <section class="ch1-vis-block story-block" id="vis-story" data-active="${esc(activeStoryKey)}">
+            <header class="story-head">
+              <div class="ch1-vis-head">
+                <span class="mono-anchor">Mục 2 · Tình huống mở đầu &amp; 4 năng lực</span>
+                <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-context">Đọc giáo trình đầy đủ →</button>
+              </div>
+              <h2 class="story-title">Hai sinh viên cùng mở ChatGPT mỗi ngày</h2>
+              <p class="story-lead">${proseText(st.setup)}</p>
+            </header>
+
+            <div class="story-workbench">
+              <div class="story-flow" data-story-flow>
+                <svg class="story-connectors" data-story-svg aria-hidden="true"></svg>
+
+                <div class="story-col-head story-col-head-1">2 cách dùng AI</div>
+                <div class="story-col-head story-col-head-3">4 kỹ năng dùng AI (Biến X)</div>
+                <div class="story-col-head story-col-head-5">Kết quả cần đo (Biến Y)</div>
+
+                <div class="story-students">
+                  <div class="story-sv-card sv1" data-flow-anchor="sv1">
+                    <strong>SV 1</strong>
+                    <span>Chép để nộp</span>
+                    <small>Dùng AI thụ động</small>
+                  </div>
+                  <div class="story-sv-card sv2" data-flow-anchor="sv2">
+                    <strong>SV 2</strong>
+                    <span>Dùng AI để tự làm tốt hơn</span>
+                    <small>Minh họa 4 năng lực sử dụng GenAI</small>
+                  </div>
+                </div>
+
+                <div class="story-skills" role="group" aria-label="4 năng lực sử dụng GenAI">
+                  ${st.examples.map((ex) => {
+                    const isSel = activeStoryKey === ex.id;
+                    return `
+                      <button type="button"
+                        class="story-node"
+                        data-story-key="${esc(ex.id)}"
+                        data-flow-anchor="${esc(ex.id)}"
+                        aria-pressed="${isSel}">
+                        <img src="${esc(ex.icon)}" alt="" class="story-node-ico" width="22" height="22" onerror="this.style.display='none'"/>
+                        <span class="story-node-name">${esc(ex.name)}</span>
+                        <span class="story-node-badge">${esc(ex.id)}</span>
+                      </button>`;
+                  }).join("")}
+                </div>
+
+                <div class="story-ca-col">
+                  <button type="button"
+                    class="story-ca-node"
+                    data-story-key="CA"
+                    data-flow-anchor="CA"
+                    aria-pressed="${activeStoryKey === "CA"}">
+                    <span class="story-ca-node-top">
+                      <img src="${esc(m.y.icon)}" alt="" class="story-ca-node-ico" width="22" height="22" onerror="this.style.display='none'"/>
+                      <span class="story-ca-node-label">Thích ứng nghề nghiệp</span>
+                    </span>
+                    <span class="story-ca-node-code">CA (?)</span>
+                    <span class="story-ca-node-meta">12 câu · CAAS-SF</span>
+                    <span class="story-ca-node-badge">Chờ ≥ 160 phiếu đo</span>
+                  </button>
                 </div>
               </div>
-            </div>
-            <div class="svg-frame ch1-diagram" data-story-svg>${D.ch1StudentContrastSvg(st.examples, ch1StoryPick)}</div>
-            <div class="paper-block accent-forest ch1-detail" data-story-detail aria-live="polite">${storyDetailHtml(ch1StoryPick)}</div>
-            ${sourceJumpButtonsHtml(st.source_refs)}
-          </section>
 
-          <!-- 3. Title Anatomy + CS10 + 3 Councils -->
-          <section class="ch1-vis-block" id="vis-title">
-            <div class="ch1-vis-head">
-              <span class="mono-anchor">Mục 3 · Cấu trúc tên đề tài &amp; QĐ 2835</span>
-              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-title">Xem bảng đối chiếu sâu →</button>
+              <div class="story-dock" aria-label="Chi tiết đối chiếu theo lựa chọn trên sơ đồ">
+                ${st.examples.map((ex) => {
+                  const isSel = activeStoryKey === ex.id;
+                  return `
+                    <div class="story-dock-panel ${isSel ? "is-active" : ""}" data-story-panel="${esc(ex.id)}" aria-hidden="${!isSel}" ${isSel ? "" : "inert"}>
+                      <div class="story-dock-head">
+                        <span class="story-dock-kicker">Đối chiếu hành vi</span>
+                        <h3 class="story-dock-title">${esc(ex.id)} · ${esc(ex.name)}</h3>
+                        <span class="story-dock-sub">${esc(ex.en || "")}${ex.en ? " · " : ""}${esc(ex.items)}</span>
+                      </div>
+                      ${ex.plain ? `<p class="story-dock-def"><strong>${esc(ex.id)} là gì?</strong> ${proseText(ex.plain)}</p>` : ""}
+                      <div class="story-dock-grid">
+                        <div class="story-dock-box sv1">
+                          <div class="story-dock-label">SV 1 · Chép để nộp</div>
+                          <p class="story-dock-text">${proseText(ex.sv1)}</p>
+                        </div>
+                        <div class="story-dock-box sv2">
+                          <div class="story-dock-label">SV 2 · Dùng AI để tự làm tốt hơn</div>
+                          <p class="story-dock-text">${proseText(ex.sv2)}</p>
+                        </div>
+                      </div>
+                    </div>`;
+                }).join("")}
+                ${(() => {
+                  const isCa = activeStoryKey === "CA";
+                  return `
+                    <div class="story-dock-panel ${isCa ? "is-active" : ""}" data-story-panel="CA" aria-hidden="${!isCa}" ${isCa ? "" : "inert"}>
+                      <div class="story-dock-head">
+                        <span class="story-dock-kicker ca">Giới hạn kiểm chứng</span>
+                        <h3 class="story-dock-title">CA (?) · ${esc(m.y.label)}</h3>
+                        <span class="story-dock-sub">${esc(st.ca_en || "Career Adaptability")} · ${esc(m.y.items)}</span>
+                      </div>
+                      ${st.ca_plain ? `<p class="story-dock-def ca"><strong>CA là gì?</strong> ${proseText(st.ca_plain)}</p>` : ""}
+                      <div class="story-dock-grid">
+                        <div class="story-dock-box ca-scale">
+                          <div class="story-dock-label">Thang đo: ${esc(m.y.items)}</div>
+                          <p class="story-dock-text">4 chữ C: ${esc(fourCText)} — đo ngay khi sinh viên còn đang học.</p>
+                        </div>
+                        <div class="story-dock-box ca-guard">
+                          <div class="story-dock-label">Trạng thái: Chờ ≥ 160 phiếu đo</div>
+                          <p class="story-dock-text">${proseText(st.ca_note || st.ca_guardrail)}</p>
+                        </div>
+                      </div>
+                    </div>`;
+                })()}
+              </div>
             </div>
-            <h2 class="section-h" style="margin-top:6px;">4 cụm tên đề tài CS8b · 3 điểm chỉnh từ QĐ 2835</h2>
-            <div class="title-banner-card" style="margin-bottom:12px;">
-              <span class="mono-anchor">Tên chính thức trên Thuyết minh CS8b</span>
-              <p class="title-banner-quote" style="font-size:1.03rem;">“${esc(tc.official_cs8b)}”</p>
+
+            <footer class="story-foot no-print">
+              ${sourceJumpButtonsHtml(st.source_refs)}
+            </footer>
+          </section>`;
+          })()}
+
+          <!-- 3. Title Anatomy · Editorial Jewel 4-Slot Anatomy + Zero-Jump Live QĐ 2835 Diff + CS10 Protocol + Council Matrix -->
+          ${(() => {
+            const validTitleIds = tc.segments.map((s) => s.id);
+            const activeTitleKey = validTitleIds.includes(ch1TitlePick) ? ch1TitlePick : tc.segments[0].id;
+            const activeTitleIdx = Math.max(0, tc.segments.findIndex((s) => s.id === activeTitleKey));
+            const titleSegMeta = {
+              rel: { code: "01", badge: "X → Y", role: "Chiều kiểm định" },
+              x: { code: "02", badge: "BIẾN X", role: "GenAI-LLs · 16 mục" },
+              y: { code: "03", badge: "BIẾN Y", role: "CAAS-SF · 12 mục" },
+              scope: { code: "04", badge: "PHẠM VI", role: "08 ngành · 1.639 SV" },
+            };
+            const changedCount = tc.segments.filter((s) => s.changed).length;
+            const keptCount = tc.segments.length - changedCount;
+            const councilTags = ["HĐ 1 (QĐ 2835) · STT 9 (hướng dẫn gửi hồ sơ)", "HĐ 2 · Khác lĩnh vực", "HĐ 3 · Khác biến & ngành"];
+            const spanHtml = (id, text, extraCls) => {
+              const seg = tc.segments.find((s) => s.id === id) || tc.segments[0];
+              const isSel = activeTitleKey === id;
+              const statusCls = seg.changed ? "is-changed" : "is-kept";
+              return `<label for="ch1-title-seg-${esc(id)}" class="title-span ${statusCls}${extraCls ? ` ${extraCls}` : ""}${isSel ? " is-active" : ""}" data-title-key="${esc(id)}">${esc(text)}</label>`;
+            };
+            return `
+          <section class="ch1-vis-block title-block" id="vis-title" data-active="${esc(activeTitleKey)}" data-diff="${ch1TitleDiffOpen ? "on" : "off"}">
+            <header class="title-head">
+              <div class="ch1-vis-head">
+                <span class="mono-anchor">Mục 3 · Cấu trúc tên đề tài &amp; QĐ 2835</span>
+                <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-title">Đọc giáo trình đầy đủ →</button>
+              </div>
+              <div class="title-heading-row">
+                <h2 class="title-heading">4 cụm tên đề tài CS8b · ${changedCount} chỉnh · ${keptCount} giữ</h2>
+                <div class="title-head-pills" aria-label="Tóm tắt đối chiếu QĐ 2835">
+                  <span class="title-sum-pill is-changed tabular">${changedCount} điểm đã chỉnh</span>
+                  <span class="title-sum-pill is-kept tabular">${keptCount} cụm giữ nguyên</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="title-workbench">
+              <div class="title-toolbar">
+                <div class="title-radio-group" role="radiogroup" aria-label="Chọn 1 trong 4 cụm cấu trúc tên đề tài">
+                  ${tc.segments.map((seg) => {
+                    const isSel = activeTitleKey === seg.id;
+                    return `<input type="radio" class="sr-only title-radio" name="ch1-title-seg" id="ch1-title-seg-${esc(seg.id)}" value="${esc(seg.id)}" ${isSel ? "checked" : ""}/>`;
+                  }).join("")}
+                  <div class="title-legend">
+                    ${tc.segments.map((seg) => {
+                      const isSel = activeTitleKey === seg.id;
+                      const sm = titleSegMeta[seg.id] || titleSegMeta.rel;
+                      return `
+                        <label for="ch1-title-seg-${esc(seg.id)}" class="title-chip ${seg.changed ? "is-changed" : "is-kept"}${isSel ? " is-active" : ""}" data-title-key="${esc(seg.id)}">
+                          <span class="title-chip-num tabular">${sm.code}</span>
+                          <span class="title-chip-label">${esc(seg.label.replace(/^\d+\.\s*/, ""))}</span>
+                          <span class="title-chip-tag">${seg.changed ? "ĐỔI" : "GIỮ"}</span>
+                        </label>`;
+                    }).join("")}
+                  </div>
+                </div>
+                <div class="title-mode-switch no-print" role="group" aria-label="Chế độ hiển thị tên đề tài">
+                  <button type="button" class="title-mode-btn${!ch1TitleDiffOpen ? " is-active" : ""}" data-title-diff-mode="off" aria-pressed="${!ch1TitleDiffOpen}">Tên CS8b</button>
+                  <button type="button" class="title-mode-btn${ch1TitleDiffOpen ? " is-active" : ""}" data-title-diff-mode="on" aria-pressed="${ch1TitleDiffOpen}">So QĐ 2835</button>
+                </div>
+              </div>
+
+              <div class="title-stage-deck">
+                <div class="title-stage-view${!ch1TitleDiffOpen ? " is-active" : ""}" data-title-view="off" aria-hidden="${ch1TitleDiffOpen}" ${ch1TitleDiffOpen ? "inert" : ""}>
+                  <div class="title-anatomy-strip" aria-label="Bản đồ 4 cụm cấu trúc tên đề tài">
+                    ${tc.segments.map((seg) => {
+                      const isSel = activeTitleKey === seg.id;
+                      const sm = titleSegMeta[seg.id] || titleSegMeta.rel;
+                      return `
+                        <label for="ch1-title-seg-${esc(seg.id)}" class="title-anatomy-card ${seg.changed ? "is-changed" : "is-kept"}${isSel ? " is-active" : ""}" data-title-key="${esc(seg.id)}">
+                          <div class="title-anatomy-top">
+                            <span class="title-anatomy-code tabular">${sm.code} · ${esc(sm.badge)}</span>
+                            <span class="title-anatomy-status">${seg.changed ? "Đổi" : "Giữ"}</span>
+                          </div>
+                          <div class="title-anatomy-name">${esc(seg.label.replace(/^\d+\.\s*/, ""))}</div>
+                          <div class="title-anatomy-role">${esc(sm.role)}</div>
+                        </label>`;
+                    }).join("")}
+                  </div>
+                  <div class="title-row is-cs8b">
+                    <div class="title-row-head">
+                      <span class="title-row-badge is-cs8b">Thuyết minh CS8b · Tên chính thức</span>
+                      <span class="title-row-hint">Bấm từng cụm màu trên câu để xem lý do chỉnh</span>
+                    </div>
+                    <p class="title-quote">“${spanHtml("rel", "Ảnh hưởng của", "")} ${spanHtml("x", "năng lực sử dụng trí tuệ nhân tạo tạo sinh", "")} ${spanHtml("rel", "đến", "")} ${spanHtml("y", "khả năng thích ứng nghề nghiệp", "")} của ${spanHtml("scope", "sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên", "")}”</p>
+                  </div>
+                </div>
+
+                <div class="title-stage-view${ch1TitleDiffOpen ? " is-active" : ""}" data-title-view="on" aria-hidden="${!ch1TitleDiffOpen}" ${!ch1TitleDiffOpen ? "inert" : ""}>
+                  <div class="title-diff-grid">
+                    <div class="title-diff-col is-qd">
+                      <div class="title-row-head">
+                        <span class="title-row-badge is-qd">QĐ 2835 (18/12/2026) · Tên ban đầu</span>
+                        <span class="title-diff-count is-qd tabular">3 chỗ cần chỉnh</span>
+                      </div>
+                      <p class="title-quote">“${spanHtml("x", "Năng lực sử dụng trí tuệ nhân tạo tạo sinh", "is-qd-span")} ${spanHtml("rel", "và", "is-qd-span")} ${spanHtml("y", "mức độ sẵn sàng nghề nghiệp", "is-qd-span")} của ${spanHtml("scope", "sinh viên Trường Đại học Tây Nguyên", "is-qd-span")}”</p>
+                    </div>
+                    <div class="title-diff-col is-cs8b">
+                      <div class="title-row-head">
+                        <span class="title-row-badge is-cs8b">Thuyết minh CS8b · Tên hiệu chỉnh</span>
+                        <span class="title-diff-count is-cs8b">Bản trình Hội đồng</span>
+                      </div>
+                      <p class="title-quote">“${spanHtml("rel", "Ảnh hưởng của", "")} ${spanHtml("x", "năng lực sử dụng trí tuệ nhân tạo tạo sinh", "")} ${spanHtml("rel", "đến", "")} ${spanHtml("y", "khả năng thích ứng nghề nghiệp", "")} của ${spanHtml("scope", "sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên", "")}”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="title-dock" aria-label="Chi tiết đối chiếu theo cụm tên đề tài đang chọn">
+                ${tc.segments.map((seg) => {
+                  const isSel = activeTitleKey === seg.id;
+                  const sm = titleSegMeta[seg.id] || titleSegMeta.rel;
+                  return `
+                    <div class="title-dock-panel${isSel ? " is-active" : ""}" data-title-panel="${esc(seg.id)}" aria-hidden="${!isSel}" ${isSel ? "" : "inert"}>
+                      <div class="title-dock-banner">
+                        <span class="title-dock-num tabular">CỤM ${sm.code}/04</span>
+                        <span class="title-dock-badge ${seg.changed ? "is-changed" : "is-kept"}">${seg.changed ? "ĐÃ CHỈNH SO VỚI QĐ 2835" : "GIỮ NGUYÊN KHÁI NIỆM"}</span>
+                        <h3 class="title-dock-title">${esc(seg.label)}</h3>
+                        <span class="title-dock-role">${esc(sm.role)}</span>
+                      </div>
+                      <div class="title-dock-body">
+                        <div class="title-dock-compare">
+                          <div class="title-dock-box is-qd">
+                            <div class="title-dock-label">Trên QĐ 2835 (18/12/2026)</div>
+                            <div class="title-dock-text">${proseText(seg.qd2835)}</div>
+                          </div>
+                          <div class="title-dock-box is-cs8b">
+                            <div class="title-dock-label">Trên Thuyết minh CS8b</div>
+                            <div class="title-dock-text"><strong>${proseText(seg.cs8b)}</strong></div>
+                          </div>
+                        </div>
+                        <div class="title-dock-why"><strong>Lý do học thuật:</strong> ${proseText(seg.why)}</div>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
+
+              <div class="title-dock-foot no-print">
+                <div class="title-stepper" role="group" aria-label="Chuyển nhanh cụm tên đề tài trước và tiếp theo">
+                  <button type="button" class="title-step-btn" data-title-step="-1">← Cụm trước</button>
+                  <span class="title-step-status tabular" data-title-step-label>Cụm ${activeTitleIdx + 1} / ${tc.segments.length}</span>
+                  <button type="button" class="title-step-btn" data-title-step="1">Cụm tiếp →</button>
+                </div>
+                <span class="title-foot-hint">Phím ← → hoặc bấm cụm từ để đối chiếu</span>
+              </div>
             </div>
-            <div class="svg-frame ch1-diagram" data-title-svg>${D.ch1TitleAnatomySvg(tc.segments, ch1TitlePick)}</div>
-            <div class="paper-block accent-forest ch1-detail" data-title-detail aria-live="polite">${titleDetailHtml(ch1TitlePick)}</div>
-            <div class="book-callout warn" style="margin:12px 0;">
-              <span class="book-callout-tag">Thủ tục CS10 bắt buộc khi họp</span>
-              <div>${proseText(tc.cs10)}</div>
+
+            <div class="title-cs10-card">
+              <div class="title-cs10-banner">
+                <div class="title-cs10-title-wrap">
+                  <span class="title-cs10-tag">Đề xuất trình bày &amp; Biên bản CS10</span>
+                  <h3 class="title-cs10-heading">Gợi ý xin trình bày &amp; ghi nhận biên bản</h3>
+                </div>
+                <span class="title-cs10-guard">Không mặc định tên mới đã duyệt</span>
+              </div>
+              <div class="title-cs10-body">
+                <div class="title-cs10-text">${proseText(tc.cs10)}</div>
+                ${(tc.cs10_say_before || tc.cs10_say_after) ? `
+                  <div class="title-cs10-timeline">
+                    ${tc.cs10_say_before ? `
+                      <div class="title-cs10-step-card is-before">
+                        <div class="title-cs10-step-head">
+                          <span class="title-cs10-step-num tabular">01</span>
+                          <span class="title-cs10-step">Trước khi trình bày</span>
+                        </div>
+                        <blockquote class="title-cs10-verbatim">“${esc(tc.cs10_say_before)}”</blockquote>
+                      </div>` : ""}
+                    <div class="title-cs10-gate" aria-label="Mốc điều kiện ở giữa">
+                      <span class="title-cs10-gate-arrow" aria-hidden="true">→</span>
+                      <strong>Hội đồng kết luận</strong>
+                      <span>Chưa kết luận = chưa duyệt</span>
+                    </div>
+                    ${tc.cs10_say_after ? `
+                      <div class="title-cs10-step-card is-after">
+                        <div class="title-cs10-step-head">
+                          <span class="title-cs10-step-num tabular">02</span>
+                          <span class="title-cs10-step">Sau khi Hội đồng kết luận</span>
+                        </div>
+                        <blockquote class="title-cs10-verbatim">“${esc(tc.cs10_say_after)}”</blockquote>
+                      </div>` : ""}
+                  </div>` : ""}
+              </div>
             </div>
-            <div class="ch1-council-strip">
+
+            <div class="title-council-card" aria-label="Phân biệt 3 đề tài AI cùng đợt xét duyệt">
+              <div class="title-council-head">
+                <span>Phân biệt 3 đề tài AI cùng đợt xét duyệt</span>
+                <span class="title-council-sub">QĐ 2835/QĐ-ĐHTN · cùng 7 thành viên Hội đồng</span>
+              </div>
+              <div class="title-council-cols" aria-hidden="true">
+                <span>Đề tài &amp; Chủ nhiệm</span>
+                <span>Trọng tâm &amp; Ranh giới tách biệt</span>
+              </div>
               ${tc.councils.map((cc, idx) => `
-                <div class="ch1-council-pill ${idx === 0 ? "mine" : ""}">
-                  <strong>${esc(cc.label)}</strong>
-                  <div>${proseText(cc.focus)}</div>
+                <div class="title-council-row ${idx === 0 ? "is-mine" : `is-other-${idx}`}">
+                  <div class="title-council-name">
+                    <span class="title-council-pill ${idx === 0 ? "is-mine" : `is-other-${idx}`}">${esc(councilTags[idx] || "Cùng đợt")}</span>
+                    <strong>${esc(cc.label)}</strong>
+                  </div>
+                  <div class="title-council-focus">${proseText(cc.focus)}</div>
                 </div>
               `).join("")}
             </div>
-            ${sourceJumpButtonsHtml(tc.source_refs)}
-          </section>
 
-          <!-- 4. 3 Research Gaps + 2 Reports -->
-          <section class="ch1-vis-block" id="vis-gaps">
+            <footer class="title-foot no-print">
+              ${sourceJumpButtonsHtml(tc.source_refs)}
+            </footer>
+          </section>`;
+          })()}
+
+          <!-- 4. 3 Research Gaps (3 Mini-Graphics: Ghép · Tách · Đo sớm) + 2 Reports Routing -->
+          ${(() => {
+            const gapMeta = {
+              g1: {
+                title: "Ghép thang đo",
+                caption: "Hai thang đo thích ứng tạo thành bộ 28 mục",
+                respLead: null,
+                verify: "Kiểm tra quyền sử dụng bản thích ứng; chuyển ngữ 5 bước (2 dịch xuôi độc lập, tổng hợp, dịch ngược Brislin 1970, CVI Polit & Beck 2006, phỏng vấn nhận thức và khảo sát thử n = 30 trước **01/03/2027**), rồi kiểm định cấu trúc trên mẫu chính Khoa Kinh tế ĐHTN.",
+                svg: `
+                  <svg class="gap-svg" viewBox="0 0 216 96" aria-hidden="true">
+                    <defs>
+                      <filter id="gap-g1-shadow" x="-12%" y="-12%" width="128%" height="136%">
+                        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#244A3A" flood-opacity="0.14"/>
+                      </filter>
+                    </defs>
+                    <rect x="6" y="10" width="90" height="31" rx="6" fill="var(--paper-card)" stroke="var(--terra)" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+                    <text x="51" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--terra)">GenAI-LLs · 16</text>
+                    <line x1="51" y1="43" x2="51" y2="53" stroke="var(--terra)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <rect x="6" y="55" width="90" height="31" rx="6" fill="var(--paper-card)" stroke="var(--terra)" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+                    <text x="51" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--terra)">CAAS-SF · 12</text>
+                    <path d="M 96 25.5 C 111 25.5, 112 48, 125 48" fill="none" stroke="var(--forest)" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M 96 70.5 C 111 70.5, 112 48, 125 48" fill="none" stroke="var(--forest)" stroke-width="1.9" stroke-linecap="round"/>
+                    <polygon points="122,44 128,48 122,52" fill="var(--forest)"/>
+                    <rect x="131" y="16" width="79" height="64" rx="8" fill="var(--forest-tint)" stroke="var(--forest)" stroke-width="1.8" filter="url(#gap-g1-shadow)"/>
+                    <rect x="145" y="23" width="51" height="14" rx="7" fill="var(--forest)"/>
+                    <text x="170.5" y="32.5" text-anchor="middle" font-size="7.4" font-weight="700" letter-spacing="0.4" fill="#FCFBF7">CHUẨN HÓA</text>
+                    <text x="170.5" y="54" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--forest)">28 mục</text>
+                    <text x="170.5" y="69" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--forest-hover)">5 bước · n=30</text>
+                  </svg>`,
+              },
+              g2: {
+                title: "Tách đóng góp",
+                caption: "Tách 1 biến AI gộp thành 4 thành phần",
+                respLead: null,
+                verify: "Khi dữ liệu đáp ứng điều kiện đo lường và phân tích tại CS8b §14.2d, nhóm ước lượng OLS khám phá hai khối: Khối 1 gồm bốn nhóm biến kiểm soát (Giới tính, Khóa, Ngành, GPA hệ 4); Khối 2 bổ sung đồng thời NA, PLS, AL, CT để đánh giá hệ số riêng và phần giải thích tăng thêm **ΔR²** của cả khối bốn biến.",
+                svg: `
+                  <svg class="gap-svg" viewBox="0 0 216 96" aria-hidden="true">
+                    <rect x="6" y="24" width="66" height="48" rx="7" fill="var(--terra-tint)" stroke="var(--terra)" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+                    <text x="39" y="45" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--terra)">AI gộp</text>
+                    <text x="39" y="59" text-anchor="middle" font-size="8" font-weight="600" fill="var(--ink-muted)">1 biến chung</text>
+                    <path d="M 72 48 C 102 48, 114 14, 146 14" fill="none" stroke="var(--forest)" stroke-width="1.75" stroke-linecap="round"/>
+                    <path d="M 72 48 C 102 48, 114 36.5, 146 36.5" fill="none" stroke="var(--forest)" stroke-width="1.75" stroke-linecap="round"/>
+                    <path d="M 72 48 C 102 48, 114 59.5, 146 59.5" fill="none" stroke="var(--forest)" stroke-width="1.75" stroke-linecap="round"/>
+                    <path d="M 72 48 C 102 48, 114 82, 146 82" fill="none" stroke="var(--forest)" stroke-width="1.75" stroke-linecap="round"/>
+                    <rect x="148" y="5.5" width="60" height="17" rx="5" fill="var(--forest-tint)" stroke="#9AB8AA" stroke-width="1.2"/>
+                    <circle cx="157" cy="14" r="2.7" fill="var(--forest)"/>
+                    <text x="182" y="17.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--forest)">NA</text>
+                    <rect x="148" y="28" width="60" height="17" rx="5" fill="var(--forest-tint)" stroke="#9AB8AA" stroke-width="1.2"/>
+                    <circle cx="157" cy="36.5" r="2.7" fill="var(--forest)"/>
+                    <text x="182" y="40" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--forest)">PLS</text>
+                    <rect x="148" y="51" width="60" height="17" rx="5" fill="var(--forest-tint)" stroke="#9AB8AA" stroke-width="1.2"/>
+                    <circle cx="157" cy="59.5" r="2.7" fill="var(--forest)"/>
+                    <text x="182" y="63" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--forest)">AL</text>
+                    <rect x="148" y="73.5" width="60" height="17" rx="5" fill="var(--forest-tint)" stroke="#9AB8AA" stroke-width="1.2"/>
+                    <circle cx="157" cy="82" r="2.7" fill="var(--forest)"/>
+                    <text x="182" y="85.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--forest)">CT</text>
+                  </svg>`,
+              },
+              g3: {
+                title: "Đo khi còn học",
+                caption: "Chuyển mốc đo từ hậu tốt nghiệp về khi đang học",
+                respLead: "Khảo sát K23–K25 đang học",
+                verify: "Khảo sát sinh viên chính quy K23–K25 thuộc 08 ngành Khoa Kinh tế để đề xuất đồng bộ các nội dung rèn luyện bốn thành phần GenAI gắn với nâng cao thích ứng nghề nghiệp (hoàn thiện sau hội thảo T9 và ghi nhận qua 02 báo cáo bên dưới).",
+                svg: `
+                  <svg class="gap-svg" viewBox="0 0 216 96" aria-hidden="true">
+                    <line x1="16" y1="48" x2="198" y2="48" stroke="var(--rule-strong)" stroke-width="1.8" stroke-linecap="round"/>
+                    <polyline points="193,44 200,48 193,52" fill="none" stroke="var(--ink-soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="72" y1="48" x2="147" y2="48" stroke="var(--forest)" stroke-width="2" stroke-dasharray="4 3"/>
+                    <rect x="20" y="13" width="74" height="15" rx="7.5" fill="var(--forest)"/>
+                    <text x="57" y="23" text-anchor="middle" font-size="7.6" font-weight="700" letter-spacing="0.3" fill="#FCFBF7">ĐO SỚM 2027</text>
+                    <circle cx="57" cy="48" r="12" fill="var(--forest-tint)" stroke="#9AB8AA" stroke-width="1.4"/>
+                    <circle cx="57" cy="48" r="6.5" fill="var(--forest)"/>
+                    <text x="57" y="72" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--forest)">K23–K25</text>
+                    <text x="57" y="84" text-anchor="middle" font-size="8.4" font-weight="600" fill="var(--ink-muted)">Đang học</text>
+                    <circle cx="160" cy="48" r="8.5" fill="var(--terra-tint)" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="3.5 2.5"/>
+                    <text x="160" y="72" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--terra)">Sau tốt nghiệp</text>
+                    <text x="160" y="84" text-anchor="middle" font-size="8.3" fill="var(--ink-soft)">Số liệu cũ</text>
+                  </svg>`,
+              },
+            };
+            const reportImg = (rp && rp.image) ? rp.image : "assets/img/s13_two_reports_editorial.png";
+            const reportAlt = (rp && rp.alt) ? rp.alt : "Hai báo cáo sản phẩm của đề tài NCKH 2027";
+            return `
+          <section class="ch1-vis-block gap-block" id="vis-gaps" data-active="${esc(activeGapKey)}">
             <div class="ch1-vis-head">
               <span class="mono-anchor">Mục 4 · 3 khoảng trống nghiên cứu &amp; 2 báo cáo bàn giao</span>
-              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-literature">Xem 34 nguồn tổng quan →</button>
+              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-literature">Đọc tổng quan tài liệu →</button>
             </div>
-            <h2 class="section-h" style="margin-top:6px;">Khoa học còn thiếu gì — và đề tài NCKH 2027 trả lời ra sao?</h2>
-            <div class="svg-frame ch1-diagram" data-gap-svg>${D.ch1ResearchGapsSvg(vc.gaps, ch1GapPick)}</div>
-            <div class="paper-block accent-forest ch1-detail" data-gap-detail aria-live="polite">${gapDetailHtml(ch1GapPick)}</div>
-            <div class="ch1-reports-card">
-              <img src="${esc(rp.image)}" alt="${esc(rp.alt)}" class="ch1-reports-img"/>
-              <div class="ch1-reports-list">
-                <span class="mono-anchor">CS8b §16–17 · Sản phẩm &amp; Địa chỉ chuyển giao</span>
-                ${rp.outputs.map((out) => `
-                  <div class="ch1-report-item">
-                    <strong>${esc(out.label)}</strong>
-                    <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">${proseText(out.recipient_note)}</div>
-                  </div>
-                `).join("")}
+            <h2 class="gap-heading">Khoa học còn thiếu gì — và đề tài NCKH 2027 trả lời ra sao?</h2>
+
+            <div class="gap-triptych" role="radiogroup" aria-label="Chọn 1 trong 3 khoảng trống nghiên cứu">
+              ${vc.gaps.map((gp, idx) => {
+                const isSel = activeGapKey === gp.id;
+                const gm = gapMeta[gp.id] || { title: gp.label, caption: "", svg: "" };
+                const numCode = String(idx + 1).padStart(2, "0");
+                return `
+                  <input type="radio" class="sr-only gap-radio" name="ch1-gap-pick" id="ch1-gap-radio-${esc(gp.id)}" value="${esc(gp.id)}" ${isSel ? "checked" : ""}/>
+                  <label for="ch1-gap-radio-${esc(gp.id)}" class="gap-fig ${isSel ? "is-active" : ""}" data-gap-key="${esc(gp.id)}">
+                    <span class="gap-fig-head">
+                      <span class="gap-fig-num tabular">${numCode}</span>
+                      <strong class="gap-fig-title">${esc(gm.title)}</strong>
+                      <span class="gap-fig-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="gap-fig-canvas">${gm.svg}</span>
+                    <span class="gap-fig-cap">${esc(gm.caption)}</span>
+                  </label>`;
+              }).join("")}
+            </div>
+            <div class="gap-legend" aria-hidden="true">
+              <span class="gap-legend-pill is-missing"><i class="lg-dash"></i>Nét đứt = phần còn thiếu</span>
+              <span class="gap-legend-pill is-ours"><i class="lg-solid"></i>Nét liền = đề tài 2027</span>
+            </div>
+
+            <div class="gap-detail-stage">
+              <div class="gap-evidence-dock" aria-label="Bằng chứng và cách kiểm chứng của khoảng trống đang chọn">
+                ${vc.gaps.map((gp, idx) => {
+                  const isSel = activeGapKey === gp.id;
+                  const gm = gapMeta[gp.id] || { title: gp.label, respLead: gp.resp_short, verify: gp.response };
+                  const numCode = String(idx + 1).padStart(2, "0");
+                  const respLead = gm.respLead || gp.resp_short || "";
+                  return `
+                    <div class="gap-ev-panel ${isSel ? "is-active" : ""}" data-gap-panel="${esc(gp.id)}" aria-hidden="${!isSel}" ${isSel ? "" : "inert"}>
+                      <div class="gap-ev-banner">
+                        <span class="gap-ev-badge tabular">KHOẢNG TRỐNG ${numCode}/03</span>
+                        <h3 class="gap-ev-title">${esc(gm.title)}</h3>
+                        ${gp.gap_meta ? `<span class="gap-ev-meta">${esc(gp.gap_meta)}</span>` : ""}
+                      </div>
+                      <div class="gap-ev-cols">
+                        <div class="gap-ev-col is-prior">
+                          <div class="gap-ev-lbl"><span aria-hidden="true">✕</span> Nghiên cứu trước · CS8b §10</div>
+                          ${gp.gap_short ? `<p class="gap-ev-lead">${esc(gp.gap_short)}</p>` : ""}
+                          <p class="gap-ev-text">${proseText(gp.prior_contrast || gp.gap)}</p>
+                        </div>
+                        <div class="gap-ev-col is-method">
+                          <div class="gap-ev-lbl"><span aria-hidden="true">✓</span> Đề tài NCKH 2027</div>
+                          ${respLead ? `<p class="gap-ev-lead">${esc(respLead)}</p>` : ""}
+                          <p class="gap-ev-text">${proseText(gm.verify)}</p>
+                        </div>
+                      </div>
+                      <div class="gap-ev-foot no-print">
+                        <span class="gap-ev-refs">${sourceJumpButtonsHtml(gp.source_refs)}</span>
+                        ${gp.bridge_outcome ? `<span class="gap-ev-outcome">✓ ${esc(gp.bridge_outcome)}</span>` : ""}
+                      </div>
+                    </div>`;
+                }).join("")}
               </div>
             </div>
-          </section>
 
-          <!-- 5. 4-Variable Map + Timeline + SPSS 3 Steps -->
-          <section class="ch1-vis-block" id="vis-model">
+            <div class="gap-routing" aria-label="Phân luồng 02 báo cáo bàn giao">
+              <div class="gap-route-head">
+                <span class="gap-route-kicker">Đầu ra bàn giao · CS8b §16–17</span>
+                <span class="gap-route-sub">Tách đúng 02 đầu mối tiếp nhận</span>
+              </div>
+              <div class="gap-route-tree">
+                <div class="gap-route-root">
+                  <img src="${esc(reportImg)}" alt="${esc(reportAlt)}" class="gap-route-art" width="54" height="46" onerror="this.style.display='none'"/>
+                  <div class="gap-route-root-text">
+                    <strong>Kết quả đề tài</strong>
+                    <span>4 nội dung · CS8b §16–17</span>
+                  </div>
+                </div>
+                <div class="gap-route-trunk" aria-hidden="true">
+                  <span class="gap-trunk-stem"></span>
+                  <span class="gap-trunk-bar"></span>
+                  <span class="gap-trunk-drops">
+                    <span class="is-left"></span>
+                    <span class="is-right"></span>
+                  </span>
+                </div>
+                <div class="gap-route-grid">
+                  <div class="gap-route-card is-school">
+                    <div class="gap-route-top">
+                      <span class="gap-route-num tabular">01</span>
+                      <span class="gap-route-dest">→ Nhà trường</span>
+                    </div>
+                    <strong class="gap-route-title">Báo cáo tổng kết đề tài &amp; hồ sơ lưu trữ</strong>
+                    <p class="gap-route-desc">Nộp sau nghiệm thu; gồm kết quả 4 nội dung và giới hạn nghiên cứu, không bàn giao định danh người trả lời.</p>
+                  </div>
+                  <div class="gap-route-card is-fac">
+                    <div class="gap-route-top">
+                      <span class="gap-route-num tabular">02</span>
+                      <span class="gap-route-dest">→ Khoa Kinh tế</span>
+                    </div>
+                    <strong class="gap-route-title">Báo cáo khuyến nghị bồi dưỡng GenAI &amp; hỗ trợ CA</strong>
+                    <p class="gap-route-desc">Hoàn thiện theo góp ý hội thảo T9/2027; sau khi đề tài hoàn thành và được nghiệm thu, dự kiến bàn giao cho Khoa Kinh tế, gửi Phòng Công tác Sinh viên tham khảo (cũng là tài liệu tham khảo cho Nhà trường; Bộ môn Quản trị Kinh doanh có thể sử dụng kết quả tổng hợp làm tài liệu minh họa trong giảng dạy).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`;
+          })()}
+
+          <!-- 5. 4-Variable Map (Hybrid Flow) + 12-Month Timeline + SPSS 3-Gate Pipeline -->
+          <section class="ch1-vis-block model-block" id="vis-model">
             <div class="ch1-vis-head">
               <span class="mono-anchor">Mục 5 · Mô hình 4 biến &amp; Quy trình SPSS 26.0</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-scope">Xem phạm vi &amp; mẫu 8 ngành →</button>
             </div>
-            <h2 class="section-h" style="margin-top:6px;">Bản đồ biến số (X · Y · Khối 1) &amp; 3 chặng triển khai</h2>
-            <div class="svg-frame ch1-diagram" data-varmap-svg>${D.ch1VariableMapSvg(m, ch1VarPick)}</div>
-            <div class="paper-block accent-forest ch1-detail" data-varmap-detail aria-live="polite">${varDetailHtml(ch1VarPick)}</div>
-            <div class="book-callout amber" style="margin:10px 0 14px;">
-              <span class="book-callout-tag">Ranh giới mô hình</span>
-              <div>${proseText(m.guardrail)}</div>
+            <h2 class="model-heading">Bản đồ biến số (X · Y · Khối 1), Tiến độ 12 tháng &amp; SPSS 26.0</h2>
+            <div class="m5-hero-strip" aria-label="Tổng quan 3 phần của Mục 5">
+              <span class="m5-hero-pill is-x"><strong>5A</strong> · 4 Biến X → 1 Biến Y (+ Khối 1)</span>
+              <span class="m5-hero-pill is-y"><strong>5B</strong> · 12 Tháng · 3 Chặng CS8b §15.2</span>
+              <span class="m5-hero-pill is-ctrl"><strong>5C</strong> · SPSS 26.0 · 3 Cổng kiểm soát</span>
             </div>
 
-            <div class="ch1-timeline">
-              ${vc.timeline.map((tm, idx) => `
-                <button type="button" class="ch1-timeline-card ch1-clickable ${ch1TimeOpen === tm.id ? "is-open" : ""}" data-time-pick="${esc(tm.id)}" aria-expanded="${ch1TimeOpen === tm.id}">
-                  <span class="mono-anchor">Mốc ${idx + 1} · ${esc(tm.when)}</span>
-                  <div style="font-weight:700;margin:5px 0 4px;color:var(--forest);">${esc(tm.label)}</div>
-                  <div style="font-size:0.86rem;color:var(--ink-muted);">${esc(tm.detail)}</div>
-                  <div class="ch1-tap-hint">${ch1TimeOpen === tm.id ? "Đang mở chi tiết ▴" : "Chi tiết mốc ▾"}</div>
-                </button>
-              `).join("")}
+            <div class="model-subhead">
+              <span class="model-subnum is-x tabular">5A</span>
+              <h3 class="model-subh">Mô hình 4 biến X → CA &amp; Khối 1 kiểm soát (CS8b §14.2e)</h3>
             </div>
-            <div class="ch1-drill-drawer" data-time-drawer aria-live="polite" ${!ch1TimeOpen ? "hidden" : ""}>${ch1TimeOpen ? timeDrawerHtml(ch1TimeOpen) : ""}</div>
+            <div class="varmap-workbench" id="vis-varmap" data-active="${esc(activeVarKey)}">
+              <div class="varmap-board" role="tablist" aria-label="Bản đồ 4 biến độc lập X, biến phụ thuộc CA và Khối 1 kiểm soát">
+                <div class="varmap-flow" data-varmap-flow>
+                  <svg class="varmap-connectors" data-varmap-svg aria-hidden="true"></svg>
 
-            <div class="ch1-spss-strip">
-              ${vc.spss_steps.map((sp, idx) => `
-                <button type="button" class="ch1-spss-step ch1-clickable ${ch1SpssOpen === sp.id ? "is-open" : ""}" data-spss-pick="${esc(sp.id)}" aria-expanded="${ch1SpssOpen === sp.id}">
-                  <img src="${esc(sp.icon)}" alt="" class="ch1-spss-ico" width="38" height="38" onerror="this.style.display='none'"/>
-                  <div style="min-width:0;">
-                    <div style="font-size:0.75rem;color:var(--ink-soft);font-weight:700;">CHẶNG ${idx + 1}</div>
-                    <div style="font-weight:700;font-size:0.92rem;">${esc(sp.label)}</div>
-                    <div style="font-size:0.8rem;color:var(--forest);">${esc(sp.rule)}</div>
-                    <div class="ch1-tap-hint">${ch1SpssOpen === sp.id ? "Thu gọn ▴" : "Chi tiết ▾"}</div>
+                  <div class="varmap-col-head varmap-col-head-1">4 biến độc lập · X (16 mục GenAI-LLs)</div>
+                  <div class="varmap-col-head varmap-col-head-2" aria-hidden="true">H1–H4 (+)</div>
+                  <div class="varmap-col-head varmap-col-head-3">Biến phụ thuộc · Y (12 mục CAAS-SF)</div>
+
+                  <div class="varmap-x-col">
+                    ${m.x.map((xItem, idx) => {
+                      const isSel = activeVarKey === xItem.id;
+                      const hyp = xItem.hyp || hypLabels[idx] || "";
+                      return `
+                        <button type="button"
+                          role="tab"
+                          id="varmap-tab-${esc(xItem.id)}"
+                          class="varmap-node ${isSel ? "is-active" : ""}"
+                          data-varmap-key="${esc(xItem.id)}"
+                          data-varmap-anchor="${esc(xItem.id)}"
+                          aria-controls="varmap-panel-${esc(xItem.id)}"
+                          aria-selected="${isSel}"
+                          tabindex="${isSel ? "0" : "-1"}">
+                          <span class="varmap-ico-wrap">
+                            <img src="${esc(xItem.icon)}" alt="" class="varmap-node-ico" width="24" height="24" onerror="this.style.display='none'"/>
+                          </span>
+                          <span class="varmap-node-main">
+                            <span class="varmap-node-name">${esc(xItem.label)} <span class="varmap-inline-code">${esc(xItem.id)}</span></span>
+                            <span class="varmap-node-meta">${esc(xItem.items || "4 mục GenAI-LLs")}</span>
+                          </span>
+                          <span class="varmap-hyp-badge">${esc(hyp)}</span>
+                        </button>`;
+                    }).join("")}
                   </div>
-                </button>
-              `).join("")}
+
+                  <div class="varmap-mobile-legend" aria-hidden="true">
+                    <span>H1–H4 (+) → CA · liên hệ kỳ vọng (cắt ngang, không nhân quả)</span>
+                  </div>
+
+                  <div class="varmap-y-col">
+                    ${(() => {
+                      const isCa = activeVarKey === "CA";
+                      return `
+                        <button type="button"
+                          role="tab"
+                          id="varmap-tab-CA"
+                          class="varmap-ca-node ${isCa ? "is-active" : ""}"
+                          data-varmap-key="CA"
+                          data-varmap-anchor="CA"
+                          aria-controls="varmap-panel-CA"
+                          aria-selected="${isCa}"
+                          tabindex="${isCa ? "0" : "-1"}">
+                          <span class="varmap-ca-top">
+                            <span class="varmap-ca-ico-wrap">
+                              <img src="${esc(m.y.icon)}" alt="" class="varmap-ca-ico" width="26" height="26" onerror="this.style.display='none'"/>
+                            </span>
+                            <span class="varmap-ca-tag">BIẾN PHỤ THUỘC · Y</span>
+                          </span>
+                          <strong class="varmap-ca-title">${esc(m.y.label)} (${esc(m.y.id)})</strong>
+                          <span class="varmap-ca-meta">${esc(m.y.items)}</span>
+                          <span class="varmap-ca-4c">
+                            ${m.y.four_c.map((c4) => `<span class="varmap-mini-c">${esc(c4.vi)}</span>`).join("")}
+                          </span>
+                        </button>`;
+                    })()}
+                  </div>
+                </div>
+
+                <div class="varmap-ctrl-wrap">
+                  ${(() => {
+                    const isCtrl = activeVarKey === "CTRL";
+                    return `
+                      <button type="button"
+                        role="tab"
+                        id="varmap-tab-CTRL"
+                        class="varmap-ctrl-node ${isCtrl ? "is-active" : ""}"
+                        data-varmap-key="CTRL"
+                        aria-controls="varmap-panel-CTRL"
+                        aria-selected="${isCtrl}"
+                        tabindex="${isCtrl ? "0" : "-1"}">
+                        <span class="varmap-ctrl-head">
+                          <span class="varmap-ctrl-tag">KHỐI 1 OLS · KIỂM SOÁT NỀN</span>
+                          <span class="varmap-ctrl-role">Nạp Khối 1 trước → đo ΔR² ở Khối 2</span>
+                        </span>
+                        <span class="varmap-ctrl-pills">
+                          ${m.controls.map((ct) => `<span class="varmap-ctrl-chip">${esc(ct.label)}</span>`).join("")}
+                        </span>
+                      </button>`;
+                  })()}
+                </div>
+              </div>
+
+              <div class="varmap-eq-hero">
+                <div class="varmap-eq-row">
+                  <span class="varmap-eq-kicker">Phương trình Khối 2 · CS8b §14.2e</span>
+                  <code class="varmap-eq-code"><span class="eq-y">CA</span> = β₀ + <span class="eq-ctrl">Σγⱼ·Controlⱼ</span> + <span class="eq-x">β₁·NA + β₂·PLS + β₃·AL + β₄·CT</span> + ε</code>
+                </div>
+                <div class="varmap-eq-guard"><strong>Ranh giới mô hình:</strong> ${proseText(m.guardrail)}</div>
+              </div>
+
+              <div class="varmap-dock" aria-label="Chi tiết biến số đang chọn trên bản đồ">
+                ${m.x.map((xItem, idx) => {
+                  const isSel = activeVarKey === xItem.id;
+                  const hyp = xItem.hyp || hypLabels[idx] || "";
+                  return `
+                    <div class="varmap-dock-panel ${isSel ? "is-active" : ""}"
+                      role="tabpanel"
+                      id="varmap-panel-${esc(xItem.id)}"
+                      aria-labelledby="varmap-tab-${esc(xItem.id)}"
+                      data-varmap-panel="${esc(xItem.id)}"
+                      aria-hidden="${!isSel}"
+                      ${isSel ? "" : "inert"}>
+                      <div class="varmap-dock-head">
+                        <span class="varmap-dock-badge is-forest">${esc(xItem.id)} · ${esc(hyp)}</span>
+                        <h4 class="varmap-dock-title">${esc(xItem.label)} <span class="varmap-dock-en">(${esc(xItem.en || xItem.id)})</span></h4>
+                        <span class="varmap-dock-meta">${esc(xItem.items || "4 mục GenAI-LLs")}</span>
+                      </div>
+                      <div class="varmap-dock-cols">
+                        <div class="varmap-dock-col is-plain">
+                          <div class="varmap-dock-lbl">Bản chất &amp; Mục hỏi Bảng 2 (CS8b)</div>
+                          <p class="varmap-dock-text">${proseText(xItem.plain || "")}</p>
+                          ${xItem.sample_items ? `<p class="varmap-dock-sub">${proseText(xItem.sample_items)}</p>` : ""}
+                        </div>
+                        <div class="varmap-dock-col is-hyp">
+                          <div class="varmap-dock-lbl">Giả thuyết &amp; Cơ chế CCT/SCCT (§14.2e)</div>
+                          <p class="varmap-dock-text"><strong>${proseText(xItem.hyp_text || "")}</strong></p>
+                          ${xItem.mechanism ? `<p class="varmap-dock-sub">${proseText(xItem.mechanism)}</p>` : ""}
+                        </div>
+                      </div>
+                    </div>`;
+                }).join("")}
+                ${(() => {
+                  const isCa = activeVarKey === "CA";
+                  return `
+                    <div class="varmap-dock-panel ${isCa ? "is-active" : ""}"
+                      role="tabpanel"
+                      id="varmap-panel-CA"
+                      aria-labelledby="varmap-tab-CA"
+                      data-varmap-panel="CA"
+                      aria-hidden="${!isCa}"
+                      ${isCa ? "" : "inert"}>
+                      <div class="varmap-dock-head">
+                        <span class="varmap-dock-badge is-amber">Y · ${esc(m.y.id)}</span>
+                        <h4 class="varmap-dock-title">${esc(m.y.label)} <span class="varmap-dock-en">(${esc(m.y.en || "Career Adaptability")})</span></h4>
+                        <span class="varmap-dock-meta">${esc(m.y.items)}</span>
+                      </div>
+                      <p class="varmap-dock-text" style="margin:8px 0;">${proseText(m.y.plain || st.ca_plain || "")}</p>
+                      <div class="varmap-fourc-grid">
+                        ${m.y.four_c.map((c4) => `
+                          <div class="varmap-fourc-card">
+                            <strong>${esc(c4.en)} · ${esc(c4.vi)}</strong>
+                            ${c4.desc ? `<span>${esc(c4.desc)}</span>` : ""}
+                          </div>
+                        `).join("")}
+                      </div>
+                      ${m.y.scale_note ? `<p class="varmap-dock-sub" style="margin-top:8px;">${proseText(m.y.scale_note)}</p>` : ""}
+                    </div>`;
+                })()}
+                ${(() => {
+                  const isCtrl = activeVarKey === "CTRL";
+                  return `
+                    <div class="varmap-dock-panel ${isCtrl ? "is-active" : ""}"
+                      role="tabpanel"
+                      id="varmap-panel-CTRL"
+                      aria-labelledby="varmap-tab-CTRL"
+                      data-varmap-panel="CTRL"
+                      aria-hidden="${!isCtrl}"
+                      ${isCtrl ? "" : "inert"}>
+                      <div class="varmap-dock-head">
+                        <span class="varmap-dock-badge is-terra">Khối 1 OLS</span>
+                        <h4 class="varmap-dock-title">Kiểm soát đặc điểm nền &amp; nhóm tham chiếu biến giả</h4>
+                      </div>
+                      ${m.control_plain ? `<p class="varmap-dock-text" style="margin:8px 0;">${proseText(m.control_plain)}</p>` : ""}
+                      <div class="varmap-fourc-grid">
+                        ${m.controls.map((ct) => `<div class="varmap-fourc-card is-ctrl"><strong>${esc(ct.label)}</strong></div>`).join("")}
+                      </div>
+                      <p class="varmap-dock-sub" style="margin-top:8px;">${proseText(m.control_note)}</p>
+                    </div>`;
+                })()}
+              </div>
             </div>
-            <div class="ch1-drill-drawer" data-spss-drawer aria-live="polite" ${!ch1SpssOpen ? "hidden" : ""}>${ch1SpssOpen ? spssDrawerHtml(ch1SpssOpen) : ""}</div>
-            ${sourceJumpButtonsHtml(m.source_refs)}
+
+            <div class="model-subhead" style="margin-top:20px;">
+              <span class="model-subnum is-y tabular">5B</span>
+              <h3 class="model-subh">Tiến độ 12 tháng &amp; 3 mốc kiểm soát (CS8b §15.2)</h3>
+            </div>
+            <div class="pipeline-workbench" id="vis-timeline" data-active="${esc(activeTimeKey)}">
+              <div class="tl-gantt-wrap" aria-hidden="true">
+                <svg class="tl-gantt-svg" viewBox="0 0 720 144" role="img" aria-label="Biểu đồ Gantt 12 tháng năm 2027">
+                  <rect x="0" y="0" width="720" height="26" rx="6" fill="var(--paper-2)"/>
+                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--ink-soft)">
+                    <text x="30" y="17" text-anchor="middle">T1</text>
+                    <text x="90" y="17" text-anchor="middle">T2</text>
+                    <text x="150" y="17" text-anchor="middle">T3</text>
+                    <text x="210" y="17" text-anchor="middle">T4</text>
+                    <text x="270" y="17" text-anchor="middle">T5</text>
+                    <text x="330" y="17" text-anchor="middle">T6</text>
+                    <text x="390" y="17" text-anchor="middle">T7</text>
+                    <text x="450" y="17" text-anchor="middle">T8</text>
+                    <text x="510" y="17" text-anchor="middle">T9</text>
+                    <text x="570" y="17" text-anchor="middle">T10</text>
+                    <text x="630" y="17" text-anchor="middle">T11</text>
+                    <text x="690" y="17" text-anchor="middle">T12</text>
+                  </g>
+                  <g stroke="var(--rule)" stroke-width="1">
+                    <line x1="60" y1="26" x2="60" y2="140"/>
+                    <line x1="120" y1="26" x2="120" y2="140"/>
+                    <line x1="180" y1="26" x2="180" y2="140"/>
+                    <line x1="240" y1="26" x2="240" y2="140"/>
+                    <line x1="300" y1="26" x2="300" y2="140"/>
+                    <line x1="360" y1="26" x2="360" y2="140"/>
+                    <line x1="420" y1="26" x2="420" y2="140"/>
+                    <line x1="480" y1="26" x2="480" y2="140"/>
+                    <line x1="540" y1="26" x2="540" y2="140"/>
+                    <line x1="600" y1="26" x2="600" y2="140"/>
+                    <line x1="660" y1="26" x2="660" y2="140"/>
+                  </g>
+
+                  <!-- Lane 1: T1-T3 + Pilot diamond above bar before 01/03 -->
+                  <g class="tl-lane" data-tl-lane="t1">
+                    <rect x="6" y="45" width="168" height="24" rx="5" fill="var(--forest)"/>
+                    <text x="90" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--paper-card)">01 · Chuẩn hóa 28 mục</text>
+                    <line x1="120" y1="36" x2="120" y2="45" stroke="var(--amber)" stroke-width="1.5"/>
+                    <polygon points="120,30 126,36 120,42 114,36" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/>
+                    <text x="131" y="39" font-size="9.4" font-weight="700" fill="var(--amber)">Pilot n=30 (&lt;01/03)</text>
+                  </g>
+
+                  <!-- Lane 2: T3-T4 survey + T5-T6 data clean -->
+                  <g class="tl-lane" data-tl-lane="t2">
+                    <rect x="124" y="77" width="112" height="24" rx="5" fill="var(--ink-muted)"/>
+                    <text x="180" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="var(--paper-card)">02 · Thu 8 ngành</text>
+                    <rect x="240" y="77" width="114" height="24" rx="5" fill="var(--paper-2)" stroke="var(--ink-muted)" stroke-width="1.2"/>
+                    <text x="297" y="93" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink-muted)">Rà &amp; mã hóa</text>
+                  </g>
+
+                  <!-- Lane 3: T6-T8 SPSS + T9 workshop + T9-10 report + T11-12 defense + T12 archive -->
+                  <g class="tl-lane" data-tl-lane="t3">
+                    <rect x="304" y="114" width="172" height="24" rx="5" fill="var(--paper-elev)" stroke="var(--ink-muted)" stroke-width="1.2"/>
+                    <text x="390" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">SPSS 26.0 (ND3)</text>
+                    <rect x="480" y="114" width="114" height="24" rx="5" fill="var(--paper-elev)" stroke="var(--ink-muted)" stroke-width="1.2"/>
+                    <text x="537" y="130" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">Tổng kết</text>
+                    <rect x="598" y="114" width="114" height="24" rx="5" fill="var(--paper-elev)" stroke="var(--ink-muted)" stroke-width="1.2"/>
+                    <text x="655" y="130" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">Nghiệm thu</text>
+                    <line x1="510" y1="106" x2="510" y2="114" stroke="var(--amber)" stroke-width="1.4"/>
+                    <circle cx="510" cy="106" r="4.5" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/>
+                    <text x="510" y="97" text-anchor="middle" font-size="9.1" font-weight="700" fill="var(--amber)">Hội thảo T9</text>
+                    <line x1="704" y1="106" x2="704" y2="114" stroke="var(--ink-muted)" stroke-width="1.4"/>
+                    <circle cx="704" cy="106" r="4.5" fill="var(--ink-muted)" stroke="var(--ink)" stroke-width="1.2"/>
+                    <text x="696" y="97" text-anchor="end" font-size="9.1" font-weight="700" fill="var(--ink-muted)">Lưu trữ T12</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="pipeline-strip timeline-strip" role="tablist" aria-label="3 chặng tiến độ 12 tháng">
+                ${vc.timeline.map((tm, idx) => {
+                  const isSel = activeTimeKey === tm.id;
+                  const numCode = String(idx + 1).padStart(2, "0");
+                  const shortNote = [
+                    "Duyệt T1–T2 · Thử xong < 01/03",
+                    "Thu 01/03–01/04 · Rà sạch T5–T6",
+                    "SPSS T6–T8 · Hội thảo T9 · Lưu T12",
+                  ][idx] || tm.span || "";
+                  return `
+                    <button type="button"
+                      role="tab"
+                      id="time-tab-${esc(tm.id)}"
+                      class="tl-card tl-tone-${esc(tm.id)} ${isSel ? "is-open" : ""}"
+                      data-time-key="${esc(tm.id)}"
+                      aria-controls="time-panel-${esc(tm.id)}"
+                      aria-selected="${isSel}"
+                      tabindex="${isSel ? "0" : "-1"}">
+                      <span class="tl-card-top">
+                        <span class="tl-num tabular">${numCode}</span>
+                        <span class="tl-when">${esc(tm.span || tm.when)}</span>
+                      </span>
+                      <strong class="tl-title">${esc(tm.label)}</strong>
+                      <span class="tl-mini">${esc(shortNote)}</span>
+                    </button>`;
+                }).join("")}
+              </div>
+              <div class="pipeline-dock" aria-label="Chi tiết chặng tiến độ đang chọn">
+                ${vc.timeline.map((tm, idx) => {
+                  const isSel = activeTimeKey === tm.id;
+                  const dp = tm.deep || {};
+                  return `
+                    <div class="pipeline-dock-panel ${isSel ? "is-active" : ""}"
+                      role="tabpanel"
+                      id="time-panel-${esc(tm.id)}"
+                      aria-labelledby="time-tab-${esc(tm.id)}"
+                      data-time-panel="${esc(tm.id)}"
+                      aria-hidden="${!isSel}"
+                      ${isSel ? "" : "inert"}>
+                      <div class="pipeline-dock-head">
+                        <span class="varmap-dock-badge is-forest">Chặng ${idx + 1}/3 · ${esc(tm.span || tm.when)}</span>
+                        <h4 class="pipeline-dock-title">${esc(dp.title || tm.label)}</h4>
+                      </div>
+                      ${dp.milestone ? `<div class="tl-milestone-bar">${proseText(dp.milestone)}</div>` : ""}
+                      <ul class="ch1-drill-list">
+                        ${(dp.bullets || []).map((b) => `<li>${proseText(b)}</li>`).join("")}
+                      </ul>
+                      <div class="tl-bottom-grid">
+                        ${dp.deliverables ? `
+                          <div class="tl-bottom-box is-deliv">
+                            <div class="tl-bottom-lbl">Sản phẩm bàn giao (§15.2)</div>
+                            <div>${proseText(dp.deliverables)}</div>
+                          </div>` : ""}
+                        ${dp.say_tip ? `
+                          <div class="tl-bottom-box is-say">
+                            <div class="tl-bottom-lbl">Lời dẫn trước Hội đồng</div>
+                            <div><em>${proseText(dp.say_tip)}</em></div>
+                          </div>` : ""}
+                      </div>
+                      <div class="ch1-drill-foot no-print">
+                        ${sourceJumpButtonsHtml(dp.source_refs)}
+                        <button type="button" class="source-jump-btn" data-open-book-sec="sec-scope">Xem khung mẫu &amp; phạm vi (Tab 2) →</button>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="model-subhead" style="margin-top:20px;">
+              <span class="model-subnum is-ctrl tabular">5C</span>
+              <h3 class="model-subh">Quy trình IBM SPSS 26.0: 3 chặng có cổng kiểm soát (§14.2c–d)</h3>
+            </div>
+            <div class="pipeline-workbench" id="vis-spss" data-active="${esc(activeSpssKey)}">
+              <div class="spss-gate-strip" role="tablist" aria-label="3 chặng phân tích IBM SPSS 26.0">
+                ${vc.spss_steps.map((sp, idx) => {
+                  const isSel = activeSpssKey === sp.id;
+                  const numCode = String(idx + 1).padStart(2, "0");
+                  return `
+                    ${idx > 0 ? `
+                      <div class="spss-gate-arrow" aria-hidden="true">
+                        <span class="spss-gate-tag">ĐẠT</span>
+                        <svg viewBox="0 0 24 12" width="24" height="12"><line x1="1" y1="6" x2="18" y2="6"/><polyline points="14,2 19,6 14,10"/></svg>
+                      </div>` : ""}
+                    <button type="button"
+                      role="tab"
+                      id="spss-tab-${esc(sp.id)}"
+                      class="spss-card ${isSel ? "is-open" : ""}"
+                      data-spss-key="${esc(sp.id)}"
+                      aria-controls="spss-panel-${esc(sp.id)}"
+                      aria-selected="${isSel}"
+                      tabindex="${isSel ? "0" : "-1"}">
+                      <span class="spss-card-top">
+                        <span class="spss-ico-wrap">
+                          <img src="${esc(sp.icon)}" alt="" class="spss-ico" width="28" height="28" onerror="this.style.display='none'"/>
+                        </span>
+                        <span class="spss-meta-top">
+                          <span class="spss-num tabular">${numCode}</span>
+                          <span class="spss-kicker">CHẶNG ${idx + 1}/3</span>
+                        </span>
+                      </span>
+                      <strong class="spss-title">${esc(sp.label)}</strong>
+                      <span class="spss-rule">${esc(sp.rule)}</span>
+                      ${sp.gate_stop ? `<span class="spss-stop-mini"><strong>Cổng dừng:</strong> ${esc(sp.gate_stop)}</span>` : ""}
+                    </button>`;
+                }).join("")}
+              </div>
+              <div class="pipeline-dock" aria-label="Chi tiết chặng SPSS đang chọn">
+                ${vc.spss_steps.map((sp, idx) => {
+                  const isSel = activeSpssKey === sp.id;
+                  const dp = sp.deep || {};
+                  return `
+                    <div class="pipeline-dock-panel ${isSel ? "is-active" : ""}"
+                      role="tabpanel"
+                      id="spss-panel-${esc(sp.id)}"
+                      aria-labelledby="spss-tab-${esc(sp.id)}"
+                      data-spss-panel="${esc(sp.id)}"
+                      aria-hidden="${!isSel}"
+                      ${isSel ? "" : "inert"}>
+                      <div class="pipeline-dock-head">
+                        <span class="varmap-dock-badge is-forest">Chặng ${idx + 1}/3 · ${esc(sp.label)}</span>
+                        <h4 class="pipeline-dock-title">${esc(dp.title || sp.label)}</h4>
+                      </div>
+                      <div class="spss-q-stack">
+                        <div class="spss-q-card is-op">
+                          <div class="spss-q-label">Thao tác &amp; Phạm vi dữ liệu</div>
+                          <div class="spss-q-text">${proseText(dp.meaning || "")}</div>
+                        </div>
+                        <div class="spss-q-card is-rule">
+                          <div class="spss-q-label">Ngưỡng &amp; Quy chuẩn CS8b §14.2d</div>
+                          <div class="spss-q-text">${proseText(dp.thresholds || "")}</div>
+                        </div>
+                        <div class="spss-q-card is-stop">
+                          <div class="spss-q-label">Cổng điều kiện &amp; Nhánh dừng trung thực</div>
+                          <div class="spss-q-text">${proseText(dp.stop_rule || "")}</div>
+                        </div>
+                      </div>
+                      <div class="ch1-drill-foot no-print">
+                        ${sourceJumpButtonsHtml(dp.source_refs)}
+                        <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Xem Lớp 6 SPSS ở Tab 2 →</button>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              ${sourceJumpButtonsHtml(m.source_refs)}
+            </div>
           </section>
 
-          <!-- 6. Compact Saunders Onion -->
-          <section class="ch1-vis-block" id="vis-onion">
+          <!-- 6. Saunders Onion (Warm Editorial Paper + Single --forest Focal Accent · Zero Height Jump) -->
+          ${(() => {
+            const onionRadii = [128, 108, 88, 68, 48, 28];
+            const onionMeta = {
+              philosophy: {
+                short: "Thực chứng (đọc thiết kế)",
+                ringFill: "#FCFBF7",
+                ringStroke: "#C8C0AE",
+                mode: "contrast",
+                chosen: "Thực chứng (cách đọc thiết kế CS8b)",
+                excluded: "Ví dụ khác: Diễn giải · Thực dụng",
+              },
+              approach: {
+                short: "Diễn dịch",
+                ringFill: "#F7F4EC",
+                ringStroke: "#C4BCA9",
+                mode: "contrast",
+                chosen: "Diễn dịch (CCT + SCCT → H1–H4)",
+                excluded: "Ví dụ khác: Quy nạp · Abduction",
+              },
+              choice: {
+                short: "Định lượng + Thử 30",
+                ringFill: "#F2EEE2",
+                ringStroke: "#BFB5A2",
+                mode: "contrast",
+                chosen: "Khảo sát định lượng (≥ 160) + thử 30 SV",
+                excluded: "Ví dụ khác: Định tính · Hỗn hợp",
+              },
+              strategy: {
+                short: "Cụm lớp 8 ngành",
+                ringFill: "#ECE7D9",
+                ringStroke: "#B8AE9A",
+                mode: "contrast",
+                chosen: "Khảo sát cụm lớp trong 08 tầng ngành",
+                excluded: "Ví dụ khác: Thực nghiệm · Tình huống · Lưu trữ",
+              },
+              time: {
+                short: "Cắt ngang 03/2027",
+                ringFill: "#E6E0D0",
+                ringStroke: "#B0A58F",
+                mode: "contrast",
+                chosen: "Cắt ngang (01/03–01/04/2027)",
+                excluded: "Ví dụ khác: Nghiên cứu dọc",
+              },
+              technique: {
+                short: "SPSS 26.0",
+                ringFill: "#DFD8C6",
+                ringStroke: "#A79B84",
+                mode: "stack",
+                items: [
+                  { k: "Phân tích chính", v: "IBM SPSS 26.0" },
+                  { k: "Làm sạch & mã hóa", v: "Microsoft Excel" },
+                  { k: "Kỹ thuật áp dụng", v: "EFA (PAF + Promax) · OLS 2 khối" },
+                ],
+              },
+            };
+            const activeLayerObj = f.onion_layers.find((x) => x.id === activeOnionKey) || f.onion_layers[0];
+            return `
+          <section class="ch1-vis-block onion-block" id="vis-onion" data-active="${esc(activeOnionKey)}">
             <div class="ch1-vis-head">
-              <span class="mono-anchor">Mục 6 · Khung phương pháp Saunders (6 lớp)</span>
+              <span class="mono-anchor">Mục 6 · Khung phương pháp Saunders (bổ sung ngoài CS8b)</span>
               <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-onion">Mở bản đầy đủ 6 lớp →</button>
             </div>
-            <h2 class="section-h" style="margin-top:6px;">Bóc 6 lớp phương pháp luận (từ ngoài vào lõi SPSS)</h2>
-            <div class="ch1-pill-row no-print" role="group" aria-label="Chọn 6 lớp Saunders">
-              ${f.onion_layers.map((ol) => `
-                <button type="button" class="btn btn-sm ${ol.id === activeOnionId ? "active-tab" : ""}" data-onion-pill="${esc(ol.id)}">Lớp ${Number(ol.ring)}: ${esc(ol.name)}</button>
-              `).join("")}
-            </div>
-            <div class="ch1-onion-grid">
-              <div class="svg-frame ch1-diagram" data-vis-onion-wrap>${D.onionSvg(f.onion_layers, activeOnionId, { compact: true, pickAttr: "data-vis-onion-pick" })}</div>
-              <div class="paper-block accent-forest ch1-detail" data-vis-onion-detail aria-live="polite" style="margin-bottom:0;">${compactOnionDetailHtml(layer)}</div>
-            </div>
-          </section>
+            <h2 class="onion-heading">Bóc 6 lớp thiết kế (diễn giải bổ sung Saunders, Lewis &amp; Thornhill, 2023, 9th ed., Pearson; không thuộc 34 nguồn CS8b)</h2>
 
-          <!-- 7. Speaking Discipline (Compact) + 45s Retell + Switch to Tab 2 -->
-          <section class="ch1-vis-block" id="vis-speak">
-            <div class="ch1-vis-head">
-              <span class="mono-anchor">Mục 7 · 5 cặp Nên nói / Cấm nói &amp; Tự kể 45 giây</span>
-              <button type="button" class="source-jump-btn no-print" data-open-book-sec="sec-practice">Mở 4 tình huống luyện miệng →</button>
-            </div>
-            <h2 class="section-h" style="margin-top:6px;">5 ranh giới phát ngôn tuyệt đối không được nhầm</h2>
-            <div class="ch1-speak-list">
-              ${vc.speaking.map((sd) => `
-                <div class="ch1-speak-item">
-                  <div class="ch1-speak-head">
-                    <strong>${esc(sd.topic).replace(/≠/g, '<span class="ch1-neq">≠</span>')}</strong>
-                    ${sd.source_ref ? `<button type="button" class="source-jump-btn no-print" data-open-cs8b="${esc(sd.source_ref.section_id)}">📖 ${esc(sd.source_ref.label)}</button>` : ""}
-                  </div>
-                  <div class="ch1-speak-grid">
-                    <div class="speak-say">
-                      <span class="speak-badge">✓ Nên nói</span>
-                      <div style="font-size:0.89rem;">${proseText(sd.say)}</div>
-                    </div>
-                    <div class="speak-avoid">
-                      <span class="speak-badge">✕ Cấm nói</span>
-                      <div style="font-size:0.89rem;">${proseText(sd.avoid)}</div>
-                    </div>
-                  </div>
-                  <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:6px;"><strong>Căn cứ:</strong> ${proseText(sd.why)}</div>
-                </div>
-              `).join("")}
-            </div>
-
-            <h3 class="sub-h" style="margin-top:20px;">Đồng hồ tự kể tổng quan đề tài trong 45 giây</h3>
-            ${retellWidgetHtml("vis")}
-
-            <div class="ch1-switch-book-cta no-print">
-              <div>
-                <strong>Cần tra cứu sâu hơn (34 tài liệu, 6 khái niệm nền &amp; 4 tình huống Q&amp;A)?</strong>
-                <div style="font-size:0.86rem;color:var(--ink-muted);">Toàn bộ 8 phần giáo trình đầy đủ được giữ nguyên vẹn ở Tab 2.</div>
+            <div class="onion-hero-stage">
+              <div class="onion-svg-wrap" aria-hidden="true">
+                <svg class="onion-rings-svg" viewBox="0 0 280 280">
+                  <defs>
+                    <filter id="onion-outer-shadow" x="-12%" y="-12%" width="124%" height="128%">
+                      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#202521" flood-opacity="0.08"/>
+                    </filter>
+                    <filter id="onion-core-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#202521" flood-opacity="0.14"/>
+                    </filter>
+                  </defs>
+                  <g filter="url(#onion-outer-shadow)">
+                    ${f.onion_layers.map((ol, idx) => {
+                      const isSel = ol.id === activeOnionKey;
+                      const isCore = idx === f.onion_layers.length - 1;
+                      const r = onionRadii[idx] || Math.max(24, 128 - idx * 20);
+                      const om = onionMeta[ol.id] || { ringFill: "#F7F4EC", ringStroke: "#BFB5A2" };
+                      const numCode = String(Number(ol.ring)).padStart(2, "0");
+                      const bandTop = 140 - r;
+                      return `
+                        <circle class="onion-ring${isSel ? " is-active" : ""}${isCore ? " is-core" : ""}" cx="140" cy="140" r="${r}" style="--ring-fill:${om.ringFill};--ring-stroke:${om.ringStroke};" ${isCore ? 'filter="url(#onion-core-shadow)"' : ""} data-vis-onion-ring="${esc(ol.id)}"/>
+                        ${isCore ? "" : `<rect x="128" y="${bandTop + 3}" width="24" height="14" rx="4" class="onion-ring-num-bg${isSel ? " is-active" : ""}" data-vis-onion-numbg="${esc(ol.id)}"/><text x="140" y="${bandTop + 13.3}" text-anchor="middle" class="onion-ring-num${isSel ? " is-active" : ""}" data-vis-onion-num="${esc(ol.id)}">${numCode}</text>`}`;
+                    }).join("")}
+                  </g>
+                  <text x="140" y="138" text-anchor="middle" class="onion-core-label">SPSS</text>
+                  <text x="140" y="150" text-anchor="middle" class="onion-core-sub">26.0</text>
+                </svg>
               </div>
-              <button type="button" class="btn btn-primary" data-open-book-sec="sec-context">Đọc Bản đầy đủ chuẩn sách (Tab 2) →</button>
+
+              <div class="onion-ladder" role="radiogroup" aria-label="Chọn 1 trong 6 lớp phương pháp Saunders">
+                ${f.onion_layers.map((ol) => {
+                  const isSel = ol.id === activeOnionKey;
+                  const numCode = String(Number(ol.ring)).padStart(2, "0");
+                  const om = onionMeta[ol.id] || { short: "" };
+                  return `
+                    <input type="radio" class="sr-only onion-radio" name="ch1-onion-pick" id="ch1-onion-radio-${esc(ol.id)}" value="${esc(ol.id)}" ${isSel ? "checked" : ""}/>
+                    <label for="ch1-onion-radio-${esc(ol.id)}" class="onion-ladder-row${isSel ? " is-active" : ""}" data-vis-onion-item="${esc(ol.id)}">
+                      <span class="onion-step-pill tabular">${numCode}</span>
+                      <span class="onion-ladder-name">${esc(ol.name)}</span>
+                      <span class="onion-decision-chip">${esc(om.short)}</span>
+                    </label>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="onion-detail-stage">
+              <div class="onion-dock" aria-label="Chi tiết lớp phương pháp đang chọn">
+                ${f.onion_layers.map((ol) => {
+                  const isSel = ol.id === activeOnionKey;
+                  const ov = (vc.onion || []).find((o) => o.layer_id === ol.id);
+                  const numCode = String(Number(ol.ring)).padStart(2, "0");
+                  const om = onionMeta[ol.id] || {};
+                  const pillsHtml = om.mode === "stack"
+                    ? om.items.map((it) => `<span class="onion-tool-pill"><strong>${esc(it.k)}:</strong> ${esc(it.v)}</span>`).join("")
+                    : `<span class="onion-pill-chosen"><span class="onion-pill-ico" aria-hidden="true">✓</span><strong>Chọn:</strong> ${esc(om.chosen)}</span><span class="onion-pill-excluded"><span class="onion-pill-ico" aria-hidden="true">✕</span><strong>Không chọn:</strong> ${esc(om.excluded)}</span>`;
+                  return `
+                    <div class="onion-dock-panel${isSel ? " is-active" : ""}" data-onion-panel="${esc(ol.id)}" aria-hidden="${!isSel}" ${isSel ? "" : "inert"}>
+                      <div class="onion-panel-banner">
+                        <div class="onion-panel-head">
+                          <span class="onion-panel-badge tabular">LỚP ${numCode}/06</span>
+                          <h3 class="onion-panel-title">${esc(ol.name)}</h3>
+                        </div>
+                        <div class="onion-contrast-pills" aria-label="Các phương án trong lớp này">
+                          ${pillsHtml}
+                        </div>
+                      </div>
+                      <div class="onion-cards-grid">
+                        <div class="onion-info-card is-plain">
+                          <div class="onion-card-kicker">01 · Bản chất lớp</div>
+                          <div class="onion-card-text">${proseText(ol.plain)}</div>
+                        </div>
+                        <div class="onion-info-card is-ours">
+                          <div class="onion-card-kicker">02 · Đề tài NCKH 2027 chọn</div>
+                          <div class="onion-card-text">${proseText(ov ? ov.choice : ol.ours)}</div>
+                        </div>
+                        <div class="onion-info-card is-caveat">
+                          <div class="onion-card-kicker">03 · Ranh giới cần dè dặt</div>
+                          <div class="onion-card-text">${proseText(ov ? ov.caveat : ol.limit)}</div>
+                        </div>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
+              <div class="onion-dock-foot no-print">
+                <div class="onion-stepper" role="group" aria-label="Chuyển nhanh lớp trước và lớp tiếp theo">
+                  <button type="button" class="onion-step-btn" data-onion-step="-1">← Lớp trước</button>
+                  <span class="onion-step-status tabular" data-onion-step-label>Lớp ${Number(activeLayerObj.ring)} / 6</span>
+                  <button type="button" class="onion-step-btn" data-onion-step="1">Lớp tiếp →</button>
+                </div>
+                <button type="button" class="source-jump-btn" data-open-book-sec="sec-onion">Xem bản đầy đủ lớp này (Tab 2) →</button>
+              </div>
+            </div>
+          </section>`;
+          })()}
+
+          <!-- 7. Speaking discipline workbench (5 CS8b pairs + self-test) -->
+          <section class="ch1-vis-block" id="vis-speak" aria-labelledby="speak-heading" data-selftest="${ch1SpeakSelfTest ? "on" : "off"}">
+            <header class="speak-masthead">
+              <div>
+                <span class="mono-anchor speak-eyebrow">Mục 7 · Luyện nói trước Hội đồng</span>
+                <h2 id="speak-heading" class="speak-heading">5 ranh giới phát ngôn tuyệt đối không được nhầm</h2>
+                <p>Đọc đối chiếu từng cặp, bật tự kiểm tra miệng để thử nói không nhìn đáp án.</p>
+              </div>
+              <div class="speak-index" aria-hidden="true"><strong>05</strong><span>Ranh giới</span></div>
+            </header>
+
+            <div class="speak-workbench">
+              <div class="speak-toolbar no-print" data-all-open="${!ch1SpeakSelfTest}">
+                <div class="speak-meter">
+                  <p role="status"><strong data-speak-count>${ch1SpeakSelfTest ? 0 : vc.speaking.length}/${vc.speaking.length}</strong> câu đang mở</p>
+                  <progress data-speak-progress max="${vc.speaking.length}" value="${ch1SpeakSelfTest ? 0 : vc.speaking.length}" aria-hidden="true"></progress>
+                </div>
+                <div class="speak-actions">
+                  <button type="button" class="speak-btn speak-selftest-btn" data-speak-selftest aria-pressed="${ch1SpeakSelfTest}" aria-controls="speak-pairs">
+                    Tự kiểm tra miệng (che Nên nói)
+                  </button>
+                  <button type="button" class="speak-btn speak-bulk-btn" data-speak-bulk aria-controls="speak-pairs" ${ch1SpeakSelfTest ? "" : "disabled"}>
+                    <span>Mở tất cả</span><span>Che lại tất cả</span>
+                  </button>
+                </div>
+              </div>
+
+              <ol class="speak-diff-list" id="speak-pairs" role="list">
+                ${vc.speaking.map((sd, idx) => {
+                  const number = String(idx + 1).padStart(2, "0");
+                  const answerId = `speak-answer-${esc(sd.id)}`;
+                  const topic = sd.topic.replace(/^\d+\.\s*/, "");
+                  return `
+                  <li class="speak-diff-row" data-speak-row data-revealed="false">
+                    <header class="speak-diff-head">
+                      <h3 class="speak-row-topic"><span class="speak-row-num">${number}</span><span>${esc(topic).replace(/≠/g, '<span class="speak-neq" aria-hidden="true">≠</span><span class="sr-only">khác với</span>')}</span></h3>
+                      ${sd.source_ref ? `<button type="button" class="speak-btn speak-source no-print" data-open-cs8b="${esc(sd.source_ref.section_id)}" aria-label="Xem nguồn ${esc(sd.source_ref.label)}">${esc(sd.source_ref.label)} <span aria-hidden="true">↗</span></button>` : ""}
+                    </header>
+                    <div class="speak-diff-grid">
+                      <div class="speak-col is-say">
+                        <span class="speak-label"><span aria-hidden="true">✓</span> Nên nói chuẩn CS8b</span>
+                        <div class="speak-answer-stack">
+                          <div class="speak-answer-text" id="${answerId}" tabindex="-1" ${ch1SpeakSelfTest ? 'aria-hidden="true" inert' : ""}>${proseText(sd.say)}</div>
+                          <div class="speak-answer-mask" ${ch1SpeakSelfTest ? "" : 'aria-hidden="true" inert'}>
+                            <span>Đọc câu bẫy rồi thử nói câu chuẩn.</span>
+                            <button type="button" class="speak-btn speak-peek-btn" data-speak-peek aria-controls="${answerId}" aria-label="Hiện câu chuẩn, cặp ${number}">Hiện câu chuẩn</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="speak-col is-avoid">
+                        <span class="speak-label"><span aria-hidden="true">✕</span> Tránh nói</span>
+                        <div class="speak-avoid-text">${proseText(sd.avoid)}</div>
+                      </div>
+                    </div>
+                    <div class="speak-diff-why"><strong>Căn cứ CS8b</strong><div>${proseText(sd.why)}</div></div>
+                  </li>`;
+                }).join("")}
+              </ol>
             </div>
           </section>
         </div>
@@ -2246,11 +3423,11 @@
             </div>
 
             <div class="book-callout warn">
-              <span class="book-callout-tag">Thủ tục bắt buộc tại buổi họp xét duyệt</span>
+              <span class="book-callout-tag">Đề xuất trình bày, Biên bản CS10 &amp; Nghĩa vụ Điều 2–3 QĐ 2835</span>
               <div>${proseText(ta.cs10_rule)}</div>
             </div>
 
-            <h3 class="sub-h">Phân biệt 3 đề tài về AI trong QĐ 2835 (tránh nhầm khi Hội đồng hỏi trùng lặp)</h3>
+            <h3 class="sub-h">Phân biệt 3 đề tài về AI trong QĐ 2835 &amp; Danh sách nhóm thực hiện</h3>
             <div class="tbl-wrap">
               <table class="ed-table book-table">
                 <thead><tr><th>Hội đồng</th><th>Chủ nhiệm &amp; GVHD</th><th>Trọng tâm phân biệt</th></tr></thead>
@@ -2265,6 +3442,7 @@
                 </tbody>
               </table>
             </div>
+            ${ta.team_and_council ? `<div class="plain-box" style="margin-top:12px;"><strong>Thành viên nhóm (CS8b §8) &amp; 7 thành viên Hội đồng (QĐ 2835):</strong> ${proseText(ta.team_and_council)}</div>` : ""}
             ${sourceJumpButtonsHtml(ta.source_refs)}
           </section>
 
@@ -2344,7 +3522,7 @@
             </div>
 
             <div class="book-callout warn">
-              <span class="book-callout-tag">Kỷ luật sàng lọc đối tượng (CS8b §14.2b)</span>
+              <span class="book-callout-tag">Quy trình rút mẫu &amp; sàng lọc đối tượng (CS8b §14.2b)</span>
               <div>${proseText(so.cleaning_rule)}</div>
             </div>
 
@@ -2407,7 +3585,7 @@
               </div>
             `).join("")}
 
-            <h3 class="sub-h">Vòng đời 7 bước của đề tài NCKH 2027 (Nhóm đang bảo vệ ở cuối Bước 4)</h3>
+            <h3 class="sub-h">Quy trình 7 bước triển khai đề tài NCKH 2027 (Đang trình thiết kế tại QĐ 2835)</h3>
             <div class="lifecycle-strip">
               ${(f.lifecycle_steps || []).map((st) => `
                 <div class="lifecycle-step">
@@ -2424,9 +3602,9 @@
 
           <!-- SECTION VI: SAUNDERS RESEARCH ONION -->
           <section class="book-section" id="sec-onion">
-            <span class="mono-anchor">Khung diễn giải phương pháp luận Saunders (6 lớp)</span>
-            <h2 class="section-h">VI. Sơ đồ “Củ hành nghiên cứu” Saunders cho đề tài của nhóm</h2>
-            <p class="book-prose">Trong giảng dạy phương pháp NCKH kinh doanh quốc tế, mô hình “Củ hành nghiên cứu” (Saunders và cộng sự) giúp người học bóc từng lớp quyết định từ ngoài vào trong — từ quan niệm triết học cho tới kỹ thuật thống kê cụ thể. Đây là <strong>khung hệ thống hóa sư phạm</strong> giúp bạn giải thích mạch lạc toàn bộ thiết kế nghiên cứu (chứ không phải 6 tiêu đề nguyên văn trong CS8b).</p>
+            <span class="mono-anchor">Công cụ diễn giải bổ sung ngoài 34 nguồn CS8b · Saunders, Lewis &amp; Thornhill (2023)</span>
+            <h2 class="section-h">VI. Đọc thiết kế CS8b qua “Củ hành nghiên cứu” Saunders</h2>
+            <p class="book-prose">Khung sáu lớp dưới đây là công cụ diễn giải bổ sung của sổ tay (Saunders, M. N. K., Lewis, P., &amp; Thornhill, A., 2023, <em>Research Methods for Business Students</em>, 9th ed., Pearson), <strong>không thuộc danh mục 34 tài liệu trong CS8b và không phải mô hình nghiên cứu chính thức của đề tài</strong> — các nhãn “thực chứng / diễn dịch” chỉ là cách đọc thiết kế định lượng của sổ tay.</p>
             <div class="onion-pill-strip no-print" role="group" aria-label="Chọn 6 lớp Củ hành nghiên cứu">
               ${f.onion_layers.map((ol) => `
                 <button type="button" class="btn btn-sm ${ol.id === activeOnionId ? "active-tab" : ""}" data-onion-pill="${esc(ol.id)}">Lớp ${Number(ol.ring)}: ${esc(ol.name)}</button>
@@ -2439,8 +3617,8 @@
           <!-- SECTION VII: SPEAKING DISCIPLINE -->
           <section class="book-section" id="sec-discipline">
             <span class="mono-anchor">Kỷ luật khoa học &amp; Bảo vệ đề cương</span>
-            <h2 class="section-h">VII. Kỷ luật phát ngôn: 5 cặp “Nên nói / Cấm nói”</h2>
-            <p class="book-prose">Chỉ cần một câu lỡ miệng như “nhóm em chứng minh dùng ChatGPT làm tăng cơ hội việc làm” hay “câu đầu phiếu hỏi bạn đã từng dùng AI chưa”, cả phần chuẩn bị công phu có thể bị Hội đồng bắt bẻ ngay. Hãy thuộc nằm lòng 5 cặp ranh giới dưới đây:</p>
+            <h2 class="section-h">VII. Kỷ luật phát ngôn: 5 cặp “Nên nói / Tránh nói”</h2>
+            <p class="book-prose">Chỉ cần một câu lỡ miệng như “nhóm em chứng minh dùng ChatGPT làm tăng cơ hội việc làm” hay “câu đầu phiếu hỏi bạn đã từng dùng AI chưa”, phần trình bày có thể bị Hội đồng bắt bẻ ngay. Hãy nắm chắc 5 cặp ranh giới dưới đây:</p>
             ${(f.speaking_discipline || []).map((sd) => `
               <div class="speak-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -2453,7 +3631,7 @@
                     <div>${proseText(sd.say)}</div>
                   </div>
                   <div class="speak-avoid">
-                    <span class="speak-badge">✕ Cấm nói</span>
+                    <span class="speak-badge">✕ Tránh nói</span>
                     <div>${proseText(sd.avoid)}</div>
                   </div>
                 </div>
@@ -2496,29 +3674,32 @@
         ${lessonKickerHtml("ch1")}
         <h1 class="chapter-title">Bài 1 · Nhóm mình đang nghiên cứu điều gì?</h1>
         ${lessonGoalBoxHtml("ch1")}
-        <section class="ch1-summary-card" aria-label="Tóm tắt Bài 1">
-          <div class="ch1-summary-head">
-            <h2>Tóm tắt Bài 1</h2>
-            <span class="mono-anchor">Chốt CS8b · 19/12</span>
-          </div>
+        <details class="ch1-summary-card" aria-label="Tóm tắt Bài 1">
+          <summary class="ch1-summary-head">
+            <span class="ch1-summary-title-wrap">
+              <strong>Tóm tắt Bài 1</strong>
+              <span class="mono-anchor">Theo CS8b · 19/12/2026</span>
+            </span>
+            <span class="ch1-summary-chevron" aria-hidden="true">▾</span>
+          </summary>
           <ul class="ch1-summary-list">
             <li><strong>Đề tài làm gì?</strong> Kiểm tra mức độ liên hệ giữa <strong>4 năng lực sử dụng GenAI</strong> (<code>NA</code>, <code>PLS</code>, <code>AL</code>, <code>CT</code> — 16 mục <code>GenAI-LLs</code>) với <strong>khả năng thích ứng nghề nghiệp</strong> (<code>CA</code> — 12 mục <code>CAAS-SF</code>) của sinh viên Khoa Kinh tế, ĐHTN.</li>
-            <li><strong>Hỏi ai &amp; bao nhiêu người?</strong> Khung chọn mẫu <strong>1.639 SV / 31 lớp / 08 ngành</strong> (K23–K25, trước sàng lọc), phân tầng Hamilton <strong>160 suất</strong> (mục tiêu <strong>≥ 160 phiếu hợp lệ</strong> đã từng dùng GenAI trong học tập) và <strong>thử nghiệm n = 30</strong> tách riêng (không gộp, không chạy EFA).</li>
-            <li><strong>Phân tích ra sao?</strong> IBM SPSS 26.0 theo 3 chặng: <strong>Cronbach's Alpha (α ≥ 0,70) → EFA (PAF + Promax, tách riêng 2 thang) → Hồi quy OLS 2 khối</strong> (Khối 1 kiểm soát Giới tính, Khóa, Biến giả ngành, GPA hệ 4; không suy diễn nhân quả, không dùng DW làm kiểm định chính, không báo p-value mặc định).</li>
-            <li><strong>Đầu ra &amp; mốc chốt:</strong> Thực hiện <strong>12 tháng (2027)</strong>, dự toán <strong>15.000.000 đ</strong> (Mẫu 3b); nộp <strong>01 Báo cáo tổng kết</strong> (Nhà trường) và bàn giao <strong>01 Báo cáo khuyến nghị</strong> (Khoa Kinh tế, gửi Phòng CTSV &amp; Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp).</li>
+            <li><strong>Hỏi ai &amp; bao nhiêu người?</strong> Khung chọn mẫu gồm <strong>1.639 sinh viên (31 lớp) K23–K25</strong> thuộc 08 ngành trước sàng lọc; phân bổ chỉ tiêu 160 phiếu theo sĩ số tám ngành bằng Hamilton, mục tiêu <strong>ít nhất 160 phiếu hợp lệ</strong> (không loại phiếu hợp lệ vượt chỉ tiêu), thử riêng với 30 sinh viên.</li>
+            <li><strong>Phân tích ra sao?</strong> IBM SPSS Statistics 26.0 qua 3 chặng: <strong>Cronbach's Alpha (mốc tham khảo α ≥ 0,70) → EFA riêng từng thang khi dữ liệu phù hợp (PAF + Promax) → hồi quy OLS 2 khối</strong> (Khối 1 điều chỉnh Giới tính, Khóa, Ngành, GPA hệ 4). Chỉ ước lượng hồi quy khi dữ liệu đáp ứng điều kiện; không mặc định báo giá trị p hoặc khoảng tin cậy 95%; không suy diễn nhân quả.</li>
+            <li><strong>Đầu ra &amp; mốc chốt:</strong> Thực hiện <strong>12 tháng (01–12/2027)</strong>, kinh phí <strong>15.000.000 đồng</strong> (100% nguồn Trường); dự kiến nộp <strong>01 Báo cáo tổng kết</strong> cho Nhà trường và bàn giao <strong>01 Báo cáo khuyến nghị</strong> cho Khoa Kinh tế, gửi Phòng Công tác Sinh viên tham khảo (báo cáo cũng là tài liệu tham khảo cho Nhà trường; Bộ môn Quản trị Kinh doanh có thể sử dụng kết quả tổng hợp làm tài liệu minh họa trong giảng dạy).</li>
           </ul>
-        </section>
+        </details>
         ${glossStripHtml(["NCKH", "CCT", "SCCT", "NA", "PLS", "AL", "CT", "CA", "CAAS-SF", "GenAI-LLs"])}
 
         ${hasVisual ? `
           <div class="ch1-tabs no-print" role="tablist" aria-label="Chế độ học Bài 1">
             <button type="button" class="ch1-tab ${ch1Tab === "visual" ? "active" : ""}" id="ch1-tab-visual" role="tab" aria-controls="ch1-panel-visual" aria-selected="${ch1Tab === "visual"}" tabindex="${ch1Tab === "visual" ? 0 : -1}" data-ch1-tab="visual">
               <span class="ch1-tab-title">Tổng quan trực quan</span>
-              <span class="ch1-tab-badge">7 mục ngắn</span>
+              <span class="ch1-tab-badge">7 mục</span>
             </button>
             <button type="button" class="ch1-tab ${ch1Tab === "book" ? "active" : ""}" id="ch1-tab-book" role="tab" aria-controls="ch1-panel-book" aria-selected="${ch1Tab === "book"}" tabindex="${ch1Tab === "book" ? 0 : -1}" data-ch1-tab="book">
               <span class="ch1-tab-title">Nội dung chi tiết</span>
-              <span class="ch1-tab-badge">8 mục đầy đủ</span>
+              <span class="ch1-tab-badge">8 mục</span>
             </button>
           </div>
           <section class="ch1-panel" id="ch1-panel-visual" role="tabpanel" aria-labelledby="ch1-tab-visual" ${ch1Tab !== "visual" ? "hidden" : ""}>
@@ -2530,6 +3711,19 @@
         ` : renderBookPanelHtml()}
       </div>
     `;
+
+    function openBookFromSource(secId, sourceEl, override) {
+      let fromId = override?.fromId || null;
+      let fromLabel = override?.fromLabel || "";
+      if (!fromId && sourceEl) {
+        const sec = sourceEl.closest("section[id^='vis-']");
+        if (sec) {
+          fromId = sec.id;
+          fromLabel = sec.querySelector(".mono-anchor")?.textContent?.trim() || "";
+        }
+      }
+      switchCh1Tab("book", { scrollToId: secId, fromId, fromLabel });
+    }
 
     function switchCh1Tab(nextTab, opts) {
       if (!hasVisual) return;
@@ -2562,8 +3756,44 @@
       }
       if (opts && opts.scrollToId) {
         const target = document.getElementById(opts.scrollToId);
+        if (target && targetTab === "book") {
+          el.querySelectorAll(".book-section.is-book-spotlight").forEach((s) => s.classList.remove("is-book-spotlight"));
+          el.querySelectorAll(".book-spotlight-bar").forEach((b) => b.remove());
+          el.querySelectorAll(".book-toc-btn.is-active").forEach((b) => b.classList.remove("is-active"));
+          target.classList.add("is-book-spotlight");
+          const tocBtn = el.querySelector(`.book-toc-btn[data-ch1-jump="${opts.scrollToId}"]`);
+          if (tocBtn) tocBtn.classList.add("is-active");
+          const bar = document.createElement("div");
+          bar.className = "book-spotlight-bar no-print";
+          const shortFrom = opts.fromLabel ? opts.fromLabel.split("·")[0].trim() : "Tab 1";
+          const labelTxt = opts.fromLabel ? `Đang xem đoạn tương ứng từ ${opts.fromLabel}` : "Đang xem đoạn vừa chọn";
+          bar.innerHTML = `
+            <span class="book-spotlight-msg"><i class="book-spotlight-dot" aria-hidden="true"></i>${esc(labelTxt)}</span>
+            <span class="book-spotlight-actions">
+              ${opts.fromId ? `<button type="button" class="book-spotlight-back">← Quay lại ${esc(shortFrom)}</button>` : ""}
+              <button type="button" class="book-spotlight-close" aria-label="Bỏ đánh dấu">✕</button>
+            </span>`;
+          target.prepend(bar);
+          const backBtn = bar.querySelector(".book-spotlight-back");
+          if (backBtn) {
+            backBtn.addEventListener("click", () => {
+              switchCh1Tab("visual", { scrollToId: opts.fromId });
+            });
+          }
+          bar.querySelector(".book-spotlight-close").addEventListener("click", () => {
+            target.classList.remove("is-book-spotlight");
+            bar.remove();
+            if (tocBtn) tocBtn.classList.remove("is-active");
+          });
+        }
         if (target) {
           target.scrollIntoView({ behavior: "instant", block: "start" });
+          if (targetTab === "visual") {
+            target.classList.remove("is-vis-return");
+            void target.offsetWidth;
+            target.classList.add("is-vis-return");
+            window.setTimeout(() => target.classList.remove("is-vis-return"), 1400);
+          }
           const heading = target.querySelector("h2, h3");
           if (heading) {
             heading.setAttribute("tabindex", "-1");
@@ -2576,7 +3806,12 @@
       }
       refreshUtilityAndDock();
       updateReadBar();
+      if (ch1Tab === "visual" && typeof redrawAllCh1Connectors === "function") {
+        requestAnimationFrame(redrawAllCh1Connectors);
+      }
     }
+
+    let redrawAllCh1Connectors = null;
 
     const tabBtns = Array.from(el.querySelectorAll("[data-ch1-tab]"));
     tabBtns.forEach((btn, idx) => {
@@ -2597,7 +3832,7 @@
 
     el.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") });
+        openBookFromSource(btn.getAttribute("data-open-book-sec"), btn);
       });
     });
 
@@ -2628,128 +3863,472 @@
     }
 
     if (hasVisual) {
-      function bindDrawerLinks(container, onClose) {
-        if (!container) return;
-        bindSourceJumps(container);
-        container.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
-          btn.addEventListener("click", () => switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") }));
-        });
-        container.querySelectorAll("[data-close-drawer]").forEach((btn) => {
-          btn.addEventListener("click", onClose);
+      function syncDockPanels(root, attr, activeKey) {
+        if (!root) return;
+        root.querySelectorAll(`[${attr}]`).forEach((panel) => {
+          const isSel = panel.getAttribute(attr) === activeKey;
+          panel.classList.toggle("is-active", isSel);
+          panel.setAttribute("aria-hidden", String(!isSel));
+          panel.inert = !isSel;
         });
       }
 
-      function setupDrawerGroup(kind, pickAttr, drawerSel, btnHintLabels, renderHtml) {
-        const getState = () => (kind === "kpi" ? ch1KpiOpen : (kind === "time" ? ch1TimeOpen : ch1SpssOpen));
-        const setState = (val) => {
-          if (kind === "kpi") ch1KpiOpen = val;
-          else if (kind === "time") ch1TimeOpen = val;
-          else ch1SpssOpen = val;
-        };
-        const drawer = el.querySelector(drawerSel);
-        const cards = el.querySelectorAll(`[${pickAttr}]`);
-
-        function refresh() {
-          const cur = getState();
-          cards.forEach((c) => {
-            const isOpen = c.getAttribute(pickAttr) === cur;
-            c.classList.toggle("is-open", isOpen);
-            c.setAttribute("aria-expanded", String(isOpen));
-            const hint = c.querySelector(".ch1-tap-hint");
-            if (hint) hint.textContent = isOpen ? btnHintLabels.open : btnHintLabels.closed;
-          });
-          if (drawer) {
-            if (cur) {
-              drawer.innerHTML = renderHtml(cur);
-              drawer.hidden = false;
-              bindDrawerLinks(drawer, () => { setState(null); refresh(); });
-            } else {
-              drawer.innerHTML = "";
-              drawer.hidden = true;
-            }
+      el.querySelectorAll("[data-kpi-pick]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-kpi-pick");
+          const pop = document.getElementById("kpiPopover");
+          if (pop && pop.classList.contains("open") && ch1KpiOpen === id) {
+            closeKpiPopover(true);
+          } else {
+            openKpiPopover(id, btn);
           }
-        }
-
-        cards.forEach((c) => {
-          c.addEventListener("click", () => {
-            const id = c.getAttribute(pickAttr);
-            setState(getState() === id ? null : id);
-            refresh();
-          });
         });
-        if (getState() && drawer) {
-          bindDrawerLinks(drawer, () => { setState(null); refresh(); });
-        }
-      }
-
-      setupDrawerGroup("kpi", "data-kpi-pick", "[data-kpi-drawer]", { open: "Đang mở chi tiết ▴", closed: "Bấm xem chi tiết ▾" }, kpiDrawerHtml);
-      setupDrawerGroup("time", "data-time-pick", "[data-time-drawer]", { open: "Đang mở chi tiết ▴", closed: "Chi tiết mốc ▾" }, timeDrawerHtml);
-      setupDrawerGroup("spss", "data-spss-pick", "[data-spss-drawer]", { open: "Thu gọn ▴", closed: "Chi tiết ▾" }, spssDrawerHtml);
-
-      // Story contrast interactive picker
-      function pickStory(nextId, viaKeyboard) {
-        ch1StoryPick = nextId;
-        const svgWrap = el.querySelector("[data-story-svg]");
-        const detWrap = el.querySelector("[data-story-detail]");
-        if (svgWrap) {
-          svgWrap.innerHTML = D.ch1StudentContrastSvg(vc.story.examples, ch1StoryPick);
-          bindInteractiveSvg(svgWrap, "data-story-pick", pickStory);
-          if (viaKeyboard) refocusSvgNode(svgWrap, "data-story-pick", ch1StoryPick);
-        }
-        if (detWrap) detWrap.innerHTML = storyDetailHtml(ch1StoryPick);
-        el.querySelectorAll("[data-story-btn]").forEach((b) => {
-          b.classList.toggle("active-tab", b.getAttribute("data-story-btn") === ch1StoryPick);
-        });
-      }
-      bindInteractiveSvg(el.querySelector("[data-story-svg]"), "data-story-pick", pickStory);
-      el.querySelectorAll("[data-story-btn]").forEach((b) => {
-        b.addEventListener("click", () => pickStory(b.getAttribute("data-story-btn"), false));
       });
 
-      // Title anatomy interactive picker
-      function pickTitle(nextId, viaKeyboard) {
-        ch1TitlePick = nextId;
-        const svgWrap = el.querySelector("[data-title-svg]");
-        const detWrap = el.querySelector("[data-title-detail]");
-        if (svgWrap) {
-          svgWrap.innerHTML = D.ch1TitleAnatomySvg(vc.title_check.segments, ch1TitlePick);
-          bindInteractiveSvg(svgWrap, "data-title-pick", pickTitle);
-          if (viaKeyboard) refocusSvgNode(svgWrap, "data-title-pick", ch1TitlePick);
-        }
-        if (detWrap) detWrap.innerHTML = titleDetailHtml(ch1TitlePick);
-      }
-      bindInteractiveSvg(el.querySelector("[data-title-svg]"), "data-title-pick", pickTitle);
+      // Story Hybrid Flow + Docked Detail interactive controller
+      const storySection = el.querySelector("#vis-story");
+      const storyFlow = storySection ? storySection.querySelector("[data-story-flow]") : null;
+      const storySvg = storySection ? storySection.querySelector("[data-story-svg]") : null;
+      const storyButtons = storySection ? Array.from(storySection.querySelectorAll("[data-story-key]")) : [];
+      const storyPanels = storySection ? Array.from(storySection.querySelectorAll("[data-story-panel]")) : [];
+      const skillIds = vc.story.examples.map((x) => x.id);
+      let lastStorySkill = skillIds.includes(ch1StoryPick) ? ch1StoryPick : skillIds[0];
 
-      // Research gaps interactive picker
-      function pickGap(nextId, viaKeyboard) {
+      function selectStory(nextKey, focusNode) {
+        if (!storySection || !storyButtons.some((b) => b.getAttribute("data-story-key") === nextKey)) return;
+        ch1StoryPick = nextKey;
+        if (nextKey !== "CA") lastStorySkill = nextKey;
+        storySection.setAttribute("data-active", nextKey);
+        storyButtons.forEach((btn) => {
+          const isSel = btn.getAttribute("data-story-key") === nextKey;
+          btn.setAttribute("aria-pressed", String(isSel));
+          if (isSel && focusNode) btn.focus();
+        });
+        storyPanels.forEach((panel) => {
+          const isSel = panel.getAttribute("data-story-panel") === nextKey;
+          panel.classList.toggle("is-active", isSel);
+          panel.setAttribute("aria-hidden", String(!isSel));
+          panel.inert = !isSel;
+        });
+      }
+
+      storyButtons.forEach((btn) => {
+        const key = btn.getAttribute("data-story-key");
+        btn.addEventListener("click", () => selectStory(key, false));
+        btn.addEventListener("keydown", (e) => {
+          if (key === "CA") {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectStory(lastStorySkill || skillIds[0], true);
+            }
+            return;
+          }
+          const idx = skillIds.indexOf(key);
+          if (idx < 0) return;
+          let targetKey = null;
+          if (e.key === "ArrowDown") targetKey = skillIds[(idx + 1) % skillIds.length];
+          else if (e.key === "ArrowUp") targetKey = skillIds[(idx - 1 + skillIds.length) % skillIds.length];
+          else if (e.key === "ArrowRight") targetKey = "CA";
+          else if (e.key === "Home") targetKey = skillIds[0];
+          else if (e.key === "End") targetKey = skillIds[skillIds.length - 1];
+          if (targetKey) {
+            e.preventDefault();
+            selectStory(targetKey, true);
+          }
+        });
+      });
+
+      function roundedBusPath(sx, sy, busX, ty, tx) {
+        const dy = ty - sy;
+        if (Math.abs(dy) < 2) return `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+        const dir = dy > 0 ? 1 : -1;
+        const r = Math.min(8, Math.abs(dy) / 2, Math.abs(busX - sx) / 2, Math.abs(tx - busX) / 2);
+        return [
+          `M ${sx.toFixed(1)} ${sy.toFixed(1)}`,
+          `L ${(busX - r).toFixed(1)} ${sy.toFixed(1)}`,
+          `Q ${busX.toFixed(1)} ${sy.toFixed(1)} ${busX.toFixed(1)} ${(sy + dir * r).toFixed(1)}`,
+          `L ${busX.toFixed(1)} ${(ty - dir * r).toFixed(1)}`,
+          `Q ${busX.toFixed(1)} ${ty.toFixed(1)} ${(busX + r).toFixed(1)} ${ty.toFixed(1)}`,
+          `L ${tx.toFixed(1)} ${ty.toFixed(1)}`,
+        ].join(" ");
+      }
+
+      function drawStoryConnectors() {
+        if (!storyFlow || !storySvg || !storyFlow.isConnected) return;
+        const fr = storyFlow.getBoundingClientRect();
+        if (fr.width < 10 || fr.height < 10) return;
+        const rel = (sel) => {
+          const node = storyFlow.querySelector(`[data-flow-anchor="${sel}"]`);
+          if (!node) return null;
+          const r = node.getBoundingClientRect();
+          return {
+            l: r.left - fr.left,
+            r: r.right - fr.left,
+            t: r.top - fr.top,
+            b: r.bottom - fr.top,
+            cy: r.top - fr.top + r.height / 2,
+            h: r.height,
+          };
+        };
+        const sv1 = rel("sv1");
+        const sv2 = rel("sv2");
+        const ca = rel("CA");
+        const sks = skillIds.map((id) => ({ id, box: rel(id) })).filter((x) => x.box);
+        if (!sv1 || !sv2 || !ca || sks.length === 0) return;
+
+        // Only draw left-to-right overlay when laid out in 3 columns
+        if (ca.l <= sks[0].box.r + 4 || sks[0].box.l <= sv1.r + 4) {
+          storySvg.innerHTML = "";
+          return;
+        }
+
+        const w = fr.width;
+        const h = fr.height;
+        storySvg.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+
+        const busX = (Math.max(sv1.r, sv2.r) + sks[0].box.l) / 2;
+        const allYs = [sv1.cy, sv2.cy, ...sks.map((x) => x.box.cy)];
+        const minY = Math.min(...allYs);
+        const maxY = Math.max(...allYs);
+
+        const basePaths = [
+          `<line class="conn-base conn-sv1-base" x1="${sv1.r.toFixed(1)}" y1="${sv1.cy.toFixed(1)}" x2="${busX.toFixed(1)}" y2="${sv1.cy.toFixed(1)}"/>`,
+          `<line class="conn-base conn-sv2-base" x1="${sv2.r.toFixed(1)}" y1="${sv2.cy.toFixed(1)}" x2="${busX.toFixed(1)}" y2="${sv2.cy.toFixed(1)}"/>`,
+          `<line class="conn-base conn-spine-base" x1="${busX.toFixed(1)}" y1="${minY.toFixed(1)}" x2="${busX.toFixed(1)}" y2="${maxY.toFixed(1)}"/>`,
+          ...sks.map(({ id, box }) => `<line class="conn-base conn-skill-base" data-branch="${esc(id)}" x1="${busX.toFixed(1)}" y1="${box.cy.toFixed(1)}" x2="${(box.l - 2).toFixed(1)}" y2="${box.cy.toFixed(1)}" marker-end="url(#sc-arr-dim)"/>`),
+        ].join("");
+
+        const activeLeftPaths = sks.map(({ id, box }) => {
+          const d1 = roundedBusPath(sv1.r, sv1.cy, busX, box.cy, box.l - 2);
+          const d2 = roundedBusPath(sv2.r, sv2.cy, busX, box.cy, box.l - 2);
+          return `
+            <path class="conn-active conn-sv1-branch" data-branch="${esc(id)}" d="${d1}" marker-end="url(#sc-arr-terra)"/>
+            <path class="conn-active conn-sv2-branch" data-branch="${esc(id)}" d="${d2}" marker-end="url(#sc-arr-forest)"/>`;
+        }).join("");
+
+        const caCount = sks.length;
+        const rightPaths = sks.map(({ id, box }, i) => {
+          const x1 = box.r;
+          const y1 = box.cy;
+          const x2 = ca.l - 2;
+          const frac = caCount === 1 ? 0.5 : (0.20 + (0.60 * i) / (caCount - 1));
+          const y2 = ca.t + ca.h * frac;
+          const cpx = (x2 - x1) * 0.52;
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + cpx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - cpx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          return `<path class="conn-ca-out" data-branch="${esc(id)}" d="${d}" marker-end="url(#sc-arr-dim)"/>`;
+        }).join("");
+
+        storySvg.innerHTML = `
+          <defs>
+            <marker id="sc-arr-dim" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="#B8B0A0"/>
+            </marker>
+            <marker id="sc-arr-terra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="#8A3E28"/>
+            </marker>
+            <marker id="sc-arr-forest" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="#244A3A"/>
+            </marker>
+            <marker id="sc-arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="#75530F"/>
+            </marker>
+          </defs>
+          <g class="conn-layer-base">${basePaths}</g>
+          <g class="conn-layer-active">${activeLeftPaths}</g>
+          <g class="conn-layer-ca">${rightPaths}</g>`;
+      }
+
+      // Title anatomy interactive radio + zero-jump live diff + stepper
+      const titleBlock = el.querySelector("#vis-title");
+      if (titleBlock) {
+        const titleSegOrder = vc.title_check.segments.map((s) => s.id);
+        const titleStepLabel = titleBlock.querySelector("[data-title-step-label]");
+        function syncTitleSelection(nextId) {
+          if (!titleSegOrder.includes(nextId)) return;
+          ch1TitlePick = nextId;
+          titleBlock.setAttribute("data-active", nextId);
+          titleBlock.querySelectorAll(".title-chip, .title-anatomy-card, .title-span").forEach((node) => {
+            node.classList.toggle("is-active", node.getAttribute("data-title-key") === nextId);
+          });
+          const radio = titleBlock.querySelector(`input[name="ch1-title-seg"][value="${CSS.escape(nextId)}"]`);
+          if (radio && !radio.checked) radio.checked = true;
+          syncDockPanels(titleBlock, "data-title-panel", nextId);
+          if (titleStepLabel) {
+            const idx = titleSegOrder.indexOf(nextId);
+            titleStepLabel.textContent = `Cụm ${idx + 1} / ${titleSegOrder.length}`;
+          }
+        }
+        titleBlock.querySelectorAll('input[name="ch1-title-seg"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) syncTitleSelection(radio.value);
+          });
+        });
+        titleBlock.querySelectorAll("[data-title-step]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const delta = Number(btn.getAttribute("data-title-step")) || 0;
+            const curIdx = Math.max(0, titleSegOrder.indexOf(ch1TitlePick));
+            const nextIdx = (curIdx + delta + titleSegOrder.length) % titleSegOrder.length;
+            syncTitleSelection(titleSegOrder[nextIdx]);
+          });
+        });
+        titleBlock.querySelectorAll("[data-title-diff-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextMode = btn.getAttribute("data-title-diff-mode") === "on" ? "on" : "off";
+            ch1TitleDiffOpen = nextMode === "on";
+            titleBlock.setAttribute("data-diff", nextMode);
+            titleBlock.querySelectorAll("[data-title-diff-mode]").forEach((mBtn) => {
+              const isAct = mBtn.getAttribute("data-title-diff-mode") === nextMode;
+              mBtn.classList.toggle("is-active", isAct);
+              mBtn.setAttribute("aria-pressed", String(isAct));
+            });
+            syncDockPanels(titleBlock, "data-title-view", nextMode);
+          });
+        });
+      }
+
+      // Mục 4: 3 Mini-Graphics (Ghép · Tách · Đo sớm) + Evidence Dock
+      const gapSection = el.querySelector("#vis-gaps");
+      const gapIds = vc.gaps.map((g) => g.id);
+
+      function syncGapSelection(nextId) {
+        if (!gapSection || !gapIds.includes(nextId)) return;
         ch1GapPick = nextId;
-        const svgWrap = el.querySelector("[data-gap-svg]");
-        const detWrap = el.querySelector("[data-gap-detail]");
-        if (svgWrap) {
-          svgWrap.innerHTML = D.ch1ResearchGapsSvg(vc.gaps, ch1GapPick);
-          bindInteractiveSvg(svgWrap, "data-gap-pick", pickGap);
-          if (viaKeyboard) refocusSvgNode(svgWrap, "data-gap-pick", ch1GapPick);
-        }
-        if (detWrap) {
-          detWrap.innerHTML = gapDetailHtml(ch1GapPick);
-          bindSourceJumps(detWrap);
-        }
+        gapSection.setAttribute("data-active", nextId);
+        gapSection.querySelectorAll(".gap-fig").forEach((fig) => {
+          fig.classList.toggle("is-active", fig.getAttribute("data-gap-key") === nextId);
+        });
+        syncDockPanels(gapSection, "data-gap-panel", nextId);
       }
-      bindInteractiveSvg(el.querySelector("[data-gap-svg]"), "data-gap-pick", pickGap);
 
-      // Variable map interactive picker
-      function pickVarMap(nextId, viaKeyboard) {
-        ch1VarPick = nextId;
-        const svgWrap = el.querySelector("[data-varmap-svg]");
-        const detWrap = el.querySelector("[data-varmap-detail]");
-        if (svgWrap) {
-          svgWrap.innerHTML = D.ch1VariableMapSvg(vc.model, ch1VarPick);
-          bindInteractiveSvg(svgWrap, "data-varmap-pick", pickVarMap);
-          if (viaKeyboard) refocusSvgNode(svgWrap, "data-varmap-pick", ch1VarPick);
-        }
-        if (detWrap) detWrap.innerHTML = varDetailHtml(ch1VarPick);
+      if (gapSection) {
+        gapSection.querySelectorAll('input[name="ch1-gap-pick"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.checked) syncGapSelection(radio.value);
+          });
+        });
       }
-      bindInteractiveSvg(el.querySelector("[data-varmap-svg]"), "data-varmap-pick", pickVarMap);
+
+      // Mục 5: 4-Variable Map Hybrid Flow + 12-Month Timeline + SPSS 3-Gate Stepper
+      const vmSection = el.querySelector("#vis-varmap");
+      const vmFlow = vmSection ? vmSection.querySelector("[data-varmap-flow]") : null;
+      const vmSvg = vmSection ? vmSection.querySelector("[data-varmap-svg]") : null;
+      const vmXIds = vc.model.x.map((x) => x.id);
+      const vmAllIds = vmXIds.concat(["CA", "CTRL"]);
+      let lastVarX = vmXIds.includes(ch1VarPick) ? ch1VarPick : vmXIds[0];
+
+      function selectVarMap(nextId, focusNode) {
+        if (!vmSection || !vmAllIds.includes(nextId)) return;
+        ch1VarPick = nextId;
+        if (vmXIds.includes(nextId)) lastVarX = nextId;
+        vmSection.setAttribute("data-active", nextId);
+        vmSection.querySelectorAll("[data-varmap-key]").forEach((btn) => {
+          const isSel = btn.getAttribute("data-varmap-key") === nextId;
+          btn.classList.toggle("is-active", isSel);
+          btn.setAttribute("aria-selected", String(isSel));
+          btn.setAttribute("tabindex", isSel ? "0" : "-1");
+          if (isSel && focusNode) btn.focus();
+        });
+        syncDockPanels(vmSection, "data-varmap-panel", nextId);
+      }
+
+      if (vmSection) {
+        vmSection.querySelectorAll("[data-varmap-key]").forEach((btn) => {
+          const key = btn.getAttribute("data-varmap-key");
+          btn.addEventListener("click", () => selectVarMap(key, false));
+          btn.addEventListener("keydown", (e) => {
+            const isNarrow = window.innerWidth <= 720;
+            const linearIdx = vmAllIds.indexOf(key);
+            if (e.key === "Home") { e.preventDefault(); selectVarMap(vmAllIds[0], true); return; }
+            if (e.key === "End") { e.preventDefault(); selectVarMap(vmAllIds[vmAllIds.length - 1], true); return; }
+            if (isNarrow && linearIdx >= 0) {
+              if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                e.preventDefault();
+                selectVarMap(vmAllIds[(linearIdx + 1) % vmAllIds.length], true);
+              } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                selectVarMap(vmAllIds[(linearIdx - 1 + vmAllIds.length) % vmAllIds.length], true);
+              }
+              return;
+            }
+            if (key === "CA") {
+              if (e.key === "ArrowLeft") { e.preventDefault(); selectVarMap(lastVarX || vmXIds[0], true); }
+              else if (e.key === "ArrowDown") { e.preventDefault(); selectVarMap("CTRL", true); }
+              else if (e.key === "ArrowUp") { e.preventDefault(); selectVarMap(vmXIds[0], true); }
+              return;
+            }
+            if (key === "CTRL") {
+              if (e.key === "ArrowUp") { e.preventDefault(); selectVarMap(lastVarX || vmXIds[vmXIds.length - 1], true); }
+              else if (e.key === "ArrowRight") { e.preventDefault(); selectVarMap("CA", true); }
+              else if (e.key === "ArrowDown") { e.preventDefault(); selectVarMap(vmXIds[0], true); }
+              return;
+            }
+            const idx = vmXIds.indexOf(key);
+            if (idx < 0) return;
+            let nextKey = null;
+            if (e.key === "ArrowDown") nextKey = idx < vmXIds.length - 1 ? vmXIds[idx + 1] : "CTRL";
+            else if (e.key === "ArrowUp") nextKey = idx > 0 ? vmXIds[idx - 1] : "CTRL";
+            else if (e.key === "ArrowRight") nextKey = "CA";
+            if (nextKey) { e.preventDefault(); selectVarMap(nextKey, true); }
+          });
+        });
+      }
+
+      function drawVarMapConnectors() {
+        if (!vmFlow || !vmSvg || !vmFlow.isConnected) return;
+        const fr = vmFlow.getBoundingClientRect();
+        if (fr.width < 10 || fr.height < 10) return;
+        const rel = (sel) => {
+          const node = vmFlow.querySelector(`[data-varmap-anchor="${sel}"]`);
+          if (!node) return null;
+          const r = node.getBoundingClientRect();
+          return {
+            l: r.left - fr.left,
+            r: r.right - fr.left,
+            t: r.top - fr.top,
+            b: r.bottom - fr.top,
+            cy: r.top - fr.top + r.height / 2,
+            h: r.height,
+          };
+        };
+        const ca = rel("CA");
+        const xs = vmXIds.map((id) => ({ id, box: rel(id) })).filter((x) => x.box);
+        if (!ca || xs.length === 0 || ca.l <= xs[0].box.r + 12) {
+          vmSvg.innerHTML = "";
+          return;
+        }
+        vmSvg.setAttribute("viewBox", `0 0 ${fr.width.toFixed(1)} ${fr.height.toFixed(1)}`);
+        const count = xs.length;
+        const xPaths = xs.map(({ id, box }, i) => {
+          const x1 = box.r + 2;
+          const y1 = box.cy;
+          const x2 = ca.l - 4;
+          const frac = count === 1 ? 0.5 : (0.18 + (0.64 * i) / (count - 1));
+          const y2 = ca.t + ca.h * frac;
+          const cpx = (x2 - x1) * 0.52;
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + cpx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - cpx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          return `<path class="varmap-conn-x" data-varmap-branch="${esc(id)}" d="${d}" marker-end="url(#vm-arr-dim)"/>`;
+        }).join("");
+        vmSvg.innerHTML = `
+          <defs>
+            <marker id="vm-arr-dim" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--ink-soft)"/>
+            </marker>
+            <marker id="vm-arr-forest" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--forest)"/>
+            </marker>
+            <marker id="vm-arr-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--forest)"/>
+            </marker>
+          </defs>
+          ${xPaths}`;
+      }
+
+      // Mục 5b & 5c: Timeline & SPSS Zero-Jump Tablist/Tabpanel Pipelines
+      function bindSimpleDock(rootId, btnAttr, panelAttr, ids, setState, onAfterSelect) {
+        const root = el.querySelector(rootId);
+        if (!root) return;
+        function selectStep(nextId, focusBtn) {
+          if (!ids.includes(nextId)) return;
+          setState(nextId);
+          root.setAttribute("data-active", nextId);
+          root.querySelectorAll(`[${btnAttr}]`).forEach((btn) => {
+            const isSel = btn.getAttribute(btnAttr) === nextId;
+            btn.classList.toggle("is-open", isSel);
+            btn.setAttribute("aria-selected", String(isSel));
+            btn.setAttribute("tabindex", isSel ? "0" : "-1");
+            if (isSel && focusBtn) btn.focus();
+          });
+          syncDockPanels(root, panelAttr, nextId);
+          if (onAfterSelect) onAfterSelect(root, nextId);
+        }
+        root.querySelectorAll(`[${btnAttr}]`).forEach((btn) => {
+          const id = btn.getAttribute(btnAttr);
+          btn.addEventListener("click", () => selectStep(id, false));
+          btn.addEventListener("keydown", (e) => {
+            const idx = ids.indexOf(id);
+            if (idx < 0) return;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); selectStep(ids[(idx + 1) % ids.length], true); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); selectStep(ids[(idx - 1 + ids.length) % ids.length], true); }
+            else if (e.key === "Home") { e.preventDefault(); selectStep(ids[0], true); }
+            else if (e.key === "End") { e.preventDefault(); selectStep(ids[ids.length - 1], true); }
+          });
+        });
+      }
+      bindSimpleDock("#vis-timeline", "data-time-key", "data-time-panel", vc.timeline.map((t) => t.id), (v) => { ch1TimeOpen = v; });
+      bindSimpleDock("#vis-spss", "data-spss-key", "data-spss-panel", vc.spss_steps.map((s) => s.id), (v) => { ch1SpssOpen = v; });
+
+      // Mục 7: Speaking Discipline Self-Test Toggle (in-place, zero height jump, zero timer reset)
+      const speakSection = el.querySelector("#vis-speak");
+      if (speakSection) {
+        const selfTestBtn = speakSection.querySelector("[data-speak-selftest]");
+        const toolbar = speakSection.querySelector(".speak-toolbar");
+        const bulkBtn = toolbar.querySelector("[data-speak-bulk]");
+        const openCount = toolbar.querySelector("[data-speak-count]");
+        const progress = toolbar.querySelector("[data-speak-progress]");
+        const rows = Array.from(speakSection.querySelectorAll("[data-speak-row]"));
+
+        function syncSpeakWorkbench() {
+          let opened = 0;
+          rows.forEach((row) => {
+            const showAnswer = !ch1SpeakSelfTest || row.dataset.revealed === "true";
+            const answer = row.querySelector(".speak-answer-text");
+            const mask = row.querySelector(".speak-answer-mask");
+            [[answer, !showAnswer], [mask, showAnswer]].forEach(([node, hidden]) => {
+              node.inert = hidden;
+              node.setAttribute("aria-hidden", String(hidden));
+            });
+            if (showAnswer) opened++;
+          });
+          openCount.textContent = `${opened}/${rows.length}`;
+          progress.value = opened;
+          toolbar.dataset.allOpen = String(opened === rows.length);
+          bulkBtn.disabled = !ch1SpeakSelfTest;
+        }
+
+        selfTestBtn.addEventListener("click", () => {
+          ch1SpeakSelfTest = !ch1SpeakSelfTest;
+          speakSection.dataset.selftest = ch1SpeakSelfTest ? "on" : "off";
+          selfTestBtn.setAttribute("aria-pressed", String(ch1SpeakSelfTest));
+          rows.forEach((row) => { row.dataset.revealed = "false"; });
+          syncSpeakWorkbench();
+        });
+        bulkBtn.addEventListener("click", () => {
+          const revealAll = toolbar.dataset.allOpen !== "true";
+          rows.forEach((row) => { row.dataset.revealed = String(revealAll); });
+          syncSpeakWorkbench();
+        });
+        rows.forEach((row) => {
+          row.querySelector("[data-speak-peek]").addEventListener("click", () => {
+            row.dataset.revealed = "true";
+            syncSpeakWorkbench();
+            row.querySelector(".speak-answer-text").focus({ preventScroll: true });
+          });
+        });
+      }
+
+      // Unified connector redraw across Mục 2, 4, 5 (safe on tab switch, resize, fonts ready)
+      let connectorRaf = 0;
+      redrawAllCh1Connectors = () => {
+        if (connectorRaf) cancelAnimationFrame(connectorRaf);
+        connectorRaf = requestAnimationFrame(() => {
+          connectorRaf = 0;
+          drawStoryConnectors();
+          drawVarMapConnectors();
+        });
+      };
+      redrawAllCh1Connectors();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => redrawAllCh1Connectors());
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        if (window._nckhStoryResizeObs) {
+          try { window._nckhStoryResizeObs.disconnect(); } catch (_) {}
+        }
+        const obs = new ResizeObserver(() => redrawAllCh1Connectors());
+        [storyFlow, vmFlow].forEach((node) => { if (node) obs.observe(node); });
+        window._nckhStoryResizeObs = obs;
+      }
     }
 
     function selectOnion(nextId, srcAttr, viaKeyboard) {
@@ -2764,30 +4343,96 @@
       }
       if (bookDet) bookDet.innerHTML = onionDetailHtml(chosen);
 
-      const visWrap = el.querySelector("[data-vis-onion-wrap]");
-      const visDet = el.querySelector("[data-vis-onion-detail]");
-      if (visWrap) {
-        visWrap.innerHTML = D.onionSvg(f.onion_layers, activeOnionId, { compact: true, pickAttr: "data-vis-onion-pick" });
-        bindInteractiveSvg(visWrap, "data-vis-onion-pick", (id, kb) => selectOnion(id, "data-vis-onion-pick", kb));
-        if (viaKeyboard && srcAttr === "data-vis-onion-pick") refocusSvgNode(visWrap, "data-vis-onion-pick", activeOnionId);
-      }
-      if (visDet) {
-        visDet.innerHTML = compactOnionDetailHtml(chosen);
-        visDet.querySelectorAll("[data-open-book-sec]").forEach((btn) => {
-          btn.addEventListener("click", () => switchCh1Tab("book", { scrollToId: btn.getAttribute("data-open-book-sec") }));
+      const visSection = el.querySelector("#vis-onion");
+      if (visSection) {
+        visSection.setAttribute("data-active", activeOnionId);
+        visSection.querySelectorAll("[data-onion-panel]").forEach((panel) => {
+          const isSel = panel.getAttribute("data-onion-panel") === activeOnionId;
+          panel.classList.toggle("is-active", isSel);
+          panel.setAttribute("aria-hidden", String(!isSel));
+          panel.inert = !isSel;
         });
+        visSection.querySelectorAll('input[name="ch1-onion-pick"]').forEach((radio) => {
+          radio.checked = radio.value === activeOnionId;
+        });
+        visSection.querySelectorAll("[data-vis-onion-item]").forEach((item) => {
+          item.classList.toggle("is-active", item.getAttribute("data-vis-onion-item") === activeOnionId);
+        });
+        visSection.querySelectorAll("[data-vis-onion-ring]").forEach((ring) => {
+          ring.classList.toggle("is-active", ring.getAttribute("data-vis-onion-ring") === activeOnionId);
+        });
+        visSection.querySelectorAll("[data-vis-onion-numbg]").forEach((bg) => {
+          bg.classList.toggle("is-active", bg.getAttribute("data-vis-onion-numbg") === activeOnionId);
+        });
+        visSection.querySelectorAll("[data-vis-onion-num]").forEach((num) => {
+          num.classList.toggle("is-active", num.getAttribute("data-vis-onion-num") === activeOnionId);
+        });
+        const stepLabel = visSection.querySelector("[data-onion-step-label]");
+        if (stepLabel) stepLabel.textContent = `Lớp ${Number(chosen.ring)} / 6`;
       }
 
       el.querySelectorAll("[data-onion-pill]").forEach((b) => {
-        b.classList.toggle("active-tab", b.getAttribute("data-onion-pill") === activeOnionId);
+        const isSel = b.getAttribute("data-onion-pill") === activeOnionId;
+        b.classList.toggle("active-tab", isSel);
+        b.classList.toggle("is-active", isSel);
+        b.setAttribute("aria-pressed", String(isSel));
       });
     }
 
+    const onionIds = f.onion_layers.map((o) => o.id);
     el.querySelectorAll("[data-onion-pill]").forEach((btn) => {
-      btn.addEventListener("click", () => selectOnion(btn.getAttribute("data-onion-pill"), "pill", false));
+      const id = btn.getAttribute("data-onion-pill");
+      btn.addEventListener("click", () => selectOnion(id, "pill", false));
+      btn.addEventListener("keydown", (e) => {
+        const idx = onionIds.indexOf(id);
+        if (idx < 0) return;
+        let nextIdx = null;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % onionIds.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + onionIds.length) % onionIds.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = onionIds.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const nextId = onionIds[nextIdx];
+          selectOnion(nextId, "pill", false);
+          const container = btn.closest(".onion-pill-strip") || el;
+          const nextBtn = container.querySelector(`[data-onion-pill="${nextId}"]`);
+          if (nextBtn) nextBtn.focus();
+        }
+      });
     });
+    const visOnionEl = el.querySelector("#vis-onion");
+    if (visOnionEl) {
+      visOnionEl.querySelectorAll('input[name="ch1-onion-pick"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) selectOnion(radio.value, "radio", false);
+        });
+      });
+      visOnionEl.querySelectorAll("[data-onion-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.getAttribute("data-onion-step") || 0);
+          const curIdx = Math.max(0, onionIds.indexOf(activeOnionId));
+          const nextIdx = (curIdx + delta + onionIds.length) % onionIds.length;
+          selectOnion(onionIds[nextIdx], "step", false);
+        });
+      });
+      const setOnionHover = (id) => {
+        if (id) visOnionEl.setAttribute("data-hover", id);
+        else visOnionEl.removeAttribute("data-hover");
+      };
+      visOnionEl.querySelectorAll("[data-vis-onion-ring]").forEach((ring) => {
+        const id = ring.getAttribute("data-vis-onion-ring");
+        ring.addEventListener("click", () => selectOnion(id, "ring", false));
+        ring.addEventListener("mouseenter", () => setOnionHover(id));
+        ring.addEventListener("mouseleave", () => setOnionHover(""));
+      });
+      visOnionEl.querySelectorAll("[data-vis-onion-item]").forEach((item) => {
+        const id = item.getAttribute("data-vis-onion-item");
+        item.addEventListener("mouseenter", () => setOnionHover(id));
+        item.addEventListener("mouseleave", () => setOnionHover(""));
+      });
+    }
     bindInteractiveSvg(el.querySelector("[data-book-onion-wrap]"), "data-book-onion-pick", (id, kb) => selectOnion(id, "data-book-onion-pick", kb));
-    bindInteractiveSvg(el.querySelector("[data-vis-onion-wrap]"), "data-vis-onion-pick", (id, kb) => selectOnion(id, "data-vis-onion-pick", kb));
 
     function syncRetellUI(statusMsg) {
       el.querySelectorAll("[data-retell-clock]").forEach((c) => {
@@ -2805,7 +4450,7 @@
     el.querySelectorAll("[data-retell-start]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (retellTimer) return;
-        syncRetellUI("Đã bắt đầu đếm ngược 45 giây.");
+        if (retellSec <= 0) retellSec = 45;
         retellTimer = setInterval(() => {
           retellSec = Math.max(0, retellSec - 1);
           if (retellSec === 0) {
@@ -2816,6 +4461,7 @@
             syncRetellUI("");
           }
         }, 1000);
+        syncRetellUI("Đã bắt đầu đếm ngược 45 giây.");
       });
     });
 
@@ -2924,7 +4570,7 @@
       <p class="chapter-lead">${annotateText(d.intro)}</p>
       ${glossStripHtml(["N", "Stratified Cluster", "Hamilton", "Valid n"])}
 
-      <h2 class="section-h">Phân biệt 4 con số rất dễ gọi nhầm trước Hội đồng</h2>
+      <h2 class="section-h">Phân biệt 4 con số dễ gọi nhầm</h2>
       <div class="tbl-wrap"><table class="ed-table"><thead><tr><th>Khái niệm</th><th>Giá trị trong bài</th><th>Ý nghĩa chính xác</th></tr></thead><tbody>
         ${d.population_vs_sample.map((p) => `<tr><td><strong>${esc(p.term)}</strong></td><td style="white-space:nowrap;font-weight:700;color:var(--forest);">${esc(p.val)}</td><td>${annotateText(p.desc)}</td></tr>`).join("")}
       </tbody></table></div>
@@ -3004,7 +4650,7 @@
             <strong>Số câu đo trong đề tài nhóm mình:</strong> ${esc(node.items)}
           </div>
           <details class="academic-details">
-            <summary>Xem lỗi dễ nói sai trước Hội đồng ▾</summary>
+            <summary>Xem lỗi dễ nói sai ▾</summary>
             <p style="margin:0;color:var(--terra);">${annotateText(node.pitfall)}</p>
           </details>
         </div>`;
@@ -4293,6 +5939,8 @@
       if (dr && dr.classList.contains("open")) { trapFocusInModal(dr, e); return; }
       const sb = document.getElementById("searchBackdrop");
       if (sb && sb.classList.contains("open")) { trapFocusInModal(sb, e); return; }
+      const kb = document.getElementById("kpiBackdrop");
+      if (kb && kb.classList.contains("open")) { trapFocusInModal(kb, e); return; }
       const db = document.getElementById("dossierBackdrop");
       if (db && db.classList.contains("open")) { trapFocusInModal(db, e); return; }
       const bb = document.getElementById("backupBackdrop");
@@ -4300,6 +5948,7 @@
     }
     if (e.key === "Escape") {
       closeGloss(true);
+      closeKpiPopover(true);
       closeSearch();
       closeDossier();
       closeBackupModal();

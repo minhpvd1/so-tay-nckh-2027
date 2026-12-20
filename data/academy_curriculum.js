@@ -2,7 +2,7 @@ window.NCKH_CURRICULUM = {
   "version": "4.0.0",
   "ch01_fundamentals": {
     "schema_version": 2,
-    "intro": "Bài 1 là chương nhập môn đầy đủ: người mới bắt đầu đọc từ đầu đến cuối vẫn nắm chắc bối cảnh, tên đề tài, tổng quan 34 nguồn, phạm vi 8 ngành và 6 khái niệm cốt lõi trước khi sang Bài 2.",
+    "intro": "Bài 1 giúp bạn nắm trọn bối cảnh, tên đề tài, tổng quan 34 nguồn, phạm vi 8 ngành, 4 giả thuyết H1–H4 và khung phương pháp CS8b (19/12/2026) trước khi sang Bài 2.",
     "chapter_toc": [
       {
         "id": "sec-context",
@@ -27,17 +27,17 @@ window.NCKH_CURRICULUM = {
       {
         "id": "sec-concepts",
         "num": "V",
-        "title": "Bản đồ 6 khái niệm nền tảng NCKH"
+        "title": "Bản đồ 6 khái niệm & giả thuyết H1–H4"
       },
       {
         "id": "sec-onion",
         "num": "VI",
-        "title": "Củ hành nghiên cứu Saunders (6 lớp)"
+        "title": "Khung phương pháp Saunders (6 lớp)"
       },
       {
         "id": "sec-discipline",
         "num": "VII",
-        "title": "Kỷ luật phát ngôn: 5 Nên nói / Cấm nói"
+        "title": "Kỷ luật phát ngôn: 5 cặp Nên / Tránh nói"
       },
       {
         "id": "sec-practice",
@@ -46,229 +46,257 @@ window.NCKH_CURRICULUM = {
       }
     ],
     "context_essay": {
-      "kicker": "CS8b §11 · Tính cấp thiết năm 2027",
-      "title": "Vì sao nhóm mình làm đề tài này ngay trong năm 2027?",
+      "kicker": "CS8b §11 · PDF tr. 9–10 · Tính cấp thiết năm 2027",
+      "title": "Vì sao nhóm mình làm đề tài này trong năm 2027?",
       "paragraphs": [
-        "Ở Khoa Kinh tế hiện nay, phần lớn sinh viên đều đã từng mở ChatGPT, Gemini hay Copilot để tìm ý tưởng, tóm tắt tài liệu, gợi ý dàn ý báo cáo hoặc chỉnh sửa câu chữ. Ở tầm vĩ mô, chuyển đổi số và năng lực trí tuệ nhân tạo đã trở thành yêu cầu chính sách rõ ràng: Nghị quyết số 57-NQ/TW (22/12/2024) đặt trọng tâm phát triển nhân lực cho chuyển đổi số quốc gia; Nghị quyết số 71-NQ/TW (22/8/2025) định hướng rèn luyện năng lực số và AI gắn với trải nghiệm nghề nghiệp; còn Miền VI trong Khung năng lực số theo Thông tư số 02/2025/TT-BGDĐT yêu cầu người học hiểu, sử dụng và đánh giá AI có trách nhiệm.",
-        "Tuy vậy, dùng AI thường xuyên không đồng nghĩa với dùng AI có năng lực. Khi chuẩn bị một bản phân tích thị trường hay một báo cáo thực tập, sinh viên vẫn là người chịu trách nhiệm cuối cùng về số liệu, lập luận và quyết định của mình. Biết gõ một câu hỏi vào khung chat không thay thế được việc nhận diện mình đang thiếu thông tin gì, đặt câu lệnh chính xác, đối chiếu gợi ý của máy với nguồn dữ liệu gốc và tự học để thích ứng khi yêu cầu tuyển dụng thay đổi. Vì thế, thay vì mặc định 'cứ dùng AI nhiều thì vững nghề nghiệp hơn', cần kiểm chứng từng thành phần năng lực xem chúng liên hệ với khả năng thích ứng nghề nghiệp ra sao.",
-        "Tại Trường Đại học Tây Nguyên, khảo sát của Lý Ngọc Tuyên và cộng sự (2024) trên 1.115 sinh viên tốt nghiệp năm 2023 cho thấy tỷ lệ có việc làm chung đạt 87,1%, và riêng tại Khoa Kinh tế có 73,4% (210/286 người) làm đúng chuyên ngành. Kết quả này tích cực, nhưng mới phản ánh giai đoạn sau khi sinh viên đã ra trường. Khoa Kinh tế, Bộ môn Quản trị Kinh doanh và Phòng Công tác Sinh viên vẫn chưa có dữ liệu đo lường ngay khi sinh viên K23–K25 còn đang học: các bạn đang mạnh hay yếu ở kỹ năng đặt câu lệnh, tự học với AI hay kiểm chứng thông tin? Nếu thiếu dữ liệu thực chứng này, các buổi tập huấn kỹ năng AI dễ dừng ở thao tác bấm nút bề nổi, chưa sát nhu cầu chuẩn bị trước kỳ thực tập và tốt nghiệp."
+        "Trong học tập đại học, sinh viên các ngành kinh tế có thể dùng trí tuệ nhân tạo tạo sinh (AI tạo sinh / GenAI) để tìm ý tưởng, gợi ý cách phân tích thông tin thị trường, lập dàn ý báo cáo hoặc chỉnh sửa bài làm. Ở tầm chính sách, Nghị quyết số 57-NQ/TW (22/12/2024) đặt trọng tâm phát triển nhân lực đáp ứng chuyển đổi số; Nghị quyết số 71-NQ/TW (22/8/2025) định hướng phát triển năng lực số và AI gắn với hoạt động trải nghiệm; còn Miền VI của Khung năng lực số theo Thông tư số 02/2025/TT-BGDĐT yêu cầu người học hiểu, sử dụng và đánh giá AI có trách nhiệm.",
+        "Tuy vậy, biết mở công cụ và dùng thường xuyên chưa cho biết sinh viên có chọn đúng công cụ theo nhiệm vụ, đặt câu lệnh rõ ràng, tự học hay kiểm tra lại đầu ra trước khi đưa vào bài làm hay không. Khi chuẩn bị bài phân tích hoặc đi thực tập, sinh viên vẫn là người chịu trách nhiệm cuối cùng về dữ liệu, lập luận và kết luận của mình. Vì thế, thay vì mặc định 'dùng AI nhiều sẽ thích ứng nghề nghiệp tốt hơn', đề tài xem xét từng thành phần năng lực sử dụng GenAI liên hệ như thế nào với khả năng thích ứng nghề nghiệp.",
+        "Tại Trường Đại học Tây Nguyên, khảo sát của Lý Ngọc Tuyên và cộng sự (2024) trên 1.115 sinh viên tốt nghiệp năm 2023 thuộc 8 khoa ghi nhận 971 người có việc làm (87,1%); riêng Khoa Kinh tế, trong 286 người đã có việc làm có 210 người làm đúng chuyên ngành (73,4%). Các số liệu này phản ánh tình trạng việc làm sau khi đã tốt nghiệp, không đo năng lực GenAI hay khả năng thích ứng nghề nghiệp khi sinh viên còn đang học. Khảo sát ngay trong giai đoạn K23–K25 đang học giúp Khoa Kinh tế, Bộ môn Quản trị Kinh doanh và Phòng Công tác Sinh viên có căn cứ thực nghiệm để chọn đúng nội dung bồi dưỡng và tư vấn nghề nghiệp sát nhu cầu thực tế."
       ],
       "source_refs": [
         {
           "section_id": "sec-5",
-          "label": "Đọc nguyên văn CS8b §11 · Tính cấp thiết"
+          "label": "Đọc nguyên văn CS8b §11 · Tính cấp thiết (PDF tr. 9–10)"
         },
         {
           "section_id": "sec-4",
-          "label": "Xem tài liệu §10 (NQ 57, NQ 71, TT 02/2025, Lý Ngọc Tuyên 2024)"
+          "label": "Xem tài liệu §10 (PDF tr. 4–9)"
         }
       ]
     },
     "case_analysis": {
-      "title": "Phân tích sâu tình huống hai sinh viên cùng mở ChatGPT mỗi ngày",
+      "title": "Giải nghĩa 4 thao tác dùng GenAI qua tình huống mở đầu",
       "paragraphs": [
-        "Nhìn bề ngoài, cả hai sinh viên QTKD trong câu chuyện mở đầu đều dành thời gian tương đương nhau trên công cụ AI tạo sinh. Nhưng khi đối chiếu theo bốn năng lực của đề tài, khác biệt nằm ở bốn thao tác cụ thể. Người thứ nhất chỉ sao chép đề bài dán vào khung chat rồi chép nguyên văn câu trả lời nộp bài: bạn ấy bỏ qua bước xác định vấn đề cần giải quyết, không thiết kế ngữ cảnh câu lệnh, không biến phản hồi của máy thành kiến thức của mình và không kiểm chứng lại số liệu hay lập luận.",
-        "Ngược lại, người thứ hai vận hành cả bốn thành phần mà thang đo GenAI-LLs (Gümüş & Kara, 2025) gọi tên: (1) xác định phần việc nào cần AI gợi ý cấu trúc và phần nào phải tự đọc số liệu gốc — đó là Phân tích nhu cầu (NA); (2) diễn đạt yêu cầu rõ ràng về bối cảnh, tiêu chí và tinh chỉnh qua nhiều lượt — đó là Kỹ năng câu lệnh và ngôn ngữ (PLS); (3) nhờ AI phản hồi bài nháp để tự nhận ra lỗ hổng và điều chỉnh kế hoạch ôn tập — đó là Tự chủ học tập với GenAI (AL); và (4) đặt câu hỏi nghi vấn, đối chiếu trích dẫn và phát hiện thiên lệch trước khi tin dùng — đó là Tư duy phản biện với GenAI (CT).",
-        "Tuy nhiên, không thể dừng ở cảm giác 'chắc bạn thứ hai dễ xin việc hơn'. Biến kết quả của đề tài không phải số lần dùng AI hay tỷ lệ có việc làm, mà là Khả năng thích ứng nghề nghiệp (CA) gồm 4 nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) đo qua 12 mục CAAS-SF. Câu hỏi nghiên cứu thực sự của nhóm là: từng thành phần NA, PLS, AL, CT liên hệ như thế nào với điểm CA của sinh viên Khoa Kinh tế ĐHTN sau khi đã kiểm soát các đặc điểm nền (giới tính, khóa, ngành và GPA hệ 4)?"
+        "Đặt hai sinh viên cùng mở ChatGPT vào bốn thành phần của thang GenAI-LLs (Gümüş & Kara, 2025), tình huống minh họa bốn nhóm hành vi có liên quan đến các thành phần năng lực tự đánh giá: (1) Phân tích nhu cầu (NA) — nhận diện khi nào cần dùng AI, cần thông tin gì và chọn công cụ phù hợp; (2) Kỹ năng câu lệnh và ngôn ngữ (PLS) — diễn đạt yêu cầu rõ bối cảnh, nhận ra điểm thiếu từ phản hồi và chỉnh lại câu lệnh; (3) Tự chủ học tập với GenAI (AL) — chủ động dùng AI lấy phản hồi, tự đánh giá chất lượng bài làm và theo dõi tiến độ học; và (4) Tư duy phản biện với GenAI (CT) — đặt câu hỏi nghi vấn, phát hiện thiên lệch và đối chiếu nguồn độc lập.",
+        "Trong khi đó, biến kết quả của đề tài là Khả năng thích ứng nghề nghiệp (CA) đo bằng 12 mục CAAS-SF (Quan tâm, Kiểm soát, Tò mò, Tự tin), không phải số lần dùng AI hay tỷ lệ có việc làm sau ra trường. Câu chuyện minh họa những cách sử dụng AI khác nhau có thể liên quan đến bốn thành phần X, nhưng chưa đo điểm năng lực GenAI hoặc điểm thích ứng nghề nghiệp (CA) của hai sinh viên."
       ],
       "observations": [
         {
-          "label": "Điều quan sát được trực tiếp",
-          "text": "Cả hai bạn đều sử dụng GenAI hằng ngày, nhưng khác nhau ở cách chọn việc cho AI (NA), viết lệnh (PLS), tự học qua phản hồi (AL) và kiểm chứng đầu ra (CT)."
+          "label": "Điều nhìn thấy trong tình huống",
+          "text": "Hai sinh viên thể hiện những cách sử dụng AI khác nhau. Có thể dùng các hành vi này để minh họa NA, PLS, AL và CT, nhưng chưa thể kết luận ai có điểm năng lực cao hơn."
         },
         {
-          "label": "Điều KHÔNG được đoán mò",
-          "text": "Tình huống ví dụ chưa chứng minh bạn thứ hai có điểm thích ứng nghề nghiệp (CA) cao hơn, càng không chứng minh việc dùng AI 'gây ra' sự thích ứng tốt hơn. Điều đó phải đợi dữ liệu khảo sát ≥ 160 phiếu hợp lệ kiểm định."
+          "label": "Điều KHÔNG được suy đoán",
+          "text": "Câu chuyện chỉ minh họa hai cách dùng AI khác nhau; chưa cho biết bạn nào có điểm thích ứng nghề nghiệp cao hơn và không chứng minh cách dùng AI gây ra sự thích ứng tốt hơn."
         }
       ],
-      "takeaway": "Ghi nhớ cốt lõi: Đề tài đo NĂNG LỰC sử dụng GenAI (4 thành phần kỹ năng) và mối liên hệ với NGUỒN LỰC THÍCH ỨNG NGHỀ NGHIỆP (CA) ngay khi sinh viên còn đang học — không đo tần suất bấm ChatGPT, không đo ý định sử dụng, và chưa đo tỷ lệ có việc làm sau tốt nghiệp."
+      "takeaway": "Câu chuyện cho thấy hai cách dùng AI khác nhau; chưa cho biết ai có điểm thích ứng cao hơn. Đề tài xem xét mối liên hệ riêng của bốn thành phần năng lực GenAI (NA, PLS, AL, CT) với điểm khả năng thích ứng nghề nghiệp (CA) sau khi điều chỉnh các đặc điểm nền. Điểm CA phản ánh bốn nguồn lực: Quan tâm, Kiểm soát, Tò mò và Tự tin."
     },
     "three_questions": [
       {
         "q": "1. Nhóm mình muốn tìm hiểu điều gì?",
-        "a": "Từng thành phần năng lực sử dụng AI tạo sinh (**NA** Phân tích nhu cầu · **PLS** Câu lệnh & ngôn ngữ · **AL** Tự chủ học tập · **CT** Tư duy phản biện) liên hệ ra sao với **khả năng thích ứng nghề nghiệp (CA)** của sinh viên sau khi điều chỉnh các đặc điểm nền (giới tính, khóa học, ngành đào tạo, GPA hệ 4)?"
+        "a": "Bốn thành phần năng lực sử dụng AI tạo sinh (**NA** Phân tích nhu cầu · **PLS** Câu lệnh và ngôn ngữ · **AL** Tự chủ học tập · **CT** Tư duy phản biện) liên hệ như thế nào với **khả năng thích ứng nghề nghiệp (CA)** của sinh viên Khoa Kinh tế ĐHTN sau khi điều chỉnh các đặc điểm nền (giới tính, khóa học, ngành đào tạo, GPA hệ 4)?"
       },
       {
         "q": "2. Nhóm mình khảo sát ai?",
-        "a": "Khung chọn mẫu gồm **1.639 SV chính quy K23–K25** (31 lớp) thuộc **08 ngành Khoa Kinh tế ĐHTN** lập trước sàng lọc. Đối tượng đủ điều kiện là sinh viên thuộc khung trên **đã từng sử dụng AI tạo sinh trong học tập** (tiêu chí thông báo qua kênh lớp & đối chiếu Phần I–III khi làm sạch), hướng tới mục tiêu **≥ 160 phiếu hợp lệ**."
+        "a": "Khung chọn mẫu gồm **1.639 sinh viên chính quy K23–K25** (31 lớp) thuộc **08 ngành Khoa Kinh tế ĐHTN** lập trước sàng lọc. Đối tượng đủ điều kiện là sinh viên thuộc khung trên **đã từng dùng AI tạo sinh trong học tập** (thông báo tiêu chí qua kênh lớp và đối chiếu Phần I–III khi làm sạch), mục tiêu thu **≥ 160 phiếu hợp lệ** (không loại phiếu hợp lệ vượt chỉ tiêu)."
       },
       {
         "q": "3. Nhóm mình kiểm tra bằng cách nào?",
-        "a": "Chuyển ngữ chuẩn hóa 28 mục thang đo (16 mục GenAI-LLs + 12 mục CAAS-SF) qua 5 bước → phỏng vấn nhận thức & thử **n = 30** trước 01/03/2027 → thu phiếu phân tầng cụm lớp 08 ngành (9 chính + tối đa 7 dự phòng) từ 01/03–01/04/2027 → phân tích trên **IBM SPSS Statistics 26.0** qua 3 chặng (Cronbach's Alpha → EFA PAF + Promax tách riêng từng thang → OLS 2 khối khám phá)."
+        "a": "Chuyển ngữ 5 bước và phỏng vấn nhận thức / khảo sát thử **30 sinh viên** trước 01/03/2027 để rà câu chữ → thu phiếu phân tầng cụm lớp 08 ngành (9 lớp chính + tối đa 7 lớp dự phòng) từ 01/03–01/04/2027 → phân tích trên **IBM SPSS Statistics 26.0** qua 3 chặng (Cronbach's Alpha → EFA tách riêng hai thang → hồi quy OLS 2 khối khám phá khi đáp ứng điều kiện)."
       }
     ],
     "title_anatomy": {
-      "intro": "Một tên đề tài chuẩn không phải để 'nghe cho hay', mà xác định rõ biến giải thích, biến kết quả, đối tượng và không gian nghiên cứu. Dưới đây là 4 cụm từ trong tên chính thức của Thuyết minh CS8b §1:",
+      "intro": "Bốn cụm từ trong tên đề tài ở Thuyết minh CS8b §1 xác định rõ biến giải thích, biến kết quả, đối tượng và phạm vi không gian. So với tên đăng ký ban đầu trên QĐ 2835/QĐ-ĐHTN (18/12/2026), bản thuyết minh chỉnh 3 cụm và giữ nguyên 1 cụm:",
       "segments": [
         {
           "part": "Ảnh hưởng của … đến …",
           "role": "Quan hệ nghiên cứu",
-          "meaning": "Xác định hướng xem xét vai trò giải thích của nhóm biến X lên biến Y trong mô hình hồi quy OLS khám phá. Tuy nhiên, vì thu phiếu một đợt (cắt ngang), khi phát biểu kết quả chỉ kết luận 'liên hệ / giải thích thống kê', không khẳng định nhân quả tuyệt đối.",
-          "diff": "Tên ban đầu trên QĐ 2835 dùng chữ 'và' (mơ hồ chiều tác động); bản CS8b chỉnh thành 'Ảnh hưởng của … đến …'."
+          "meaning": "Tên trong CS8b nêu rõ biến nào dùng để giải thích biến nào trong mô hình hồi quy OLS khám phá. Tuy nhiên, vì thu phiếu một đợt cắt ngang, kết quả chỉ phản ánh mối liên hệ sau khi điều chỉnh biến kiểm soát, không cho phép kết luận nhân quả.",
+          "diff": "Tên cũ trên QĐ 2835 dùng chữ 'và' (nêu hai nội dung song song); bản thuyết minh chỉnh thành 'Ảnh hưởng của … đến …'."
         },
         {
           "part": "năng lực sử dụng trí tuệ nhân tạo tạo sinh",
           "role": "Nhóm biến độc lập (X)",
-          "meaning": "Không phải thái độ hay ý định dùng AI, mà là 4 thành phần năng lực hành vi cá nhân khi học tập với GenAI: NA (Phân tích nhu cầu), PLS (Kỹ năng câu lệnh & ngôn ngữ), AL (Tự chủ học tập) và CT (Tư duy phản biện), đo bằng 16 mục chọn lọc từ GenAI-LLs.",
-          "diff": "Giữ nguyên khái niệm năng lực sử dụng GenAI, phân biệt dứt khoát với HĐ 2 (pháp luật bản quyền) và HĐ 3 (ý định sử dụng)."
+          "meaning": "Đo bốn thành phần năng lực tự đánh giá cá nhân khi học tập với GenAI: Phân tích nhu cầu (NA), Kỹ năng câu lệnh và ngôn ngữ (PLS), Tự chủ học tập với GenAI (AL) và Tư duy phản biện với GenAI (CT) qua 16 mục chọn lọc từ GenAI-LLs.",
+          "diff": "Giữ nguyên: Khái niệm năng lực sử dụng trí tuệ nhân tạo tạo sinh không đổi so với tên đăng ký ban đầu."
         },
         {
           "part": "khả năng thích ứng nghề nghiệp",
           "role": "Biến phụ thuộc (Y)",
-          "meaning": "Là Career Adaptability theo Lý thuyết Kiến tạo nghề nghiệp (Savickas): nguồn lực tâm lý giúp sinh viên chủ động chuẩn bị và tự điều chỉnh trước biến động nghề nghiệp (Quan tâm, Kiểm soát, Tò mò, Tự tin), đo bằng 12 mục CAAS-SF.",
-          "diff": "QĐ 2835 ghi 'mức độ sẵn sàng nghề nghiệp' (Career Readiness). Nhóm đã đổi sang 'khả năng thích ứng nghề nghiệp' cho khớp chuẩn học thuật với thang CAAS-SF."
+          "meaning": "Là Career Adaptability theo Lý thuyết Kiến tạo Nghề nghiệp (Savickas): bốn nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) đo bằng 12 mục thang rút gọn CAAS-SF.",
+          "diff": "QĐ 2835 ghi 'mức độ sẵn sàng nghề nghiệp'. Bản thuyết minh chỉnh sang 'khả năng thích ứng nghề nghiệp' cho đúng khái niệm của thang CAAS-SF."
         },
         {
           "part": "của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên",
           "role": "Đối tượng & Không gian",
-          "meaning": "Khoanh vùng rõ vào sinh viên chính quy K23–K25 thuộc 08 ngành của Khoa Kinh tế ĐHTN đã từng sử dụng GenAI trong học tập (khung 1.639 SV / 31 lớp). Không suy rộng kết quả ra toàn Trường.",
-          "diff": "QĐ 2835 ghi rộng 'sinh viên Trường ĐHTN'. Thu hẹp về Khoa Kinh tế giúp mẫu phân tầng Hamilton khả thi trong 12 tháng và 15 triệu đồng."
+          "meaning": "Khoanh vùng vào sinh viên chính quy K23–K25 thuộc 08 ngành Khoa Kinh tế ĐHTN đã từng dùng GenAI trong học tập (khung 1.639 SV / 31 lớp). Không suy rộng kết quả ra toàn Trường.",
+          "diff": "QĐ 2835 ghi 'sinh viên Trường ĐHTN'; bản thuyết minh thu hẹp phạm vi về sinh viên Khoa Kinh tế để bao phủ trọn 8 ngành."
         }
       ],
-      "cs10_rule": "Nguyên tắc trước Hội đồng: Nhóm đã nộp hồ sơ minh chứng cho Khoa theo tên mới CS8b, nhưng QĐ 2835 (18/12/2026) vẫn in tên cũ đăng ký ban đầu. Do đó tại buổi họp xét duyệt, Chủ nhiệm PHẢI chủ động xin phép Hội đồng cho trình bày theo tên mới và kính đề nghị Thư ký ghi nhận điều chỉnh này vào Biên bản họp CS10 (tuyệt đối không nói 'đã được Hội đồng duyệt tên mới rồi').",
+      "cs10_rule": "Đề xuất trình bày tại cuộc họp (CS10) & các điểm cần tách bạch: (1) Về tên đề tài: Nhóm đã thu hẹp phạm vi về Khoa Kinh tế và nộp giấy tờ minh chứng cho Khoa theo tên trong bản thuyết minh, nhưng QĐ 2835 vẫn ghi tên đăng ký ban đầu. Cách trình bày đề xuất tại cuộc họp: xin phép Hội đồng xem xét tên trong bản thuyết minh và đề nghị Thư ký ghi nhận kết luận thực tế của Hội đồng vào biên bản CS10 (không mặc định tên mới đã được phê duyệt trước khi Hội đồng kết luận). (2) Về dự toán Mục 19 (nếu được hỏi): Tệp thuyết minh 26 trang hiện lưu và Mẫu 3b cùng ghi Khoản 07 = 225.000 đ (1,50% ≤ trần 2%) và Khoản 09 = 750.000 đ (5%). Bảng đối chiếu dự toán ghi nhận phương án đã nộp là 250.000 đ và 725.000 đ (hai số này cũng xuất hiện trong bản PDF dự phòng 25 trang nộp Khoa trước khi gắn Zotero); Hướng dẫn gửi Hội đồng xác nhận riêng Khoản 09 của bản nộp là 725.000 đ. Nếu Hội đồng đang sử dụng phương án cũ, nhóm xin ghi nhận điều chỉnh giảm K07 và tăng K09 cùng 25.000 đ vào CS10 theo kết luận thực tế của Hội đồng, giữ nguyên tổng 15.000.000 đ (100% nguồn Trường). (3) Nghĩa vụ trước họp theo Điều 2–3 QĐ 2835/QĐ-ĐHTN (PDF tr. 1): Chủ nhiệm phải chuyển thuyết minh đến các thành viên Hội đồng trước 03 ngày họp chính thức; Hội đồng hoàn thành việc xét duyệt trước 28/12/2026 (mốc 28/12 không phải ngày họp mặc định). Theo hướng dẫn gửi hồ sơ nội bộ, nhóm không chủ động hỏi ngày giờ họp trên nhóm Zalo.",
+      "team_and_council": "Nhóm thực hiện đề tài (CS8b §8, PDF tr. 2–3): Hồ Sỹ Hoàng Minh (Chủ nhiệm · QTKD K24B · chủ trì ND1, ND3, ND4; tham gia ND2), Nguyễn Thị Thảo Vy (QTKD K23B · chủ trì ND2), Nguyễn Ngọc Minh Anh (QTKD K23A · tham gia ND2, ND3, ND4) và Dương Mai Yến Nhi (QTKD K24B · tham gia ND1, ND2). Đề tài được nhận diện theo hai hệ thống riêng: QĐ 2835/QĐ-ĐHTN (Mục II, PDF tr. 4) xếp đề tài tại Hội đồng 1; tin nhắn mẫu trong Hướng dẫn gửi Hội đồng sử dụng STT 9 (Khoa Kinh tế) — không đồng nhất STT 9 với Hội đồng 9. QĐ 2835 ghi cùng 7 thành viên Hội đồng cho 3 đề tài AI: TS. Nguyễn Văn Hoá (Chủ tịch), TS. Nguyễn Thanh Phương (Thư ký) và 5 thành viên: ThS. Phạm Thanh Hùng, ThS. Từ Thị Thanh Hiệp, TS. Phan Thị Thuý, TS. Nguyễn Trịnh Thanh Nguyên, ThS. Nguyễn Anh Tuấn. Lưu ý bạn Nguyễn Yến Nhi ở đề tài pháp luật (HĐ 2) là sinh viên khác với Dương Mai Yến Nhi của nhóm mình.",
       "source_refs": [
         {
           "section_id": "sec-1",
-          "label": "Xem CS8b §1 · Tên đề tài"
+          "label": "Xem CS8b §1 & §8 (PDF tr. 1–3)"
         },
         {
           "section_id": "sec-7",
-          "label": "Xem CS8b §13 · Phạm vi đối tượng"
+          "label": "Xem CS8b §13 · Phạm vi (PDF tr. 10)"
+        },
+        {
+          "section_id": "sec-13",
+          "label": "Xem CS8b §19 · Dự toán 15 triệu (PDF tr. 19–20)"
         }
       ]
     },
     "literature_overview": {
-      "intro": "Phần tổng quan trong CS8b §10 tổng hợp các công trình đi trước ở cả trong nước lẫn quốc tế, qua đó chỉ ra chính xác phần việc còn bỏ ngỏ mà đề tài tập trung giải quyết.",
-      "narrative_paragraphs": [
-        "Ở trong nước, các công trình gần nhất đã chứng minh mối quan tâm lớn dành cho năng lực số và AI của sinh viên kinh tế, nhưng vẫn để lại khoảng trống rõ ràng về cấu trúc đo lường và đối tượng. Nguyễn Văn Thủy (2023) khảo sát 240 cựu sinh viên khối kinh tế tại Hà Nội bằng EFA và SEM, ghi nhận năng lực số liên hệ dương với khả năng thích ứng nghề nghiệp (β = 0,242), song chỉ đo năng lực số tổng quát trên người đã tốt nghiệp. Đỗ Văn Hùng và cộng sự (2026) xây dựng thang đo năng lực AI 26 mục rất tin cậy trên 843 sinh viên tại Hà Nội (α = 0,950), nhưng mới dừng ở mức đo năng lực AI chung chứ chưa gắn với thích ứng nghề nghiệp. Trần Nam Quốc và cộng sự (2026) phân tích 151 sinh viên kinh tế – tài chính bằng OLS và PLS-SEM (hệ số chưa chuẩn hóa 0,3508), nhưng gộp năng lực AI thành một biến tổng và đo sự sẵn sàng cho công việc thay vì thích ứng nghề nghiệp. Trần Gia Huy và cộng sự (2026) bàn sâu về vận dụng GenAI ở sinh viên kinh tế nhưng là bài tổng hợp lý luận, chưa khảo sát định lượng. Riêng tại ĐHTN, Lý Ngọc Tuyên và cộng sự (2024) cung cấp bức tranh việc làm sau tốt nghiệp (87,1% toàn trường; 73,4% đúng ngành ở Khoa Kinh tế), nhưng không đo GenAI hay nguồn lực thích ứng khi sinh viên còn đang học.",
-        "Ở bình diện quốc tế, cần tách rạch ròi hai nhóm tài liệu trong CS8b §10.1.2: nhóm cung cấp công cụ đo lường và nhóm cung cấp bằng chứng về mối liên hệ. Về đo lường, Ng và cộng sự (2021) đặt khung 4 khía cạnh năng lực AI chung; Savickas và Porfeli (2012) cùng Maggiori, Rossier và Savickas (2017) xác lập thang CAAS (24 mục) và bản rút gọn CAAS-SF (12 mục) đo 4 chữ C của khả năng thích ứng nghề nghiệp, đồng thời phân biệt rạch ròi Career Adaptability với Career Readiness; Gümüş và Kara (2025) công bố thang GenAI-LLs bản gốc 29 mục (α = 0,917) gồm 4 thành phần NA, PLS, AL, CT — được Peculea (2026) thử thích ứng trên 138 sinh viên kỹ thuật ở Romania (giải thích 61,30% phương sai) nhưng cách gom nhân tố lệch bản gốc nên khuyến nghị kiểm định lại trên mẫu lớn, độc lập.",
-        "Về bằng chứng thực nghiệm, tổng quan hệ thống PRISMA của Reicho và cộng sự (2026) từ 538 lọc còn 206 công trình cho thấy mảng GenAI trong giáo dục và kinh doanh hiện vẫn nặng lý thuyết, thiếu dữ liệu thực nghiệm. Một số khảo sát gần đây bắt đầu lấp khoảng trống đó nhưng đều có độ vênh nhất định so với bài toán của chúng ta: Habie và cộng sự (2025, 342 SV Indonesia, β = 0,165) đo sự sẵn sàng trong nền kinh tế gig bằng CAAS điều chỉnh; Prameswari và cộng sự (2026, 250 Gen Z Indonesia, β = 0,317) xem năng lực AI là biến trung gian nhưng vẫn đo AI nói chung; Jadjuli và cộng sự (2026, 336 SV Philippines) ghi nhận hồi quy 3 thành phần năng lực AI lên sẵn sàng tuyển dụng chưa đạt ý nghĩa tổng thể (p = 0,618); Testa, Apuzzo và Pittaway (2026, 339 SV kinh tế – quản trị tại Ý) dùng thang CAAS nhưng mới đo năng lực AI chung; còn Huang (2026, 526 SV TVET có thực tập tại Đài Loan) dùng GenAI literacy tự đánh giá ở mức tổng quát chứ chưa tách riêng tác động của từng thành phần NA, PLS, AL, CT. Vì khác biệt về thang đo, đối tượng và bối cảnh, nhóm tuyệt đối không mượn kết quả của các bài trước để tuyên bố H1–H4 đã đúng sẵn."
-      ],
+      "intro": "CS8b §10 (PDF tr. 4–9) rà soát 34 tài liệu (8 trong nước + 26 ngoài nước), đồng thời §10.2 ghi rõ chủ nhiệm và các thành viên chưa có công trình công bố thuộc lĩnh vực đề tài. Bảng dưới đây tóm tắt các công trình đối chiếu cốt lõi theo mạch: nghiên cứu nào → khảo sát ai, đo gì → thấy gì → chưa trả lời gì cho đề tài này.",
+      "narrative_paragraphs": [],
       "studies": [
         {
           "group": "Trong nước",
           "author": "Nguyễn Văn Thủy (2023)",
-          "sample": "240 SV đã tốt nghiệp (Hà Nội)",
-          "measure_find": "Năng lực số → Thích ứng nghề nghiệp (SEM, β = 0,242)",
-          "gap": "Đo năng lực số nói chung; khảo sát người đã tốt nghiệp."
+          "sample": "240 SV đã tốt nghiệp 10 trường KT (Hà Nội)",
+          "measure_find": "EFA & SEM: năng lực số liên hệ dương với CA (β = 0,242)",
+          "gap": "Đo năng lực số nói chung trên người đã tốt nghiệp; chưa tách 4 năng lực GenAI."
         },
         {
           "group": "Trong nước",
           "author": "Đỗ Văn Hùng & cs. (2026)",
-          "sample": "843 SV (EFA 420 / CFA 423)",
-          "measure_find": "Thang năng lực AI 26 mục (α = 0,950)",
-          "gap": "Đo AI chung, chưa kiểm định liên hệ với thích ứng nghề nghiệp."
+          "sample": "843 SV (EFA 420 / CFA 423, Hà Nội)",
+          "measure_find": "Thang năng lực AI 26 mục (3 chiều; Cronbach's α = 0,950 trên mẫu khảo sát)",
+          "gap": "Đo năng lực AI chung; chưa kiểm định liên hệ với thích ứng nghề nghiệp."
         },
         {
           "group": "Trong nước",
           "author": "Trần Nam Quốc & cs. (2026)",
-          "sample": "151 SV kinh tế – tài chính",
-          "measure_find": "Năng lực AI tổng hợp → Sẵn sàng công việc (OLS b = 0,3508)",
-          "gap": "Chưa tách 4 thành phần GenAI; biến kết quả là sẵn sàng công việc."
+          "sample": "151 SV, chủ yếu thuộc các khối ngành kinh tế, quản trị và tài chính",
+          "measure_find": "OLS & PLS-SEM: năng lực AI tổng hợp liên hệ sẵn sàng công việc (OLS b = 0,3508)",
+          "gap": "Gộp năng lực AI thành 1 biến; đo sẵn sàng công việc chứ không phải CA."
+        },
+        {
+          "group": "Trong nước",
+          "author": "Trần Gia Huy & cs. (2026)",
+          "sample": "Sinh viên khối kinh tế VN (nghiên cứu lý luận)",
+          "measure_find": "Tổng hợp lợi ích và rủi ro lệ thuộc / đạo đức khi SV kinh tế dùng GenAI",
+          "gap": "Chưa khảo sát định lượng bằng thang chuẩn hóa và chưa gắn với CA."
         },
         {
           "group": "Trong nước",
           "author": "Lý Ngọc Tuyên & cs. (2024)",
-          "sample": "1.115 SV tốt nghiệp ĐHTN 2023",
-          "measure_find": "87,1% có việc làm; Khoa KT 73,4% đúng ngành",
-          "gap": "Số liệu việc làm hậu tốt nghiệp, không đo GenAI hay CA khi đang học."
+          "sample": "1.115 SV tốt nghiệp 2023 (ĐHTN)",
+          "measure_find": "87,1% (971/1.115) có việc làm; Khoa KT 73,4% (210/286 người có việc) đúng ngành",
+          "gap": "Số liệu việc làm hậu tốt nghiệp; không đo GenAI hay CA khi đang học."
         },
         {
-          "group": "Quốc tế (Thang đo)",
+          "group": "Quốc tế · Nền tảng & Thang đo",
           "author": "Savickas & Porfeli (2012); Maggiori & cs. (2017)",
-          "sample": "13 quốc gia (CAAS 24 → CAAS-SF 12)",
-          "measure_find": "Chuẩn hóa 4 chữ C của Khả năng thích ứng nghề nghiệp",
-          "gap": "Cơ sở thang CAAS-SF (12 mục) dùng trực tiếp trong đề tài."
+          "sample": "CAAS 24 mục (13 quốc gia, 2012); CAAS-SF 12 mục (2017)",
+          "measure_find": "Xây dựng và kiểm định thang CAAS, CAAS-SF theo bốn nguồn lực thích ứng nghề nghiệp. Đề tài sử dụng khung này để đo Career Adaptability, không sử dụng Career Readiness làm biến kết quả.",
+          "gap": "Đề tài giữ đủ 12 mục CAAS-SF trong bản thích ứng, đổi neo trả lời sang đồng ý 1–5."
         },
         {
-          "group": "Quốc tế (Thang đo)",
+          "group": "Quốc tế · Thang đo GenAI",
           "author": "Gümüş & Kara (2025); Peculea (2026)",
-          "sample": "GenAI-LLs (29 mục gốc, α=0,917); Romania n=138",
-          "measure_find": "4 thành phần NA, PLS, AL, CT; Peculea ghi nhận 61,30% phương sai",
-          "gap": "Nhóm rút gọn còn 16 mục kỹ năng cá nhân nên phải chuẩn hóa & kiểm định lại."
+          "sample": "GenAI-LLs gốc 29 mục (α = 0,917); Romania 138 SV kỹ thuật (61,30% phương sai)",
+          "measure_find": "4 thành phần NA, PLS, AL, CT; Peculea thấy cách gom khác bản gốc và khuyên kiểm định lại",
+          "gap": "Đề tài chọn 16/29 mục (ưu tiên kỹ năng cá nhân, hẹp hơn ở nội dung hợp tác AL) nên phải thử và kiểm định lại."
         },
         {
-          "group": "Quốc tế (Thực nghiệm)",
-          "author": "Testa & cs. (2026); Huang (2026)",
-          "sample": "339 SV kinh tế Ý; 526 SV TVET Đài Loan",
-          "measure_find": "AI/GenAI liên hệ dương với CA (qua sẵn sàng AI / tự tin công nghệ)",
-          "gap": "Đo năng lực AI/GenAI ở mức tổng quát, chưa phân tách ảnh hưởng riêng 4 thành phần."
+          "group": "Quốc tế · Tổng quan & Khung AI",
+          "author": "Ng & cs. (2021); Reicho & cs. (2026); Dean & cs. (2026)",
+          "sample": "Khung 4 chiều AI (2021); PRISMA 206/538 bài (2026); chương sách 2026",
+          "measure_find": "Ng & cs. (2021) đề xuất khung năng lực AI 4 khía cạnh; Reicho & cs. (2026) tổng quan 206/538 bài và nhận thấy bằng chứng thực nghiệm còn hạn chế; Dean & cs. (2026) đề xuất tích hợp GenAI vào chương trình đào tạo gắn với công việc.",
+          "gap": "Chưa có bằng chứng định lượng tách 4 kỹ năng GenAI-LLs gắn với CA ở Tây Nguyên."
+        },
+        {
+          "group": "Quốc tế · Thực nghiệm",
+          "author": "Habie & cs. (2025); Prameswari & cs. (2026); Jadjuli & cs. (2026)",
+          "sample": "Habie: 342/350 phiếu của SV năm cuối tại Indonesia (gig economy, β = 0,165); Prameswari: 250 Gen Z Indonesia (β = 0,317); Jadjuli: 336 SV Philippines (mô hình hồi quy 3 thành phần AI không đạt ý nghĩa tổng thể, p = 0,618)",
+          "measure_find": "Habie & cs. (2025) ghi nhận năng lực GenAI liên hệ dương với sẵn sàng nghề nghiệp trong nền kinh tế gig (β = 0,165); Prameswari & cs. (2026) ghi nhận năng lực AI nói chung liên hệ dương với CA (β = 0,317; p < 0,001); Jadjuli & cs. (2026) không ghi nhận ý nghĩa thống kê tổng thể của mô hình 3 thành phần năng lực AI với mức độ sẵn sàng được tuyển dụng (p = 0,618).",
+          "gap": "Ba nghiên cứu khác nhau về khái niệm (GenAI vs. AI nói chung; sẵn sàng nghề nghiệp/tuyển dụng vs. CA), thang đo và mô hình nên không so sánh trực tiếp, và chưa tách 4 thành phần GenAI-LLs."
+        },
+        {
+          "group": "Quốc tế · Thực nghiệm gần nhất",
+          "author": "Testa, Apuzzo & Pittaway (2026); Huang (2026)",
+          "sample": "339 SV kinh tế–quản trị Ý (Testa); 526 SV TVET có thực tập Đài Loan (Huang, bootstrap 5.000)",
+          "measure_find": "Testa: Năng lực AI tổng quát liên hệ gián tiếp với CA qua mức độ sẵn sàng với AI; niềm tin vào năng lực sử dụng AI của bản thân vừa điều tiết cơ chế này vừa liên hệ trực tiếp với CA. Huang: Năng lực GenAI tự đánh giá liên hệ với CA qua niềm tin vào năng lực công nghệ của bản thân; chất lượng kỳ thực tập điều tiết chặng đầu.",
+          "gap": "Testa đo AI nói chung; Huang đo GenAI tự đánh giá tổng quát trên SV kỹ thuật–nghề nghiệp sau thực tập, chưa tách NA, PLS, AL, CT."
+        },
+        {
+          "group": "Cơ sở phương pháp & Chọn mục",
+          "author": "Durak và cs. (2026), Xia và cs. (2025), Zhang và cs. (2026), Hou và cs. (2025); MacCallum và cs. (1999); Podsakoff và cs. (2003)",
+          "sample": "Bổ trợ mục hỏi Bảng 2; lý thuyết cỡ mẫu EFA; kiểm soát thiên lệch phương pháp",
+          "measure_find": "Bổ trợ căn cứ chọn mục Bảng 2 trên nền Gümüş & Kara (2025): NA (Xia và cs., 2025; Peculea, 2026), PLS (Durak và cs., 2026; Peculea, 2026), AL (Xia và cs., 2025; Zhang và cs., 2026), CT (Durak và cs., 2026; Hou và cs., 2025). MacCallum và cs. (1999) lưu ý sự phù hợp của cỡ mẫu EFA phụ thuộc cấu trúc nhân tố và dữ liệu; Podsakoff và cs. (2003) cung cấp cơ sở nhận diện thiên lệch phương pháp chung.",
+          "gap": "Làm căn cứ chọn 16 mục hỏi, nhắc giới hạn cỡ mẫu EFA phụ thuộc dữ liệu và giới hạn CMB."
         }
       ],
       "gaps": [
         {
           "num": "Khoảng trống 1 · Công cụ đo lường",
-          "claim": "Trong phạm vi tìm kiếm của nhóm, chưa có công trình trong nước nào kế thừa đồng bộ cả 4 thành phần năng lực GenAI-LLs (NA, PLS, AL, CT) kết hợp với thang CAAS-SF đo khả năng thích ứng nghề nghiệp cho sinh viên tại khu vực Tây Nguyên.",
-          "response": "Đề tài chuyển ngữ xuyên văn hóa 05 bước (dịch xuôi, dịch ngược Brislin 1970, CVI Polit & Beck 2006, phỏng vấn nhận thức n = 30) bộ 16 mục GenAI-LLs + 12 mục CAAS-SF để kiểm định trên mẫu Khoa Kinh tế ĐHTN."
+          "claim": "Trong các nghiên cứu trong nước đã đối chiếu, những công trình có kiểm định thang đo chủ yếu đo năng lực số hoặc năng lực AI nói chung; trong phạm vi tìm kiếm của nhóm, chưa ghi nhận công trình nào kế thừa đồng bộ GenAI-LLs với bốn thành phần NA, PLS, AL, CT kết hợp thang đo CAAS để đo khả năng thích ứng nghề nghiệp cho sinh viên tại khu vực Tây Nguyên.",
+          "response": "Đề tài thực hiện quy trình chuyển ngữ 5 bước (2 bản dịch xuôi, tổng hợp, dịch ngược Brislin 1970, CVI Polit & Beck 2006, phỏng vấn nhận thức và khảo sát thử n = 30 trước 01/03/2027) cho 16 mục GenAI-LLs và bản thích ứng 12 mục CAAS-SF, rồi kiểm định cấu trúc thang trên mẫu Khoa Kinh tế ĐHTN."
         },
         {
           "num": "Khoảng trống 2 · Dữ liệu thực chứng",
-          "claim": "Các nghiên cứu quốc tế khác nhau về đối tượng (kỹ thuật, gig economy, sau thực tập) và phần lớn đo AI như một biến gộp; chưa có bằng chứng thực nghiệm tách riêng ảnh hưởng của từng thành phần NA, PLS, AL, CT lên CA ở sinh viên khối kinh tế vùng Tây Nguyên.",
-          "response": "Đề tài dùng hồi quy OLS 2 khối đưa 4 đặc điểm nền (giới tính, khóa, ngành, GPA hệ 4) vào Khối 1 trước, rồi mới đánh giá đóng góp riêng của NA, PLS, AL, CT ở Khối 2."
+          "claim": "Trong phạm vi tài liệu đã rà soát, các công trình quốc tế khác nhau về đối tượng, thang đo và biến kết quả nghề nghiệp; chưa ghi nhận nghiên cứu thực nghiệm làm rõ mối liên hệ của từng thành phần năng lực GenAI với CA ở sinh viên khối ngành kinh tế vùng Tây Nguyên.",
+          "response": "Đề tài ước lượng hồi quy OLS 2 khối khám phá (Giới tính, khóa học và ngành đào tạo được mã hóa bằng biến giả; GPA hệ 4 là biến liên tục ở Khối 1, rồi nạp đồng thời NA, PLS, AL, CT ở Khối 2) khi dữ liệu đáp ứng điều kiện §14.2d; đánh giá liên hệ riêng qua từng hệ số hồi quy và đánh giá phần giải thích tăng thêm của cả khối bốn biến qua ΔR²."
         },
         {
           "num": "Khoảng trống 3 · Giải pháp đào tạo đặc thù",
-          "claim": "Chưa có đề xuất đồng bộ gắn việc rèn luyện 4 kỹ năng GenAI cụ thể với hỗ trợ thích ứng nghề nghiệp ngay khi sinh viên đang học tại Khoa Kinh tế ĐHTN.",
-          "response": "Thực hiện 02 báo cáo tách đúng đầu mối: 01 Báo cáo tổng kết nộp Nhà trường và 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy)."
+          "claim": "Trong phạm vi tài liệu đã rà soát, chưa ghi nhận đề xuất đồng bộ kết hợp rèn luyện 4 thành phần năng lực GenAI với hỗ trợ thích ứng nghề nghiệp ngay khi sinh viên đang theo học tại Khoa Kinh tế ĐHTN.",
+          "response": "Từ phát hiện thực nghiệm và góp ý tại hội thảo khoa học (T9/2027), nhóm đề xuất các khuyến nghị nội dung bồi dưỡng kỹ năng GenAI và tư vấn nghề nghiệp sát thực tế, được hoàn thiện qua 01 Báo cáo tổng kết nộp Nhà trường và 01 Báo cáo khuyến nghị dự kiến bàn giao Khoa Kinh tế, gửi Phòng Công tác Sinh viên tham khảo (báo cáo cũng là tài liệu tham khảo cho Nhà trường)."
         }
       ],
       "source_refs": [
         {
           "section_id": "sec-4",
-          "label": "Đọc toàn văn CS8b §10 · Tổng quan & 34 nguồn"
+          "label": "Đọc toàn văn CS8b §10 & Danh mục 34 nguồn (PDF tr. 4–9)"
         }
       ]
     },
     "scope_and_objectives": {
-      "overall": "Đánh giá mức độ ảnh hưởng của năng lực sử dụng trí tuệ nhân tạo tạo sinh (qua 4 thành phần) đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên; từ đó đề xuất các khuyến nghị nâng cao năng lực GenAI nhằm cải thiện khả năng thích ứng nghề nghiệp trước yêu cầu thị trường lao động số.",
+      "overall": "Đánh giá mức độ ảnh hưởng của năng lực sử dụng trí tuệ nhân tạo tạo sinh đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên; từ đó đề xuất các khuyến nghị nhằm nâng cao năng lực sử dụng AI tạo sinh, qua đó cải thiện khả năng thích ứng nghề nghiệp trước yêu cầu thị trường lao động số (CS8b §12.1).",
       "specific": [
-        "Mục tiêu 1 (ND1): Góp phần hệ thống hóa cơ sở lý luận và thực tiễn về năng lực sử dụng AI tạo sinh và khả năng thích ứng nghề nghiệp của sinh viên.",
-        "Mục tiêu 2 (ND2): Đánh giá thực trạng năng lực sử dụng AI tạo sinh và khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
-        "Mục tiêu 3 (ND3): Xác định mức độ ảnh hưởng của các thành phần năng lực sử dụng AI tạo sinh đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN (khi đủ điều kiện đo lường và ước lượng).",
-        "Mục tiêu 4 (ND4): Đề xuất các khuyến nghị nâng cao năng lực sử dụng AI tạo sinh, qua đó cải thiện khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN."
+        "Mục tiêu 1 (ND1): Góp phần hệ thống hóa cơ sở lý luận và thực tiễn về năng lực sử dụng trí tuệ nhân tạo tạo sinh và khả năng thích ứng nghề nghiệp của sinh viên.",
+        "Mục tiêu 2 (ND2): Đánh giá thực trạng năng lực sử dụng trí tuệ nhân tạo tạo sinh và khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+        "Mục tiêu 3 (ND3): Xác định mức độ ảnh hưởng của các thành phần năng lực sử dụng trí tuệ nhân tạo tạo sinh đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên (khi triển khai ở §15.1–15.2 chỉ ước lượng khi đáp ứng các điều kiện ở §14.2d).",
+        "Mục tiêu 4 (ND4): Đề xuất các khuyến nghị nhằm nâng cao năng lực sử dụng trí tuệ nhân tạo tạo sinh, qua đó cải thiện khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên (lưu ý: khuyến nghị dựa trên kết quả và hội thảo, không phải lời hứa đã chứng minh hiệu quả nhân quả của tập huấn)."
       ],
       "distinctions_three": [
         {
           "role": "Đối tượng nghiên cứu",
-          "desc": "Mối liên hệ ảnh hưởng của năng lực sử dụng trí tuệ nhân tạo tạo sinh đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN."
+          "desc": "Mối liên hệ giữa 4 thành phần năng lực sử dụng AI tạo sinh và khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN (CS8b §13.1a viết: ảnh hưởng của năng lực sử dụng AI tạo sinh đến khả năng thích ứng nghề nghiệp; trong phân tích cắt ngang hiểu là mối liên hệ sau điều chỉnh đặc điểm nền)."
         },
         {
           "role": "Đối tượng khảo sát",
-          "desc": "Sinh viên đại học chính quy khóa K23–K25 đang học tại 08 ngành Khoa Kinh tế ĐHTN và đã từng sử dụng AI tạo sinh trong học tập (khung chọn mẫu 1.639 SV / 31 lớp lập trước khi sàng lọc)."
+          "desc": "Sinh viên đại học chính quy khóa K23–K25 đang học tại 08 ngành Khoa Kinh tế ĐHTN và đã từng dùng AI tạo sinh trong học tập (khung chọn mẫu 1.639 SV / 31 lớp lập trước khi sàng lọc)."
         },
         {
           "role": "Đơn vị phân tích",
-          "desc": "Từng cá nhân sinh viên trả lời phiếu hợp lệ. Lớp học chỉ là cụm dùng để rút mẫu chứ không phân tích ở cấp lớp."
+          "desc": "Từng cá nhân sinh viên trả lời phiếu hợp lệ. Lớp học là cụm để rút mẫu, không phải đơn vị phân tích."
         }
       ],
       "scope_dims": [
         {
           "dim": "Phạm vi nội dung",
-          "detail": "04 thành phần năng lực GenAI (NA, PLS, AL, CT — 16/29 mục GenAI-LLs) và Khả năng thích ứng nghề nghiệp (CA — 12 mục CAAS-SF), tổng cộng 28 biến quan sát Likert 5 mức + 06 câu bổ sung mô tả (Câu 29–34) + 04 nhóm biến kiểm soát (giới tính, khóa, ngành, GPA hệ 4). Không có biến trung gian hay biến điều tiết."
+          "detail": "04 thành phần năng lực GenAI (NA, PLS, AL, CT — 16/29 mục GenAI-LLs ở Câu 13–28, tr. in 22–24 / PDF tr. 23–25) và Khả năng thích ứng nghề nghiệp (CA — 12 mục CAAS-SF ở Câu 1–12, tr. in 21–22 / PDF tr. 22–23), tổng 28 mục thang đo Likert 5 mức + 06 câu bổ sung mô tả bối cảnh (Câu 29–34, tr. in 24–25 / PDF tr. 25–26) + 04 nhóm biến kiểm soát (giới tính, khóa, ngành, GPA hệ 4). Không có biến trung gian hay biến điều tiết."
         },
         {
           "dim": "Phạm vi không gian",
-          "detail": "Khoa Kinh tế, Trường Đại học Tây Nguyên (số 567 Lê Duẩn, phường Ea Kao, tỉnh Đắk Lắk), bao phủ trọn 08 ngành đào tạo: Kinh tế, Kinh tế phát triển, Quản trị kinh doanh, Kinh doanh thương mại, Tài chính – Ngân hàng, Công nghệ tài chính, Kế toán và Kinh tế nông nghiệp. Không suy rộng cho toàn Trường."
+          "detail": "Khoa Kinh tế, Trường Đại học Tây Nguyên (số 567 Lê Duẩn, phường Ea Kao, tỉnh Đắk Lắk), bao phủ 08 ngành đào tạo: Kinh tế, Kinh tế phát triển, Quản trị kinh doanh, Kinh doanh thương mại, Tài chính – Ngân hàng, Công nghệ tài chính, Kế toán và Kinh tế nông nghiệp. Không suy rộng cho toàn Trường."
         },
         {
           "dim": "Phạm vi thời gian",
-          "detail": "Thực hiện đề tài 12 tháng: từ tháng 01/2027 đến tháng 12/2027. Số liệu thứ cấp: giai đoạn 2023–2026. Khảo sát thử n = 30 hoàn tất trước 01/03/2027. Thu thập số liệu sơ cấp chính thức: 01/03/2027 – 01/04/2027."
+          "detail": "Thực hiện 12 tháng: từ tháng 01/2027 đến tháng 12/2027. Số liệu thứ cấp: giai đoạn 2023–2026. Phỏng vấn nhận thức & khảo sát thử n = 30 hoàn tất trước 01/03/2027. Thu thập số liệu sơ cấp chính thức: 01/03/2027 – 01/04/2027."
         }
       ],
-      "why_k23_k25": "Vì sao không khảo sát năm nhất K26? CS8b §13.1b nêu rõ: K23–K25 là các khóa đã có thời gian làm quen với học tập đại học và học phần chuyên ngành nên có trải nghiệm thực tế để đánh giá thích ứng nghề nghiệp. Đây là lựa chọn phạm vi nghiên cứu có chủ đích, KHÔNG phải nhận định rằng sinh viên năm nhất K26 chưa biết dùng AI tạo sinh.",
-      "cleaning_rule": "Quy tắc lọc đối tượng không gây bẫy (§14.2b): Phiếu khảo sát KHÔNG đặt câu hỏi lọc ở đầu phiếu. Thay vào đó, nhóm thông báo rõ tiêu chí đối tượng ('SV K23–K25 đã từng sử dụng GenAI trong học tập') khi gửi link qua kênh từng lớp, rồi đối chiếu thông tin khóa/ngành ở Phần I cùng dữ liệu trả lời Phần II–III ở bước làm sạch để chỉ đưa các phiếu đủ điều kiện Mục 13 vào phân tích. Lưu ý không đánh đồng câu 30 ('không dùng trong 30 ngày qua') với 'chưa từng sử dụng trong học tập'.",
+      "why_k23_k25": "Vì sao không khảo sát năm nhất K26? CS8b §13.1b nêu rõ: K23–K25 là các khóa đã có thời gian tiếp cận học tập chuyên ngành. Đây là lựa chọn phạm vi nghiên cứu có chủ đích, KHÔNG phải kết luận rằng sinh viên năm nhất chưa sử dụng AI tạo sinh.",
+      "cleaning_rule": "Quy trình rút mẫu & lọc đối tượng không gây bẫy (CS8b §14.2b, PDF tr. 11–12): (1) Tính hạn ngạch lý thuyết của từng ngành theo công thức qₕ = 160 × Nₕ/1.639. Lấy phần nguyên của từng hạn ngạch, sau đó phân bổ số phiếu còn thiếu lần lượt cho các ngành có phần dư lớn nhất để thu được chỉ tiêu nguyên nₕ, bảo đảm tổng bằng 160. Phương pháp Hamilton chỉ dùng để phân bổ chỉ tiêu phiếu, không dùng để chọn lớp. (2) Chia 31 lớp thành 8 tầng ngành, rút ngẫu nhiên cụm lớp và mời toàn bộ sinh viên ở lớp được rút (7 ngành mỗi ngành 1 chính + 1 dự phòng theo thứ tự đã khóa; riêng Công nghệ tài chính có 2 lớp / 51 SV nên mời cả 2 lớp đợt chính; tổng 9 lớp chính có sĩ số khung 315–519 SV + tối đa 7 lớp dự phòng). (3) Sau mốc rà soát, chỉ mở lớp dự phòng ở ngành chưa đạt chỉ tiêu theo thứ tự đã khóa; không loại phiếu hợp lệ vượt chỉ tiêu. (4) Theo dõi theo từng mã lớp số được mời, số phản hồi, số đủ điều kiện và số phiếu hợp lệ; không khẳng định mẫu phản hồi đại diện khi chưa có căn cứ xác suất được mời và lưu ý người không phản hồi chưa chắc không đủ điều kiện. (5) Phiếu không đặt câu lọc đầu phiếu: thông báo tiêu chí 'đã từng dùng GenAI trong học tập' qua kênh lớp, rồi đối chiếu Phần I–III khi làm sạch; không đồng nhất Câu 30 (PDF tr. 25, tr. in 24: tần suất 30 ngày gần đây) với tiêu chí đã từng dùng trong học tập.",
       "source_refs": [
         {
           "section_id": "sec-6",
-          "label": "Xem CS8b §12 · Mục tiêu"
+          "label": "Xem CS8b §12 · Mục tiêu (PDF tr. 10)"
         },
         {
           "section_id": "sec-7",
-          "label": "Xem CS8b §13 · Đối tượng & Phạm vi"
+          "label": "Xem CS8b §13 · Đối tượng & Phạm vi (PDF tr. 10)"
         },
         {
           "section_id": "sec-8",
-          "label": "Xem CS8b §14.2b · Thu phiếu & chọn mẫu"
+          "label": "Xem CS8b §14.2b · Thu phiếu & Bảng 1 (PDF tr. 11–12)"
         }
       ]
     },
@@ -277,203 +305,207 @@ window.NCKH_CURRICULUM = {
         "id": "philosophy",
         "ring": 1,
         "name": "Triết lý nghiên cứu",
-        "options": "Thực chứng · Diễn giải · Thực dụng",
-        "ours": "Thực chứng: coi năng lực GenAI và khả năng thích ứng nghề nghiệp có thể đo lường gián tiếp bằng thang điểm chuẩn hóa trên bảng hỏi và kiểm định bằng công cụ thống kê.",
-        "plain": "Tin rằng muốn trả lời câu hỏi xã hội khách quan thì phải đi thu con số đo đếm được thay vì chỉ đoán theo cảm nhận chủ quan.",
-        "rationale": "Trong đề tài kinh tế – quản trị, thực chứng phù hợp khi ta cần đánh giá mức độ liên hệ trên mẫu hàng trăm sinh viên với quy tắc kiểm định lặp lại được.",
-        "limit": "Đo lường tự báo cáo vẫn chịu sai lệch nhận thức chủ quan của người điền phiếu và thiên lệch phương pháp chung (CMB)."
+        "options": "Ví dụ: Thực chứng · Diễn giải · Thực dụng",
+        "ours": "Có thể diễn giải theo hướng Thực chứng dựa trên việc đo lường bằng thang Likert và phân tích thống kê; CS8b không tuyên bố trực tiếp lập trường triết học nghiên cứu. Nguồn phương pháp bổ sung của sổ tay: Saunders, M. N. K., Lewis, P., & Thornhill, A. (2023). Research Methods for Business Students (9th ed.). Pearson (không thuộc danh mục 34 tài liệu tham khảo của CS8b).",
+        "plain": "Đề tài dùng dữ liệu đo được bằng thang hỏi thay cho nhận xét cảm tính.",
+        "rationale": "Khi cần đánh giá mối liên hệ trên quy mô nhiều sinh viên ở 08 ngành, số hóa bằng bảng hỏi chuẩn hóa giúp quy trình minh bạch và kiểm tra lại được.",
+        "limit": "Số liệu tự báo cáo chịu ảnh hưởng của nhận thức chủ quan và thiên lệch phương pháp chung (CMB; Podsakoff và cs., 2003). Cách bố trí đặt CAAS-SF trước GenAI-LLs với hướng dẫn riêng không loại trừ hoàn toàn CMB."
       },
       {
         "id": "approach",
         "ring": 2,
         "name": "Cách tiếp cận lý thuyết",
-        "options": "Diễn dịch · Quy nạp",
-        "ours": "Diễn dịch: đi từ hai lý thuyết nền quốc tế đã công bố (CCT của Savickas và SCCT của Lent–Brown–Hackett) → đặt 4 giả thuyết H1–H4 → thu số liệu tại Khoa Kinh tế để kiểm chứng.",
-        "plain": "Không đi mò mẫm từ con số 0 rồi tự bịa lý thuyết, mà đứng trên khung lý thuyết có sẵn, đặt dự đoán có căn cứ trước rồi mới đi thu dữ liệu kiểm tra.",
-        "rationale": "Cấu trúc thang CAAS-SF và GenAI-LLs đều đã có nền tảng lý thuyết rõ ràng nên cách đi diễn dịch giúp mô hình chặt chẽ và không bị lan man.",
-        "limit": "CS8b dùng SCCT để lý giải kỳ vọng mối liên hệ dương chứ đề tài không kiểm định trực tiếp biến trung gian tâm lý của SCCT."
+        "options": "Ví dụ: Diễn dịch · Quy nạp · Suy luận giải thích (Abduction)",
+        "ours": "Diễn dịch (cách đọc thiết kế CS8b): dựa vào hai lý thuyết nền là Lý thuyết Kiến tạo Nghề nghiệp (CCT; Savickas, 2005, 2013) và Lý thuyết Nhận thức Xã hội về Nghề nghiệp (SCCT; Lent và cs., 1994) để đặt bốn giả thuyết H1–H4 trước khi thu dữ liệu kiểm tra.",
+        "plain": "Nhóm dựa vào CCT và SCCT để đặt H1–H4 trước khi đi thu dữ liệu, thay vì thu xong mới ghép lý thuyết.",
+        "rationale": "Các cấu trúc của CAAS-SF và GenAI-LLs đã có cơ sở lý thuyết sẵn nên cách đi diễn dịch giữ mô hình tập trung và bám sát khung kiểm định.",
+        "limit": "Đề tài dùng CCT và SCCT để lý giải kỳ vọng mối liên hệ dương chứ không đo và kiểm định trực tiếp biến trung gian tâm lý của SCCT."
       },
       {
         "id": "choice",
         "ring": 3,
         "name": "Lựa chọn phương pháp",
-        "options": "Định lượng · Định tính · Hỗn hợp",
-        "ours": "Định lượng là chủ đạo (khảo sát Likert 5 mức, mục tiêu ≥ 160 phiếu hợp lệ trên IBM SPSS Statistics 26.0), có kết hợp bước phỏng vấn nhận thức thử nghiệm trên n = 30 SV trước 01/03/2027 để rà độ rõ nghĩa của từ ngữ.",
-        "plain": "Dùng con số để kiểm định giả thuyết trên quy mô 8 ngành, nhưng trước khi phát phiếu thật phải ngồi hỏi thử 30 bạn để chắc chắn câu chữ tiếng Việt không bị hiểu nhầm.",
-        "rationale": "Phỏng vấn nhận thức ở bước thử nghiệm là quy trình chuẩn hóa thang đo xuyên văn hóa (Beaton và cs., 2000; Johanson & Brooks, 2010), giúp phiếu sạch nghĩa chứ KHÔNG biến đề tài thành thiết kế hỗn hợp hai pha.",
-        "limit": "30 phiếu khảo sát thử chỉ dùng rà chữ và độ rõ nghĩa — tuyệt đối không dùng chạy EFA và không gộp chung vào tập ≥ 160 phiếu chính."
+        "options": "Ví dụ: Định lượng · Định tính · Hỗn hợp",
+        "ours": "Khảo sát định lượng (bảng hỏi 28 mục Likert 5 mức, mục tiêu ≥ 160 phiếu hợp lệ), kèm bước phỏng vấn nhận thức và khảo sát thử trên 30 sinh viên trước 01/03/2027 để rà cách hiểu câu chữ.",
+        "plain": "Khảo sát định lượng là trục chính; phỏng vấn nhận thức và khảo sát thử 30 sinh viên chỉ để xem người đọc hiểu câu hỏi ra sao rồi chỉnh từ ngữ trước khi phát phiếu chính thức.",
+        "rationale": "Trước khảo sát chính thức, nhóm kiểm tra quyền sử dụng bản thích ứng và chuyển ngữ 5 bước: 2 bản dịch xuôi độc lập → tổng hợp → dịch ngược độc lập (Brislin, 1970) → chuyên gia thẩm định chỉ số CVI (Polit & Beck, 2006) → phỏng vấn nhận thức và khảo sát thử n = 30 (Beaton và cs., 2000; Johanson & Brooks, 2010).",
+        "limit": "Phiếu khảo sát thử tách riêng hoàn toàn khỏi mẫu phân tích chính thức và theo thiết kế đề tài không dùng làm mẫu EFA chính thức. Ngoài ra, việc chọn 16/29 mục GenAI-LLs (Gümüş & Kara, 2025) làm thu hẹp độ bao phủ (nhất là nội dung hợp tác của AL); đánh giá thang gốc không thay cho kiểm định bản thích ứng trên mẫu nghiên cứu."
       },
       {
         "id": "strategy",
         "ring": 4,
         "name": "Chiến lược nghiên cứu",
-        "options": "Khảo sát · Thực nghiệm · Tình huống · Lưu trữ",
-        "ours": "Khảo sát bằng bảng hỏi cấu trúc tự điền trực tuyến phát theo cụm lớp phân tầng 08 ngành (9 lớp chính + tối đa 7 lớp dự phòng theo chỉ tiêu Hamilton 160).",
-        "plain": "Phát cùng một bộ câu hỏi chuẩn hóa cho các lớp sinh viên được bốc thăm đại diện từng ngành, không can thiệp hay chia lớp thí nghiệm – đối chứng.",
-        "rationale": "Khảo sát phân tầng theo cụm lớp bảo đảm độ phủ đủ cả 08 ngành (từ ngành đông như Kế toán 349 SV đến ngành nhỏ như Công nghệ tài chính 51 SV) và khả thi trong 1 tháng (01/03–01/04/2027).",
-        "limit": "Phụ thuộc vào tỷ lệ phản hồi của các lớp trúng thăm; nếu không đủ căn cứ xác suất đồng đều thì không phóng đại tính đại diện hay suy rộng toàn Trường."
+        "options": "Ví dụ: Khảo sát · Thực nghiệm · Tình huống · Lưu trữ",
+        "ours": "Khảo sát bằng bảng hỏi cấu trúc tự điền trực tuyến, phát qua kênh lớp cho các cụm lớp rút ngẫu nhiên trong từng tầng ngành (08 ngành, 9 lớp chính + tối đa 7 lớp dự phòng; riêng Công nghệ tài chính mời toàn bộ cả 2 lớp trong đợt chính; chỉ tiêu phân bổ Hamilton 160).",
+        "plain": "Rút ngẫu nhiên cụm lớp trong từng tầng ngành rồi mời toàn bộ sinh viên ở các lớp được rút cùng trả lời một bộ câu hỏi chuẩn hóa.",
+        "rationale": "Cách làm này giúp khung chọn mẫu bao phủ đủ cả 08 ngành (từ Kế toán 349 SV đến Công nghệ tài chính 51 SV) và khả thi trong khoảng thời gian 01/03–01/04/2027.",
+        "limit": "Không gọi các lớp trúng thăm là 'đại diện' một cách mặc nhiên và không khẳng định mẫu phản hồi đại diện khi chưa có căn cứ xác suất được mời và nguy cơ sai lệch không phản hồi; kết quả không suy rộng cho toàn Trường."
       },
       {
         "id": "time",
         "ring": 5,
         "name": "Khung thời gian",
-        "options": "Cắt ngang · Nghiên cứu dọc",
-        "ours": "Cắt ngang: đo đồng thời cả năng lực GenAI (X) lẫn khả năng thích ứng nghề nghiệp (Y) tại một đợt duy nhất (01/03–01/04/2027).",
-        "plain": "Giống như chụp một bức ảnh toàn cảnh trong tháng 3/2027 — thấy hai biến số đi cùng nhau tại thời điểm đó chứ chưa quay phim nhiều năm để biết cái nào sinh ra cái nào.",
-        "rationale": "Phù hợp quỹ thời gian 12 tháng của đề tài sinh viên (thời gian còn lại dùng để chuẩn hóa thang đo, xử lý SPSS, tổ chức hội thảo T9 và nghiệm thu T11–T12/2027).",
-        "limit": "Thiết kế cắt ngang tại 1 thời điểm KHÔNG cho phép khẳng định trình tự thời gian hay quan hệ nhân quả tuyệt đối (CS8b §14.1)."
+        "options": "Ví dụ: Cắt ngang · Nghiên cứu dọc",
+        "ours": "Cắt ngang: đo đồng thời cả năng lực GenAI (X) và khả năng thích ứng nghề nghiệp (Y) trong cùng một đợt (01/03/2027 – 01/04/2027).",
+        "plain": "Đo năng lực GenAI và CA trong cùng một đợt (01/03–01/04/2027); không biết biến nào thay đổi trước nên không kết luận nhân quả.",
+        "rationale": "Phù hợp với quỹ thời gian thực hiện đề tài 12 tháng (01–12/2027).",
+        "limit": "Thiết kế cắt ngang tại một thời điểm không cho phép xác định trình tự thời gian hay quan hệ nhân quả (CS8b §14.1)."
       },
       {
         "id": "technique",
         "ring": 6,
         "name": "Kỹ thuật & Phân tích",
-        "options": "IBM SPSS 26.0 · Microsoft Excel · EFA (PAF + Promax) · OLS 2 khối",
-        "ours": "Làm sạch và mã hóa trên Excel; phân tích trên IBM SPSS Statistics 26.0 theo 3 chặng: Cronbach's Alpha (mốc tham khảo α ≥ 0,70; CITC ≥ 0,30) → EFA tách riêng từng thang (PAF + xoay Promax + đối chiếu Horn 1965) → Hồi quy OLS 2 khối khám phá (kiểm tra VIF, đồ thị phần dư, phần dư chuẩn hóa, Cook).",
-        "plain": "Kiểm tra xem câu hỏi có đáng tin và có gom đúng nhóm hay không trước, rồi mới đưa vào mô hình hồi quy tách phần ảnh hưởng nền (như GPA) ra khỏi 4 kỹ năng AI.",
-        "rationale": "EFA tách riêng GenAI-LLs (16 mục → tỷ lệ 10:1 ở n=160) và CAAS-SF (12 mục → 13,3:1) giúp tránh trộn lẫn biến X và biến Y. Khi dữ liệu cụm lớp chưa đủ điều kiện suy luận độc lập, không dùng Durbin–Watson làm kiểm định chính và không báo cáo p-value/KTC 95% mặc định (§14.2d).",
-        "limit": "Nếu một thành phần không tách được cấu trúc đo lường ổn định ở bước Alpha/EFA thì dừng diễn giải riêng biến đó thay vì ép chạy tiếp."
+        "options": "Excel (làm sạch & mã hóa) · IBM SPSS Statistics 26.0 (Mô tả → Alpha → EFA → OLS 2 khối)",
+        "ours": "Làm sạch, ghi nhận số/lý do loại phiếu, kiểm trùng và thống kê thiếu theo mục hỏi/nhóm sàng lọc/lớp (mã hóa bảo mật, báo cáo tổng hợp; không gán 0 cho mục không áp dụng hay điền trung bình tự động) trên Excel. Trên SPSS 26.0: (1) Thống kê mô tả (tần số, %, Mean, SD; mô tả CA theo giới, khóa, ngành); (2) Cronbach's Alpha (mốc tham khảo α ≥ 0,70; CITC ≥ 0,30); (3) EFA tách riêng 2 thang bằng PAF + Promax (báo KMO, Bartlett, tải & tải chéo; cân nhắc số nhân tố bằng phân tích song song Horn 1965, đồ thị sườn dốc, nội dung mục); (4) Tính điểm trung bình khi đủ mục và có căn cứ đo lường; tính tương quan Pearson giữa các điểm khi điều kiện phù hợp; (5) OLS 2 khối khám phá (VIF tham khảo < 5, đồ thị phần dư theo giá trị dự báo, phần dư chuẩn hóa, Cook).",
+        "plain": "Kiểm tra độ tin cậy và cấu trúc thang đo trước; chỉ khi dữ liệu phù hợp mới tính điểm thang và ước lượng mối liên hệ sau khi điều chỉnh các đặc điểm nền.",
+        "rationale": "Ở n = 160, tỷ lệ số phiếu trên số mục là 10,0:1 cho GenAI-LLs (16 mục) và 13,3:1 cho CAAS-SF (12 mục) khi chạy tách riêng (còn 5,71:1 là tính trên 28 mục chứ không chạy gộp). Đây là tỷ lệ tham chiếu, còn sự phù hợp EFA phụ thuộc cấu trúc nhân tố và dữ liệu (MacCallum và cs., 1999). Các mốc Alpha và tương quan biến–tổng hiệu chỉnh chỉ là chỉ dẫn tham khảo, không tự chứng minh tính đơn hướng hoặc là căn cứ duy nhất để loại mục hỏi. Mục tiêu 160 phiếu không đồng nghĩa OLS chính chắc chắn dùng đủ 160 phiếu hoặc đủ 8 ngành (chẳng hạn CNTC có chỉ tiêu 5 phiếu nhưng cần ít nhất 10 phiếu đủ dữ liệu theo §14.2d) và cũng không bảo đảm lực kiểm định suy luận cho mô hình nhiều tham số.",
+        "limit": "Nhánh dừng & kỷ luật báo cáo (§14.2c–d): Nếu dữ liệu thiếu đáng kể hoặc nhóm đủ dữ liệu khác nhóm còn lại về đặc điểm quan sát được, nhóm đối chiếu hai nhóm và phân tích độ nhạy khi có căn cứ về cơ chế thiếu; nếu chưa đủ căn cứ, chỉ báo cáo các phân tích đáp ứng điều kiện áp dụng. Nếu 1 thành phần X không tách được, dừng diễn giải riêng và không kết luận giả thuyết bị bác bỏ; nếu điểm tổng CA thiếu căn cứ, không chạy OLS chính. Nếu phân tích theo một cấu trúc khác với mô hình đề xuất ban đầu, nhóm báo cáo riêng như phân tích khám phá, không coi đó là kết quả kiểm định nguyên trạng bốn giả thuyết H1–H4. Báo cáo đủ số phiếu từng phân tích và từng mô hình, số cụm lớp thực tế từng ngành, cách mã hóa và nhóm tham chiếu; không dùng sai số chuẩn theo cụm hay khẳng định độc lập giữa SV cùng lớp; khi chưa đủ căn cứ suy luận thì không mặc định báo p-value/KTC 95% (nếu đủ điều kiện ước lượng khám phá chỉ báo hệ số, R², ΔR²). Với phiếu hợp lệ có Cook cao, đối chiếu sửa lỗi nhập chứ không loại tự động."
       }
     ],
     "core_lessons": [
       {
         "id": "lesson-science",
-        "title": "1. Nghiên cứu khoa học (NCKH) là gì — và khác gì với 'làm bài tập nhóm'?",
-        "plain": "NCKH đơn giản là cách trả lời một câu hỏi có thật bằng **quy trình minh bạch, có bằng chứng và người khác kiểm tra lại được**, không dựa vào 'em nghĩ là' hay 'nghe bạn bảo thế'.",
+        "title": "1. Nghiên cứu khoa học (NCKH) là gì?",
+        "plain": "NCKH là quá trình đặt câu hỏi, thu thập hoặc tổng hợp bằng chứng, phân tích và diễn giải có hệ thống — không dựa vào cảm nhận chủ quan.",
         "paragraphs": [
-          "Nhiều sinh viên mới nghe hai chữ 'nghiên cứu khoa học' thường hình dung một thứ gì đó xa vời trong phòng thí nghiệm. Thực chất, bản chất của NCKH trong kinh tế và quản trị (theo giáo trình của GS.TS. Nguyễn Đình Thọ) là một chuỗi hành động có hệ thống: đặt ra câu hỏi rõ ràng, thu thập thông tin bằng công cụ đo chuẩn xác, phân tích bằng quy tắc thống kê công khai và chỉ kết luận đúng chừng mực mà dữ liệu cho phép.",
-          "Điểm phân biệt NCKH với một bài tiểu luận thông thường nằm ở **tính kiểm chứng và tính liêm chính**. Khi viết tiểu luận, ta có thể trích vài nhận định rồi kết luận theo cảm tính. Nhưng trong NCKH cấp cơ sở, mọi con số trong báo cáo đều phải truy ngược được về từng dòng dữ liệu gốc trên Excel/SPSS, từng câu hỏi trong phụ lục tr. 21–26 và từng quy trình chọn mẫu trong Mục 14. Thậm chí nếu dữ liệu thật sau này cho thấy một giả thuyết không được ủng hộ, việc báo cáo trung thực kết quả đó vẫn là một đóng góp khoa học có giá trị."
+          "Trong lĩnh vực kinh tế – quản trị, NCKH có thể triển khai qua nhiều thiết kế (nghiên cứu lý luận, định tính hoặc định lượng); riêng đề tài này sử dụng khảo sát định lượng với các thang đo thích ứng, quy trình công khai và chỉ kết luận đúng chừng mực dữ liệu cho phép.",
+          "Mỗi kết quả thống kê từ khảo sát trong báo cáo sau này đều phải truy ngược được về từng dòng dữ liệu đã mã hóa, từng câu hỏi trong bảng hỏi (PDF tr. 21–26; tr. in 20–25) và quy trình thu mẫu ở Mục 14; còn số liệu thứ cấp phải truy được về nguồn công bố tương ứng. Ngay cả khi dữ liệu thực tế cho thấy một giả thuyết không được ủng hộ, việc báo cáo trung thực kết quả vẫn là đóng góp khoa học có giá trị."
         ],
-        "academic": "GS.TS. Nguyễn Đình Thọ (Phương pháp NCKH trong kinh doanh): NCKH là quá trình thu thập, phân tích và diễn giải thông tin một cách có hệ thống nhằm giải quyết vấn đề quản trị thực tiễn hoặc mở rộng tri thức khoa học.",
-        "in_ours": "Thay vì đoán miệng 'sinh viên dùng ChatGPT giỏi thì tự tin đi xin việc hơn', nhóm thiết kế bảng hỏi 28 mục chuẩn hóa, lập khung chọn mẫu 1.639 SV (31 lớp) K23–K25 ở 08 ngành, thu ≥ 160 phiếu hợp lệ và chạy quy trình 3 chặng trên IBM SPSS Statistics 26.0.",
+        "academic": "Diễn giải nhập môn của sổ tay: Nghiên cứu khoa học là quá trình đặt câu hỏi, thu thập, phân tích và diễn giải bằng chứng một cách có hệ thống nhằm giải quyết vấn đề hoặc mở rộng tri thức.",
+        "in_ours": "Thay vì đoán miệng 'dùng ChatGPT nhiều thì vững nghề nghiệp hơn', nhóm thiết kế khảo sát 28 mục thang đo, lập khung 1.639 SV (31 lớp) K23–K25 ở 08 ngành, hướng tới ≥ 160 phiếu hợp lệ và phân tích theo quy trình 3 chặng ở CS8b §14.2d.",
         "distinction": {
-          "left_title": "Bài tiểu luận / cảm nhận cá nhân",
-          "left_text": "Chọn ví dụ thuận ý mình để chứng minh điều mình tin sẵn; không cần công bố cách lấy mẫu hay sai số.",
+          "left_title": "Nhận xét cảm tính chưa kiểm chứng",
+          "left_text": "Chọn vài ví dụ rời rạc để khẳng định điều mình tin sẵn; không công khai cách lấy mẫu hay giới hạn suy luận.",
           "right_title": "Đề tài NCKH chuẩn mực",
-          "right_text": "Công khai trước giả thuyết, thang đo, khung mẫu, cách làm sạch dữ liệu và sẵn sàng chấp nhận kết quả dù khác kỳ vọng ban đầu."
+          "right_text": "Công khai trước giả thuyết, thang đo, khung mẫu, quy tắc làm sạch và chấp nhận kết quả thực tế dù khác kỳ vọng."
         },
         "source_refs": [
           {
             "section_id": "sec-8",
-            "label": "Xem CS8b §14 · Quy trình khoa học"
+            "label": "Xem CS8b §14 · Phương pháp (PDF tr. 10–16)"
           }
         ]
       },
       {
         "id": "lesson-type",
-        "title": "2. Nghiên cứu cơ bản vs. Nghiên cứu ứng dụng (Đề tài nhóm mình thuộc loại nào?)",
-        "plain": "**Nghiên cứu cơ bản** đi tìm lý thuyết hoặc quy luật mới tinh cho nhân loại. **Nghiên cứu ứng dụng** lấy lý thuyết và thang đo đã được kiểm chứng để giải quyết bài toán thực tế ngay tại một trường học hoặc doanh nghiệp cụ thể.",
+        "title": "2. Nghiên cứu cơ bản vs. Nghiên cứu ứng dụng (Đề tài mình thuộc loại nào?)",
+        "plain": "**Nghiên cứu cơ bản** chủ yếu hướng đến mở rộng tri thức, lý giải bản chất và quy luật của hiện tượng. **Nghiên cứu ứng dụng** chủ yếu hướng đến giải quyết một vấn đề thực tiễn xác định (việc xây dựng mới hay kế thừa thang đo không phải tiêu chí duy nhất để phân loại).",
         "paragraphs": [
-          "Khi Hội đồng nhìn vào Mục 4 (Loại hình nghiên cứu) của Thuyết minh CS8b, câu hỏi ngầm của Thầy Cô là: 'Nhóm sinh viên này định phát minh ra lý thuyết mới hay đang vận dụng lý thuyết để soi rọi một thực trạng cụ thể?'. Đề tài của chúng ta thuộc nhóm **nghiên cứu ứng dụng**.",
-          "Nói rõ hơn, nhóm không tự chế ra định nghĩa 'Thích ứng nghề nghiệp' hay tự nghĩ ra 4 chiều 'Năng lực GenAI'. Những khái niệm đó đã được Savickas (2005, 2013), Lent, Brown & Hackett (1994), Maggiori và cs. (2017) và Gümüş & Kara (2025) xây dựng công phu. Nhiệm vụ của đề tài ứng dụng là thích ứng các công cụ đó về đúng bối cảnh văn hóa – đào tạo của sinh viên Khoa Kinh tế ĐHTN năm 2027, đo xem điều gì đang diễn ra thật, rồi chuyển hóa kết quả thành 02 báo cáo khuyến nghị phục vụ Khoa, Bộ môn QTKD và Phòng CTSV."
+          "Ở Mục 4 của Thuyết minh CS8b (PDF tr. 2, tr. in 1), đề tài thuộc loại hình **nghiên cứu ứng dụng** trong lĩnh vực Khoa học xã hội. Nhóm không xây dựng định nghĩa mới về khả năng thích ứng nghề nghiệp hay phát minh thang đo mới từ đầu, mà kế thừa và thích ứng thang CAAS-SF (Maggiori và cs., 2017) cùng GenAI-LLs (Gümüş & Kara, 2025) cho sinh viên Khoa Kinh tế ĐHTN.",
+          "Đầu ra chính thức của đề tài ở Mục 16–17 gồm **đúng 02 sản phẩm báo cáo**: 01 Báo cáo tổng kết đề tài (nộp Nhà trường kèm hồ sơ lưu trữ sau nghiệm thu, không bàn giao định danh người trả lời) và 01 Báo cáo khuyến nghị (bàn giao Khoa Kinh tế, gửi Phòng Công tác Sinh viên tham khảo; báo cáo cũng là tài liệu tham khảo cho Nhà trường; Bộ môn Quản trị Kinh doanh có thể sử dụng kết quả tổng hợp làm tài liệu minh họa trong giảng dạy). Lưu ý các báo cáo ND1–ND4, báo cáo tiến độ và biên bản ở Mục 15.2 là sản phẩm theo mốc tiến độ, không phải sản phẩm nghiệm thu bổ sung ngoài Mục 16."
         ],
-        "academic": "CS8b §4 & §16–18: Đề tài thuộc loại hình nghiên cứu ứng dụng định lượng cắt ngang, hướng tới chuyển giao sản phẩm thực tiễn cho cơ sở đào tạo và bộ phận hỗ trợ sinh viên.",
-        "in_ours": "Cụ thể: 01 Báo cáo tổng kết nộp Nhà trường khi nghiệm thu; 01 Báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo để xây dựng chương trình tư vấn hướng nghiệp sát với sinh viên K23–K25 (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy).",
+        "academic": "CS8b §3–4 & §16–17 (PDF tr. 2, 18–19): Lĩnh vực Khoa học xã hội · Loại hình Nghiên cứu ứng dụng · 02 báo cáo tách đúng đầu mối tiếp nhận.",
+        "in_ours": "Vận dụng CCT và SCCT cùng hai thang đo quốc tế vào 08 ngành Khoa Kinh tế ĐHTN để giúp Khoa, Bộ môn QTKD và Phòng Công tác Sinh viên có căn cứ thực nghiệm bồi dưỡng kỹ năng AI và tư vấn nghề nghiệp.",
         "distinction": {
           "left_title": "Nghiên cứu cơ bản",
-          "left_text": "Xây dựng mô hình lý thuyết tổng quát mới hoặc phát minh công cụ đo lường gốc; ít gắn với quyết định hành động tức thời tại một đơn vị.",
+          "left_text": "Chủ yếu hướng tới mở rộng tri thức nền tảng, lý giải bản chất và quy luật hiện tượng; chưa gắn trực tiếp với quyết định hành động tại một đơn vị.",
           "right_title": "Nghiên cứu ứng dụng",
-          "right_text": "Vận dụng lý thuyết sẵn có vào bối cảnh ĐHTN năm 2027 để chẩn đoán thực trạng và đề xuất giải pháp quản trị đào tạo."
+          "right_text": "Thích ứng lý thuyết và thang đo vào bối cảnh ĐHTN năm 2027 để cung cấp bằng chứng và khuyến nghị đào tạo cho Khoa Kinh tế."
         },
         "source_refs": [
           {
             "section_id": "sec-1",
-            "label": "Xem CS8b §4 · Loại hình nghiên cứu"
+            "label": "Xem CS8b §4 · Loại hình (PDF tr. 1)"
+          },
+          {
+            "section_id": "sec-10",
+            "label": "Xem CS8b §16–17 · Sản phẩm & Chuyển giao (PDF tr. 18)"
           }
         ]
       },
       {
         "id": "lesson-methods",
-        "title": "3. Định lượng, Định tính và Hỗn hợp — Vì sao có n = 30 mà vẫn là Định lượng?",
-        "plain": "**Định tính** hỏi 'như thế nào, vì sao, người học hiểu câu này ra sao' (mẫu nhỏ, kết quả là lời nói/ý nghĩa). **Định lượng** hỏi 'mức độ bao nhiêu, liên hệ mạnh cỡ nào' (phiếu hỏi mẫu lớn, kết quả là con số thống kê).",
+        "title": "3. Vì sao có bước n = 30 phỏng vấn nhận thức mà vẫn là Định lượng?",
+        "plain": "**Định lượng** đo lường các biến bằng con số và kiểm định mối liên hệ bằng thống kê. Bước **phỏng vấn nhận thức và khảo sát thử 30 sinh viên** chỉ phục vụ sửa câu chữ cho dễ hiểu, không phải pha phân tích định tính để trả lời câu hỏi nghiên cứu.",
         "paragraphs": [
-          "Một bẫy nhiều nhóm hay mắc trước Hội đồng là nghe thấy đề cương có bước 'phỏng vấn nhận thức 30 sinh viên' liền gọi đề tài là 'nghiên cứu hỗn hợp'. Cách nói đó rất dễ bị Thầy Cô phản biện phương pháp bắt lỗi.",
-          "Trong thiết kế hỗn hợp chuẩn mực, pha định tính phải trả lời một câu hỏi nghiên cứu độc lập (ví dụ phỏng vấn sâu giảng viên và nhà tuyển dụng để tìm ra các nhân tố mới). Còn ở đề tài của nhóm mình, **trục chính là định lượng** (dùng 28 mục thang đo có cấu trúc sẵn trên ≥ 160 phiếu hợp lệ để chạy Alpha, EFA và OLS). Bước phỏng vấn nhận thức trên n = 30 trước ngày 01/03/2027 chỉ nhằm **kiểm tra trước câu chữ** theo Beaton và cs. (2000) và Johanson & Brooks (2010): hỏi xem sinh viên ĐHTN có vướng từ nào khó hiểu không rồi sửa lại trước khi khóa bảng hỏi chính thức."
+          "Một nhầm lẫn hay gặp khi trả lời Hội đồng là nghe thấy cụm 'phỏng vấn nhận thức 30 sinh viên' liền gọi đề tài là 'nghiên cứu hỗn hợp'. Ở đề tài của nhóm, bốn giả thuyết H1–H4 dự kiến được xem xét bằng dữ liệu định lượng trên bảng hỏi Likert 5 mức (28 mục chính, mục tiêu ≥ 160 phiếu hợp lệ), với điều kiện cấu trúc thang đo và dữ liệu đáp ứng yêu cầu phân tích tại CS8b §14.2d.",
+          "Theo kế hoạch tại CS8b §15.1–15.2, nhóm hoàn tất phỏng vấn nhận thức và khảo sát thử với 30 sinh viên trước ngày 01/03/2027. Bước này nhằm rà soát cách hiểu từng mục hỏi tiếng Việt trước khi hoàn thiện phiếu chính thức, trên cơ sở quy trình thích ứng thang đo và khảo sát thử được dẫn tại §14.2b (Beaton và cs., 2000; Johanson & Brooks, 2010). Theo thiết kế của đề tài, phiếu khảo sát thử tách riêng 100%, không gộp vào mẫu chính thức và không dùng làm mẫu EFA chính thức; EFA dự kiến thực hiện trên mẫu chính khi đáp ứng điều kiện phân tích."
         ],
-        "academic": "CS8b §14.1 & §14.2b: Thiết kế khảo sát cắt ngang định lượng chủ đạo; bước phỏng vấn nhận thức trên n = 30 nhằm đánh giá độ rõ nghĩa trước khảo sát chính thức và tách khỏi mẫu phân tích ≥ 160.",
-        "in_ours": "Định lượng chịu trách nhiệm kiểm định 4 giả thuyết H1–H4 trên mẫu chính ≥ 160; còn n = 30 chỉ bảo vệ chất lượng câu chữ tiếng Việt của 28 câu hỏi và tuyệt đối không chạy EFA hay gộp vào mẫu chính.",
+        "academic": "CS8b §14.1 & §14.2b (PDF tr. 10–12): Thiết kế khảo sát cắt ngang định lượng; thử nghiệm 30 SV rà cách hiểu mục hỏi trước khảo sát chính thức.",
+        "in_ours": "Nếu Hội đồng hỏi vì sao có phỏng vấn 30 SV mà không gọi là hỗn hợp, trả lời thẳng: phỏng vấn nhận thức chỉ để rà chữ cho bảng hỏi định lượng, không trả lời câu hỏi nghiên cứu độc lập và không gộp vào mẫu chính.",
         "distinction": {
-          "left_title": "Khảo sát thử n = 30",
-          "left_text": "Hoàn tất trước 01/03/2027 để dò lỗi diễn đạt tiếng Việt; KHÔNG chạy EFA, KHÔNG gộp vào 160+ phiếu chính.",
-          "right_title": "Mẫu chính thức ≥ 160 phiếu",
-          "right_text": "Thu từ 01/03–01/04/2027 qua 9 lớp chính (+ tối đa 7 dự phòng) để chạy Alpha, EFA tách thang và OLS 2 khối."
+          "left_title": "Thử nghiệm 30 SV (trước 01/03/2027)",
+          "left_text": "Phỏng vấn nhận thức và khảo sát thử rà cách hiểu mục hỏi; không gộp vào mẫu chính và theo thiết kế không dùng làm mẫu EFA chính thức.",
+          "right_title": "Mẫu chính thức (mục tiêu ≥ 160 phiếu)",
+          "right_text": "Thu 01/03–01/04/2027 trên 9 lớp chính (+ tối đa 7 lớp dự phòng), phân tích Alpha → EFA tách thang → OLS hai khối khám phá khi đủ điều kiện."
         },
         "source_refs": [
           {
             "section_id": "sec-8",
-            "label": "Xem CS8b §14.2b · Quy trình pilot n=30"
+            "label": "Xem CS8b §14.2b · Quy trình thử n=30 (PDF tr. 11)"
           }
         ]
       },
       {
         "id": "lesson-gap",
-        "title": "4. Khe hổng nghiên cứu & Khác biệt với HĐ 2, HĐ 3",
-        "plain": "**Khe hổng nghiên cứu** là phần câu hỏi mà các công trình trước chưa trả lời trọn vẹn — chứng minh rằng mình không sao chép lại việc người khác đã làm xong rồi.",
+        "title": "4. Khe hổng nghiên cứu là gì & Phân biệt với các đề tài cùng đợt",
+        "plain": "**Khe hổng nghiên cứu** là phần câu hỏi còn thiếu bằng chứng trong tài liệu đã rà soát — giúp chứng minh đề tài không lặp lại nguyên vẹn các công trình đã có.",
         "paragraphs": [
-          "Một đề tài sinh viên không cần phải 'chưa từng có ai trên thế giới nhắc tới' mới có giá trị. Trong thực tế học thuật, khe hổng thường nằm ở ba chỗ: **khoảng trống về công cụ đo** (chưa tách riêng từng thành phần năng lực), **khoảng trống về bối cảnh – đối tượng** (đo ở người đã đi làm nhưng chưa đo ở sinh viên đang học tại vùng Tây Nguyên), và **khoảng trống về hàm ý thực tiễn** tại đơn vị đào tạo.",
-          "Song song với khoảng trống từ tài liệu, Hội đồng 1 theo QĐ 2835/QĐ-ĐHTN năm nay còn chấm chung cụm đề tài liên quan đến AI với Hội đồng 2 và Hội đồng 3. Bạn phải nắm chắc ranh giới phân biệt: **HĐ 1 (nhóm mình, STT 9)** đo *năng lực sử dụng GenAI* (4 thành phần đã có) gắn với *khả năng thích ứng nghề nghiệp* ở *08 ngành Khoa Kinh tế*; **HĐ 2** (sv. Nguyễn Yến Nhi — không phải Dương Mai Yến Nhi của nhóm mình) xét việc dùng AI dưới góc độ *pháp luật và quyền tác giả*; còn **HĐ 3** (sv. Nguyễn Ngọc Minh Châu) đo *ý định sử dụng AI* (trước hành vi) chỉ trong *ngành Kế toán*."
+          "Một đề tài sinh viên có giá trị không đòi hỏi 'chưa ai trên thế giới từng nhắc tới AI'. Khe hổng thường đến từ việc các bài trước mới đo biến gộp, dùng thang đo khác, hoặc khảo sát ở đối tượng khác (xem bảng chi tiết ở Mục III).",
+          "Song song đó, ở đợt xét duyệt theo QĐ 2835 có 3 đề tài sinh viên liên quan AI. Điểm phân biệt rạch ròi đã được trình bày ở Mục II: đề tài nhóm mình đo **năng lực sử dụng GenAI (4 thành phần)** và **khả năng thích ứng nghề nghiệp** ở 08 ngành Khoa Kinh tế; khác hẳn góc độ **pháp luật về quyền tác giả** (Nguyễn Yến Nhi) và **ý định sử dụng AI** chỉ trong ngành Kế toán (Nguyễn Ngọc Minh Châu)."
         ],
-        "academic": "CS8b §10.1 & Đối chiếu QĐ 2835 (18/12/2026): Đề tài giải quyết 3 khoảng trống về đo lường kết hợp (GenAI-LLs + CAAS-SF), dữ liệu thực chứng tách 4 thành phần tại Khoa Kinh tế ĐHTN, và khuyến nghị đào tạo đặc thù.",
-        "in_ours": "Gặp câu hỏi 'Sao lại làm AI nữa khi có tới 3 đề tài AI?', chỉ cần bật ra đúng 3 từ khóa: HĐ 1 = Năng lực GenAI (4 thành phần) · HĐ 2 = Pháp luật bản quyền · HĐ 3 = Ý định dùng AI.",
+        "academic": "CS8b §10.1.1–10.1.2 (PDF tr. 4–7, đặc biệt đoạn tổng hợp ba khoảng trống tại PDF tr. 6–7) & QĐ 2835/QĐ-ĐHTN (18/12/2026): Cả 3 khoảng trống đều giới hạn chuẩn xác bằng cụm 'trong phạm vi tìm kiếm của nhóm' (không phải tuyên bố chưa từng có nghiên cứu tương tự trên toàn thế giới).",
+        "in_ours": "Tránh nói cực đoan 'chưa ai làm về AI và nghề nghiệp'. Nói đúng mực: trong phạm vi tài liệu đã rà soát, chưa có nghiên cứu tách 4 thành phần GenAI-LLs gắn với CA cho sinh viên Khoa Kinh tế ĐHTN.",
         "distinction": {
-          "left_title": "Tránh nói sai về khoảng trống",
-          "left_text": "'Chưa ai trên thế giới nghiên cứu AI và nghề nghiệp cả' → Sai sự thật, dễ bị Hội đồng bác ngay vì đã có Habie, Testa, Huang (2025–2026).",
-          "right_title": "Cách nói chuẩn xác theo CS8b §10",
-          "right_text": "'Trong phạm vi tìm kiếm, chưa có công trình tách riêng 4 thành phần GenAI-LLs gắn với CAAS-SF trên sinh viên đang học 08 ngành Khoa Kinh tế ĐHTN.'"
+          "left_title": "Cách nói dễ bị phản bác",
+          "left_text": "'Chưa ai trên thế giới nghiên cứu AI và nghề nghiệp cả' → Sai thực tế vì đã có Habie, Testa, Huang (2025–2026).",
+          "right_title": "Cách nói chuẩn mực CS8b §10",
+          "right_text": "'Trong phạm vi tài liệu đã rà soát, chưa ghi nhận công trình tách riêng 4 thành phần GenAI-LLs gắn với CA ở sinh viên khối kinh tế Tây Nguyên.'"
         },
         "source_refs": [
           {
             "section_id": "sec-4",
-            "label": "Xem CS8b §10 · 3 khoảng trống học thuật"
+            "label": "Xem CS8b §10 · 3 khoảng trống (PDF tr. 6–7)"
           }
         ]
       },
       {
         "id": "lesson-vars",
-        "title": "5. Bản đồ biến số (X, Y, Biến kiểm soát) & Vai trò của GPA hệ 4",
-        "plain": "• **Biến độc lập (X):** 4 năng lực GenAI (NA, PLS, AL, CT).\n• **Biến phụ thuộc (Y):** Khả năng thích ứng nghề nghiệp (CA).\n• **Biến kiểm soát:** Đặc điểm nền cá nhân đưa vào Khối 1 OLS (Giới tính, Khóa, Ngành, GPA hệ 4) để so sánh công bằng.",
+        "title": "5. Bản đồ biến số (X, Y, Biến kiểm soát) & Phương trình OLS 2 khối",
+        "plain": "• **Biến độc lập (X):** 4 năng lực GenAI (NA, PLS, AL, CT — 16 mục GenAI-LLs).\n• **Biến phụ thuộc (Y):** Khả năng thích ứng nghề nghiệp (CA — 12 mục CAAS-SF).\n• **Biến kiểm soát (Khối 1):** Giới tính, Khóa, Ngành, GPA hệ 4.\n• **Phương trình Khối 2 (§14.2e, PDF tr. 15):** `CA = β₀ + Σγⱼ·Controlⱼ + β₁·NA + β₂·PLS + β₃·AL + β₄·CT + ε`",
         "paragraphs": [
-          "Để không bị rối khi nhìn sơ đồ mô hình ở Bài 3, bạn hãy hình dung nghiên cứu giống như việc xem xét tác động của chế độ tập luyện (X) đến sức bền (Y). Nếu không tách yếu tố tuổi tác hay nền tảng thể lực sẵn có (biến kiểm soát), ta rất dễ nhầm công của thể lực sẵn có thành công của bài tập mới.",
-          "Tương tự, trong đề tài của nhóm, một sinh viên có **GPA hệ 4** cao (ví dụ 3,75/4,0) vốn dĩ đã có thói quen tự quản trị học tập và tự tin nghề nghiệp tốt hơn trung bình. Nếu không đưa Giới tính (tham chiếu: Nữ), Khóa học (2 biến giả, tham chiếu: K23), Ngành đào tạo (các biến giả, tham chiếu: Kế toán — ngành có sĩ số lớn nhất 349 SV; ngành có < 10 phiếu đủ dữ liệu sẽ loại khỏi tập OLS chính để không gộp vào nhóm tham chiếu) và **GPA hệ 4** (biến liên tục) vào **Khối 1** trước, ta sẽ không biết 4 kỹ năng GenAI ở **Khối 2** có đóng góp *thêm* phần giải thích (ΔR²) nào thực chất hay không. Lưu ý dứt khoát: mô hình của nhóm chỉ có 1 tầng trực tiếp, **không có biến trung gian hay biến điều tiết**."
+          "Trong mô hình OLS 2 khối khám phá, **Khối 1** đưa vào bốn nhóm biến kiểm soát: Giới tính (biến giả, nhóm tham chiếu: Nữ), Khóa học (2 biến giả, nhóm tham chiếu: K23), Ngành đào tạo (các biến giả, nhóm tham chiếu: Kế toán — ngành có sĩ số khung lớn nhất 349 SV; ngành có dưới 10 phiếu đủ dữ liệu được loại khỏi tập ước lượng OLS chính để không gộp vào nhóm tham chiếu Kế toán, đồng thời vẫn mô tả riêng và kiểm tra độ nhạy ở phân tích bổ sung), và **GPA hệ 4** (biến liên tục). GPA là một đặc điểm nền có thể liên quan đến điểm khảo sát; nhóm đưa GPA vào mô hình để điều chỉnh trước, không mặc định quan hệ đó có hướng nào.",
+          "**Khối 2** bổ sung đồng thời bốn biến NA, PLS, AL, CT trên **cùng tập phiếu đủ dữ liệu** với Khối 1 để so sánh R² và mức thay đổi R² (ΔR²) của cả khối bốn biến. Mô hình chỉ có một tầng trực tiếp: **không có biến trung gian hay biến điều tiết**. 28 biến quan sát từ Câu 1–28 dùng đánh giá thang đo; còn Câu 29–34 (PDF tr. 25–26, tr. in 24–25) chỉ dùng mô tả bối cảnh sử dụng AI và gợi ý hàm ý, không đưa vào phương trình H1–H4."
         ],
-        "academic": "CS8b §14.2c–d: Mô hình hồi quy tuyến tính bội OLS khám phá 2 khối gồm 4 biến độc lập (NA, PLS, AL, CT), 1 biến phụ thuộc (CA) và 4 nhóm biến kiểm soát ở Khối 1.",
-        "in_ours": "Các biến tiềm ẩn không đo bằng 1 câu mà đo bằng 28 biến quan sát (Likert 1–5) từ Câu 1–28. Còn Câu 29–34 là 6 câu bổ sung mô tả bối cảnh sử dụng AI, KHÔNG đưa vào hệ phương trình giả thuyết H1–H4.",
+        "academic": "CS8b §14.2d–e (PDF tr. 13–16): OLS 2 khối khám phá với cùng tập phiếu đủ dữ liệu; Câu 1–12 đo CA (đặt trước), Câu 13–28 đo GenAI-LLs (đặt sau).",
+        "in_ours": "Nếu Hội đồng hỏi vì sao đưa GPA hệ 4 vào Khối 1, trả lời ngắn gọn: để điều chỉnh yếu tố học lực nền trước khi đánh giá mối liên hệ riêng của 4 thành phần GenAI ở Khối 2.",
         "distinction": {
-          "left_title": "28 câu thang đo chính (Câu 1–28)",
-          "left_text": "Câu 1–12 đo CA (CAAS-SF) đặt trước; Câu 13–28 đo NA, PLS, AL, CT (GenAI-LLs) đặt sau — dùng để kiểm định Alpha, EFA và OLS.",
-          "right_title": "06 câu bổ sung cuối phiếu (Câu 29–34)",
-          "right_text": "Hỏi công cụ AI, tần suất 30 ngày qua, mục đích, khó khăn và đề xuất hỗ trợ — dùng mô tả thực trạng & viết hàm ý, không phải biến X/Y."
+          "left_title": "28 mục thang đo chính (Câu 1–28)",
+          "left_text": "Câu 1–12 đo CA (PDF tr. 22–23; tr. in 21–22); Câu 13–28 đo NA, PLS, AL, CT (PDF tr. 23–25; tr. in 22–24).",
+          "right_title": "06 câu bổ sung (Câu 29–34)",
+          "right_text": "Hỏi công cụ AI, tần suất 30 ngày, mục đích, khó khăn và đề xuất hỗ trợ (PDF tr. 25–26; tr. in 24–25) — không đưa vào H1–H4."
         },
         "source_refs": [
           {
             "section_id": "sec-8",
-            "label": "Xem CS8b §14.2d · Thiết kế OLS 2 khối"
+            "label": "Xem CS8b §14.2d–e · Phương trình & Biến (PDF tr. 13–16)"
           }
         ]
       },
       {
         "id": "lesson-hypo",
-        "title": "6. Giả thuyết H1–H4, Vòng đời 7 bước NCKH & Giới hạn kết luận",
-        "plain": "**Giả thuyết (H1–H4)** là dự đoán có căn cứ từ lý thuyết, tuyệt đối KHÔNG phải kết luận có sẵn. Trong buổi bảo vệ đề cương tháng 12/2026, nhóm chỉ bảo vệ quy trình đi kiểm định chúng trong năm 2027.",
+        "title": "6. Bốn giả thuyết H1–H4, Căn cứ lý thuyết & Quy trình 7 bước",
+        "plain": "**Bốn giả thuyết H1–H4** (CS8b §14.2e, Hình 1 PDF tr. 14, Bảng 2 PDF tr. 16) đều là **dự đoán kỳ vọng liên hệ cùng chiều với CA** dựa trên Lý thuyết Kiến tạo Nghề nghiệp (**CCT**) và Lý thuyết Nhận thức Xã hội về Nghề nghiệp (**SCCT**):\n• **H1 (+): Phân tích nhu cầu (NA) → CA** (gắn định hướng tương lai **Quan tâm** & lập kế hoạch **Kiểm soát**).\n• **H2 (+): Kỹ năng câu lệnh và ngôn ngữ (PLS) → CA** (cơ chế SCCT củng cố niềm tin năng lực bản thân: **Tự tin** & **Kiểm soát**).\n• **H3 (+): Tự chủ học tập với GenAI (AL) → CA** (tự quản trị lộ trình & khám phá kỹ năng mới: **Kiểm soát** & **Tò mò**).\n• **H4 (+): Tư duy phản biện với GenAI (CT) → CA** (thẩm định thông tin & không lệ thuộc thụ động: **Tò mò** & **Kiểm soát**).",
         "paragraphs": [
-          "Một bài nghiên cứu định lượng đầy đủ đi qua **7 bước liên hoàn**: (1) Xác định vấn đề và câu hỏi → (2) Tổng quan tài liệu & tìm khe hổng → (3) Xây dựng khung lý thuyết, mô hình & giả thuyết H1–H4 → (4) Thiết kế thang đo, chọn mẫu & pilot n = 30 → (5) Thu thập dữ liệu chính thức (01/03–01/04/2027) → (6) Làm sạch & phân tích SPSS 26.0 (T6–T8/2027) → (7) Hội thảo (T9), viết báo cáo và nghiệm thu (T11–T12/2027). Khi họp Hội đồng xét duyệt đề cương theo QĐ 2835, chúng ta đang đứng ở cuối Bước (4): mọi mũi tên H1(+) đến H4(+) đều là điều *dự kiến mang đi kiểm tra*.",
-          "Quan trọng hơn nữa là **kỷ luật diễn giải kết quả trong CS8b §14.2d**. Vì dữ liệu thu tại một thời điểm (cắt ngang) và rút theo cụm lớp trong từng ngành, khi chạy OLS trên SPSS 26.0, nhóm kiểm tra độ phù hợp qua R², ΔR², hệ số hồi quy, VIF (< 5), biểu đồ phần dư theo giá trị dự báo, phần dư chuẩn hóa và khoảng cách Cook. Nhóm **không dùng kiểm định Durbin–Watson làm kiểm định chính** và khi mẫu cụm lớp chưa đủ căn cứ cho giả định độc lập sai số để suy luận, nhóm **không báo cáo p-value và khoảng tin cậy 95% theo mặc định** hay vội kết luận ý nghĩa thống kê — càng tuyệt đối không khẳng định 'GenAI gây ra tăng thích ứng nghề nghiệp'."
+          "Cần ghi nhớ rõ ranh giới lý thuyết: CCT và SCCT giải thích vì sao nhóm kỳ vọng mối liên hệ dương (+), **không phải biến trung gian được kiểm định trong mô hình**. Tại buổi họp xét duyệt đề cương theo QĐ 2835, nhóm đang **trình thiết kế nghiên cứu**: cả 4 giả thuyết H1–H4 và quy trình khảo sát thử n = 30 đều là kế hoạch dự kiến triển khai trong năm 2027, chưa phải kết quả đã thu được.",
+          "Về kỷ luật kết luận theo CS8b §14.2d (PDF tr. 13–14), các điều kiện dừng và giới hạn suy luận cụm lớp được tóm tắt tại Mục VI (Lớp 6). Nếu một thành phần không tách được hoặc không có căn cứ đo lường, nhóm không diễn giải hệ số riêng của thành phần đó và không kết luận giả thuyết bị bác bỏ. Nếu thang đo đủ căn cứ nhưng hệ số ước lượng nhỏ gần 0 hoặc trái kỳ vọng, nhóm vẫn báo cáo trung thực hệ số và giới hạn diễn giải thay vì tự ý sửa số. Nếu điểm tổng CA không có căn cứ, nhóm không chạy mô hình OLS chính với điểm đó. Nếu phân tích theo một cấu trúc khác với mô hình đề xuất ban đầu, nhóm báo cáo riêng như phân tích khám phá, không coi đó là kết quả kiểm định nguyên trạng bốn giả thuyết H1–H4."
         ],
-        "academic": "CS8b §14.1, §14.2d & §15.2: Mọi giả thuyết H1–H4 kỳ vọng dấu dương (+) dựa trên CCT + SCCT; kết luận cuối cùng phải tuân thủ giới hạn thiết kế cắt ngang và cấu trúc cụm lớp.",
-        "in_ours": "Nếu đến cuối năm 2027 một thành phần nào đó (ví dụ AL) không đạt chuẩn đo lường ở bước EFA hoặc không có liên hệ đáng kể, nhóm sẽ dừng diễn giải riêng biến đó hoặc báo cáo trung thực chứ tuyệt đối không sửa số.",
+        "academic": "CS8b §14.2e, Hình 1 (PDF tr. 14) & Bảng 2 (PDF tr. 16): Bốn giả thuyết H1–H4 kỳ vọng cùng chiều (+) sau điều chỉnh biến kiểm soát; xem điều kiện ước lượng tại §14.2d (PDF tr. 13–14).",
+        "in_ours": "Ghi nhớ bảng nối 4 cặp: H1 (NA → Quan tâm, Kiểm soát) · H2 (PLS → Tự tin, Kiểm soát) · H3 (AL → Kiểm soát, Tò mò) · H4 (CT → Tò mò, Kiểm soát). Đây là các liên hệ dùng để giải thích cơ sở lý thuyết của giả thuyết, không phải các đường hồi quy riêng đến từng nguồn lực; cả bốn giả thuyết đều hướng tới biến kết quả CA.",
         "distinction": {
           "left_title": "Cách nghĩ sai của người mới",
-          "left_text": "'Phải chạy ra cả H1, H2, H3, H4 đều đẹp (p < 0,05) thì đề tài mới đậu nghiệm thu; không thì coi như làm hỏng!'",
+          "left_text": "'Phải ra cả H1, H2, H3, H4 đều đẹp (p < 0,05) thì đề tài mới đạt nghiệm thu; nếu không thì hỏng!'",
           "right_title": "Tư duy khoa học chuẩn Hội đồng",
-          "right_text": "Kết quả trung thực chỉ ra kỹ năng nào liên hệ rõ và kỹ năng nào chưa đủ bằng chứng đều có giá trị thực tiễn ngang nhau cho Khoa Kinh tế."
+          "right_text": "Kết quả phù hợp hoặc không phù hợp với kỳ vọng đều cần được báo cáo trung thực. Mức độ khuyến nghị đào tạo phải tương xứng với chất lượng và giới hạn của bằng chứng thu được."
         },
         "source_refs": [
           {
             "section_id": "sec-8",
-            "label": "Xem CS8b §14.2d · Kỷ luật phân tích"
+            "label": "Xem CS8b §14.2e · Hình 1, H1–H4 & Bảng 2 (PDF tr. 14–16)"
           },
           {
             "section_id": "sec-9",
-            "label": "Xem CS8b §15.2 · Bảng tiến độ 12 tháng"
+            "label": "Xem CS8b §15.2 · Tiến độ 12 tháng (PDF tr. 17–18)"
           }
         ]
       }
@@ -481,98 +513,98 @@ window.NCKH_CURRICULUM = {
     "lifecycle_steps": [
       {
         "step": "1",
-        "name": "Chọn vấn đề",
-        "when": "T12/2026",
-        "detail": "Chốt câu hỏi nghiên cứu & tên đề tài CS8b."
+        "name": "Hoàn thiện đề cương & hồ sơ",
+        "when": "T1–T2/2027",
+        "detail": "Xây dựng đề cương chi tiết và hoàn thiện hồ sơ thuyết minh theo §15.2 (sản phẩm: Thuyết minh đề tài được duyệt; không đồng nhất với phiên Hội đồng xét duyệt theo QĐ 2835 hoàn thành trước 28/12/2026)."
       },
       {
         "step": "2",
-        "name": "Tổng quan & Gap",
-        "when": "T12/2026",
-        "detail": "Rà 34 nguồn trong/ngoài nước, khóa 3 khoảng trống."
+        "name": "Lý luận & Thử n = 30",
+        "when": "T1–T3/2027",
+        "detail": "Hệ thống hóa lý luận (ND1); hoàn tất chuyển ngữ 5 bước và thử n = 30 trước 01/03/2027."
       },
       {
         "step": "3",
-        "name": "Mô hình & H1–H4",
-        "when": "T12/2026",
-        "detail": "Gắn CCT + SCCT, 4 biến X → CA, kiểm soát Khối 1."
+        "name": "ND2: Thu phiếu & Thống kê mô tả",
+        "when": "T3–T4/2027",
+        "detail": "Thu phiếu chính thức 01/03–01/04/2027 (9 lớp chính + tối đa 7 dự phòng, mục tiêu ≥ 160 phiếu hợp lệ), làm sạch, mã hóa, thống kê mô tả và đánh giá thực trạng (§15.1–15.2)."
       },
       {
         "step": "4",
-        "name": "Thang đo & Mẫu",
-        "when": "T1–T2/2027",
-        "detail": "Chuyển ngữ 5 bước, pilot n = 30 xong trước 01/03."
+        "name": "Báo cáo tiến độ & Chốt dữ liệu",
+        "when": "T5–T6/2027",
+        "detail": "Báo cáo tiến độ, rà soát và hoàn thiện bộ dữ liệu đã mã hóa trên Excel (§15.2)."
       },
       {
         "step": "5",
-        "name": "Thu phiếu chính",
-        "when": "01/03–01/04",
-        "detail": "9 lớp chính (+ tối đa 7 dự phòng), mục tiêu ≥ 160."
+        "name": "ND3: Phân tích SPSS 26.0",
+        "when": "T6–T8/2027",
+        "detail": "Đánh giá độ tin cậy, EFA tách thang và ước lượng OLS 2 khối khám phá khi đủ điều kiện §14.2d."
       },
       {
         "step": "6",
-        "name": "SPSS 26.0 (3 chặng)",
-        "when": "T6–T8/2027",
-        "detail": "Làm sạch Excel → Alpha → EFA tách thang → OLS 2 khối."
+        "name": "Khuyến nghị & Hội thảo",
+        "when": "T8–T9/2027",
+        "detail": "Dự thảo khuyến nghị ND4 (T8–T9); Hội thảo khoa học lấy ý kiến chuyên gia (T9/2027)."
       },
       {
         "step": "7",
-        "name": "Hội thảo & Nghiệm thu",
+        "name": "Tổng kết & Lưu trữ",
         "when": "T9–T12/2027",
-        "detail": "Hội thảo T9 → 2 báo cáo → Nghiệm thu T11–T12."
+        "detail": "Viết tổng kết (T9–T10) → Nghiệm thu & chỉnh sửa (T11–T12) → Nộp lưu trữ (T12/2027)."
       }
     ],
     "speaking_discipline": [
       {
         "id": "sd1",
-        "topic": "1. Nhân quả vs. Liên hệ thống kê",
-        "say": "Đề tài xem xét mối liên hệ và mức độ giải thích thống kê (R², ΔR²) của 4 thành phần năng lực GenAI đối với khả năng thích ứng nghề nghiệp sau khi kiểm soát đặc điểm nền.",
-        "avoid": "Đề tài chứng minh năng lực dùng ChatGPT làm tăng / gây ra khả năng thích ứng nghề nghiệp.",
-        "why": "Thiết kế cắt ngang đo X và Y tại cùng 1 thời điểm (01/03–01/04/2027) nên không xác định được trình tự thời gian hay quan hệ nhân quả (CS8b §14.1).",
+        "topic": "1. Liên hệ thống kê ≠ Nhân quả",
+        "say": "Nhóm xem bốn thành phần GenAI liên hệ thế nào với điểm CA sau khi điều chỉnh đặc điểm nền. R² cho biết tỷ lệ phương sai của điểm CA được mô hình giải thích trong mẫu; ΔR² cho biết phần giải thích tăng thêm khi bổ sung đồng thời bốn thành phần GenAI vào mô hình đã có biến kiểm soát trên cùng tập phiếu đủ dữ liệu. Cả hai không chứng minh quan hệ nhân quả.",
+        "avoid": "Đề tài chứng minh năng lực dùng ChatGPT làm tăng hoặc gây ra khả năng thích ứng nghề nghiệp.",
+        "why": "Thiết kế cắt ngang đo X và Y trong cùng một đợt (01/03–01/04/2027) nên không xác định được trình tự thời gian hay quan hệ nhân quả (CS8b §14.1 & §14.2d, PDF tr. 10–11, 13–14).",
         "source_ref": {
           "section_id": "sec-8",
-          "label": "CS8b §14.1"
+          "label": "CS8b §14.1 & §14.2d"
         }
       },
       {
         "id": "sd2",
-        "topic": "2. Khái niệm kết quả CAAS-SF",
-        "say": "Biến phụ thuộc CA đo khả năng thích ứng nghề nghiệp — 4 nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) của sinh viên khi còn đang học.",
-        "avoid": "Biến Y đo tỷ lệ sinh viên xin được việc làm hay mức độ sẵn sàng nghề nghiệp.",
-        "why": "Tên CS8b đã chỉnh từ 'sẵn sàng nghề nghiệp' sang 'khả năng thích ứng nghề nghiệp' cho đúng bản chất thang CAAS-SF (Savickas & Porfeli, 2012; Maggiori và cs., 2017).",
+        "topic": "2. CA ≠ Sẵn sàng hay tỷ lệ có việc làm",
+        "say": "Thang 12 mục CAAS-SF đo mức sinh viên tự đánh giá về quan tâm đến tương lai, kiểm soát lựa chọn, tò mò tìm hiểu và tự tin xử lý thách thức nghề nghiệp khi đang học. Thang không đo mức độ sẵn sàng nghề nghiệp hay tỷ lệ có việc làm.",
+        "avoid": "Biến Y đo tỷ lệ sinh viên xin được việc làm hoặc mức độ sẵn sàng nghề nghiệp.",
+        "why": "CAAS-SF gồm 12 mục do Maggiori và cộng sự (2017) phát triển từ thang CAAS 24 mục của Savickas và Porfeli (2012). Đề tài dùng bản thích ứng CAAS-SF để đo khả năng thích ứng nghề nghiệp, không đo mức độ sẵn sàng nghề nghiệp hay tỷ lệ có việc làm (CS8b §10.1.2 PDF tr. 5; §14.2b tr. 11; §14.2e tr. 14; Câu 1–12 PDF tr. 22–23).",
         "source_ref": {
           "section_id": "sec-4",
-          "label": "CS8b §10.1.2"
+          "label": "CS8b §10.1.2 & §14.2e"
         }
       },
       {
         "id": "sd3",
-        "topic": "3. Con số 1.639 vs. ≥ 160 vs. n = 30",
-        "say": "1.639 SV (31 lớp, 08 ngành K23–K25) là khung chọn mẫu trước sàng lọc; nhóm phân bổ Hamilton 160 chỉ tiêu qua phương án rút cụm 9 lớp chính (+ tối đa 7 dự phòng) để hướng tới ≥ 160 phiếu hợp lệ; còn n = 30 phiếu thử tách riêng hoàn toàn.",
-        "avoid": "Nhóm em khảo sát 1.639 sinh viên đã dùng AI, hoặc cộng gộp 30 phiếu thử vào cho đủ 190 phiếu.",
-        "why": "Nhầm khung chọn mẫu với cỡ mẫu, hoặc gộp phiếu thử nghiệm làm sai lệch hoàn toàn thiết kế mẫu ở Mục 13 và 14.2b.",
+        "topic": "3. Phân biệt 1.639 vs. ≥ 160 vs. n = 30",
+        "say": "1.639 là số sinh viên trong khung chọn mẫu (31 lớp, 08 ngành K23–K25) lập trước sàng lọc; chỉ tiêu phân bổ Hamilton là 160 nhưng mục tiêu thực tế là ít nhất 160 phiếu hợp lệ (không loại phiếu hợp lệ vượt chỉ tiêu); 30 sinh viên thử phiếu được tính riêng hoàn toàn.",
+        "avoid": "Nhóm em khảo sát 1.639 sinh viên đã dùng AI, hoặc cộng gộp phiếu khảo sát thử của 30 sinh viên vào mẫu phân tích chính thức.",
+        "why": "Nhầm khung chọn mẫu với cỡ mẫu, coi 160 là trần hoặc gộp phiếu thử nghiệm sẽ làm sai thiết kế mẫu ở CS8b §13–14.2b.",
         "source_ref": {
           "section_id": "sec-7",
-          "label": "CS8b §13–14"
+          "label": "CS8b §13–14.2b"
         }
       },
       {
         "id": "sd4",
-        "topic": "4. Điều kiện lọc trên bảng hỏi",
-        "say": "Bảng hỏi không đặt câu lọc ở đầu phiếu; nhóm thông báo rõ tiêu chí đối tượng qua kênh lớp khi gửi phiếu và đối chiếu Phần I (khóa, ngành) cùng dữ liệu Phần II–III ở bước làm sạch.",
-        "avoid": "Câu đầu tiên của bảng hỏi là câu lọc 'Bạn đã từng dùng AI tạo sinh chưa? Nếu chưa thì dừng'.",
-        "why": "Bản CS8b chốt ngày 19/12 (§14.2b) không dùng câu lọc đầu phiếu; đồng thời không đồng nhất Câu 30 ('tần suất 30 ngày qua') với tiêu chí 'đã từng dùng trong học tập'.",
+        "topic": "4. Tiêu chí sàng lọc & Câu 30",
+        "say": "Bảng hỏi 19/12 không đặt câu lọc đầu phiếu; nhóm thông báo tiêu chí sinh viên chính quy K23–K25 thuộc 08 ngành Khoa Kinh tế đã từng sử dụng GenAI trong học tập qua kênh lớp và đối chiếu Phần I–III khi làm sạch. Không dùng trong 30 ngày gần đây ở Câu 30 không có nghĩa là chưa từng dùng trong học tập.",
+        "avoid": "Câu đầu tiên của bảng hỏi là câu lọc 'Bạn đã từng dùng AI tạo sinh chưa? Nếu chưa thì dừng' hoặc cứ thấy Câu 30 chọn không dùng thì loại.",
+        "why": "CS8b §14.2b (PDF tr. 11) quy định thông báo tiêu chí qua kênh lớp và đối chiếu khi làm sạch; Câu 30 (PDF tr. 25, tr. in 24) chỉ mô tả tần suất 30 ngày gần nhất.",
         "source_ref": {
           "section_id": "sec-8",
-          "label": "CS8b §14.2b"
+          "label": "CS8b §14.2b & Câu 30"
         }
       },
       {
         "id": "sd5",
-        "topic": "5. Kiểm định OLS, DW & p-value",
-        "say": "Nhóm dùng IBM SPSS Statistics 26.0, kiểm tra VIF, đồ thị phần dư, phần dư chuẩn hóa và khoảng cách Cook. Do mẫu rút theo cụm lớp, không dùng Durbin–Watson làm kiểm định chính và không báo cáo p-value / KTC 95% mặc định nếu chưa đủ điều kiện suy luận.",
-        "avoid": "Cứ đủ 160 phiếu và Durbin–Watson nằm trong khoảng 1,5–2,5 là đương nhiên đọc p-value (Sig. < 0,05) để kết luận.",
-        "why": "CS8b §14.2d quy định rõ kỷ luật phân tích dữ liệu cụm lớp cắt ngang để không suy diễn thống kê quá mức cho phép.",
+        "topic": "5. Dữ liệu theo lớp: giới hạn suy luận",
+        "say": "Nhóm kiểm tra VIF (< 5 tham khảo), đồ thị phần dư, phần dư chuẩn hóa và khoảng cách Cook. Theo thiết kế CS8b §14.2d, nhóm không áp dụng sai số chuẩn theo cụm hay khẳng định sinh viên cùng lớp độc lập; khi chưa đủ căn cứ suy luận thì không mặc định báo giá trị p hay khoảng tin cậy 95%, nếu đủ điều kiện ước lượng khám phá chỉ báo hệ số, R² và ΔR².",
+        "avoid": "Cứ chạy SPSS thấy Sig. < 0,05 (hoặc Durbin–Watson nằm quanh 2) là đương nhiên kết luận ý nghĩa thống kê.",
+        "why": "CS8b §14.2d (PDF tr. 13–14) nêu rõ giới hạn độc lập trong cụm lớp và quy tắc không mặc định báo p/KTC 95%. Durbin–Watson đánh giá tương quan chuỗi của phần dư theo thứ tự quan sát nên không chứng minh độc lập giữa các sinh viên cùng lớp (lưu ý: CS8b không dùng tên kiểm định Durbin–Watson).",
         "source_ref": {
           "section_id": "sec-8",
           "label": "CS8b §14.2d"
@@ -582,11 +614,11 @@ window.NCKH_CURRICULUM = {
     "practice_scenarios": [
       {
         "id": "p1",
-        "title": "Tình huống 1 · Chủ tịch Hội đồng hỏi ngay phút đầu: 'Tên trên Thuyết minh sao khác Quyết định 2835?'",
+        "title": "Tình huống 1 · Chủ tịch hỏi: 'Tên trên Thuyết minh sao khác Quyết định 2835?'",
         "seconds": 30,
-        "prompt": "Hãy tự nói thử trong 30 giây giải thích vì sao đổi 3 chỗ so với QĐ 2835 và chốt thủ tục pháp lý thế nào.",
-        "hint": "Nhịp 3 bước: Thừa nhận 3 điểm chỉnh (quan hệ / biến Y thích ứng / phạm vi Khoa KT) → Nêu hồ sơ Khoa đã dùng tên mới → Xin ghi nhận Biên bản CS10.",
-        "model_answer": "Dạ thưa Thầy Chủ tịch và Quý Thầy Cô, theo hướng dẫn chuyên môn của Giảng viên hướng dẫn, nhóm em chỉnh 3 điểm cho chuẩn thang đo và khả thi trong 12 tháng: đổi chữ 'và' thành 'Ảnh hưởng… đến', chuẩn hóa biến kết quả thành 'khả năng thích ứng nghề nghiệp' cho đúng thang CAAS-SF, và thu hẹp phạm vi về sinh viên Khoa Kinh tế ĐHTN. Hồ sơ minh chứng nộp Khoa đã dùng tên mới; kính xin Hội đồng cho phép em trình bày theo tên CS8b và ghi nhận điều chỉnh vào Biên bản họp CS10 ạ.",
+        "prompt": "Trả lời ngắn gọn trong 30 giây: nêu 3 điểm chỉnh và tách rõ đề xuất xin trình bày với việc ghi biên bản CS10.",
+        "hint": "Nêu 3 điểm điều chỉnh → Xác nhận nhóm đã nộp giấy tờ minh chứng cho Khoa theo tên mới → Xin phép trình bày → Đề nghị ghi nhận kết luận vào CS10.",
+        "model_answer": "Dạ thưa Thầy Chủ tịch và quý Thầy Cô, nhóm em và giảng viên hướng dẫn đã điều chỉnh cách diễn đạt mối quan hệ nghiên cứu, chuyển sang khả năng thích ứng nghề nghiệp và thu hẹp phạm vi về Khoa Kinh tế. Nhóm em đã nộp giấy tờ minh chứng cho Khoa theo tên mới. Kính xin Hội đồng xem xét, cho phép trình bày theo tên này và ghi nhận kết luận vào biên bản CS10 ạ.",
         "source_ref": {
           "section_id": "sec-1",
           "label": "CS8b §1 · QĐ 2835"
@@ -594,11 +626,11 @@ window.NCKH_CURRICULUM = {
       },
       {
         "id": "p2",
-        "title": "Tình huống 2 · Thành viên Hội đồng hỏi: 'Sao thu được 30 phiếu thử rồi không cộng thẳng vào 160 phiếu cho nhàn?'",
+        "title": "Tình huống 2 · Phản biện hỏi: '30 phiếu thử sao không cộng luôn vào mẫu 160?'",
         "seconds": 25,
-        "prompt": "Thử trả lời nhanh vì sao 30 phiếu thử trước 01/03/2027 phải tách 100% khỏi mẫu chính ≥ 160.",
-        "hint": "Trả lời thẳng: Không gộp → Căn cứ: mục đích n=30 là phỏng vấn nhận thức sửa chữ nên phiếu thử có thể dùng bản câu chữ chưa khóa → Giới hạn: gộp vào sẽ làm bẩn mẫu chính thức.",
-        "model_answer": "Dạ tuyệt đối không gộp ạ. Theo Mục 14.2b, 30 phiếu khảo sát thử trước 01/03/2027 chỉ phục vụ phỏng vấn nhận thức để chỉnh lại từ ngữ gây hiểu nhầm trước khi khóa bảng hỏi. Vì phiếu thử và phiếu chính có thể khác nhau ở câu chữ hiệu chỉnh và không nằm trong lượt rút cụm lớp chính thức, nhóm tách riêng 100% và không dùng n = 30 để chạy EFA ạ.",
+        "prompt": "Giải thích dứt khoát vì sao bước khảo sát thử 30 SV trước 01/03/2027 phải tách riêng khỏi mẫu chính.",
+        "hint": "Trả lời thẳng: Không gộp → Căn cứ §14.2b: phỏng vấn nhận thức & khảo sát thử rà cách hiểu → Thiết kế: không dùng làm mẫu EFA chính thức.",
+        "model_answer": "Dạ tuyệt đối không gộp ạ. Theo CS8b §14.2b và §15.1–15.2, nhóm phỏng vấn nhận thức và khảo sát thử 30 sinh viên trước 01/03/2027 để rà soát cách hiểu mục hỏi trước khi hoàn thiện phiếu chính thức. Theo thiết kế đề tài, phiếu thử không gộp vào mẫu chính và không dùng làm mẫu EFA chính thức; EFA được thực hiện trên mẫu chính khi dữ liệu phù hợp ạ.",
         "source_ref": {
           "section_id": "sec-8",
           "label": "CS8b §14.2b"
@@ -606,11 +638,11 @@ window.NCKH_CURRICULUM = {
       },
       {
         "id": "p3",
-        "title": "Tình huống 3 · Người rà phiếu hỏi: 'Thấy Câu 30 ghi không dùng AI trong 30 ngày qua — vậy có loại phiếu đó không?'",
+        "title": "Tình huống 3 · Hỏi về Câu 30: 'Không dùng AI trong 30 ngày qua thì có bị loại không?'",
         "seconds": 25,
-        "prompt": "Bạn sẽ phân biệt thế nào giữa tiêu chí đủ điều kiện ở Mục 13 và Câu 30 ở cuối phiếu?",
-        "hint": "Điều kiện Mục 13 là 'đã từng dùng GenAI trong học tập'; Câu 30 chỉ đo tần suất trong 30 ngày gần nhất.",
-        "model_answer": "Dạ không tự động loại vì Câu 30 ạ. Điều kiện ở Mục 13 là sinh viên đã từng sử dụng AI tạo sinh trong học tập (được thông báo rõ qua kênh lớp và đối chiếu Phần I–III khi làm sạch). Còn Câu 30 chỉ ghi nhận tần suất sử dụng trong 30 ngày gần nhất để mô tả thêm bối cảnh; một bạn từng dùng AI ở học kỳ trước nhưng tháng gần đây ít dùng vẫn có thể thuộc đối tượng đủ điều kiện nếu phần trả lời hợp lệ ạ.",
+        "prompt": "Phân biệt tiêu chí đối tượng ở Mục 13 với Câu 30 ở Phần III bảng hỏi (PDF tr. 25, tr. in 24).",
+        "hint": "Tiêu chí Mục 13 là 'đã từng dùng AI tạo sinh trong học tập'; Câu 30 chỉ hỏi tần suất trong 30 ngày gần đây.",
+        "model_answer": "Dạ không tự động loại chỉ vì Câu 30 ạ. Đối tượng là sinh viên chính quy K23–K25 thuộc tám ngành Khoa Kinh tế đã từng dùng AI tạo sinh trong học tập. Câu 30 chỉ hỏi tần suất trong 30 ngày gần đây, không xác định việc đã từng sử dụng trước đó ạ.",
         "source_ref": {
           "section_id": "sec-7",
           "label": "CS8b §13 & §14.2b"
@@ -618,11 +650,11 @@ window.NCKH_CURRICULUM = {
       },
       {
         "id": "p4",
-        "title": "Tình huống 4 · Người đọc SPSS hỏi: 'Phần mềm xuất sẵn cột Sig. (p-value) và Durbin–Watson, sao đề cương lại bảo không báo mặc định?'",
+        "title": "Tình huống 4 · Hỏi về SPSS: 'Sao đề cương không mặc định báo p-value hay dùng Durbin–Watson?'",
         "seconds": 35,
-        "prompt": "Tự diễn đạt lại kỷ luật thống kê ở CS8b §14.2d bằng ngôn ngữ dễ hiểu mà vẫn chặt chẽ.",
-        "hint": "Trả lời thẳng: Phần mềm luôn in sẵn mọi số, nhưng mẫu rút theo cụm lớp cắt ngang không thỏa giả định độc lập sai số của DW hay suy luận p-value mặc định.",
-        "model_answer": "Dạ thưa Thầy/Cô, SPSS luôn tự xuất cột Sig. và có tùy chọn Durbin–Watson, nhưng về mặt thống kê, dữ liệu cắt ngang rút theo cụm lớp học không có thứ tự thời gian (nên không dùng DW làm kiểm định chính) và sai số trong cùng lớp học có thể không độc lập hoàn toàn. Theo CS8b §14.2d, khi chưa đủ căn cứ cho giả định độc lập để suy luận, nhóm ưu tiên báo cáo R², ΔR², hệ số hồi quy, VIF, phần dư chuẩn hóa và khoảng cách Cook ở mức khám phá chứ không mặc định báo p-value hay kết luận ý nghĩa thống kê ạ.",
+        "prompt": "Trả lời chuẩn theo CS8b §14.2d mà không gán nhầm Durbin–Watson vào văn bản CS8b.",
+        "hint": "Durbin–Watson kiểm tra tương quan chuỗi phần dư theo thứ tự quan sát, không chứng minh độc lập giữa SV cùng lớp; theo thiết kế §14.2d, nhóm không dùng sai số chuẩn theo cụm và không mặc định báo p/KTC 95%.",
+        "model_answer": "Dạ thưa Thầy/Cô, Durbin–Watson đánh giá tương quan chuỗi của phần dư theo thứ tự quan sát, không chứng minh được các sinh viên trong cùng lớp độc lập với nhau. Theo thiết kế tại CS8b §14.2d, nhóm không áp dụng sai số chuẩn theo cụm và không mặc định báo giá trị p hay khoảng tin cậy 95% khi chưa đủ căn cứ suy luận. Nếu vẫn đủ điều kiện ước lượng khám phá, nhóm báo cáo hệ số hồi quy, R² và ΔR², không kết luận ý nghĩa thống kê ạ.",
         "source_ref": {
           "section_id": "sec-8",
           "label": "CS8b §14.2d"
@@ -641,19 +673,25 @@ window.NCKH_CURRICULUM = {
         "value": "1.639 SV · 31 lớp · 8 ngành",
         "qualifier": "K23–K25 Khoa Kinh tế ĐHTN (lập trước sàng lọc)",
         "deep": {
-          "title": "Khung chọn mẫu 1.639 SV · 31 lớp · 8 ngành (CS8b §13)",
+          "title": "Khung chọn mẫu 1.639 SV · 31 lớp · 8 ngành (CS8b §13 & §14.2b)",
+          "summary_one_line": "1.639 sinh viên (31 lớp) là khung danh sách gốc K23–K25 của 08 ngành lập trước sàng lọc — không phải số người đã khảo sát.",
           "bullets": [
-            "**3 khái niệm tách bạch:** Đối tượng NC là mối liên hệ GenAI → CA · Đối tượng khảo sát là SV chính quy K23–K25 thuộc 8 ngành đã từng dùng GenAI · Đơn vị phân tích là từng cá nhân SV (lớp học chỉ là cụm rút mẫu).",
-            "**Vì sao chọn K23–K25 mà không lấy K26?** K23–K25 đã có thời gian học chuyên ngành nên có trải nghiệm để đánh giá thích ứng nghề nghiệp — đây là lựa chọn phạm vi có chủ đích, KHÔNG phải nhận định K26 chưa biết dùng AI.",
-            "**Giới hạn không gian:** Toàn bộ 08 ngành thuộc Khoa Kinh tế, Trường ĐHTN; không suy rộng kết quả ra toàn Trường."
+            "**Tách bạch đơn vị:** Lớp là cụm để rút mẫu; từng sinh viên là đơn vị phân tích; đối tượng khảo sát là SV K23–K25 thuộc 8 ngành đã từng dùng GenAI trong học tập (không khảo sát K26 vì ưu tiên khóa đã tiếp cận học phần chuyên ngành, không phải kết luận K26 chưa biết dùng AI).",
+            "**Cách rút mẫu chuẩn §14.2b:** Rút cụm lớp ngẫu nhiên trong từng tầng ngành (Hamilton chỉ làm tròn chỉ tiêu phiếu, không chọn lớp) và mời toàn bộ SV ở lớp được rút. Công nghệ tài chính mời cả 2/2 lớp đợt chính; chỉ mở lớp dự phòng theo thứ tự đã khóa khi ngành chưa đạt chỉ tiêu ở mốc rà soát.",
+            "**Giới hạn suy rộng:** Bao phủ 8 ngành Khoa Kinh tế ĐHTN; không khẳng định mẫu phản hồi đại diện khi chưa có căn cứ xác suất được mời/không phản hồi và không suy rộng ra toàn Trường."
           ],
           "show_sampling_table": true,
-          "trap": "Không nói 'khảo sát 1.639 SV đã dùng AI' — 1.639 là khung chọn mẫu lập trước sàng lọc.",
+          "say_15s": "Dạ khung chọn mẫu gồm 1.639 sinh viên trên 31 lớp K23–K25 của 08 ngành Khoa Kinh tế lập trước sàng lọc; lớp chỉ là cụm rút mẫu còn từng sinh viên là đơn vị phân tích ạ.",
+          "trap": "Không nói 'khảo sát 1.639 SV đã dùng AI' và không gọi mẫu phản hồi là 'đại diện' khi chưa có căn cứ.",
           "book_sec": "sec-scope",
           "source_refs": [
             {
               "section_id": "sec-7",
-              "label": "CS8b §13 · Đối tượng & Phạm vi"
+              "label": "CS8b §13 · Phạm vi (PDF tr. 10)"
+            },
+            {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2b · Bảng 1 (PDF tr. 11–12)"
             }
           ]
         }
@@ -663,21 +701,51 @@ window.NCKH_CURRICULUM = {
         "icon": "assets/icons/ico_kpi_sample.png",
         "label": "Cỡ mẫu mục tiêu",
         "value": "≥ 160 phiếu hợp lệ",
-        "qualifier": "Tách riêng n = 30 pilot trước 01/03 (không gộp)",
+        "qualifier": "Chỉ tiêu Hamilton 160 · thử riêng n = 30 trước 01/03",
         "deep": {
-          "title": "Cỡ mẫu mục tiêu ≥ 160 & Pilot n = 30 tách riêng (CS8b §14.2b)",
+          "title": "Mục tiêu ≥ 160 phiếu hợp lệ & Thử nghiệm n = 30 tách riêng (CS8b §14.2b)",
+          "summary_one_line": "Phân bổ chỉ tiêu 160 phiếu theo sĩ số 8 ngành để điều phối tiến độ, hướng tới ít nhất 160 phiếu hợp lệ (không loại phiếu hợp lệ vượt chỉ tiêu); tách riêng 30 SV thử phiếu trước 01/03.",
           "bullets": [
-            "**Phân tầng cụm Hamilton n = 160:** Chia chỉ tiêu theo tỷ trọng sĩ số 8 ngành, rút cụm **9 lớp chính + tối đa 7 lớp dự phòng** (thu chính thức 01/03–01/04/2027).",
-            "**Tỷ lệ biến quan sát đạt chuẩn EFA:** 16 mục GenAI-LLs → **10:1**, 12 mục CAAS-SF → **13,3:1** ở mức n = 160.",
-            "**Pilot n = 30 tách riêng:** Hoàn tất trước 01/03/2027 để phỏng vấn nhận thức rà chữ; tách 100% khỏi mẫu chính và **KHÔNG chạy EFA**.",
-            "**Không câu lọc đầu phiếu:** Thông báo tiêu chí qua kênh lớp, đối chiếu Phần I–III khi làm sạch; Câu 30 (tần suất 30 ngày) không thay tiêu chí đã từng dùng."
+            "**Chỉ tiêu 8 ngành (Hamilton, tổng 160):** Kinh tế 32 · KTPT 11 · QTKD 33 · KDTM 15 · TCNH 18 · CNTC 5 · Kế toán 34 · KTNN 12 — rút 9 lớp chính (sĩ số khung 315–519 SV) + tối đa 7 lớp dự phòng (thu 01/03–01/04/2027). **Lưu ý OLS (§14.2d):** Mục tiêu ≥ 160 phiếu không đồng nghĩa OLS chính dùng đủ 160 phiếu hay đủ 8 ngành (riêng CNTC chỉ tiêu 5 phiếu nhưng cần ≥ 10 phiếu đủ dữ liệu để giữ trong OLS chính); cỡ mẫu 160 cũng không bảo đảm lực kiểm định suy luận cho mô hình nhiều tham số.",
+            "**Số phiếu trên mỗi mục hỏi tại n = 160:** **10,0:1** cho GenAI-LLs (16 mục); **13,3:1** cho CAAS-SF (12 mục). Tỷ lệ **5,71:1** là tính trên tổng 28 mục, không phải chạy EFA gộp. Mức phù hợp EFA còn tùy thuộc cấu trúc nhân tố và dữ liệu (MacCallum và cs., 1999).",
+            "**Thử nghiệm 30 SV tách riêng:** Phỏng vấn nhận thức và khảo sát thử với 30 sinh viên trước 01/03/2027 để rà soát cách hiểu mục hỏi; phiếu thử không gộp vào mẫu chính thức và theo thiết kế đề tài không dùng làm mẫu EFA chính thức (EFA dự kiến thực hiện trên mẫu chính khi dữ liệu phù hợp).",
+            "**Sàng lọc không câu lọc đầu phiếu:** Thông báo tiêu chí qua kênh lớp, đối chiếu Phần I–III khi làm sạch; Câu 30 (tần suất 30 ngày) không thay tiêu chí đã từng dùng GenAI trong học tập."
           ],
-          "trap": "Tuyệt đối không cộng gộp 30 phiếu thử vào 160 phiếu chính thành 190.",
+          "mini_table": {
+            "headers": [
+              "Nhóm số liệu",
+              "Quy mô",
+              "Mục đích",
+              "Gộp / EFA?"
+            ],
+            "rows": [
+              [
+                "Khung chọn mẫu",
+                "1.639 SV (31 lớp)",
+                "Lập khung 8 ngành & tính chỉ tiêu Hamilton",
+                "Không phải mẫu"
+              ],
+              [
+                "Khảo sát thử",
+                "30 SV",
+                "Phỏng vấn nhận thức & rà cách hiểu mục hỏi",
+                "Không gộp mẫu chính · Không làm mẫu EFA chính thức"
+              ],
+              [
+                "Mẫu chính thức",
+                "≥ 160 phiếu hợp lệ",
+                "Mô tả → Alpha → EFA tách thang → OLS khám phá khi đủ điều kiện",
+                "EFA riêng từng thang khi dữ liệu phù hợp"
+              ]
+            ]
+          },
+          "say_15s": "Dạ nhóm tách riêng 30 sinh viên phỏng vấn nhận thức và khảo sát thử trước 01/03 để rà câu chữ; mẫu chính thức rút 9 lớp chính và tối đa 7 lớp dự phòng phủ 8 ngành, chỉ tiêu Hamilton 160 và mục tiêu ít nhất 160 phiếu hợp lệ ạ.",
+          "trap": "Không coi 160 là mức trần loại bỏ phiếu hợp lệ vượt chỉ tiêu, không đồng nhất 160 phiếu với đủ 8 ngành trong OLS chính (ngành có dưới 10 phiếu đủ dữ liệu bị loại khỏi tập ước lượng OLS chính), và không gộp phiếu thử của 30 SV vào mẫu chính.",
           "book_sec": "sec-scope",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2b · Chọn mẫu & Làm sạch"
+              "label": "CS8b §14.2b · Chọn mẫu (PDF tr. 11–12)"
             }
           ]
         }
@@ -689,18 +757,53 @@ window.NCKH_CURRICULUM = {
         "value": "28 mục + 6 câu bổ sung",
         "qualifier": "12 CAAS-SF + 16 GenAI-LLs; Câu 29–34 mô tả",
         "deep": {
-          "title": "Cấu trúc bảng hỏi: 28 mục thang đo + 6 câu bổ sung (CS8b §14.2a)",
+          "title": "Cấu trúc bảng hỏi: Phần I (5 mục) + Phần II–III (28 + 6 câu) (CS8b §14.2b)",
+          "summary_one_line": "Với 28 mục thuộc Phần II, nhóm đánh giá độ nhất quán nội tại bằng Cronbach's alpha và tương quan biến–tổng hiệu chỉnh, sau đó khám phá cấu trúc từng thang bằng EFA riêng khi dữ liệu phù hợp; OLS chỉ dùng điểm thang có căn cứ; 6 câu cuối (Câu 29–34, Phần III) chỉ mô tả bối cảnh sử dụng và gợi ý hỗ trợ.",
           "bullets": [
-            "**28 mục chính (Likert 5 mức):** Câu 1–12 đo **CA (CAAS-SF, 4 chữ C)** đặt trước; Câu 13–28 đo 4 thành phần **GenAI-LLs (NA, PLS, AL, CT — mỗi chiều 4 mục)** chọn lọc từ 29 mục gốc đặt sau.",
-            "**06 câu bổ sung (Câu 29–34):** Hỏi công cụ AI, tần suất 30 ngày qua, mục đích, khó khăn và đề xuất hỗ trợ để mô tả bối cảnh — **KHÔNG đưa vào phương trình H1–H4**.",
-            "**Chuyển ngữ xuyên văn hóa 5 bước:** Dịch xuôi → dịch ngược (Brislin, 1970) → CVI (Polit & Beck, 2006) → phỏng vấn nhận thức & pilot n = 30."
+            "**28 mục Phần II (Likert 5 mức):** Câu 1–12 (tr. in 21–22; PDF tr. 22–23) đo **CA (CAAS-SF, 4 chữ C)** đặt trước; Câu 13–28 (tr. in 22–24; PDF tr. 23–25) đo **GenAI-LLs (Gümüş & Kara, 2025; chọn 16/29 mục: NA, PLS, AL, CT — mỗi chiều 4 mục)** đặt sau. Hướng dẫn tách riêng nhưng không loại trừ sai lệch phương pháp chung (Podsakoff và cs., 2003).",
+            "**06 câu bổ sung Phần III (Câu 29–34, tr. in 24–25; PDF tr. 25–26):** Hỏi công cụ AI, tần suất 30 ngày gần đây, mục đích, khó khăn và đề xuất hỗ trợ — không đưa vào phương trình H1–H4.",
+            "**Điều kiện & quy trình chuyển ngữ 5 bước:** Kiểm tra quyền sử dụng bản thích ứng của hai thang đo trước khảo sát chính thức. Quy trình 5 bước: (1) 2 bản dịch xuôi độc lập → (2) Tổng hợp bản dịch → (3) Dịch ngược độc lập (Brislin, 1970) → (4) Thẩm định nội dung bằng chỉ số CVI (Polit & Beck, 2006) → (5) Phỏng vấn nhận thức và khảo sát thử 30 SV trước khi hoàn thiện phiếu (Beaton và cs., 2000; Johanson & Brooks, 2010)."
           ],
-          "trap": "Không nhầm 6 câu bổ sung cuối phiếu thành biến độc lập hay biến trung gian.",
+          "mini_table": {
+            "headers": [
+              "Phần phiếu",
+              "Số câu",
+              "Vai trò & Vị trí (PDF / tr. in)"
+            ],
+            "rows": [
+              [
+                "Phần I (Thông tin chung)",
+                "5 mục",
+                "Thông tin nền & biến kiểm soát · PDF tr. 21 (tr. in 20)"
+              ],
+              [
+                "Câu 1–12 (Phần II · CAAS-SF)",
+                "12 mục",
+                "Biến Y (CA) · PDF tr. 22–23 (tr. in 21–22)"
+              ],
+              [
+                "Câu 13–28 (Phần II · GenAI-LLs)",
+                "16 mục",
+                "4 biến X · PDF tr. 23–25 (tr. in 22–24)"
+              ],
+              [
+                "Câu 29–34 (Phần III · Bổ sung)",
+                "6 câu",
+                "Mô tả bối cảnh & gợi ý · PDF tr. 25–26 (tr. in 24–25)"
+              ]
+            ]
+          },
+          "say_15s": "Dạ bảng hỏi gồm Phần I có 5 mục thông tin chung, Phần II có 28 mục thang đo (12 mục CAAS-SF đặt trước và 16 mục GenAI-LLs đặt sau) và Phần III có 06 câu bổ sung để mô tả bối cảnh sử dụng chứ không đưa vào hồi quy ạ.",
+          "trap": "Alpha đánh giá độ nhất quán nội tại; EFA khám phá cấu trúc riêng của từng thang (16 mục GenAI-LLs và 12 mục CAAS-SF) khi dữ liệu phù hợp; OLS chỉ dùng điểm thang có căn cứ; không nhầm Câu 29–34 thành biến mô hình.",
           "book_sec": "sec-concepts",
           "source_refs": [
             {
+              "section_id": "sec-8",
+              "label": "CS8b §14.2b · Thang đo (PDF tr. 11)"
+            },
+            {
               "section_id": "sec-14",
-              "label": "Phụ lục · Bảng câu hỏi (tr. 21–26)"
+              "label": "Bảng câu hỏi (PDF tr. 21–26)"
             }
           ]
         }
@@ -710,76 +813,122 @@ window.NCKH_CURRICULUM = {
         "icon": "assets/icons/ico_kpi_budget.png",
         "label": "Quy mô & Sản phẩm",
         "value": "12 tháng · 15 triệu · 2 báo cáo",
-        "qualifier": "T01–T12/2027 · 100% nguồn Trường (Mẫu 3b)",
+        "qualifier": "01–12/2027 · 100% nguồn Trường (Mẫu 3b & CS8b)",
         "deep": {
-          "title": "Tiến độ 12 tháng · Dự toán 15 triệu · 02 báo cáo (CS8b §15–19)",
+          "title": "Kinh phí 15.000.000 đồng (Mẫu 3b & CS8b §19, PDF tr. 19–20)",
+          "summary_one_line": "Dự toán gồm 5 khoản có kinh phí và 5 khoản không phát sinh kinh phí theo Mục 19 CS8b (tổng 15.000.000 đồng, 100% nguồn Trường; nguồn khác = 0 đ).",
           "bullets": [
-            "**Tiến độ 12 tháng (T01–T12/2027):** T1–T2 chuẩn hóa & pilot n = 30 · 01/03–01/04 thu phiếu · T6–T8 SPSS 26.0 · T9 hội thảo · T11–T12 nghiệm thu.",
-            "**Kinh phí khóa cứng 15.000.000 đ:** 100% nguồn ngân sách Trường ĐHTN, điều chỉnh theo chuẩn **Mẫu 3b / CS10** (VPP ≤ 2%, QLC ≤ 5%).",
-            "**02 báo cáo tách đúng đầu mối:** **01 Báo cáo tổng kết + hồ sơ lưu trữ** nộp Nhà trường (không bàn giao định danh) · **01 Báo cáo khuyến nghị** bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy)."
+            "**Đối chiếu 3 trạng thái dự toán K07–K09:** Tệp thuyết minh 26 trang hiện lưu và Mẫu 3b cùng ghi **K07 = 225.000 đ** (1,50% ≤ trần 2%) và **K09 = 750.000 đ** (5%). Bảng đối chiếu dự toán ghi nhận phương án đã nộp là 250.000 đ và 725.000 đ (hai số này cũng xuất hiện trong bản PDF dự phòng 25 trang nộp Khoa trước khi gắn Zotero); Hướng dẫn gửi Hội đồng xác nhận riêng K09 của bản nộp là 725.000 đ. Nếu Hội đồng sử dụng phương án cũ, nhóm xin ghi nhận phương án giảm K07 và tăng K09 cùng 25.000 đ vào biên bản CS10 theo kết luận thực tế của Hội đồng; tổng kinh phí vẫn giữ nguyên 15.000.000 đ.",
+            "**Các khoản không phát sinh & khác biệt mẫu:** K02 (Vật tư), K03 (TSCĐ), K05 (Thuê ngoài), **K06 (Điều tra, khảo sát, thu thập số liệu)** = 0 đ (không lập công tác phí theo hướng dẫn dự toán Mẫu 3b) và nguồn khác = 0 đ. Riêng **K10 (Chi khác)** trên CS8b ghi 0 đ, còn Mẫu 3b chỉ có K01–K09 không có dòng K10. Theo Hướng dẫn sử dụng Hồ sơ thanh toán File 4 (tài liệu nội bộ dùng sau khi đề tài được phê duyệt/ký Hợp đồng CS12), File 4 tách riêng và không phải căn cứ xét duyệt dự toán."
           ],
-          "trap": "Không nói cả hai báo cáo đều giao cho cả 3 đơn vị, và không bàn giao thông tin định danh người trả lời.",
+          "mini_table": {
+            "headers": [
+              "Khoản",
+              "Nội dung chi (Mẫu 3b)",
+              "Số tiền"
+            ],
+            "rows": [
+              [
+                "K01",
+                "Thù lao thực hiện nhiệm vụ (4 SV)",
+                "11.840.000 đ"
+              ],
+              [
+                "K08",
+                "Hội đồng đánh giá nghiệm thu cơ sở",
+                "1.200.000 đ"
+              ],
+              [
+                "K04",
+                "Chi Hội thảo khoa học",
+                "985.000 đ"
+              ],
+              [
+                "K09",
+                "Quản lý chung đề tài (= 5%)",
+                "750.000 đ"
+              ],
+              [
+                "K07",
+                "Văn phòng phẩm, thông tin liên lạc, in ấn (1,5% ≤ 2%)",
+                "225.000 đ"
+              ]
+            ],
+            "total": [
+              "Tổng",
+              "100% nguồn Trường; K02, K03, K05, K06 = 0 đ (K10 = 0 đ trên CS8b, không có dòng riêng trong Mẫu 3b)",
+              "15.000.000 đ"
+            ]
+          },
+          "say_15s": "Dạ tổng kinh phí là 15 triệu đồng từ 100% nguồn Trường trong 12 tháng; bản CS8b hiện lưu và Mẫu 3b đều ghi K09 đúng 5% là 750.000 đồng và K07 là 225.000 đồng (nếu đối chiếu bản đã nộp ghi K07 cũ 250.000 đồng; K09 cũ 725.000 đồng thì xin ghi nhận điều chỉnh tương ứng 25.000 đ vào CS10, tổng không đổi) ạ.",
+          "trap": "Không cộng thêm 25.000 đ thành 15.025.000 đ, không coi File 4 là căn cứ xét duyệt dự toán (xem chi tiết tiến độ ở Mục 5B và 2 báo cáo ở Mục 4).",
           "book_sec": "sec-literature",
           "source_refs": [
             {
-              "section_id": "sec-10",
-              "label": "CS8b §16 · Sản phẩm"
-            },
-            {
-              "section_id": "sec-11",
-              "label": "CS8b §17 · Chuyển giao"
-            },
-            {
               "section_id": "sec-13",
-              "label": "CS8b §19 · Dự toán 15 triệu"
+              "label": "CS8b §19 · Dự toán (PDF tr. 19–20)"
+            },
+            {
+              "section_id": "sec-10",
+              "label": "CS8b §16–17 · 2 Báo cáo (PDF tr. 18)"
             }
           ]
         }
       }
     ],
     "story": {
-      "image": "assets/img/s01_hero_editorial.png",
-      "alt": "Minh họa hai sinh viên QTKD sử dụng GenAI khác nhau mỗi ngày",
-      "setup": "Cùng mở ChatGPT mỗi ngày, khác biệt nằm ở 4 năng lực hành vi (NA, PLS, AL, CT) chứ không phải số phút bấm máy:",
+      "scale_label": "GenAI-LLs · 16 mục",
+      "setup": "Dùng AI thường xuyên chưa nói lên cách dùng. Hãy xem hai bạn xử lý cùng một bài tập thế nào.",
       "examples": [
         {
           "id": "NA",
           "name": "Phân tích nhu cầu",
+          "en": "Needs Analysis",
+          "plain": "Biết rõ mình cần giải quyết việc gì để quyết định có cần dùng AI ở bước đó hay không và chọn đúng công cụ.",
           "icon": "assets/icons/ico_na.png",
           "items": "4 mục GenAI-LLs",
-          "sv1": "Dán thẳng đề bài vào khung chat, không phân biệt phần nào cần tự đọc số liệu gốc.",
-          "sv2": "Xác định rõ phần nào cần AI gợi ý cấu trúc và phần nào phải tự kiểm chứng số liệu gốc."
+          "sv1": "Dán thẳng đề bài vào khung chat ở mọi bước mà không phân biệt việc nào cần AI hay không.",
+          "sv2": "Chia nhỏ bài tập, xác định bước nào cần AI gợi ý khung ý tưởng, bước nào tự xử lý và chọn công cụ phù hợp."
         },
         {
           "id": "PLS",
           "name": "Câu lệnh & Ngôn ngữ",
+          "en": "Prompt and Language Skills",
+          "plain": "Biết diễn đạt yêu cầu rõ ràng, nhận ra điểm thiếu sót từ phản hồi và chỉnh câu lệnh phù hợp từng công cụ.",
           "icon": "assets/icons/ico_pls.png",
           "items": "4 mục GenAI-LLs",
-          "sv1": "Gõ một câu cụt lủn ('viết cho tôi báo cáo') rồi dừng ngay ở kết quả đầu tiên.",
-          "sv2": "Nêu rõ bối cảnh, tiêu chí, định dạng đầu ra và tinh chỉnh câu lệnh qua nhiều lượt."
+          "sv1": "Gõ một câu ngắn ('viết cho tôi báo cáo') rồi dùng ngay kết quả đầu tiên.",
+          "sv2": "Gõ lệnh nêu rõ đối tượng, khung tiêu chí 4P, định dạng bảng rồi đọc phản hồi để bổ sung chỗ còn thiếu ở lượt sau."
         },
         {
           "id": "AL",
           "name": "Tự chủ học tập",
+          "en": "Autonomous Learning",
+          "plain": "Chủ động dùng AI để lấy phản hồi, tự đánh giá chất lượng nhiệm vụ và theo dõi tiến độ học tập cá nhân.",
           "icon": "assets/icons/ico_al.png",
           "items": "4 mục GenAI-LLs",
-          "sv1": "Chép nguyên văn bài máy trả lời để nộp cho xong, không rút ra kiến thức mới.",
-          "sv2": "Nhờ AI phản hồi bản nháp tự viết để tự nhận ra lỗ hổng và điều chỉnh kế hoạch ôn tập."
+          "sv1": "Chép nguyên văn câu trả lời để nộp cho xong, không kiểm tra mình đã hiểu đến đâu.",
+          "sv2": "Tự làm bản nháp trước, nhờ GenAI nhận xét theo tiêu chí bài học, sau đó tự đối chiếu và sửa những phần kiến thức còn thiếu."
         },
         {
           "id": "CT",
           "name": "Tư duy phản biện",
+          "en": "Critical Thinking",
+          "plain": "Đặt câu hỏi chất vấn, phát hiện thiên lệch và đối chiếu đầu ra AI với nguồn gốc để phân biệt tri thức khoa học với ý kiến chủ quan.",
           "icon": "assets/icons/ico_ct.png",
           "items": "4 mục GenAI-LLs",
-          "sv1": "Tin tuyệt đối mọi trích dẫn và con số do AI sinh ra mà không kiểm tra lại.",
-          "sv2": "Đặt nghi vấn, kiểm tra chéo nguồn gốc và phát hiện thiên lệch trước khi sử dụng."
+          "sv1": "Tin ngay mọi trích dẫn và con số AI sinh ra mà không kiểm tra lại.",
+          "sv2": "Mở nguồn gốc đối chiếu số liệu thị trường, loại bỏ trích dẫn sai và chỉnh lại lập luận có thiên lệch."
         }
       ],
-      "ca_guardrail": "CA (Khả năng thích ứng nghề nghiệp — 4 chữ C) là biến cần đo bằng 12 mục CAAS-SF, KHÔNG phải kết quả đã chứng minh sẵn từ câu chuyện.",
+      "ca_en": "Career Adaptability",
+      "ca_plain": "Bốn nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) giúp sinh viên chủ động ứng phó nhiệm vụ và thay đổi nghề nghiệp (12 mục CAAS-SF, Câu 1–12).",
+      "ca_guardrail": "Chưa đo CA — không được đoán từ câu chuyện",
+      "ca_note": "Ví dụ chỉ minh họa cách dùng AI. Chưa đo CA, nên chưa thể nói bạn nào thích ứng nghề nghiệp tốt hơn.",
       "source_refs": [
         {
           "section_id": "sec-5",
-          "label": "CS8b §11 · Tính cấp thiết"
+          "label": "CS8b §11 · Tính cấp thiết (PDF tr. 9–10)"
         }
       ]
     },
@@ -791,9 +940,9 @@ window.NCKH_CURRICULUM = {
           "id": "rel",
           "label": "1. Quan hệ",
           "changed": true,
-          "qd2835": "… và … (mơ hồ chiều tác động)",
+          "qd2835": "… và … (nêu hai nội dung song song)",
           "cs8b": "Ảnh hưởng của … đến …",
-          "why": "Khóa chiều kiểm định X → Y trong OLS khám phá; vì thu cắt ngang nên chỉ kết luận liên hệ thống kê, không nhân quả."
+          "why": "Tên trong CS8b nêu rõ biến giải thích và biến kết quả trong mô hình. Khảo sát cắt ngang chỉ cho phép nói về mối liên hệ sau khi điều chỉnh biến kiểm soát."
         },
         {
           "id": "x",
@@ -801,7 +950,7 @@ window.NCKH_CURRICULUM = {
           "changed": false,
           "qd2835": "năng lực sử dụng trí tuệ nhân tạo tạo sinh",
           "cs8b": "năng lực sử dụng trí tuệ nhân tạo tạo sinh (Giữ nguyên)",
-          "why": "Đo 4 năng lực hành vi (NA, PLS, AL, CT · 16 mục), tách hẳn pháp luật bản quyền (HĐ 2) và ý định dùng (HĐ 3)."
+          "why": "Giữ nguyên khái niệm năng lực sử dụng GenAI; đo bốn thành phần năng lực tự đánh giá (NA, PLS, AL, CT) bằng 16 mục được lựa chọn và thích ứng từ GenAI-LLs (Gümüş & Kara, 2025)."
         },
         {
           "id": "y",
@@ -809,7 +958,7 @@ window.NCKH_CURRICULUM = {
           "changed": true,
           "qd2835": "mức độ sẵn sàng nghề nghiệp",
           "cs8b": "khả năng thích ứng nghề nghiệp",
-          "why": "Khớp chuẩn khái niệm Career Adaptability (4 chữ C) của thang đo quốc tế CAAS-SF (12 mục)."
+          "why": "Khớp chuẩn khái niệm Career Adaptability (4 chữ C) của thang đo CAAS-SF (12 mục)."
         },
         {
           "id": "scope",
@@ -817,35 +966,37 @@ window.NCKH_CURRICULUM = {
           "changed": true,
           "qd2835": "sinh viên Trường ĐHTN",
           "cs8b": "sinh viên Khoa Kinh tế, Trường ĐHTN",
-          "why": "Thu hẹp về 08 ngành Khoa Kinh tế (1.639 SV K23–K25) để mẫu phân tầng khả thi trong 12 tháng & 15 triệu."
+          "why": "Thu hẹp vào sinh viên chính quy K23–K25 thuộc 08 ngành Khoa Kinh tế (1.639 SV / 31 lớp) thay vì toàn Trường."
         }
       ],
-      "cs10": "Tại họp xét duyệt, Chủ nhiệm chủ động xin phép Hội đồng trình bày theo tên mới CS8b và kính đề nghị Thư ký ghi nhận vào Biên bản họp CS10 (không nói tên mới đã được duyệt).",
+      "cs10": "Nhóm gồm **Hồ Sỹ Hoàng Minh** (CN), **Nguyễn Thị Thảo Vy**, **Nguyễn Ngọc Minh Anh**, **Dương Mai Yến Nhi** (§8). Hồ sơ Khoa đã nộp theo tên bản thuyết minh, nhưng QĐ 2835 vẫn ghi tên cũ. **Đề xuất trình bày tại cuộc họp:** xin phép Hội đồng xem xét tên trong bản thuyết minh và đề nghị Thư ký ghi nhận kết luận thực tế của Hội đồng vào biên bản CS10 (không mặc định tên mới đã được duyệt). Theo Điều 2–3 QĐ 2835 (PDF tr. 1), chủ nhiệm chuyển thuyết minh đến các thành viên Hội đồng trước 03 ngày họp phiên chính thức; Hội đồng hoàn thành xét duyệt trước 28/12/2026 (mốc 28/12 không phải ngày họp mặc định). Theo hướng dẫn gửi hồ sơ nội bộ, nhóm không chủ động hỏi ngày giờ họp trên nhóm Zalo.",
+      "cs10_say_before": "Dạ thưa Thầy Chủ tịch và quý Thầy Cô, em và Giảng viên hướng dẫn đã điều chỉnh phạm vi nghiên cứu tập trung vào sinh viên Khoa Kinh tế và đã nộp giấy tờ minh chứng cho Khoa theo tên mới. Tuy nhiên, Quyết định vẫn ghi tên đăng ký ban đầu. Em kính xin Hội đồng cho phép em trình bày theo tên trong bản thuyết minh để Hội đồng xem xét ạ.",
+      "cs10_say_after": "Dạ, em kính đề nghị Thư ký ghi nhận kết luận thực tế của Hội đồng về tên đề tài vào biên bản CS10 ạ.",
       "councils": [
         {
           "id": "h1",
-          "label": "HĐ 1 (Nhóm mình)",
-          "focus": "Đo năng lực GenAI (4 thành phần) → CA ở 08 ngành Khoa KT."
+          "label": "Hồ Sỹ Hoàng Minh (QĐ 2835: HĐ 1, Mục II)",
+          "focus": "Đo **năng lực GenAI (4 thành phần) → CA** ở **08 ngành Khoa KT** (tin nhắn mẫu trong Hướng dẫn gửi Hội đồng ghi **STT 9**, Khoa Kinh tế; không đồng nhất STT 9 với Hội đồng 1 trên QĐ 2835)."
         },
         {
           "id": "h2",
-          "label": "HĐ 2 (Nguyễn Yến Nhi*)",
-          "focus": "Pháp luật & quyền tác giả (*không phải Dương Mai Yến Nhi)."
+          "label": "Nguyễn Yến Nhi (QĐ 2835: HĐ 2, Mục II)",
+          "focus": "**Pháp luật về quyền tác giả** khi dùng AI (cùng 7 thành viên Hội đồng trên QĐ 2835; khác bạn **Dương Mai Yến Nhi** của nhóm mình)."
         },
         {
           "id": "h3",
-          "label": "HĐ 3 (Nguyễn Ngọc Minh Châu)",
-          "focus": "Ý định sử dụng AI (trước hành vi), chỉ trong ngành Kế toán."
+          "label": "Nguyễn Ngọc Minh Châu (QĐ 2835: HĐ 3, Mục II)",
+          "focus": "Nghiên cứu **ý định sử dụng AI** trong học tập và nghiên cứu khoa học của sinh viên **ngành Kế toán** (cùng 7 thành viên Hội đồng trên QĐ 2835)."
         }
       ],
       "source_refs": [
         {
           "section_id": "sec-1",
-          "label": "CS8b §1 · Tên đề tài"
+          "label": "CS8b §1 & §8 (PDF tr. 1–3)"
         },
         {
           "section_id": "sec-7",
-          "label": "CS8b §13 · Phạm vi"
+          "label": "CS8b §13 · Phạm vi (PDF tr. 10)"
         }
       ]
     },
@@ -853,40 +1004,58 @@ window.NCKH_CURRICULUM = {
       {
         "id": "g1",
         "label": "1. Công cụ đo lường",
-        "gap": "Chưa có nghiên cứu trong nước ghép đủ 4 thành phần GenAI-LLs + CAAS-SF ở Tây Nguyên.",
-        "response": "Chuyển ngữ 5 bước (dịch xuôi/ngược, CVI, phỏng vấn nhận thức n = 30) 16 mục GenAI-LLs + 12 mục CAAS-SF.",
+        "gap_short": "Chưa kết hợp GenAI-LLs (4 thành phần) với CAAS ở Tây Nguyên",
+        "gap_meta": "Trong tài liệu đã rà soát",
+        "resp_short": "Chuyển ngữ 5 bước · Thử n = 30",
+        "resp_meta": "16 GenAI-LLs + 12 CAAS-SF · Đánh giá thang đo trên mẫu chính khi đủ điều kiện",
+        "gap": "Trong phạm vi tài liệu đã rà soát, chưa ghi nhận nghiên cứu kết hợp đồng bộ GenAI-LLs đủ bốn thành phần với thang CAAS để đo khả năng thích ứng nghề nghiệp của sinh viên tại Tây Nguyên.",
+        "prior_contrast": "Đỗ Văn Hùng & cs. (2026) đo năng lực AI nói chung bằng 26 mục chưa gắn CA; Peculea (2026) thử thang GenAI-LLs gốc (Gümüş & Kara, 2025) trên 138 SV kỹ thuật tại Romania, thu 4 nhân tố khác cách nhóm bản gốc và đề nghị kiểm định tiếp.",
+        "response": "Kiểm tra quyền sử dụng bản thích ứng; chuyển ngữ 5 bước (2 dịch xuôi, tổng hợp, dịch ngược, CVI, phỏng vấn nhận thức & khảo sát thử 30 SV) bộ 16/29 mục GenAI-LLs (Gümüş & Kara, 2025) + bản rút gọn 12 mục CAAS-SF (Maggiori và cs., 2017), sau đó đánh giá độ nhất quán nội tại và khám phá cấu trúc từng thang trên mẫu chính khi dữ liệu phù hợp.",
+        "bridge_outcome": "Hoàn tất thử với 30 SV trước 01/03/2027 để rà cách hiểu; đánh giá cấu trúc thang trên mẫu chính",
         "source_refs": [
           {
             "section_id": "sec-4",
-            "label": "CS8b §10 · Tổng quan"
+            "label": "CS8b §10 · Tổng quan (PDF tr. 4–7)"
           }
         ]
       },
       {
         "id": "g2",
         "label": "2. Dữ liệu thực chứng",
-        "gap": "Bài trước thường gộp AI làm 1 biến hoặc khảo sát ngành kỹ thuật / cựu sinh viên.",
-        "response": "OLS 2 khối tách đóng góp riêng của NA, PLS, AL, CT sau khi kiểm soát GPA hệ 4, Giới, Khóa, Ngành.",
+        "gap_short": "Chưa rõ liên hệ riêng 4 thành phần với CA ở KT Tây Nguyên",
+        "gap_meta": "Trong tài liệu đã rà soát",
+        "resp_short": "OLS 2 khối tách riêng 4 biến X",
+        "resp_meta": "Điều chỉnh Giới · Khóa · Ngành · GPA hệ 4",
+        "gap": "Trong phạm vi tài liệu đã rà soát, chưa ghi nhận nghiên cứu làm rõ mối liên hệ riêng của từng thành phần NA, PLS, AL, CT với khả năng thích ứng nghề nghiệp của sinh viên khối ngành kinh tế vùng Tây Nguyên.",
+        "prior_contrast": "Nguyễn Văn Thủy (2023) khảo sát 240 người đã tốt nghiệp và đo năng lực số; Trần Nam Quốc & cs. (2026) đo AI tổng hợp với sẵn sàng công việc; Testa & cs. (2026) đo AI chung; Huang (2026) khảo sát SV kỹ thuật–nghề nghiệp đã thực tập.",
+        "response": "Khi dữ liệu đáp ứng điều kiện đo lường và phân tích tại CS8b §14.2d, nhóm ước lượng OLS khám phá 2 khối: Khối 1 gồm các biến kiểm soát; Khối 2 bổ sung đồng thời NA, PLS, AL, CT.",
+        "bridge_outcome": "Hệ số hồi quy mô tả liên hệ riêng từng thành phần; ΔR² là phần giải thích tăng thêm của cả 4 biến",
         "source_refs": [
           {
             "section_id": "sec-8",
-            "label": "CS8b §14.2d · OLS 2 khối"
+            "label": "CS8b §14.2d · OLS 2 khối (PDF tr. 13–14)"
           }
         ]
       },
       {
         "id": "g3",
         "label": "3. Giải pháp đào tạo",
-        "gap": "Khoa chưa có số liệu đo ngay khi SV K23–K25 đang học để thiết kế tập huấn sát nhu cầu.",
-        "response": "Hoàn thành 02 báo cáo thực chứng; trong đó báo cáo khuyến nghị bàn giao Khoa Kinh tế, gửi Phòng CTSV tham khảo.",
+        "gap_short": "Trong tài liệu đã rà, chưa ghi nhận đề xuất đồng bộ 4 kỹ năng GenAI gắn CA tại Khoa KT",
+        "gap_meta": "Khoa Kinh tế ĐHTN",
+        "resp_short": "Khảo sát K23–K25 đang học",
+        "resp_meta": "Đề xuất sát thực tế + góp ý hội thảo",
+        "gap": "Trong phạm vi tài liệu đã rà soát, chưa ghi nhận đề xuất đồng bộ kết hợp rèn luyện bốn thành phần năng lực GenAI với nâng cao khả năng thích ứng nghề nghiệp cho sinh viên đang học tại Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+        "prior_contrast": "Lý Ngọc Tuyên & cs. (2024): trong 1.115 SV tốt nghiệp được khảo sát có 971 người có việc làm (87,1%); riêng Khoa KT trong 286 người đã có việc có 210 người đúng ngành (73,4%) — không đo CA hay năng lực GenAI.",
+        "response": "Khảo sát bằng bảng hỏi tự điền trực tuyến qua kênh lớp cho sinh viên K23–K25 thuộc 08 ngành để đề xuất đồng bộ nội dung rèn luyện bốn kỹ năng GenAI gắn với nâng cao CA, hoàn thiện qua góp ý hội thảo T9.",
+        "bridge_outcome": "Có căn cứ chọn kỹ năng cần bồi dưỡng và nội dung tư vấn nghề nghiệp",
         "source_refs": [
           {
             "section_id": "sec-10",
-            "label": "CS8b §16 · Sản phẩm"
+            "label": "CS8b §16 · Sản phẩm (PDF tr. 18)"
           },
           {
             "section_id": "sec-11",
-            "label": "CS8b §17 · Chuyển giao"
+            "label": "CS8b §17 · Chuyển giao (PDF tr. 18)"
           }
         ]
       }
@@ -898,12 +1067,12 @@ window.NCKH_CURRICULUM = {
         {
           "id": "r1",
           "label": "01 Báo cáo tổng kết đề tài & hồ sơ lưu trữ",
-          "recipient_note": "Nộp Nhà trường khi nghiệm thu (kết quả 4 nội dung & giới hạn; không bàn giao định danh người trả lời)."
+          "recipient_note": "Nộp Nhà trường sau nghiệm thu (gồm kết quả 4 nội dung & giới hạn nghiên cứu; không bàn giao định danh người trả lời)."
         },
         {
           "id": "r2",
-          "label": "01 Báo cáo khuyến nghị bồi dưỡng GenAI & CA",
-          "recipient_note": "Bàn giao Khoa Kinh tế, gửi Phòng CTSV & Nhà trường tham khảo; Bộ môn QTKD tham khảo kết quả tổng hợp trong giảng dạy."
+          "label": "01 Báo cáo khuyến nghị bồi dưỡng GenAI & hỗ trợ CA",
+          "recipient_note": "Hoàn thiện báo cáo khuyến nghị theo góp ý hội thảo tháng 9/2027. Sau khi đề tài hoàn thành và được nghiệm thu, nhóm dự kiến bàn giao báo cáo cho Khoa Kinh tế và gửi Phòng Công tác Sinh viên tham khảo. Báo cáo cũng là tài liệu tham khảo cho Nhà trường; Bộ môn Quản trị Kinh doanh có thể sử dụng kết quả tổng hợp làm tài liệu minh họa trong giảng dạy."
         }
       ]
     },
@@ -911,136 +1080,194 @@ window.NCKH_CURRICULUM = {
       "x": [
         {
           "id": "NA",
+          "hyp": "H1 (+)",
           "label": "Phân tích nhu cầu",
-          "icon": "assets/icons/ico_na.png"
+          "en": "Needs Analysis",
+          "items": "4 mục GenAI-LLs (Gümüş & Kara, 2025 · NA1–NA4)",
+          "icon": "assets/icons/ico_na.png",
+          "plain": "Nhận diện đúng khi nào cần dùng GenAI, xác định thông tin cần tìm và chọn công cụ phù hợp với nhiệm vụ học tập.",
+          "sample_items": "Bảng 2 (PDF tr. 16, tr. in 15) · NA1: Tôi có thể chọn đúng công cụ AI tạo sinh cho nội dung mình cần. · NA3: Ở từng giai đoạn giải quyết một vấn đề, tôi có thể quyết định mình có cần dùng công cụ AI tạo sinh hay không.",
+          "hyp_text": "H1: Năng lực phân tích nhu cầu sử dụng trí tuệ nhân tạo tạo sinh (NA) có ảnh hưởng cùng chiều đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+          "mechanism": "Theo lý thuyết CCT, nhóm kỳ vọng năng lực này gắn với định hướng tương lai (Quan tâm) và lập kế hoạch dùng công cụ có chủ đích (Kiểm soát)."
         },
         {
           "id": "PLS",
+          "hyp": "H2 (+)",
           "label": "Câu lệnh & Ngôn ngữ",
-          "icon": "assets/icons/ico_pls.png"
+          "en": "Prompt and Language Skills",
+          "items": "4 mục GenAI-LLs (Gümüş & Kara, 2025 · PLS1–PLS4)",
+          "icon": "assets/icons/ico_pls.png",
+          "plain": "Diễn đạt yêu cầu rõ ràng, nhận ra điểm thiếu sót trong phản hồi và tinh chỉnh câu lệnh phù hợp từng công cụ GenAI.",
+          "sample_items": "Bảng 2 (PDF tr. 16, tr. in 15) · PLS1: Tôi có thể nhập câu lệnh chi tiết vào công cụ AI tạo sinh để nhận được nội dung mình cần. · PLS3: Tôi có thể nhận ra điểm còn thiếu trong câu lệnh dựa trên nội dung do AI tạo sinh đưa ra.",
+          "hyp_text": "H2: Kỹ năng câu lệnh và ngôn ngữ tương tác GenAI (PLS) có ảnh hưởng cùng chiều đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+          "mechanism": "Theo cơ chế SCCT (Lent và cs., 1994), nhóm kỳ vọng trải nghiệm thành công khi làm chủ câu lệnh củng cố niềm tin năng lực bản thân (Tự tin & Kiểm soát), không kiểm định trung gian trực tiếp."
         },
         {
           "id": "AL",
+          "hyp": "H3 (+)",
           "label": "Tự chủ học tập",
-          "icon": "assets/icons/ico_al.png"
+          "en": "Autonomous Learning",
+          "items": "4 mục GenAI-LLs (Gümüş & Kara, 2025 · AL1–AL4)",
+          "icon": "assets/icons/ico_al.png",
+          "plain": "Chủ động dùng GenAI để nhận phản hồi, tự đánh giá kết quả, chất lượng nhiệm vụ và theo dõi tiến độ tích lũy kiến thức cá nhân.",
+          "sample_items": "Bảng 2 (PDF tr. 16, tr. in 15) · AL1: Tôi có thể dùng AI tạo sinh để nhận phản hồi về những gì mình đã học. · AL3: Tôi có thể dùng AI tạo sinh để nắm rõ tiến độ học tập chung của mình trong một lĩnh vực.",
+          "hyp_text": "H3: Năng lực tự chủ học tập với GenAI (AL) có ảnh hưởng cùng chiều đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+          "mechanism": "Theo lý thuyết CCT, nhóm kỳ vọng thói quen tự điều chỉnh việc học gắn với tự quản trị lộ trình (Kiểm soát) và chủ động khám phá kỹ năng mới (Tò mò)."
         },
         {
           "id": "CT",
+          "hyp": "H4 (+)",
           "label": "Tư duy phản biện",
-          "icon": "assets/icons/ico_ct.png"
+          "en": "Critical Thinking",
+          "items": "4 mục GenAI-LLs (Gümüş & Kara, 2025 · CT1–CT4)",
+          "icon": "assets/icons/ico_ct.png",
+          "plain": "Đặt câu hỏi chất vấn, phát hiện sự thiên lệch và đối chiếu đầu ra của GenAI với nguồn độc lập, phân biệt tri thức khoa học với quan điểm chủ quan.",
+          "sample_items": "Bảng 2 (PDF tr. 16, tr. in 15) · CT2: Tôi có thể rút ra kết luận hợp lý về sự thiên lệch trong nội dung mà AI tạo sinh đưa ra. · CT3: Tôi đối chiếu với các nguồn khác để đánh giá độ chính xác của nội dung do AI tạo sinh đưa ra.",
+          "hyp_text": "H4: Tư duy phản biện khi sử dụng GenAI (CT) có ảnh hưởng cùng chiều đến khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên.",
+          "mechanism": "Theo lý thuyết CCT, nhóm kỳ vọng việc thẩm định đa chiều gắn với khám phá bản chất vấn đề (Tò mò) và không lệ thuộc thụ động vào công cụ (Kiểm soát)."
         }
       ],
       "y": {
         "id": "CA",
         "label": "Khả năng thích ứng nghề nghiệp",
-        "items": "12 mục CAAS-SF",
+        "en": "Career Adaptability",
+        "items": "12 mục CAAS-SF (Câu 1–12; quy ước ký hiệu trong sổ tay: CA1–CA12)",
         "icon": "assets/icons/ico_ca.png",
+        "plain": "Điểm sinh viên tự đánh giá qua 12 mục CAAS-SF (3 mục cho mỗi nhóm) về 4 nguồn lực tâm lý tự điều chỉnh trước thay đổi nghề nghiệp (do Maggiori và cs., 2017 phát triển từ CAAS 24 mục của Savickas & Porfeli, 2012).",
+        "scale_note": "Giữ đủ 12 mục và 4 nhóm, đổi neo trả lời sang thang đồng ý 5 mức (1 = Hoàn toàn không đồng ý → 5 = Hoàn toàn đồng ý) cho đồng bộ GenAI-LLs; kết quả gốc không thay cho đánh giá bản thích ứng trên mẫu nghiên cứu.",
         "four_c": [
           {
             "en": "Concern",
-            "vi": "Quan tâm"
+            "vi": "Quan tâm",
+            "desc": "Định hướng và chuẩn bị tương lai"
           },
           {
             "en": "Control",
-            "vi": "Kiểm soát"
+            "vi": "Kiểm soát",
+            "desc": "Tự chủ, chịu trách nhiệm quyết định"
           },
           {
             "en": "Curiosity",
-            "vi": "Tò mò"
+            "vi": "Tò mò",
+            "desc": "Chủ động tìm hiểu cơ hội & bản thân"
           },
           {
             "en": "Confidence",
-            "vi": "Tự tin"
+            "vi": "Tự tin",
+            "desc": "Tin vào năng lực giải quyết thách thức"
           }
         ]
       },
       "controls": [
         {
           "id": "gender",
-          "label": "Giới tính (Nữ = 0)"
+          "label": "Giới tính (biến giả · nhóm tham chiếu: Nữ)"
         },
         {
           "id": "cohort",
-          "label": "Khóa (K23 = 0)"
+          "label": "Khóa học (2 biến giả · nhóm tham chiếu: K23)"
         },
         {
           "id": "major",
-          "label": "Ngành (Kế toán = 0*)"
+          "label": "Ngành (các biến giả · nhóm tham chiếu: Kế toán*)"
         },
         {
           "id": "gpa",
-          "label": "GPA hệ 4 (liên tục)"
+          "label": "GPA hệ 4 (biến liên tục)"
         }
       ],
-      "control_note": "*Ngành < 10 phiếu đủ dữ liệu loại khỏi OLS chính, không gộp vào nhóm tham chiếu. Câu 29–34 chỉ mô tả bối cảnh.",
-      "guardrail": "Mô hình 1 tầng trực tiếp — KHÔNG biến trung gian, KHÔNG biến điều tiết. Mũi tên biểu thị liên hệ thống kê, không khẳng định nhân quả.",
+      "control_plain": "Khối 1 điều chỉnh theo giới tính, khóa học, ngành và GPA hệ 4 trước khi Khối 2 đưa đồng thời NA, PLS, AL, CT vào trên cùng tập phiếu đủ dữ liệu để xem xét liên hệ riêng và ΔR² của cả khối bốn biến.",
+      "control_note": "*Ngành có dưới 10 phiếu đủ dữ liệu được loại khỏi tập ước lượng OLS chính (vẫn mô tả riêng & kiểm tra độ nhạy; xem 5C). Câu 29–34 chỉ mô tả bối cảnh.",
+      "equation": "CA = β₀ + Σγⱼ·Controlⱼ + β₁·NA + β₂·PLS + β₃·AL + β₄·CT + ε",
+      "guardrail": "Mô hình 1 tầng trực tiếp (không biến trung gian hay điều tiết). 'Ảnh hưởng cùng chiều' trong H1–H4 là kỳ vọng nghiên cứu trên thiết kế cắt ngang, không phải quan hệ nhân quả.",
       "source_refs": [
         {
           "section_id": "sec-8",
-          "label": "CS8b §14.2c–d · Thiết kế phân tích"
+          "label": "CS8b §14.2e · Mô hình & H1–H4 (PDF tr. 14–16)"
         }
       ]
     },
     "timeline": [
       {
         "id": "t1",
-        "when": "Trước 01/03/2027",
-        "label": "Pilot & Khóa phiếu",
-        "detail": "Phỏng vấn nhận thức & thử n = 30 SV rà câu chữ; tách 100% khỏi mẫu chính ≥ 160 và không chạy EFA.",
+        "when": "T1–T3/2027 · Thử n = 30 xong trước 01/03",
+        "span": "Tháng 1–3/2027",
+        "label": "Đề cương, thang đo & Thử n = 30",
+        "detail": "T1–T2 hoàn thiện đề cương; T1–T3 thực hiện ND1 (chuyển ngữ 5 bước & thử n = 30 hoàn tất trước 01/03/2027).",
         "deep": {
-          "title": "Mốc 1 · Chuẩn hóa thang đo & Pilot n = 30 (T1–T2/2027)",
+          "title": "Chặng 1 · Đề cương, chuẩn hóa thang đo & Thử n = 30 (T1–T3/2027)",
+          "milestone": "T1–T2/2027: Xây dựng đề cương chi tiết và hoàn thiện hồ sơ thuyết minh (sản phẩm §15.2: Thuyết minh đề tài được duyệt; khác với phiên Hội đồng xét duyệt theo QĐ 2835 hoàn thành trước 28/12/2026) · T1–T3/2027: ND1 (khảo sát thử 30 SV xong trước 01/03/2027)",
           "bullets": [
-            "Dịch xuôi – dịch ngược (Brislin, 1970) và đánh giá chuyên gia CVI (Polit & Beck, 2006) trên 28 mục gốc.",
-            "Phỏng vấn nhận thức & khảo sát thử n = 30 SV xong trước 01/03/2027 để sửa câu khó hiểu trước khi khóa biểu mẫu.",
-            "Tách riêng 100% khỏi mẫu chính ≥ 160: không chạy EFA và không gộp chung."
+            "**T1–T2/2027:** Xây dựng đề cương chi tiết và hoàn thiện hồ sơ thuyết minh (sản phẩm theo §15.2: Thuyết minh đề tài được duyệt; không đồng nhất với phiên Hội đồng xét duyệt theo QĐ 2835 hoàn thành trước 28/12/2026).",
+            "**T1–T3/2027 (ND1):** Hệ thống hóa lý luận CCT/SCCT và tổng quan; kiểm tra quyền sử dụng và chuyển ngữ 5 bước bộ 28 mục (2 bản dịch xuôi độc lập, tổng hợp, dịch ngược Brislin 1970, CVI Polit & Beck 2006) kèm phỏng vấn nhận thức / khảo sát thử **30 sinh viên xong trước 01/03/2027**.",
+            "**Ranh giới bắt buộc:** Phiếu thử của 30 SV tách riêng 100% khỏi mẫu chính thức và theo thiết kế đề tài không dùng làm mẫu EFA chính thức."
           ],
-          "say_tip": "“30 phiếu thử chỉ để rà câu chữ tiếng Việt trước ngày 01/03, không gộp vào 160 phiếu chính và không dùng chạy EFA ạ.”",
+          "deliverables": "Thuyết minh đề tài được duyệt · 01 Báo cáo ND1 (cơ sở lý luận, thực tiễn & bộ phiếu hoàn thiện sau thử nghiệm).",
+          "say_tip": "“ND1 kéo dài tháng 1–3 nhưng 30 sinh viên khảo sát thử hoàn tất trước 01/03 để rà câu chữ, tách riêng hoàn toàn khỏi mẫu chính ạ.”",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2b · Quy trình pilot"
+              "label": "CS8b §14.2b (PDF tr. 11)"
+            },
+            {
+              "section_id": "sec-9",
+              "label": "CS8b §15.2 (PDF tr. 17–18)"
             }
           ]
         }
       },
       {
         "id": "t2",
-        "when": "01/03 – 01/04/2027",
-        "label": "Thu mẫu 8 ngành",
-        "detail": "Rút cụm phân tầng Hamilton: 9 lớp chính + tối đa 7 dự phòng; KHÔNG câu lọc đầu phiếu (đối chiếu Phần I–III; Câu 30 không thay tiêu chí đã từng dùng).",
+        "when": "T3–T6/2027 · Thu phiếu 01/03–01/04",
+        "span": "Tháng 3–6/2027",
+        "label": "Thu mẫu 8 ngành & Rà dữ liệu",
+        "detail": "Thu phiếu 01/03–01/04/2027 (9 lớp chính + mở dự phòng khi ngành thiếu chỉ tiêu theo thứ tự khóa sẵn); rà sạch T5–T6.",
         "deep": {
-          "title": "Mốc 2 · Thu thập số liệu chính thức (01/03 – 01/04/2027)",
+          "title": "Chặng 2 · Thu thập số liệu 08 ngành & Rà soát dữ liệu (T3–T6/2027)",
+          "milestone": "T3–T4/2027: ND2 (thu phiếu chính thức 01/03–01/04/2027) · T5–T6/2027: Báo cáo tiến độ & chốt dữ liệu mã hóa",
           "bullets": [
-            "Rút cụm lớp phân tầng 08 ngành từ khung 1.639 SV / 31 lớp: **9 lớp chính** (+ tối đa **7 lớp dự phòng** nếu thiếu chỉ tiêu).",
-            "KHÔNG đặt câu lọc ở đầu phiếu; thông báo rõ tiêu chí qua kênh lớp và đối chiếu Phần I–III ở bước làm sạch.",
-            "Không đồng nhất Câu 30 ('tần suất 30 ngày qua') với tiêu chí 'đã từng sử dụng GenAI trong học tập'."
+            "**Thu phiếu chính thức (§14.2b):** Rút ngẫu nhiên cụm lớp trong 8 tầng ngành (9 lớp chính, CNTC mời cả 2 lớp đợt chính). Sau mốc rà soát tiến độ, chỉ mở lần lượt lớp dự phòng theo thứ tự đã khóa ở ngành chưa đủ chỉ tiêu Hamilton; không loại phiếu hợp lệ vượt chỉ tiêu.",
+            "**Kỷ luật sàng lọc:** Không đặt câu lọc đầu phiếu; thông báo tiêu chí qua kênh lớp và đối chiếu Phần I–III khi làm sạch (Câu 30 không thay tiêu chí đã từng dùng GenAI).",
+            "**T5–T6/2027:** Lập báo cáo tiến độ thực hiện đề tài, kiểm tra trùng/thiếu và chốt bộ dữ liệu đã mã hóa trên Excel phục vụ phân tích."
           ],
-          "say_tip": "“Nhóm phát phiếu theo 9 lớp chính cộng tối đa 7 dự phòng để phủ đủ 8 ngành, mục tiêu ≥ 160 phiếu hợp lệ ạ.”",
+          "deliverables": "01 Báo cáo ND2 (đánh giá thực trạng & thống kê mô tả theo mẫu khảo sát) · Báo cáo tiến độ & Bộ dữ liệu đã mã hóa.",
+          "say_tip": "“Thu chính thức từ 01/03 đến 01/04 trên 9 lớp chính; chỉ mở lớp dự phòng theo thứ tự khóa sẵn nếu ngành thiếu chỉ tiêu, tháng 5–6 rà sạch và chốt dữ liệu ạ.”",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2b · Thu mẫu 8 ngành"
+              "label": "CS8b §14.2b (PDF tr. 11–12)"
+            },
+            {
+              "section_id": "sec-9",
+              "label": "CS8b §15.2 (PDF tr. 17–18)"
             }
           ]
         }
       },
       {
         "id": "t3",
-        "when": "T6 – T12/2027",
-        "label": "SPSS 26.0 & Nghiệm thu",
-        "detail": "Alpha → EFA tách thang → OLS 2 khối (VIF, phần dư, Cook; bỏ DW chính & không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận).",
+        "when": "T6–T12/2027 · Hội thảo T9 · Lưu trữ T12",
+        "span": "Tháng 6–12/2027",
+        "label": "SPSS 26.0, Hội thảo & Nghiệm thu",
+        "detail": "T6–T8 SPSS (ND3) · T8–T9 khuyến nghị (ND4) · T9 hội thảo · T9–T10 tổng kết · T11–T12 nghiệm thu · T12 lưu trữ.",
         "deep": {
-          "title": "Mốc 3 · Phân tích SPSS 26.0, Hội thảo & Nghiệm thu (T6–T12/2027)",
+          "title": "Chặng 3 · Phân tích SPSS 26.0, Hội thảo & Nghiệm thu (T6–T12/2027)",
+          "milestone": "T6–T8: ND3 · T8–T9: ND4 · T9: Hội thảo · T9–T10: Tổng kết · T11–T12: Nghiệm thu · T12: Lưu trữ",
           "bullets": [
-            "T6–T8/2027: Làm sạch Excel → chạy IBM SPSS Statistics 26.0 qua 3 chặng (Alpha → EFA tách thang → OLS 2 khối khám phá).",
-            "T9/2027: Tổ chức hội thảo khoa học góp ý để hoàn thiện báo cáo khuyến nghị.",
-            "T11–T12/2027: Hoàn thiện 02 báo cáo sản phẩm và nộp hồ sơ nghiệm thu cấp cơ sở."
+            "**T6–T8/2027 (ND3):** Đánh giá thang đo (Cronbach's Alpha, EFA tách riêng) trước khi ước lượng OLS 2 khối khám phá trên IBM SPSS Statistics 26.0 khi đáp ứng điều kiện Mục 14.2d.",
+            "**T8–T9/2027 (ND4 & Hội thảo):** Dự thảo khuyến nghị (T8–T9) và tổ chức **Hội thảo khoa học (T9/2027)** lấy ý kiến chuyên gia để hoàn thiện báo cáo khuyến nghị.",
+            "**T9–T12/2027:** Viết bản thảo tổng kết (T9–T10) → Nghiệm thu cấp cơ sở và chỉnh sửa theo góp ý Hội đồng (T11–T12) → Hoàn thiện hồ sơ và nộp sản phẩm lưu trữ (T12/2027)."
           ],
-          "say_tip": "“Từ tháng 6–8 chạy SPSS 26.0 theo 3 chặng, tháng 9 hội thảo lấy góp ý và tháng 11–12 hoàn tất 2 báo cáo nghiệm thu ạ.”",
+          "deliverables": "01 báo cáo ND3; 01 báo cáo ND4; biên bản hội thảo và báo cáo khuyến nghị hoàn thiện; bản thảo tổng kết; báo cáo chỉnh sửa sau nghiệm thu; biên bản nghiệm thu, bản tổng kết hoàn chỉnh và hồ sơ lưu trữ (đầu ra theo tiến độ; tổng sản phẩm chính thức ở Mục 16 vẫn là 02 báo cáo).",
+          "say_tip": "“Tháng 6–8 chạy SPSS theo điều kiện §14.2d, tháng 8–9 dự thảo khuyến nghị và tháng 9 hội thảo góp ý, tháng 9–10 viết tổng kết, tháng 11–12 nghiệm thu và nộp lưu trữ ạ.”",
           "source_refs": [
             {
               "section_id": "sec-9",
-              "label": "CS8b §15.2 · Tiến độ 12 tháng"
+              "label": "CS8b §15.2 (PDF tr. 17–18)"
+            },
+            {
+              "section_id": "sec-10",
+              "label": "CS8b §16 (PDF tr. 18)"
             }
           ]
         }
@@ -1050,17 +1277,19 @@ window.NCKH_CURRICULUM = {
       {
         "id": "s1",
         "icon": "assets/icons/ico_spss_clean.png",
-        "label": "Làm sạch & Alpha",
-        "rule": "α ≥ 0,70 · CITC ≥ 0,30",
+        "label": "Làm sạch, Mô tả & Alpha",
+        "rule": "Mốc tham khảo α ≥ 0,70 · CITC ≥ 0,30",
+        "gate_pass": "Đủ căn cứ đo lường → Sang EFA tách thang",
+        "gate_stop": "Không tự loại mục chỉ vì đẩy Alpha",
         "deep": {
-          "title": "Chặng 1 · Làm sạch Excel & Cronbach's Alpha",
-          "meaning": "Kiểm tra xem các câu hỏi trong cùng một nhóm năng lực (ví dụ 4 câu NA) có đang đo cùng một ý ổn định hay không.",
-          "thresholds": "Mốc tham khảo: Cronbach's Alpha **α ≥ 0,70** và hệ số tương quan biến – tổng hiệu chỉnh **CITC ≥ 0,30**.",
-          "stop_rule": "Nếu thang đo α < 0,70 hoặc loại mục vẫn không đạt → dừng diễn giải riêng biến đó và báo cáo trung thực thay vì ép chạy.",
+          "title": "Chặng 1 · Làm sạch Excel, Thống kê mô tả & Cronbach's Alpha (§14.2c–d)",
+          "meaning": "Trên Excel (§14.2c): ghi số phiếu bị loại và lý do, kiểm trùng, mã hóa bảo mật (chỉ báo cáo mức tổng hợp) và thống kê dữ liệu thiếu theo mục hỏi, nhóm sàng lọc, lớp. Không gán 0 cho mục không áp dụng hoặc điền trung bình tự động. Báo cáo số phiếu thực tế sử dụng cho từng phân tích, gồm thống kê mô tả, đánh giá độ tin cậy, EFA, tương quan và hồi quy khi thực hiện. Trên SPSS 26.0 (§14.2d): chạy thống kê mô tả (tần số, tỷ lệ %, Mean, SD; mô tả CA theo giới, khóa, ngành).",
+          "thresholds": "Đánh giá độ nhất quán nội tại theo cấu trúc lý thuyết với **mốc tham khảo α ≥ 0,70** và **CITC ≥ 0,30** (không phải nút đạt/trượt cứng). Các mốc này không tự chứng minh tính đơn hướng hay làm căn cứ duy nhất để loại mục hỏi.",
+          "stop_rule": "Nếu dữ liệu thiếu đáng kể hoặc nhóm đủ và thiếu khác nhau về đặc điểm quan sát: đối chiếu hai nhóm và kiểm tra độ nhạy khi có căn cứ về cơ chế thiếu; nếu thiếu căn cứ, chỉ báo cáo các phân tích đủ điều kiện áp dụng.",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2d · Chặng 1 Alpha"
+              "label": "CS8b §14.2c–d (PDF tr. 12–14)"
             }
           ]
         }
@@ -1069,16 +1298,18 @@ window.NCKH_CURRICULUM = {
         "id": "s2",
         "icon": "assets/icons/ico_spss_efa.png",
         "label": "EFA tách riêng",
-        "rule": "PAF + Promax · Horn 1965",
+        "rule": "PAF + Promax · Horn (1965)",
+        "gate_pass": "Cấu trúc có căn cứ → Tính điểm & OLS",
+        "gate_stop": "Không tách được X: dừng diễn giải riêng · CA thiếu căn cứ: dừng OLS chính",
         "deep": {
-          "title": "Chặng 2 · Nhân tố khám phá EFA (tách riêng từng thang)",
-          "meaning": "Chạy EFA riêng cho GenAI-LLs (16 mục) và riêng cho CAAS-SF (12 mục) để không trộn lẫn biến X với biến Y.",
-          "thresholds": "Phép trích **PAF**, xoay **Promax**, kiểm tra KMO, Bartlett và đối chiếu số nhân tố bằng phân tích song song **Horn (1965)**.",
-          "stop_rule": "Nếu cấu trúc nhân tố không tách bạch hoặc mục bị loại hết → dừng diễn giải riêng thành phần đó và nêu rõ giới hạn.",
+          "title": "Chặng 2 · Nhân tố khám phá EFA tách riêng từng thang (§14.2d)",
+          "meaning": "Khi dữ liệu phù hợp, chạy EFA **riêng** cho 16 mục GenAI-LLs và **riêng** cho 12 mục CAAS-SF để không trộn X với Y. Chỉ lập điểm trung bình các mục tương ứng khi cấu trúc thang có căn cứ đo lường và người trả lời đã trả lời đủ các mục của thang đó; tính tương quan Pearson khi phù hợp.",
+          "thresholds": "Phép trích **PAF**, xoay **Promax**. Báo cáo **KMO, kiểm định Bartlett, tải nhân tố và tải chéo**; cân nhắc số nhân tố dựa trên **phân tích song song (Horn, 1965), đồ thị sườn dốc và nội dung mục hỏi**.",
+          "stop_rule": "Nếu **không tách được một thành phần X**: không diễn giải hệ số riêng hay kết luận giả thuyết tương ứng bị bác bỏ. Nếu **điểm tổng CA không có căn cứ**: không chạy mô hình OLS chính với điểm đó (cấu trúc khác báo cáo riêng như phân tích khám phá).",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2d · Chặng 2 EFA"
+              "label": "CS8b §14.2d · Chặng 2 EFA (PDF tr. 13)"
             }
           ]
         }
@@ -1087,16 +1318,18 @@ window.NCKH_CURRICULUM = {
         "id": "s3",
         "icon": "assets/icons/ico_spss_ols.png",
         "label": "OLS 2 khối",
-        "rule": "VIF < 5 · Cook · ΔR²",
+        "rule": "VIF < 5 (tham khảo) · Phần dư · Cook",
+        "gate_pass": "Báo số phiếu, cụm lớp, R², ΔR² & hệ số",
+        "gate_stop": "Chưa đủ căn cứ suy luận: không mặc định báo p/KTC 95%",
         "deep": {
-          "title": "Chặng 3 · Hồi quy tuyến tính OLS 2 khối khám phá",
-          "meaning": "Đưa 4 biến kiểm soát (Giới, Khóa, Ngành, GPA hệ 4) vào Khối 1 trước, rồi mới thêm 4 năng lực GenAI ở Khối 2 để đo phần giải thích tăng thêm (**ΔR²**).",
-          "thresholds": "Báo cáo **R², ΔR², hệ số hồi quy, VIF (< 5), biểu đồ phần dư, phần dư chuẩn hóa và khoảng cách Cook**.",
-          "stop_rule": "Do mẫu rút theo cụm lớp cắt ngang: **bỏ Durbin–Watson làm kiểm định chính** và **không báo p-value / KTC 95% mặc định** khi chưa đủ căn cứ suy luận.",
+          "title": "Chặng 3 · Hồi quy tuyến tính bội OLS 2 khối khám phá (§14.2d)",
+          "meaning": "Hai khối dùng **cùng tập phiếu đủ dữ liệu** để so sánh R² và ΔR². **Khối 1:** Giới tính (tham chiếu: Nữ), Khóa (2 biến giả, tham chiếu: K23), Ngành (biến giả, tham chiếu: Kế toán; ngành có dưới 10 phiếu đủ dữ liệu — lưu ý CNTC có chỉ tiêu 5 phiếu nên nếu không đạt ≥ 10 phiếu đủ dữ liệu sẽ loại khỏi OLS chính để không gộp vào Kế toán, đồng thời mô tả riêng và kiểm tra độ nhạy), GPA hệ 4 (liên tục). **Khối 2:** Bổ sung đồng thời **NA, PLS, AL, CT**. Báo cáo rõ số phiếu từng mô hình, số cụm lớp thực tế theo ngành, cách mã hóa và nhóm tham chiếu.",
+          "thresholds": "Kiểm tra dạng quan hệ và phương sai sai số bằng **đồ thị phần dư theo giá trị dự báo**; đa cộng tuyến **VIF với mốc tham khảo < 5**; dùng **phần dư chuẩn hóa và khoảng cách Cook** nhận diện quan sát bất thường/ảnh hưởng (đối chiếu dữ liệu gốc sửa lỗi nhập; **phiếu hợp lệ không loại tự động**, có thể đối chiếu kết quả có và không có quan sát ảnh hưởng).",
+          "stop_rule": "Do mẫu được rút theo cụm lớp và đề tài sử dụng IBM SPSS Statistics 26.0 để ước lượng OLS khám phá, nhóm **không áp dụng sai số chuẩn theo cụm và không khẳng định tính độc lập giữa các sinh viên trong cùng lớp** (không dùng Durbin–Watson làm bằng chứng độc lập; §14.2d cũng không nêu tên DW). Khi chưa đủ căn cứ suy luận: **không mặc định báo giá trị p và khoảng tin cậy 95%**; nếu vẫn đủ điều kiện ước lượng khám phá, chỉ báo cáo hệ số hồi quy, R², ΔR² và không kết luận ý nghĩa thống kê hay nhân quả.",
           "source_refs": [
             {
               "section_id": "sec-8",
-              "label": "CS8b §14.2d · Chặng 3 OLS"
+              "label": "CS8b §14.2d · Chặng 3 OLS (PDF tr. 13–14)"
             }
           ]
         }
@@ -1105,75 +1338,75 @@ window.NCKH_CURRICULUM = {
     "onion": [
       {
         "layer_id": "philosophy",
-        "choice": "Thực chứng (Positivism): đo bằng thang Likert & thống kê.",
-        "caveat": "Tự báo cáo vẫn chịu sai lệch chủ quan và thiên lệch phương pháp chung (CMB)."
+        "choice": "Có thể diễn giải theo hướng Thực chứng (đo bằng thang Likert & thống kê); CS8b không tuyên bố trực tiếp triết lý nghiên cứu.",
+        "caveat": "Tự báo cáo chịu sai lệch chủ quan và thiên lệch phương pháp chung (CMB; Podsakoff và cs., 2003). Nguồn bổ sung ngoài 34 tài liệu CS8b: Saunders, M. N. K., Lewis, P., & Thornhill, A. (2023). Research Methods for Business Students (9th ed.). Pearson."
       },
       {
         "layer_id": "approach",
-        "choice": "Diễn dịch: đi từ CCT + SCCT → đặt H1–H4 → thu số liệu kiểm định.",
-        "caveat": "Dùng SCCT lý giải kỳ vọng dương, không đo trực tiếp biến trung gian của SCCT."
+        "choice": "Diễn dịch (cách đọc thiết kế CS8b): dựa vào CCT + SCCT → đặt H1–H4 → thu số liệu kiểm tra.",
+        "caveat": "Dùng CCT và SCCT để lý giải kỳ vọng dương, không đo trực tiếp biến trung gian của SCCT."
       },
       {
         "layer_id": "choice",
-        "choice": "Định lượng chủ đạo (≥ 160 phiếu) + pilot nhận thức n = 30.",
-        "caveat": "Pilot n = 30 chỉ để rà câu chữ trước 01/03; KHÔNG phải nghiên cứu hỗn hợp, KHÔNG gộp mẫu."
+        "choice": "Khảo sát định lượng (mục tiêu ≥ 160 phiếu) + phỏng vấn nhận thức và khảo sát thử 30 SV.",
+        "caveat": "Thử nghiệm 30 SV trước 01/03 chỉ để rà cách hiểu; phiếu thử không gộp mẫu chính và không dùng làm mẫu EFA chính thức; 16/29 mục thu hẹp nội dung hợp tác của AL."
       },
       {
         "layer_id": "strategy",
-        "choice": "Khảo sát cụm lớp phân tầng 08 ngành (9 chính + tối đa 7 dự phòng).",
-        "caveat": "Không suy rộng kết quả ra toàn Trường ĐHTN ngoài 08 ngành Khoa Kinh tế."
+        "choice": "Khảo sát cụm lớp rút ngẫu nhiên trong 08 tầng ngành (9 lớp chính + tối đa 7 lớp dự phòng).",
+        "caveat": "Không mặc nhiên gọi mẫu là 'đại diện' khi chưa có căn cứ xác suất/không phản hồi và không suy rộng toàn Trường."
       },
       {
         "layer_id": "time",
-        "choice": "Cắt ngang (01/03–01/04/2027): đo X và Y cùng một đợt.",
-        "caveat": "Thiết kế cắt ngang KHÔNG cho phép kết luận quan hệ nhân quả tuyệt đối."
+        "choice": "Cắt ngang (01/03–01/04/2027): đo X và Y trong cùng một đợt.",
+        "caveat": "Không biết biến nào thay đổi trước nên không kết luận quan hệ nhân quả (CS8b §14.1)."
       },
       {
         "layer_id": "technique",
-        "choice": "IBM SPSS 26.0: Alpha → EFA tách thang → OLS 2 khối khám phá.",
-        "caveat": "Dữ liệu cụm lớp: bỏ DW làm kiểm định chính; không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận."
+        "choice": "Đánh giá độ nhất quán nội tại bằng Alpha; EFA riêng từng thang khi dữ liệu phù hợp; khi đủ điều kiện mới ước lượng OLS 2 khối.",
+        "caveat": "Cụm lớp cắt ngang: không khẳng định độc lập cùng lớp; chưa đủ căn cứ suy luận thì không mặc định báo p/KTC 95%."
       }
     ],
     "speaking": [
       {
         "id": "sd1",
-        "topic": "1. Liên hệ ≠ Nhân quả",
-        "say": "Xem xét mối liên hệ và mức giải thích thống kê (R², ΔR²) của 4 năng lực GenAI lên CA sau khi kiểm soát biến nền.",
+        "topic": "1. Liên hệ thống kê ≠ Nhân quả",
+        "say": "Nhóm xem từng năng lực GenAI liên hệ thế nào với CA sau khi điều chỉnh các đặc điểm nền. ΔR² cho biết cả bốn năng lực giúp mô hình giải thích thêm bao nhiêu trong mẫu, không cho biết AI gây ra thay đổi.",
         "avoid": "Nhóm chứng minh dùng ChatGPT làm tăng / gây ra khả năng thích ứng nghề nghiệp.",
-        "why": "Thiết kế cắt ngang đo X và Y cùng thời điểm (CS8b §14.1).",
+        "why": "Thiết kế cắt ngang đo X và Y trong cùng một đợt (CS8b §14.1 và §14.2d, PDF tr. 10–11, 13–14).",
         "source_ref": {
           "section_id": "sec-8",
-          "label": "CS8b §14.1"
+          "label": "CS8b §14.1 & §14.2d"
         }
       },
       {
         "id": "sd2",
-        "topic": "2. CA ≠ Sẵn sàng / Có việc",
-        "say": "CA đo 4 nguồn lực tâm lý tự điều chỉnh (Quan tâm, Kiểm soát, Tò mò, Tự tin) của SV khi đang học qua 12 mục CAAS-SF.",
+        "topic": "2. Đo CA ≠ Sẵn sàng hay Có việc",
+        "say": "Thang 12 mục đo mức sinh viên tự đánh giá về quan tâm đến tương lai, kiểm soát lựa chọn, tò mò tìm hiểu và tự tin xử lý khó khăn nghề nghiệp. Thang không đo tỷ lệ có việc làm hay mức độ sẵn sàng nghề nghiệp.",
         "avoid": "Biến Y đo tỷ lệ sinh viên có việc làm hay mức độ sẵn sàng nghề nghiệp.",
-        "why": "Tên CS8b đã đổi sang 'khả năng thích ứng nghề nghiệp' cho khớp CAAS-SF.",
+        "why": "CS8b §14.2e và bảng hỏi Câu 1–12 (PDF tr. 14, 22–23) đo Career Adaptability, khác với Career Readiness.",
         "source_ref": {
           "section_id": "sec-4",
-          "label": "CS8b §10.1.2"
+          "label": "CS8b §10.1.2 & §14.2e"
         }
       },
       {
         "id": "sd3",
         "topic": "3. 1.639 ≠ ≥ 160 ≠ n = 30",
-        "say": "1.639 SV (31 lớp, 8 ngành) là khung chọn mẫu; rút cụm 9 chính (+ tối đa 7 DP) hướng tới ≥ 160 phiếu; pilot n = 30 tách riêng.",
-        "avoid": "Nhóm khảo sát 1.639 SV, hoặc cộng gộp 30 phiếu thử vào cho đủ 190 phiếu.",
-        "why": "Nhầm khung chọn mẫu với cỡ mẫu hoặc gộp phiếu thử sẽ làm sai thiết kế mẫu.",
+        "say": "1.639 là số sinh viên trong khung trước sàng lọc; rút 9 lớp chính và tối đa 7 lớp dự phòng. Nhóm đặt mục tiêu ít nhất 160 phiếu hợp lệ (không loại phiếu hợp lệ vượt chỉ tiêu); 30 sinh viên thử phiếu được tính riêng.",
+        "avoid": "Nhóm khảo sát toàn bộ 1.639 sinh viên, hoặc cộng gộp phiếu khảo sát thử của 30 sinh viên vào mẫu phân tích chính thức.",
+        "why": "CS8b §13–14.2b, PDF tr. 10–12: phân biệt khung chọn mẫu, chỉ tiêu Hamilton, mục tiêu phiếu hợp lệ và mẫu khảo sát thử.",
         "source_ref": {
           "section_id": "sec-7",
-          "label": "CS8b §13–14"
+          "label": "CS8b §13–14.2b"
         }
       },
       {
         "id": "sd4",
-        "topic": "4. Không câu lọc đầu phiếu",
-        "say": "Không đặt câu lọc đầu phiếu; thông báo tiêu chí qua kênh lớp và đối chiếu Phần I–III khi làm sạch (Câu 30 không thay tiêu chí).",
+        "topic": "4. Sàng lọc qua kênh lớp & Câu 30",
+        "say": "§14.2b thông báo tiêu chí qua kênh lớp và đối chiếu Phần I–III khi làm sạch; bảng hỏi 19/12 không đặt câu lọc đầu phiếu. Không dùng trong 30 ngày gần đây không có nghĩa là chưa từng dùng trong học tập.",
         "avoid": "Câu đầu phiếu là câu lọc 'Bạn đã từng dùng GenAI chưa? Nếu chưa thì dừng'.",
-        "why": "CS8b 19/12 (§14.2b) bỏ câu lọc đầu phiếu và tách bạch Câu 30 (tần suất 30 ngày).",
+        "why": "CS8b 19/12 (§14.2b, PDF tr. 11) không đặt câu lọc đầu phiếu và tách bạch Câu 30 (tần suất 30 ngày, PDF tr. 25).",
         "source_ref": {
           "section_id": "sec-8",
           "label": "CS8b §14.2b"
@@ -1181,10 +1414,10 @@ window.NCKH_CURRICULUM = {
       },
       {
         "id": "sd5",
-        "topic": "5. SPSS: bỏ DW chính & p-value",
-        "say": "Dùng SPSS 26.0 kiểm VIF, phần dư, Cook; bỏ DW làm kiểm định chính và không báo p-value/KTC 95% mặc định khi chưa đủ căn cứ suy luận.",
-        "avoid": "Cứ đủ 160 phiếu và DW trong 1,5–2,5 là đương nhiên đọc Sig. < 0,05 để kết luận.",
-        "why": "Dữ liệu cụm lớp cắt ngang phải giữ kỷ luật suy luận ở CS8b §14.2d.",
+        "topic": "5. Dữ liệu theo lớp: giới hạn suy luận",
+        "say": "Nhóm kiểm tra VIF, phần dư và khoảng cách Cook. Khi chưa đủ căn cứ suy luận, nhóm không mặc định báo giá trị p hay khoảng tin cậy 95%; nếu vẫn đủ điều kiện ước lượng, nhóm chỉ diễn giải kết quả ở mức khám phá.",
+        "avoid": "Cứ đủ 160 phiếu và thấy Sig. < 0,05 (hay DW quanh 2) là đương nhiên kết luận ý nghĩa thống kê.",
+        "why": "CS8b §14.2d (PDF tr. 13–14) nêu rõ giới hạn độc lập trong cụm lớp và không mặc định báo p/KTC 95% (nguồn không nêu tên DW).",
         "source_ref": {
           "section_id": "sec-8",
           "label": "CS8b §14.2d"
@@ -1359,10 +1592,10 @@ window.NCKH_CURRICULUM = {
       "abbr": "NCKH",
       "cat": "Nền tảng NCKH",
       "plain": "Cách trả lời một câu hỏi có thật bằng quy trình rõ ràng, thu dữ liệu thật và kiểm chứng được — không dựa vào cảm tính hay ý kiến cá nhân.",
-      "example": "Thay vì nói “dùng AI giúp sinh viên dễ xin việc”, nhóm thu phiếu thật từ sinh viên để kiểm tra xem 4 kỹ năng dùng AI gắn mạnh hay yếu với khả năng thích ứng nghề nghiệp.",
+      "example": "Thay vì đoán miệng “dùng AI nhiều thì thích ứng nghề nghiệp tốt hơn”, nhóm thu phiếu thật từ sinh viên K23–K25 Khoa Kinh tế để kiểm tra 4 kỹ năng dùng GenAI liên hệ mạnh hay yếu với khả năng thích ứng nghề nghiệp (CA).",
       "academic": "Quá trình điều tra có hệ thống, minh bạch quy trình, có thể lặp lại và kiểm chứng bằng bằng chứng thực nghiệm.",
       "ours": "Đề tài NCKH sinh viên năm 2027 cấp cơ sở tại Khoa Kinh tế, Trường ĐHTN.",
-      "watch": "Không gọi đề tài là “chứng minh chắc chắn” khi mới đang bảo vệ đề cương."
+      "watch": "Không gọi đề tài là “chứng minh chắc chắn” khi mới đang xét duyệt đề cương."
     },
     {
       "term": "Nghiên cứu ứng dụng",
@@ -1430,18 +1663,18 @@ window.NCKH_CURRICULUM = {
       "cat": "Lý thuyết & Biến số",
       "plain": "Lý thuyết giải thích cách mỗi người chủ động xây dựng và điều chỉnh con đường nghề nghiệp khi công việc thay đổi.",
       "example": "Một sinh viên KT biết cập nhật xu hướng việc làm (Quan tâm), tự quyết định hướng đi (Kiểm soát), thử học kỹ năng mới (Tò mò) và tin mình xử lý được khó khăn (Tự tin).",
-      "academic": "Career Construction Theory (Savickas, 2005, 2013) — nền tảng gốc của khái niệm 4 chữ C trong CAAS-SF.",
-      "ours": "Sinh ra biến phụ thuộc CA (12 mục CAAS-SF).",
-      "watch": "CCT giải thích biến kết quả CA; còn SCCT giải thích cầu nối từ năng lực GenAI sang CA."
+      "academic": "Career Construction Theory (Savickas, 2005, 2013) — nền tảng của khái niệm 4 chữ C trong CAAS-SF.",
+      "ours": "CCT giải thích vì sao CA gồm bốn nguồn lực giúp người học chuẩn bị và tự điều chỉnh trước thay đổi nghề nghiệp.",
+      "watch": "CCT giải thích biến kết quả CA; còn SCCT giải thích kỳ vọng về mối liên hệ từ năng lực GenAI sang CA."
     },
     {
-      "term": "Lý thuyết Nghề nghiệp Nhận thức – Xã hội",
+      "term": "Lý thuyết Nhận thức Xã hội về Nghề nghiệp",
       "abbr": "SCCT",
       "cat": "Lý thuyết & Biến số",
-      "plain": "Giải thích chuỗi tâm lý: làm chủ công cụ tốt hơn → tự tin hơn vào năng lực bản thân → chủ động hơn trong định hướng nghề nghiệp.",
-      "example": "Sinh viên biết viết câu lệnh rõ và kiểm tra lại kết quả AI sẽ tự tin xử lý bài toán nghề nghiệp, từ đó bớt lo lắng khi thị trường đòi hỏi kỹ năng số.",
-      "academic": "Social Cognitive Career Theory (Lent, Brown & Hackett, 1994) — nhấn mạnh niềm tin năng lực bản thân (self-efficacy).",
-      "ours": "Đóng vai trò cầu nối lý thuyết giải thích vì sao 4 biến GenAI được kỳ vọng liên hệ dương (+) với CA.",
+      "plain": "Giải thích rằng trải nghiệm làm tốt một việc có thể giúp sinh viên tin hơn vào năng lực của mình và chủ động hơn trong chuẩn bị nghề nghiệp.",
+      "example": "Theo SCCT, trải nghiệm thành công khi viết câu lệnh và giải quyết bài tập bằng GenAI có thể củng cố niềm tin của sinh viên vào năng lực bản thân trong quá trình chuẩn bị nghề nghiệp.",
+      "academic": "Social Cognitive Career Theory (Lent, Brown & Hackett, 1994) — nhấn mạnh niềm tin năng lực bản thân (self-efficacy) và kỳ vọng kết quả tích cực.",
+      "ours": "Đề tài dùng SCCT (cùng CCT) để giải thích kỳ vọng liên hệ dương từ 4 biến GenAI sang CA, không đo trực tiếp biến trung gian tâm lý của SCCT.",
       "watch": "Không lẫn vai trò SCCT với CCT khi Thầy Cô hỏi nền lý thuyết."
     },
     {
@@ -1449,9 +1682,9 @@ window.NCKH_CURRICULUM = {
       "abbr": "NA",
       "cat": "Lý thuyết & Biến số",
       "plain": "Biết rõ mình đang cần giải quyết việc gì và chọn đúng công cụ AI phù hợp cho từng bước, thay vì dùng một kiểu cho mọi thứ.",
-      "example": "Khi làm báo cáo nhóm, biết lúc nào dùng AI để phác thảo ý tưởng, lúc nào dùng bảng tính kiểm tra số liệu thật thay vì hỏi AI mọi câu.",
+      "example": "Khi làm báo cáo nhóm, biết lúc nào cần AI gợi ý cấu trúc, lúc nào không cần dùng AI mà tự xử lý.",
       "academic": "Needs Analysis trong thang đo GenAI-LLs (gồm 4 mục NA1–NA4).",
-      "ours": "Biến độc lập của giả thuyết H1 (+).",
+      "ours": "Biến độc lập của giả thuyết H1 (+) — Câu 13–16 (tr. in 22–23; PDF tr. 23–24).",
       "watch": "NA là chọn đúng công cụ theo nhu cầu; còn PLS là kỹ năng viết câu lệnh."
     },
     {
@@ -1460,9 +1693,9 @@ window.NCKH_CURRICULUM = {
       "cat": "Lý thuyết & Biến số",
       "plain": "Biết diễn đạt yêu cầu rõ ràng, cung cấp đủ bối cảnh và tinh chỉnh câu hỏi để AI trả ra đúng thứ mình cần.",
       "example": "Thay vì gõ “viết phân tích doanh thu”, biết nêu rõ đối tượng, dữ liệu, định dạng bảng và yêu cầu giữ nguyên số liệu gốc.",
-      "academic": "Prompting and Language Skills trong thang GenAI-LLs (PLS1–PLS4).",
-      "ours": "Biến độc lập của giả thuyết H2 (+).",
-      "watch": "Không rút gọn thành “chỉ cần biết gõ prompt mẹo vặt” — bao gồm cả khả năng đọc hiểu và chỉnh ngôn ngữ."
+      "academic": "Prompt and Language Skills trong thang GenAI-LLs (PLS1–PLS4).",
+      "ours": "Biến độc lập của giả thuyết H2 (+) — Câu 17–20 (tr. in 23; PDF tr. 24).",
+      "watch": "Không rút gọn thành “chỉ cần biết gõ prompt mẹo vặt” — bao gồm cả khả năng nhận ra điểm thiếu và chỉnh câu lệnh phù hợp từng công cụ."
     },
     {
       "term": "Tự chủ học tập với GenAI",
@@ -1471,17 +1704,17 @@ window.NCKH_CURRICULUM = {
       "plain": "Chủ động dùng AI như người kèm cặp để tự học, tự kiểm tra kiến thức và theo dõi tiến độ học tập của chính mình.",
       "example": "Nhờ AI đặt 5 câu hỏi trắc nghiệm sau buổi học Nguyên lý Kế toán, tự làm trước rồi mới đối chiếu phần sai để học lại.",
       "academic": "Autonomous Learning with GenAI trong thang GenAI-LLs (AL1–AL4).",
-      "ours": "Biến độc lập của giả thuyết H3 (+).",
+      "ours": "Biến độc lập của giả thuyết H3 (+) — Câu 21–24 (tr. in 23; PDF tr. 24).",
       "watch": "Trái ngược với việc phó mặc cho AI làm hộ toàn bộ bài tập."
     },
     {
       "term": "Tư duy phản biện với GenAI",
       "abbr": "CT",
       "cat": "Lý thuyết & Biến số",
-      "plain": "Không tin ngay câu trả lời của AI; biết nghi ngờ, đối chiếu lại nguồn đáng tin cậy và nhận ra chỗ AI nói sai hoặc bịa.",
+      "plain": "Không tin ngay câu trả lời của AI; biết nghi ngờ, đối chiếu lại nguồn đáng tin cậy và nhận ra chỗ AI nói sai hoặc thiên lệch.",
       "example": "AI trích một con số GDP hoặc tên bài báo nghe rất hợp lý, sinh viên mở lại nguồn gốc kiểm tra trước khi đưa vào tiểu luận.",
       "academic": "Critical Thinking with GenAI trong thang GenAI-LLs (CT1–CT4).",
-      "ours": "Biến độc lập của giả thuyết H4 (+).",
+      "ours": "Biến độc lập của giả thuyết H4 (+) — Câu 25–28 (tr. in 23–24; PDF tr. 24–25).",
       "watch": "Khác với NA (chọn công cụ): CT là kiểm chứng và phản biện chất lượng đầu ra."
     },
     {
@@ -1490,9 +1723,9 @@ window.NCKH_CURRICULUM = {
       "cat": "Lý thuyết & Biến số",
       "plain": "Nguồn lực tâm lý giúp sinh viên chủ động chuẩn bị, tự điều chỉnh và xoay xở trước những thay đổi nghề nghiệp qua 4 chữ C: Quan tâm, Kiểm soát, Tò mò, Tự tin.",
       "example": "Khi ngành học chịu tác động từ AI, sinh viên biết quan tâm tương lai nghề nghiệp, tự kiểm soát kế hoạch học, tò mò tìm hiểu kỹ năng mới và tự tin vượt qua thử thách.",
-      "academic": "Career Adaptability — đo bằng thang rút gọn CAAS-SF (12 mục; Maggiori, Rossier & Savickas, 2017).",
-      "ours": "Biến phụ thuộc duy nhất (Y) của đề tài (Câu 1–12 ở Phụ lục tr. 21–22).",
-      "watch": "Không đồng nhất với tên cũ “mức độ sẵn sàng nghề nghiệp” trên QĐ 2835 — đó là lý do nhóm xin ghi nhận tên CS8b vào CS10."
+      "academic": "Career Adaptability — đo bằng bản thích ứng từ thang rút gọn CAAS-SF (12 mục; Maggiori, Rossier & Savickas, 2017).",
+      "ours": "Biến phụ thuộc duy nhất (Y) của đề tài — Câu 1–12 (tr. in 21–22; PDF tr. 22–23).",
+      "watch": "Khả năng thích ứng nghề nghiệp (Career Adaptability) khác với mức độ sẵn sàng nghề nghiệp (Career Readiness) ghi trong tên đề tài tại QĐ 2835."
     },
     {
       "term": "Biến kiểm soát",
@@ -1529,40 +1762,40 @@ window.NCKH_CURRICULUM = {
       "abbr": "Item",
       "cat": "Thang đo & Khảo sát",
       "plain": "Từng câu hỏi cụ thể trên phiếu khảo sát mà sinh viên đọc và tích chọn mức điểm từ 1 đến 5.",
-      "example": "Câu “Tôi biết cách kiểm tra lại độ chính xác của thông tin do AI tạo ra” là 1 biến quan sát của CT.",
+      "example": "Câu “Tôi đối chiếu với các nguồn khác để đánh giá độ chính xác của nội dung do AI tạo ra” là 1 biến quan sát của CT.",
       "academic": "Observed indicator — đơn vị trực tiếp nhập vào các cột dữ liệu trong SPSS.",
-      "ours": "28 mục thang đo chính (12 mục CAAS-SF + 16 mục GenAI-LLs) ở Phụ lục tr. 21–25.",
-      "watch": "06 câu bổ sung (Câu 29–34) dùng để mô tả bối cảnh, tách khỏi 28 mục thang đo chính."
+      "ours": "28 mục thang đo chính (12 mục CAAS-SF + 16 mục GenAI-LLs) ở tr. in 21–24 (PDF tr. 22–25).",
+      "watch": "06 câu bổ sung (Câu 29–34, tr. in 24–25; PDF tr. 25–26) dùng để mô tả bối cảnh, tách khỏi 28 mục thang đo chính."
     },
     {
       "term": "Thang đo Likert",
       "abbr": "Likert 1–5",
       "cat": "Thang đo & Khảo sát",
-      "plain": "Thang 5 mức từ 1 đến 5 để người trả lời chấm mức độ đồng ý hoặc mức độ mạnh/yếu của bản thân.",
-      "example": "1 = Hoàn toàn không đồng ý … 5 = Hoàn toàn đồng ý (hoặc theo mức độ nguồn lực trong CAAS-SF).",
+      "plain": "Thang 5 mức từ 1 đến 5 để người trả lời chấm mức độ đồng ý hoặc không đồng ý của bản thân.",
+      "example": "1 = Hoàn toàn không đồng ý, 2 = Không đồng ý, 3 = Phân vân, 4 = Đồng ý, 5 = Hoàn toàn đồng ý.",
       "academic": "Thang thứ bậc / giả khoảng phổ biến trong khảo sát tâm lý và hành vi.",
-      "ours": "Áp dụng cho cả 12 mục CAAS-SF và 16 mục GenAI-LLs.",
-      "watch": "Nhắc người trả lời không có đáp án đúng/sai để giảm tâm lý chấm điểm theo khuôn mẫu."
+      "ours": "Áp dụng đồng bộ neo đồng ý 5 mức cho cả 12 mục CAAS-SF và 16 mục GenAI-LLs.",
+      "watch": "Đánh giá thang đo gốc CAAS-SF không thay thế kiểm định bản thích ứng trên mẫu nghiên cứu."
     },
     {
       "term": "Thang CAAS-SF",
       "abbr": "CAAS-SF",
       "cat": "Thang đo & Khảo sát",
-      "plain": "Bộ 12 câu hỏi chuẩn quốc tế (bản rút gọn) để đo khả năng thích ứng nghề nghiệp qua 4 chữ C.",
-      "example": "Mỗi chữ C (Quan tâm, Kiểm soát, Tò mò, Tự tin) có 3 câu → tổng 12 câu, vừa đủ gọn để sinh viên không mỏi khi trả lời.",
+      "plain": "Bản tiếng Việt thích ứng từ thang rút gọn 12 mục để đo khả năng thích ứng nghề nghiệp qua 4 chữ C.",
+      "example": "Mỗi nguồn lực gồm 3 mục hỏi, tổng cộng 12 mục trong phiên bản rút gọn CAAS-SF.",
       "academic": "Career Adapt-Abilities Scale – Short Form (Maggiori, Rossier & Savickas, 2017).",
-      "ours": "Câu 1–12 ở Phụ lục tr. 21–22 (đặt trước GenAI-LLs để tách tâm lý trả lời).",
-      "watch": "Chạy EFA tách riêng thang CAAS-SF, không trộn chung với 16 mục GenAI-LLs."
+      "ours": "Câu 1–12 ở tr. in 21–22 (PDF tr. 22–23), đặt trước GenAI-LLs với hướng dẫn riêng (cách đặt này không loại trừ sai lệch phương pháp chung).",
+      "watch": "Khi dữ liệu phù hợp, thực hiện EFA riêng cho 12 mục CAAS-SF, không gộp với 16 mục GenAI-LLs."
     },
     {
       "term": "Thang GenAI-LLs",
       "abbr": "GenAI-LLs",
       "cat": "Thang đo & Khảo sát",
-      "plain": "Bộ câu hỏi đo 4 kỹ năng cốt lõi khi sử dụng AI tạo sinh trong học tập (phân tích nhu cầu, câu lệnh, tự chủ, phản biện).",
-      "example": "Thay vì hỏi chung “bạn dùng AI giỏi không”, bộ thang tách 4 nhóm × 4 câu = 16 câu để chỉ rõ mạnh/yếu từng kỹ năng.",
-      "academic": "Thang đo năng lực học tập & sử dụng AI tạo sinh gồm 16 mục chọn lọc (NA1–4, PLS1–4, AL1–4, CT1–4).",
-      "ours": "Câu 13–28 ở Phụ lục tr. 22–25.",
-      "watch": "Không gộp chung thành 1 điểm duy nhất rồi mất ý nghĩa so sánh giữa H1, H2, H3, H4."
+      "plain": "Bản thích ứng 16/29 mục từ thang GenAI-LLs (Gümüş & Kara, 2025) đo 4 kỹ năng cá nhân khi sử dụng AI tạo sinh trong học tập (phân tích nhu cầu, câu lệnh và ngôn ngữ, tự chủ học tập, tư duy phản biện).",
+      "example": "Thay vì hỏi chung “bạn dùng AI giỏi không”, bản thích ứng giữ 4 nhóm × 4 câu = 16 câu để chỉ rõ từng kỹ năng.",
+      "academic": "Thang đo năng lực học tập với AI tạo sinh (Gümüş & Kara, 2025; bản gốc 29 mục, α = 0,917).",
+      "ours": "Câu 13–28 ở tr. in 22–24 (PDF tr. 23–25); việc lược mục làm thu hẹp nội dung hợp tác của AL nên kết quả thang gốc không thay cho đánh giá bản 16 mục.",
+      "watch": "Không gộp chung thành 1 điểm duy nhất rồi mất ý nghĩa kiểm định riêng H1–H4."
     },
     {
       "term": "Phỏng vấn nhận thức",
@@ -1758,11 +1991,11 @@ window.NCKH_CURRICULUM = {
       "term": "Kiểm định Durbin-Watson",
       "abbr": "DW",
       "cat": "Thống kê & SPSS",
-      "plain": "Chỉ số kiểm tra xem sai số của các dòng dữ liệu đứng cạnh nhau có tự kéo theo nhau theo thứ tự hay không (thường dùng cho chuỗi thời gian).",
-      "example": "Trong khảo sát phát phiếu một đợt ở 08 ngành, thứ tự dòng nhập trên Excel có thể đổi tùy ý nên chỉ số DW không mang ý nghĩa chính.",
-      "academic": "CS8b §14.2d bỏ DW làm kiểm định chính cho dữ liệu cắt ngang cụm lớp; thay bằng kiểm tra SCATTERPLOT(*ZRESID,*ZPRED), VIF và Cook's distance.",
-      "ours": "Không chạy/báo DW như một điều kiện bắt buộc của đề tài.",
-      "watch": "Nếu Thầy Cô hỏi DW, trả lời thẳng lý do dữ liệu cắt ngang không có trục thời gian."
+      "plain": "Chỉ số kiểm tra xem sai số của các quan sát đứng cạnh nhau có tương quan theo thứ tự hay không (thường dùng cho chuỗi thời gian).",
+      "example": "Trong khảo sát phát phiếu một đợt ở 08 ngành, thứ tự dòng nhập trên Excel không phải trục thời gian nên không lấy DW làm bằng chứng sinh viên cùng lớp độc lập.",
+      "academic": "CS8b §14.2d không dùng tên DW; nguồn quy định kiểm tra đồ thị phần dư theo giá trị dự báo, VIF (< 5) và Cook, đồng thời nêu rõ giới hạn độc lập trong cụm lớp.",
+      "ours": "Không chạy/báo DW như kiểm định chính của mô hình cắt ngang cụm lớp.",
+      "watch": "Không gán quy định về Durbin–Watson cho văn bản CS8b §14.2d."
     },
     {
       "term": "Nhân quả vs. Tương quan",
@@ -1778,10 +2011,10 @@ window.NCKH_CURRICULUM = {
       "term": "Thiên lệch phương pháp chung",
       "abbr": "CMB",
       "cat": "Thống kê & SPSS",
-      "plain": "Rủi ro khi cùng một người tự chấm cả nguyên nhân (X) lẫn kết quả (Y) trên cùng một phiếu, dễ tạo cảm giác các câu liên quan ảo với nhau.",
+      "plain": "Rủi ro khi cùng một người tự chấm cả biến giải thích (X) lẫn biến kết quả (Y) trên cùng một phiếu, dễ tạo tương quan giả.",
       "example": "Một bạn đang thấy vui có thể chấm cả 28 câu đều mức 4–5 khiến số liệu trông có vẻ “ăn khớp” hơn thực tế.",
-      "academic": "Common Method Bias (Podsakoff et al., 2003).",
-      "ours": "Giảm phần nào nhờ ẩn danh và đặt CAAS-SF (Câu 1–12) trước GenAI-LLs (Câu 13–28); vẫn nêu rõ là hạn chế.",
+      "academic": "Common Method Bias (Podsakoff và cs., 2003).",
+      "ours": "Đặt CAAS-SF (Câu 1–12) trước GenAI-LLs (Câu 13–28) với hướng dẫn riêng (không loại trừ CMB); thông tin họ tên chỉ dùng đối soát, loại trùng rồi mã hóa bảo mật.",
       "watch": "Thừa nhận trung thực giới hạn CMB giúp bài đáng tin cậy hơn trước Hội đồng."
     },
     {
@@ -1799,9 +2032,9 @@ window.NCKH_CURRICULUM = {
       "abbr": "CS8b",
       "cat": "Hồ sơ & Quy chế ĐHTN",
       "plain": "Biểu mẫu thuyết minh chính thức (19 mục) của ĐHTN dùng để trình bày đề cương xin xét duyệt đề tài NCKH cấp cơ sở.",
-      "example": "Toàn bộ tên đề tài, mục tiêu, phương pháp, bảng mẫu, dự toán và bảng hỏi tr. 21–26 đều nằm gọn trong bản CS8b này.",
+      "example": "Toàn bộ tên đề tài, mục tiêu, phương pháp, bảng mẫu, dự toán và bảng hỏi (PDF tr. 21–26; tr. in 20–25) đều nằm gọn trong bản CS8b này.",
       "academic": "Theo bộ biểu mẫu quản lý KHCN (QĐ 2085/QĐ-ĐHTN).",
-      "ours": "Bản chốt 26 trang gửi Hội đồng 1 (chốt 19/12/2026).",
+      "ours": "Bản gửi Hội đồng 1 ngày 19/12/2026 (26 trang PDF).",
       "watch": "Mọi số liệu trên Slide, Hồ sơ bảo vệ và Khóa học phải khớp 100% với bản CS8b này."
     },
     {

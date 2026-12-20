@@ -13,28 +13,28 @@
     "total_classes_backup": 7
   },
   "story_3min": {
-    "scenario": "Hình dung hai sinh viên QTKD sắp ra trường đều dùng ChatGPT hằng ngày: một bạn chỉ chép nguyên văn làm bài cho xong; một bạn biết đặt câu hỏi rõ, kiểm tra lại số liệu và dùng có trách nhiệm. Theo bạn, khi thị trường việc làm đổi thay nhanh, bạn nào tự tin xoay xở tốt hơn?",
+    "scenario": "Hình dung hai sinh viên Quản trị kinh doanh cùng mở ChatGPT mỗi ngày: một bạn chỉ dán đề bài rồi chép nguyên văn câu trả lời để nộp; bạn còn lại biết chọn việc nào cần AI, viết câu lệnh rõ bối cảnh, đọc phản hồi rồi điều chỉnh câu lệnh khi cần, tự đánh giá lại bài làm và kiểm chứng nguồn trước khi dùng. Liệu cách dùng AI khác nhau có liên hệ với khả năng xoay xở trước biến động nghề nghiệp hay không — và điều đó có được phép đoán từ câu chuyện này không?",
     "three_questions": [
       {
         "q": "Mình muốn biết điều gì?",
-        "a": "Trong 4 năng lực dùng AI tạo sinh (Phân tích nhu cầu · Câu lệnh & ngôn ngữ · Tự chủ học tập · Tư duy phản biện), năng lực nào gắn mạnh nhất với khả năng thích ứng nghề nghiệp của sinh viên?"
+        "a": "Bốn năng lực dùng AI tạo sinh (Phân tích nhu cầu · Câu lệnh và ngôn ngữ · Tự chủ học tập · Tư duy phản biện) liên hệ ra sao với khả năng thích ứng nghề nghiệp (CA) của sinh viên sau khi điều chỉnh các đặc điểm nền?"
       },
       {
         "q": "Mình hỏi ai?",
-        "a": "Khung chọn mẫu gồm 1.639 SV (31 lớp) năm 2–4 (K23–K25) thuộc 08 ngành Khoa Kinh tế (trước sàng lọc); sau lọc giữ sinh viên đã từng dùng GenAI trong học tập với mục tiêu ≥ 160 phiếu hợp lệ."
+        "a": "Khung chọn mẫu gồm 1.639 SV (31 lớp) K23–K25 thuộc 08 ngành Khoa Kinh tế lập trước sàng lọc; đối tượng đủ điều kiện là sinh viên thuộc khung trên đã từng dùng GenAI trong học tập, hướng tới ≥ 160 phiếu hợp lệ."
       },
       {
         "q": "Mình kiểm tra bằng cách nào?",
-        "a": "Thử trước trên 30 bạn cho rõ câu chữ → phát phiếu phân tầng 8 ngành → chạy SPSS 26.0 theo 3 chặng (Alpha → EFA tách thang → OLS 2 khối) để kiểm định bằng số liệu thật."
+        "a": "Chuyển ngữ 5 bước và phỏng vấn nhận thức / khảo sát thử 30 SV trước 01/03/2027 → thu phiếu phân tầng 8 ngành → chạy IBM SPSS Statistics 26.0 qua 3 chặng (Alpha → EFA tách riêng 2 thang → OLS 2 khối khám phá khi đáp ứng điều kiện)."
       }
     ],
     "retell_checklist": [
       "Nêu được tên đề tài bằng lời của mình (không đọc máy móc).",
-      "Giải thích được 4 chữ cái NA, PLS, AL, CT là 4 kỹ năng dùng AI gì.",
-      "Nhớ được phạm vi: K23–K25, 08 ngành Khoa Kinh tế (1.639 SV / 31 lớp trước sàng lọc), mục tiêu ≥ 160 phiếu hợp lệ.",
-      "Nhớ được 12 tháng, 15 triệu đồng và không kết luận nhân quả tuyệt đối."
+      "Nêu đúng tên bốn thành phần NA, PLS, AL, CT và xác định CA là biến kết quả; giải thích được từng thành phần khi Hội đồng hỏi sâu.",
+      "Nêu đúng phạm vi: K23–K25, 08 ngành Khoa Kinh tế (1.639 SV / 31 lớp trước sàng lọc), mục tiêu ≥ 160 phiếu hợp lệ.",
+      "Chốt được giới hạn cốt lõi: thiết kế cắt ngang chỉ đánh giá mối liên hệ sau điều chỉnh đặc điểm nền, không kết luận nhân quả."
     ],
-    "sample_45s": "Dạ đề tài của nhóm em tìm hiểu xem 4 kỹ năng dùng AI tạo sinh — gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập và tư duy phản biện — liên hệ ra sao với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, ĐHTN. Nhóm lập khung chọn mẫu phân tầng 08 ngành (1.639 SV trên 31 lớp K23–K25 trước sàng lọc, mục tiêu ít nhất 160 phiếu hợp lệ đã từng dùng GenAI trong học tập) và tách riêng 30 phiếu phỏng vấn nhận thức trước 01/03. Dữ liệu sẽ chạy SPSS 26.0 qua 3 bước: độ tin cậy Alpha (mốc ≥ 0,70), nhân tố khám phá EFA tách riêng từng thang và hồi quy OLS 2 khối để kiểm soát đặc điểm nền (gồm GPA hệ 4). Đề tài thực hiện trong 12 tháng với 15 triệu đồng kinh phí Trường; kết thúc sẽ nộp 01 báo cáo tổng kết cho Nhà trường và bàn giao 01 báo cáo khuyến nghị cho Khoa Kinh tế, gửi Phòng CTSV và Nhà trường tham khảo (Bộ môn QTKD tham khảo kết quả tổng hợp)."
+    "sample_45s": "Dạ, nhóm em nghiên cứu mối liên hệ giữa bốn thành phần năng lực sử dụng AI tạo sinh gồm phân tích nhu cầu, kỹ năng câu lệnh và ngôn ngữ, tự chủ học tập, tư duy phản biện với khả năng thích ứng nghề nghiệp của sinh viên Khoa Kinh tế, Trường Đại học Tây Nguyên. Nhóm dự kiến khảo sát sinh viên K23–K25 thuộc tám ngành đã từng dùng AI tạo sinh trong học tập. Khung mẫu gồm 1.639 sinh viên tại 31 lớp, mục tiêu ít nhất 160 phiếu hợp lệ, tách riêng bước khảo sát thử 30 sinh viên. Vì khảo sát cắt ngang, nhóm chỉ đánh giá mối liên hệ sau điều chỉnh đặc điểm nền, không kết luận nhân quả ạ."
   },
   "model": {
     "theories": [
@@ -1470,7 +1470,7 @@
         "council": "HĐ 3",
         "lead": "sv. Nguyễn Ngọc Minh Châu\nGVHD: TS. Nguyễn Thị Phương Thảo B",
         "topic_qd": "Ý định sử dụng AI trong học tập và NCKH của sinh viên Kế toán, ĐHTN",
-        "difference": "Đo Ý ĐỊNH sử dụng AI (trước hành vi) và chỉ trong 01 ngành Kế toán; còn nhóm mình đo NĂNG LỰC sử dụng đã có trên 08 ngành Khoa Kinh tế."
+        "difference": "HĐ 3 nghiên cứu ý định sử dụng AI trong học tập và nghiên cứu khoa học của sinh viên ngành Kế toán; còn nhóm mình nghiên cứu bốn thành phần năng lực sử dụng GenAI theo tự đánh giá và mối liên hệ với khả năng thích ứng nghề nghiệp trên 08 ngành Khoa Kinh tế."
       }
     ]
   },

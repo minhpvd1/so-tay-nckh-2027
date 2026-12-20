@@ -80,10 +80,47 @@
   --amber-tint: #F7F0DE;
   --rule: #D8D1C3;
   --rule-strong: #BFB5A2;
+  --line: #D8D1C3;
+
+  /* Warm Editorial Jewel Studio — Master Surface & Semantic Accents */
+  --paper-elev: #FBF9F2;
+  --paper-dot: #D4CCB9;
+  --shadow-card: 0 3px 14px rgba(32, 37, 33, 0.06);
+  --shadow-soft: 0 1px 3px rgba(32, 37, 33, 0.05);
+
+  --jewel-emerald: #157347;
+  --jewel-emerald-deep: #0F5132;
+  --jewel-emerald-tint: #E6F4EC;
+  --jewel-emerald-border: #9ED6B8;
+
+  --jewel-sapphire: #1D4ED8;
+  --jewel-sapphire-deep: #1E3A8A;
+  --jewel-sapphire-tint: #EAF1FC;
+  --jewel-sapphire-border: #ADC8F5;
+
+  --jewel-teal: #0F766E;
+  --jewel-teal-deep: #115E59;
+  --jewel-teal-tint: #E6F5F3;
+  --jewel-teal-border: #9BD6CE;
+
+  --jewel-amber: #B45309;
+  --jewel-amber-deep: #78350F;
+  --jewel-amber-tint: #FBF1DF;
+  --jewel-amber-border: #E8C58E;
+
+  --jewel-indigo: #4338CA;
+  --jewel-indigo-tint: #EEF0FC;
+  --jewel-indigo-border: #BCC2F2;
+
+  --jewel-crimson: #B91C1C;
+  --jewel-crimson-deep: #991B1B;
+  --jewel-crimson-tint: #FCECEB;
+  --jewel-crimson-border: #EBB5B2;
 
   /* Typography */
   --font-serif: "Noto Serif Local", Georgia, serif;
   --font-sans: "Noto Sans Local", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout metrics */
   --rail-w: 256px;
